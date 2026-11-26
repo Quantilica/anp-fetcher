@@ -28,6 +28,14 @@ from anp_fetcher.reader import (  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 from anp_fetcher.wrangling import DEFAULT_SPEC, convert_one, spec_for  # noqa: E402
 
+
+def _unico(achados) -> Path:
+    """O único caminho de `achados`; falha se houver zero ou mais de um."""
+    lista = sorted(achados)
+    assert len(lista) == 1, lista
+    return lista[0]
+
+
 NUM = {"numeric_columns": ["VENDAS"]}
 
 
@@ -221,7 +229,7 @@ def test_texto_de_grupo_tipado_segue_anulado_como_antes(tmp_path):
     raw_dir = _raw(tmp_path, "2020;1;-;5\n2020;2;N/D;-\n2020;3;ND;7\n")
     res = converter.convert(raw_dir, tmp_path / "lake")
     assert not res.errors, res.errors
-    df = pl.read_parquet(next((tmp_path / "lake" / SOURCE_ID).rglob("*.parquet")))
+    df = pl.read_parquet(_unico((tmp_path / "lake" / SOURCE_ID).rglob("*.parquet")))
     assert df["PRODUTO"].to_list() == [
         None,
         None,
@@ -373,8 +381,8 @@ def test_lake_arquivo_com_traco_em_vendas_converte_com_contagem(tmp_path, caplog
     assert "quantilica.cast_nulls" not in footer
     # os metadados do core seguem lá
     assert footer["quantilica.dataset_id"] and footer["quantilica.file_key"]
-    assert check_dataset(next((lake_dir / SOURCE_ID).iterdir())) == []
-    df = pl.read_parquet(next((lake_dir / SOURCE_ID).rglob("*.parquet")))
+    assert check_dataset(_unico((lake_dir / SOURCE_ID).iterdir())) == []
+    df = pl.read_parquet(_unico((lake_dir / SOURCE_ID).rglob("*.parquet")))
     assert df["VENDAS"].to_list() == [100.5, None, None, None]
     # aviso no log e no resultado, com o arquivo
     assert any(
