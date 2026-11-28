@@ -262,3 +262,86 @@ def test_grupo_morto_desligado_preserva_o_parcial_e_ainda_reporta(
     assert "pmqc" in r.output + caplog.text
     r = _invoca_sync(tmp_path, monkeypatch, caplog, 2, 2, [])
     assert r.exit_code == 0, r.output
+
+
+# --- entradas pending_publication não entram na conta do grupo morto -----------
+
+
+def _item_pendente(group, year, reason="pending-publication"):
+    return SimpleNamespace(
+        dataset=group,
+        action="skip-unavailable",
+        reason=reason,
+        entry={"year": year, "pending_publication": True},
+    )
+
+
+def test_plano_entrada_pendente_nao_conta_nem_esconde_grupo_morto():
+    today = dt.date(2026, 11, 28)
+    mortas = [
+        _item("royalties", "skip-unavailable", "remote-404", 2024),
+        _item("royalties", "skip-unavailable", "remote-404", 2025),
+    ]
+    # o 404 da entrada de 2026 (pendente) não pode esconder o grupo morto
+    assert alerts.dead_groups_from_plan(
+        mortas + [_item_pendente("royalties", 2026)], today
+    ) == ["royalties"]
+    # grupo só com entradas pendentes: nada a dizer
+    assert (
+        alerts.dead_groups_from_plan([_item_pendente("royalties", 2026)], today) == []
+    )
+    # entrada marcada, mesmo com o motivo antigo do host (remote-404), fica de fora
+    antigo = _item_pendente("royalties", 2026, reason="remote-404")
+    assert alerts.dead_groups_from_plan(mortas + [antigo], today) == ["royalties"]
+
+
+def test_erros_entrada_pendente_nao_esconde_grupo_morto():
+    today = dt.date(2026, 11, 28)
+    entries = [
+        {"id": "r-2025", "group": "royalties", "year": 2025},
+        {
+            "id": "r-2026",
+            "group": "royalties",
+            "year": 2026,
+            "pending_publication": True,
+        },
+    ]
+    errors = [("r-2025", "HTTP 404 while fetching x")]  # a pendente nem vai aos erros
+    assert alerts.dead_groups_from_errors(entries, errors, today) == ["royalties"]
+
+
+def _host_com_pendente() -> None:
+    sdk = pytest.importorskip("quantilica.cli.sdk")
+    if not hasattr(sdk, "PENDING_PUBLICATION_KEY"):
+        pytest.skip("host sem pending_publication (quantilica-cli < 0.30.0)")
+
+
+def test_sync_so_pendentes_em_404_nao_alerta_nem_falha(tmp_path, monkeypatch):
+    _host_com_pendente()
+    monkeypatch.delenv("ANP_DEAD_GROUP_EXIT", raising=False)
+
+    def fake_download(self, entry, output_dir, **kwargs):
+        if entry.get("pending_publication"):
+            raise HttpStatusError(entry["url"], 404)
+        return tmp_path / "ok"
+
+    monkeypatch.setattr(plugin.AnpFetcherApp, "download_entry", fake_download)
+    result = CliRunner().invoke(plugin.app, ["sync", "royalties", "-o", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    assert "inteiro(s) em 404" not in result.output
+
+
+def test_sync_confirmadas_em_404_mais_pendentes_ainda_e_grupo_morto(
+    tmp_path, monkeypatch
+):
+    _host_com_pendente()
+    monkeypatch.delenv("ANP_DEAD_GROUP_EXIT", raising=False)
+
+    def fake_download(self, entry, output_dir, **kwargs):
+        raise HttpStatusError(entry["url"], 404)
+
+    monkeypatch.setattr(plugin.AnpFetcherApp, "download_entry", fake_download)
+    result = CliRunner().invoke(plugin.app, ["sync", "royalties", "-o", str(tmp_path)])
+    # as pendentes contam como puladas (algo "baixou"), o resto falhou: grupo morto
+    assert result.exit_code == 4, result.output
+    assert "royalties" in result.output

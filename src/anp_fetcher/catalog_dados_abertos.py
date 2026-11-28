@@ -98,7 +98,7 @@ _SHPC_DSAN = f"{_BASE}/shpc/dsan"
 _SHPC_QUS = f"{_BASE}/shpc/qus"
 
 # ---------------------------------------------------------------------------
-# shpc-ca — SHPC Combustíveis Automotivos (Semestral 2004-2025)
+# shpc-ca — SHPC Combustíveis Automotivos (Semestral desde 2004)
 # ---------------------------------------------------------------------------
 
 
@@ -113,12 +113,41 @@ def _ca_entry(year: int, sem: int) -> DatasetEntry:
     )
 
 
-_shpc_ca_entries: list[DatasetEntry] = [
-    _ca_entry(year, sem) for year in range(2025, 2003, -1) for sem in (2, 1)
-]
+# Último semestre CONFIRMADO do catálogo semestral (shpc-ca e shpc-glp). Os
+# semestres seguintes, até o que contém a data de hoje, entram com
+# ``pending_publication``: os que a ANP já publicou passam a ser coletados e os que
+# ainda não existem viram "ainda não publicado" (404 tolerado), sem erro.
+_SEM_LAST_CONFIRMED: tuple[int, int] = (2025, 2)
+
+
+def _semesters(today: dt.date | None = None) -> list[tuple[int, int]]:
+    """Semestres (ano, sem) de 2004 até o que contém ``today``, do mais novo."""
+    today = today or dt.date.today()
+    current = (today.year, 1 if today.month <= 6 else 2)
+    return [
+        (year, sem)
+        for year in range(today.year, 2003, -1)
+        for sem in (2, 1)
+        if (year, sem) <= current
+    ]
+
+
+def _mark_pending_semester(entry: DatasetEntry) -> DatasetEntry:
+    if (entry["year"], entry["semester"]) > _SEM_LAST_CONFIRMED:
+        entry["pending_publication"] = True
+    return entry
+
+
+def _shpc_ca_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    return [
+        _mark_pending_semester(_ca_entry(year, sem)) for year, sem in _semesters(today)
+    ]
+
+
+_shpc_ca_entries: list[DatasetEntry] = _shpc_ca_entries_list()
 
 # ---------------------------------------------------------------------------
-# shpc-glp — SHPC GLP P13 (Semestral 2004-2025)
+# shpc-glp — SHPC GLP P13 (Semestral desde 2004)
 # ---------------------------------------------------------------------------
 
 
@@ -132,9 +161,14 @@ def _glp_sem_entry(year: int, sem: int) -> DatasetEntry:
     return _sem_entry("shpc-glp", "shpc-glp", "Preços GLP P13", year, sem, url, "csv")
 
 
-_shpc_glp_entries: list[DatasetEntry] = [
-    _glp_sem_entry(year, sem) for year in range(2025, 2003, -1) for sem in (2, 1)
-]
+def _shpc_glp_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    return [
+        _mark_pending_semester(_glp_sem_entry(year, sem))
+        for year, sem in _semesters(today)
+    ]
+
+
+_shpc_glp_entries: list[DatasetEntry] = _shpc_glp_entries_list()
 
 # ---------------------------------------------------------------------------
 # Monthly SHPC helpers and definitions
@@ -984,14 +1018,22 @@ def _petro_ref_url(year: int) -> str:
     return f"{base}/preco-referencia-petroleo-{year}.csv"
 
 
+# Último ano CONFIRMADO dos arquivos anuais de participações governamentais
+# (royalties e preços de referência). Os anos seguintes, até o corrente, entram
+# com ``pending_publication``: o arquivo que a ANP já publicou passa a ser coletado
+# e o que ainda não existe vira "ainda não publicado" (404 tolerado), sem erro.
+_PG_LAST_CONFIRMED = 2025
+
+
 def _royalties_annual(
     base_id: str,
     name_prefix: str,
     years: list[int],
     url_fn: Callable[[int], str],
 ) -> list[DatasetEntry]:
-    return [
-        DatasetEntry(
+    entries: list[DatasetEntry] = []
+    for y in years:
+        entry = DatasetEntry(
             id=f"{base_id}-{y}",
             base_id=base_id,
             name=f"{name_prefix} {y}",
@@ -1003,21 +1045,14 @@ def _royalties_annual(
             semester=None,
             month=None,
         )
-        for y in years
-    ]
+        if y > _PG_LAST_CONFIRMED:
+            entry["pending_publication"] = True
+        entries.append(entry)
+    return entries
 
 
-_PG_YEARS = list(range(2009, 2026))
-_GN_REF_YEARS = list(range(2010, 2026))
-_PETRO_REF_YEARS = list(range(2018, 2026))
-
-_royalties_entries: list[DatasetEntry] = (
-    _royalties_annual("royalties-uniao", "Royalties — União", _PG_YEARS, _ru_url)
-    + _royalties_annual("royalties-estado", "Royalties — Estados", _PG_YEARS, _re_url)
-    + _royalties_annual(
-        "royalties-municipio", "Royalties — Municípios", _PG_YEARS, _rm_url
-    )
-    + [
+def _royalties_statics() -> list[DatasetEntry]:
+    return [
         _static(
             "royalties",
             _SOURCE,
@@ -1051,16 +1086,36 @@ _royalties_entries: list[DatasetEntry] = (
             "csv",
         ),
     ]
-    + _royalties_annual(
-        "preco-ref-gn", "Preço de referência gás natural", _GN_REF_YEARS, _gn_ref_url
+
+
+def _royalties_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    last = max((today or dt.date.today()).year, _PG_LAST_CONFIRMED)
+    pg_years = list(range(2009, last + 1))
+    return (
+        _royalties_annual("royalties-uniao", "Royalties — União", pg_years, _ru_url)
+        + _royalties_annual(
+            "royalties-estado", "Royalties — Estados", pg_years, _re_url
+        )
+        + _royalties_annual(
+            "royalties-municipio", "Royalties — Municípios", pg_years, _rm_url
+        )
+        + _royalties_statics()
+        + _royalties_annual(
+            "preco-ref-gn",
+            "Preço de referência gás natural",
+            list(range(2010, last + 1)),
+            _gn_ref_url,
+        )
+        + _royalties_annual(
+            "preco-ref-petroleo",
+            "Preço de referência petróleo",
+            list(range(2018, last + 1)),
+            _petro_ref_url,
+        )
     )
-    + _royalties_annual(
-        "preco-ref-petroleo",
-        "Preço de referência petróleo",
-        _PETRO_REF_YEARS,
-        _petro_ref_url,
-    )
-)
+
+
+_royalties_entries: list[DatasetEntry] = _royalties_entries_list()
 
 
 # ===========================================================================

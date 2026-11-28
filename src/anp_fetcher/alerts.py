@@ -51,6 +51,11 @@ def _settled(year: Any, today: dt.date) -> bool:
     return not isinstance(year, int) or year < today.year
 
 
+def _is_pending(entry: dict[str, Any] | None) -> bool:
+    """Entrada marcada ``pending_publication`` (a ANP pode não a ter publicado)."""
+    return bool((entry or {}).get("pending_publication"))
+
+
 def _dead(pairs: Iterable[tuple[str, Any, bool]], today: dt.date) -> list[str]:
     total: dict[str, int] = defaultdict(int)
     dead: dict[str, int] = defaultdict(int)
@@ -71,7 +76,10 @@ def dead_groups_from_plan(
 ) -> list[str]:
     """Grupos cujas entradas do plano são todas ``skip-unavailable``/``remote-404``.
 
-    Só conta se o grupo tem ao menos uma entrada estática ou de ano encerrado.
+    Só conta se o grupo tem ao menos uma entrada estática ou de ano encerrado. As
+    entradas ``pending_publication`` (motivo ``pending-publication`` no host) ficam
+    fora da conta: um 404 delas é esperado e não prova nada sobre o grupo, e elas
+    também não podem esconder o grupo cujas demais entradas todas sumiram.
     """
     today = today or dt.date.today()
     return _dead(
@@ -82,6 +90,7 @@ def dead_groups_from_plan(
                 item.action == "skip-unavailable" and item.reason == "remote-404",
             )
             for item in items
+            if not _is_pending(item.entry) and item.reason != "pending-publication"
         ),
         today,
     )
@@ -92,13 +101,19 @@ def dead_groups_from_errors(
     errors: Iterable[tuple[str, str]],
     today: dt.date | None = None,
 ) -> list[str]:
-    """Grupos em que todas as entradas tentadas falharam com HTTP 404."""
+    """Grupos em que todas as entradas tentadas falharam com HTTP 404.
+
+    As entradas ``pending_publication`` ficam fora da conta (o host nem as põe nos
+    erros quando dão 404), para que não escondam o grupo cujas demais entradas todas
+    sumiram.
+    """
     today = today or dt.date.today()
     failed = {eid for eid, message in errors if _HTTP_404.search(message)}
     return _dead(
         (
             (str(e.get("group")), e.get("year"), str(e.get("id")) in failed)
             for e in entries
+            if not _is_pending(e)
         ),
         today,
     )

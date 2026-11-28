@@ -18,6 +18,12 @@ class DatasetEntry(TypedDict):
     semester: int | None  # 1 or 2 — for semestral series
     month: int | None  # 1-12 — for monthly series
     fallback_urls: NotRequired[list[str]]
+    # ``True`` marca o período depois do último confirmado na fonte (o ano ou
+    # semestre corrente, que a ANP pode ainda não ter publicado). O host
+    # (``quantilica-cli`` >= 0.30.0) trata o 404 dessa entrada como "ainda não
+    # publicado" (motivo ``pending-publication``), sem erro nem efeito no código
+    # de saída; qualquer outro erro segue sendo erro.
+    pending_publication: NotRequired[bool]
 
 
 class GroupInfo(TypedDict):

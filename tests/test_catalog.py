@@ -227,8 +227,13 @@ def test_vendas_municipais_ext_exceptions():
 # ---------------------------------------------------------------------------
 
 
+def _confirmed(entries):
+    """Entradas sem ``pending_publication`` (o catálogo confirmado)."""
+    return [e for e in entries if not e.get("pending_publication")]
+
+
 def test_shpc_ca_count():
-    entries = GROUPS["shpc-ca"]["entries"]
+    entries = _confirmed(GROUPS["shpc-ca"]["entries"])
     assert len(entries) == 44  # 2 semesters × 22 years (2004-2025)
 
 
@@ -257,7 +262,7 @@ def test_shpc_ca_2022_01_url_exception():
 
 
 def test_shpc_glp_count():
-    assert len(GROUPS["shpc-glp"]["entries"]) == 44
+    assert len(_confirmed(GROUPS["shpc-glp"]["entries"])) == 44
 
 
 def test_shpc_glp_all_csv():
@@ -458,12 +463,14 @@ def test_fiscalizacao_xlsx():
 
 
 def test_royalties_count():
-    assert len(GROUPS["royalties"]["entries"]) == 79
+    assert len(_confirmed(GROUPS["royalties"]["entries"])) == 79
 
 
 def test_royalties_uniao_url_irregularities():
     entries = [
-        e for e in GROUPS["royalties"]["entries"] if e["base_id"] == "royalties-uniao"
+        e
+        for e in _confirmed(GROUPS["royalties"]["entries"])
+        if e["base_id"] == "royalties-uniao"
     ]
     assert len(entries) == 17
     by_year = {e["year"]: e["url"] for e in entries}
@@ -507,7 +514,9 @@ def test_royalties_pe_static():
 
 def test_royalties_preco_ref_gn_epochs():
     entries = [
-        e for e in GROUPS["royalties"]["entries"] if e["base_id"] == "preco-ref-gn"
+        e
+        for e in _confirmed(GROUPS["royalties"]["entries"])
+        if e["base_id"] == "preco-ref-gn"
     ]
     assert len(entries) == 16
     by_year = {e["year"]: e["url"] for e in entries}
@@ -519,7 +528,7 @@ def test_royalties_preco_ref_gn_epochs():
 def test_royalties_preco_ref_petroleo_epochs():
     entries = [
         e
-        for e in GROUPS["royalties"]["entries"]
+        for e in _confirmed(GROUPS["royalties"]["entries"])
         if e["base_id"] == "preco-ref-petroleo"
     ]
     assert len(entries) == 8
