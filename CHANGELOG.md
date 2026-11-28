@@ -5,12 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [2.12.0] - 2026-11-28
+## [Não lançado]
 
 ### Corrigido
 
 - **Releitura tolerante do CSV conta o que corta.** O recuo que relê o CSV com `truncate_ragged_lines` (e sem tratar aspas) cortava as linhas com campos a mais sem dizer quantas. Agora conta, num segundo passo só nesse recuo, as linhas que perderam conteúdo (campo a mais não vazio; separador sobrando no fim da linha não conta) e as registra em WARNING com o arquivo. Acima de 1% (`MAX_DROPPED_FRACTION`) vira `DroppedRowsError`, erro do arquivo (no lake, erro do `ConvertResult`, com o cabeçalho lido na mensagem). Um arquivo cujo cabeçalho tem coluna a menos que os dados agora falha por aqui, antes da conferência de colunas ausentes.
-- **Royalties, preços de referência e SHPC semestral não congelam mais em 2025.** O catálogo passa a gerar os anos (royalties, preço de referência do gás e do petróleo) e os semestres (`shpc-ca`, `shpc-glp`) depois do último confirmado (2025 e 2025-2) até o ano e o semestre corrente, marcados com `pending_publication`: o que a ANP já publicou é coletado sem mudar o código, e o que ainda não existe vira "ainda não publicado" (404 tolerado pelo host, sem erro).
+- **Royalties, preços de referência e SHPC semestral não congelam mais em 2025.** O catálogo passa a gerar os anos (royalties, preço de referência do gás e do petróleo) até o ano corrente e os semestres (`shpc-ca`, `shpc-glp`) até o semestre corrente. Só o período corrente leva `pending_publication`: o ano corrente e, nos semestrais, o semestre corrente e o anterior. O que a ANP já publicou é coletado sem mudar o código e o que ainda não existe vira "ainda não publicado" (404 tolerado pelo host, sem erro). Um período encerrado volta a ser confirmado: se der 404 é erro do arquivo e entra na conta de grupo morto, em vez de ficar pendente para sempre.
 - **O aviso de grupo morto ignora as entradas pendentes.** Entradas `pending_publication` (e o motivo `pending-publication` do plano) saem da conta de `alerts`: o 404 esperado delas não dispara o alerta e também não o esconde quando todas as demais entradas do grupo somem.
 
 ### Alterado
