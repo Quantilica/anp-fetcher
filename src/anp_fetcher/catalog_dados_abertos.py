@@ -1022,10 +1022,12 @@ def _petro_ref_url(year: int) -> str:
 
 
 # Arquivos anuais de participações governamentais (royalties e preços de
-# referência): o catálogo vai até o ano corrente e SÓ o ano corrente leva
-# ``pending_publication`` (a ANP pode ainda não o ter publicado: o 404 vira "ainda
-# não publicado", sem erro). Um ano encerrado que dê 404 é erro do arquivo e entra
-# na conta de grupo morto, em vez de ficar pendente para sempre.
+# referência): o catálogo vai até o ano corrente. O arquivo do ano Y só sai depois
+# do fim do ano, então levam ``pending_publication`` o ano corrente e, até o fim do
+# mês de corte (``_PG_PREVIOUS_YEAR_CUTOFF_MONTH``, março), o ano anterior: o 404
+# vira "ainda não publicado", sem erro. Passado o corte, o ano encerrado volta a ser
+# confirmado: um 404 nele é erro do arquivo e não fica pendente para sempre.
+_PG_PREVIOUS_YEAR_CUTOFF_MONTH = 3
 _PG_MIN_LAST_YEAR = 2025  # último ano do histórico fixo do catálogo
 
 
@@ -1034,7 +1036,7 @@ def _royalties_annual(
     name_prefix: str,
     years: list[int],
     url_fn: Callable[[int], str],
-    pending_year: int | None = None,
+    pending_years: frozenset[int] = frozenset(),
 ) -> list[DatasetEntry]:
     entries: list[DatasetEntry] = []
     for y in years:
@@ -1050,7 +1052,7 @@ def _royalties_annual(
             semester=None,
             month=None,
         )
-        if y == pending_year:
+        if y in pending_years:
             entry["pending_publication"] = True
         entries.append(entry)
     return entries
@@ -1093,19 +1095,29 @@ def _royalties_statics() -> list[DatasetEntry]:
     ]
 
 
+def _pending_years(today: dt.date) -> frozenset[int]:
+    """Anos anuais ainda pendentes: o corrente e, até o mês de corte, o anterior."""
+    years = {today.year}
+    if today.month <= _PG_PREVIOUS_YEAR_CUTOFF_MONTH:
+        years.add(today.year - 1)
+    return frozenset(years)
+
+
 def _royalties_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
-    current = (today or dt.date.today()).year
+    today = today or dt.date.today()
+    current = today.year
     last = max(current, _PG_MIN_LAST_YEAR)
+    pending = _pending_years(today)
     pg_years = list(range(2009, last + 1))
     return (
         _royalties_annual(
-            "royalties-uniao", "Royalties — União", pg_years, _ru_url, current
+            "royalties-uniao", "Royalties — União", pg_years, _ru_url, pending
         )
         + _royalties_annual(
-            "royalties-estado", "Royalties — Estados", pg_years, _re_url, current
+            "royalties-estado", "Royalties — Estados", pg_years, _re_url, pending
         )
         + _royalties_annual(
-            "royalties-municipio", "Royalties — Municípios", pg_years, _rm_url, current
+            "royalties-municipio", "Royalties — Municípios", pg_years, _rm_url, pending
         )
         + _royalties_statics()
         + _royalties_annual(
@@ -1113,14 +1125,14 @@ def _royalties_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
             "Preço de referência gás natural",
             list(range(2010, last + 1)),
             _gn_ref_url,
-            current,
+            pending,
         )
         + _royalties_annual(
             "preco-ref-petroleo",
             "Preço de referência petróleo",
             list(range(2018, last + 1)),
             _petro_ref_url,
-            current,
+            pending,
         )
     )
 

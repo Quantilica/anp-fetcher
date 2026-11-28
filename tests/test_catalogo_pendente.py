@@ -35,8 +35,17 @@ def test_royalties_so_o_ano_corrente_e_pendente() -> None:
     )
 
 
-def test_royalties_ano_encerrado_volta_a_ser_confirmado() -> None:
-    entries = cda._royalties_entries_list(D(2027, 3, 1))
+def test_royalties_ano_anterior_segue_pendente_ate_o_corte_de_marco() -> None:
+    # o anual do ano Y só sai depois do fim do ano: janeiro a março de 2027 ainda
+    # esperam o de 2026
+    for hoje in (D(2027, 1, 1), D(2027, 3, 31)):
+        entries = cda._royalties_entries_list(hoje)
+        assert sorted({e["year"] for e in _pendentes(entries)}) == [2026, 2027]
+    assert cda._PG_PREVIOUS_YEAR_CUTOFF_MONTH == 3
+
+
+def test_royalties_ano_encerrado_volta_a_ser_confirmado_a_partir_de_abril() -> None:
+    entries = cda._royalties_entries_list(D(2027, 4, 1))
     assert sorted({e["year"] for e in _pendentes(entries)}) == [2027]
     por_id = {e["id"]: e for e in entries}
     assert "pending_publication" not in por_id["royalties-uniao-2026"]
@@ -106,7 +115,7 @@ def test_catalogo_do_modulo_traz_as_marcas() -> None:
 def test_ano_encerrado_em_404_entra_na_conta_de_grupo_morto() -> None:
     from anp_fetcher import alerts
 
-    hoje = D(2027, 3, 1)
+    hoje = D(2027, 4, 1)
     entries = [dict(e) for e in cda._royalties_entries_list(hoje)]
     # todas as confirmadas (inclusive 2026, já encerrado) deram 404; a de 2027 é
     # pendente e o host nem a põe nos erros
