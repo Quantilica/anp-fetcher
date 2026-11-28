@@ -1309,6 +1309,102 @@ def _released_markers(spec: dict[str, Any]) -> frozenset[str]:
     return frozenset(v for v in DEFAULT_BR_NA if v != "")
 
 
+# Fração máxima de linhas que a leitura tolerante pode cortar, com conteúdo, sem que
+# o arquivo vire erro (acima disso o dado está estragado, não só imperfeito).
+MAX_DROPPED_FRACTION = 0.01
+
+
+class DroppedRowsError(ValueError):
+    """A leitura tolerante cortou linhas com conteúdo demais (erro do arquivo)."""
+
+
+def _count_ragged_rows(
+    path: Path,
+    *,
+    encoding: str,
+    separator: str,
+    skip_rows: int,
+    quoted: bool,
+    has_header: bool,
+) -> tuple[int, int, list[str]] | None:
+    """Conta ``(linhas de dados, linhas que perderam conteúdo, cabeçalho)``.
+
+    Uma linha perde conteúdo quando tem mais campos que o cabeçalho e algum dos
+    campos a mais não é vazio (separador sobrando no fim da linha não perde nada).
+    Só roda depois de a leitura tolerante ter sido necessária. ``None`` se a
+    contagem não foi possível (campo maior que o limite do ``csv``).
+    """
+    rows = lossy = 0
+    try:
+        with open(path, encoding=encoding, errors="replace", newline="") as fh:
+            for _ in range(skip_rows):
+                fh.readline()
+            reader = (
+                csv.reader(fh, delimiter=separator)
+                if quoted
+                else csv.reader(fh, delimiter=separator, quoting=csv.QUOTE_NONE)
+            )
+            first = next(reader, None)
+            if first is None:
+                return 0, 0, []
+            width = len(first)
+            records = itertools.chain([first], reader) if not has_header else reader
+            for record in records:
+                if not record:
+                    continue
+                rows += 1
+                if len(record) > width and any(c.strip() for c in record[width:]):
+                    lossy += 1
+    except (csv.Error, OSError):
+        return None
+    return rows, lossy, first
+
+
+def _check_truncated(path: Path, enc: str, quote: str | None, kwargs: dict) -> None:
+    """Registra as linhas cortadas pela leitura tolerante; acima de 1% é erro.
+
+    Raises:
+        DroppedRowsError: Se mais de ``MAX_DROPPED_FRACTION`` das linhas perderam
+            conteúdo no corte.
+    """
+    if kwargs.get("n_rows") is not None:  # leitura parcial: sem contagem do arquivo
+        return
+    counted = _count_ragged_rows(
+        path,
+        encoding=enc,
+        separator=kwargs["separator"],
+        skip_rows=kwargs.get("skip_rows", 0),
+        quoted=quote is not None,
+        has_header=kwargs.get("has_header", True),
+    )
+    if counted is None:
+        logger.warning(
+            "%s: leitura tolerante cortou linhas com campos a mais; "
+            "contagem indisponível",
+            path.name,
+        )
+        return
+    rows, lossy, header = counted
+    if lossy == 0:
+        return
+    fraction = lossy / rows if rows else 1.0
+    if fraction > MAX_DROPPED_FRACTION:
+        raise DroppedRowsError(
+            f"{path.name}: {lossy} de {rows} linhas ({fraction:.1%}) cortadas por "
+            f"terem mais campos que o cabeçalho de {len(header)} coluna(s) "
+            f"({'; '.join(header)[:200]}); acima do limite de "
+            f"{MAX_DROPPED_FRACTION:.0%}, arquivo com erro"
+        )
+    logger.warning(
+        "%s: leitura tolerante: %d de %d linhas (%.2f%%) cortadas por terem mais "
+        "campos que o cabeçalho",
+        path.name,
+        lossy,
+        rows,
+        fraction * 100,
+    )
+
+
 def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFrame:
     """Lê um CSV da ANP de 8 bits (utf-8 com fallback latin-1).
 
@@ -1353,7 +1449,7 @@ def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFra
             attempts = [(q, enc) for q in ('"', None) for enc in ("utf-8", "latin-1")]
             for quote, enc in attempts:
                 try:
-                    return read_brazilian_csv(
+                    df = read_brazilian_csv(
                         path,
                         encoding=enc,
                         decimal=",",
@@ -1364,6 +1460,9 @@ def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFra
                 except Exception:
                     if (quote, enc) == attempts[-1]:
                         raise
+                    continue
+                _check_truncated(path, enc, quote, kwargs)
+                return df
             raise
 
 

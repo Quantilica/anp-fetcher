@@ -310,7 +310,10 @@ def test_coluna_ausente_e_erro(tmp_path: Path) -> None:
         [("Alocação (%)", _valores(28))],
         sem=11,
     )
-    with pytest.raises(ValueError, match="ausentes.*Nome do Contrato"):
+    # Coluna a menos no cabeçalho: as linhas de dados passam do cabeçalho e a
+    # leitura tolerante, que as cortaria, já recusa o arquivo (antes disso o
+    # erro vinha da conferência de colunas, "ausentes ...").
+    with pytest.raises(ValueError, match="mais campos que o cabeçalho"):
         read_file(csv, SPEC)
 
 

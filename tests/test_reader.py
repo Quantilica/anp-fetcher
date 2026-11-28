@@ -9,6 +9,7 @@ import polars as pl
 import pytest
 
 from anp_fetcher.reader import (
+    DroppedRowsError,
     decompress,
     normalize_dtypes,
     parse_filename,
@@ -244,3 +245,40 @@ def test_read_file_zip_anual_com_varios_csv(tmp_path):
     df = read_file(zpath, {"separator": ";", "infer_schema_length": 0})
     assert df.columns == ["DataColeta", "Produto"]
     assert df["Produto"].to_list() == ["A", "B"]  # em ordem de nome
+
+
+# --- leitura tolerante: linhas cortadas são contadas e o excesso é erro ---------
+
+
+def test_read_csv_poucas_linhas_cortadas_avisam_com_contagem(tmp_path, caplog):
+    path = tmp_path / "dados.csv"
+    path.write_text("a;b\n1;2;3\n" + "7;8\n" * 299)  # 1 de 300 (0,3%)
+    with caplog.at_level("WARNING", logger="anp_fetcher.reader"):
+        df = read_csv(path, {})
+    assert df.shape == (300, 2)
+    mensagens = [r.getMessage() for r in caplog.records]
+    assert any("1 de 300 linhas" in m and "dados.csv" in m for m in mensagens)
+
+
+def test_read_csv_acima_de_1_por_cento_cortado_e_erro_do_arquivo(tmp_path):
+    path = tmp_path / "dados.csv"
+    path.write_text("a;b\n" + "1;2;3\n" * 5 + "7;8\n" * 95)  # 5%
+    with pytest.raises(DroppedRowsError, match="5 de 100 linhas.*cabeçalho de 2"):
+        read_csv(path, {})
+
+
+def test_read_csv_separador_sobrando_no_fim_nao_perde_nada_nem_falha(tmp_path, caplog):
+    path = tmp_path / "dados.csv"
+    path.write_text("a;b\n" + "1;2;\n" * 50)  # campo a mais, vazio, em 100% das linhas
+    with caplog.at_level("WARNING", logger="anp_fetcher.reader"):
+        df = read_csv(path, {})
+    assert df.shape == (50, 2)
+    assert not [r for r in caplog.records if "linhas (" in r.getMessage()]
+
+
+def test_read_csv_sem_linha_longa_nao_conta_nada(tmp_path, caplog):
+    path = tmp_path / "dados.csv"
+    path.write_text("a;b\n1;2\n3;4\n")
+    with caplog.at_level("WARNING", logger="anp_fetcher.reader"):
+        read_csv(path, {})
+    assert not caplog.records
