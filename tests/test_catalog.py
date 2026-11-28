@@ -228,8 +228,8 @@ def test_vendas_municipais_ext_exceptions():
 
 
 def _confirmed(entries):
-    """Entradas sem ``pending_publication`` (o catálogo confirmado)."""
-    return [e for e in entries if not e.get("pending_publication")]
+    """Entradas até 2025, o histórico fixo (o que vem depois depende de hoje)."""
+    return [e for e in entries if e["year"] is None or e["year"] <= 2025]
 
 
 def test_shpc_ca_count():

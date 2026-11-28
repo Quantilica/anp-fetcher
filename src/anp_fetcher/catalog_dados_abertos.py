@@ -113,11 +113,11 @@ def _ca_entry(year: int, sem: int) -> DatasetEntry:
     )
 
 
-# Último semestre CONFIRMADO do catálogo semestral (shpc-ca e shpc-glp). Os
-# semestres seguintes, até o que contém a data de hoje, entram com
-# ``pending_publication``: os que a ANP já publicou passam a ser coletados e os que
-# ainda não existem viram "ainda não publicado" (404 tolerado), sem erro.
-_SEM_LAST_CONFIRMED: tuple[int, int] = (2025, 2)
+# Catálogo semestral (shpc-ca e shpc-glp): vai até o semestre que contém a data de
+# hoje. SÓ o semestre corrente e o anterior levam ``pending_publication`` (a ANP
+# pode ainda não os ter publicado: o 404 vira "ainda não publicado", sem erro). Um
+# semestre mais antigo está encerrado: se der 404, é erro do arquivo e entra na
+# conta de grupo morto, em vez de ficar pendente para sempre.
 
 
 def _semesters(today: dt.date | None = None) -> list[tuple[int, int]]:
@@ -132,15 +132,18 @@ def _semesters(today: dt.date | None = None) -> list[tuple[int, int]]:
     ]
 
 
-def _mark_pending_semester(entry: DatasetEntry) -> DatasetEntry:
-    if (entry["year"], entry["semester"]) > _SEM_LAST_CONFIRMED:
+def _mark_pending_semester(
+    entry: DatasetEntry, today: dt.date | None = None
+) -> DatasetEntry:
+    if (entry["year"], entry["semester"]) in _semesters(today)[:2]:
         entry["pending_publication"] = True
     return entry
 
 
 def _shpc_ca_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
     return [
-        _mark_pending_semester(_ca_entry(year, sem)) for year, sem in _semesters(today)
+        _mark_pending_semester(_ca_entry(year, sem), today)
+        for year, sem in _semesters(today)
     ]
 
 
@@ -163,7 +166,7 @@ def _glp_sem_entry(year: int, sem: int) -> DatasetEntry:
 
 def _shpc_glp_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
     return [
-        _mark_pending_semester(_glp_sem_entry(year, sem))
+        _mark_pending_semester(_glp_sem_entry(year, sem), today)
         for year, sem in _semesters(today)
     ]
 
@@ -1018,11 +1021,12 @@ def _petro_ref_url(year: int) -> str:
     return f"{base}/preco-referencia-petroleo-{year}.csv"
 
 
-# Último ano CONFIRMADO dos arquivos anuais de participações governamentais
-# (royalties e preços de referência). Os anos seguintes, até o corrente, entram
-# com ``pending_publication``: o arquivo que a ANP já publicou passa a ser coletado
-# e o que ainda não existe vira "ainda não publicado" (404 tolerado), sem erro.
-_PG_LAST_CONFIRMED = 2025
+# Arquivos anuais de participações governamentais (royalties e preços de
+# referência): o catálogo vai até o ano corrente e SÓ o ano corrente leva
+# ``pending_publication`` (a ANP pode ainda não o ter publicado: o 404 vira "ainda
+# não publicado", sem erro). Um ano encerrado que dê 404 é erro do arquivo e entra
+# na conta de grupo morto, em vez de ficar pendente para sempre.
+_PG_MIN_LAST_YEAR = 2025  # último ano do histórico fixo do catálogo
 
 
 def _royalties_annual(
@@ -1030,6 +1034,7 @@ def _royalties_annual(
     name_prefix: str,
     years: list[int],
     url_fn: Callable[[int], str],
+    pending_year: int | None = None,
 ) -> list[DatasetEntry]:
     entries: list[DatasetEntry] = []
     for y in years:
@@ -1045,7 +1050,7 @@ def _royalties_annual(
             semester=None,
             month=None,
         )
-        if y > _PG_LAST_CONFIRMED:
+        if y == pending_year:
             entry["pending_publication"] = True
         entries.append(entry)
     return entries
@@ -1089,15 +1094,18 @@ def _royalties_statics() -> list[DatasetEntry]:
 
 
 def _royalties_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
-    last = max((today or dt.date.today()).year, _PG_LAST_CONFIRMED)
+    current = (today or dt.date.today()).year
+    last = max(current, _PG_MIN_LAST_YEAR)
     pg_years = list(range(2009, last + 1))
     return (
-        _royalties_annual("royalties-uniao", "Royalties — União", pg_years, _ru_url)
-        + _royalties_annual(
-            "royalties-estado", "Royalties — Estados", pg_years, _re_url
+        _royalties_annual(
+            "royalties-uniao", "Royalties — União", pg_years, _ru_url, current
         )
         + _royalties_annual(
-            "royalties-municipio", "Royalties — Municípios", pg_years, _rm_url
+            "royalties-estado", "Royalties — Estados", pg_years, _re_url, current
+        )
+        + _royalties_annual(
+            "royalties-municipio", "Royalties — Municípios", pg_years, _rm_url, current
         )
         + _royalties_statics()
         + _royalties_annual(
@@ -1105,12 +1113,14 @@ def _royalties_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
             "Preço de referência gás natural",
             list(range(2010, last + 1)),
             _gn_ref_url,
+            current,
         )
         + _royalties_annual(
             "preco-ref-petroleo",
             "Preço de referência petróleo",
             list(range(2018, last + 1)),
             _petro_ref_url,
+            current,
         )
     )
 
