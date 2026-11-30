@@ -47,8 +47,9 @@ anp-fetcher sync ie pp -o ./dados/anp
 anp-fetcher sync --dry-run
 ```
 
-Grupos de dados abertos incluem `shpc` (Sistema de Levantamento de Preços) e suas
-subdivisões (`shpc-glp`, `shpc-gasolina-etanol`, etc.), `vdpb-abertos` e `pp-abertos`,
+Grupos de dados abertos incluem os grupos do SHPC (Sistema de Levantamento de Preços:
+`shpc-ca`, `shpc-glp`, `shpc-diesel-gnv`, `shpc-gasolina-etanol`, `shpc-glp-mensal`,
+`shpc-4s`), `vdpb-abertos` e `pp-abertos`,
 além dos grupos de E&P: fase de exploração (`blocos-contrato`, `pocos-exploratorios`,
 `pads-concluidos`, `pads-andamento`, `declaracoes-comercialidade`, `prorrogacoes-708`,
 `prorrogacoes-815`, `prorrogacoes-878`, `processos-sancionadores`), fase de produção
@@ -84,16 +85,16 @@ extra `[analysis]`):
 
 ```bash
 # Converter todos os grupos
-anp-fetcher convert -i ./dados/anp -o ./dados/anp
+anp-fetcher convert -i ./dados/anp --lake ./lake
 
-# Converter grupos específicos (aceita aliases)
-anp-fetcher convert reservas-nacionais shpc -i ./dados/anp -o ./dados/anp
+# Converter datasets ou grupos específicos
+anp-fetcher convert -i ./dados/anp --lake ./lake --dataset reservas-nacionais --dataset shpc-ca
 
 # Pipeline completo: sync + convert dos grupos escolhidos
-anp-fetcher pipeline reservas-nacionais -o ./dados/anp
+anp-fetcher pipeline reservas-nacionais -o ./dados/anp --lake ./lake
 ```
 
-A conversão é **idempotente** (pula o que já foi convertido), lê CSV/XLS/XLSX/ZIP,
+A conversão é **idempotente** (pula o que já foi convertido), lê CSV/XLS/XLSX/JSON/ZIP/7z,
 normaliza dtypes (números com vírgula decimal, strings sem espaços) e injeta a
 proveniência do `DownloadManifest` nos metadados do Parquet (`quantilica.*`).
 Grupos-chave (SHPC, reservas) têm `DataContract` de validação aplicado.
