@@ -166,7 +166,9 @@ def test_apply_links_troca_urls_de_2026_e_preserva_o_resto(html):
     antes = list_datasets("shpc-glp-mensal")
     depois = d.apply_links(antes, links, group="shpc-glp-mensal")
     assert [e["id"] for e in depois] == [e["id"] for e in antes]
-    por_mes = {e["month"]: e for e in depois if e["year"] == 2026}
+    # A página do fixture vai até outubro; meses seguintes (que o catálogo estático
+    # passa a trazer com o tempo) ficam com o nome presumido e as reservas dele.
+    por_mes = {e["month"]: e for e in depois if e["year"] == 2026 and e["month"] <= 10}
     assert por_mes[4]["url"] == f"{BASE}/2026/04-dados-abertos-precos-glp"
     assert por_mes[4]["ext"] == "csv"
     assert por_mes[6]["url"].endswith("/06-dados-abertos-precos-2026-06-glp.csv")
@@ -658,7 +660,8 @@ def test_falha_da_pagina_nao_fica_para_sempre(monkeypatch, html, caplog):
         estado["falha"] = False
         entries = plugin.list_datasets_descoberto("shpc-glp-mensal")
     assert estado["chamadas"] == 2
-    assert entries[-1]["url"].endswith("/2026/10-glp.csv")
+    outubro = next(e for e in entries if (e["year"], e["month"]) == (2026, 10))
+    assert outubro["url"].endswith("/2026/10-glp.csv")
     # sucesso fica em cache
     plugin.list_datasets_descoberto("shpc-diesel-gnv")
     assert estado["chamadas"] == 2
