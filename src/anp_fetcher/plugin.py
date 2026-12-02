@@ -7,7 +7,7 @@ import functools
 import json
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import typer
 from quantilica.cli.sdk import CheckPlan, FetcherApp, make_resolve_groups
@@ -16,12 +16,15 @@ from quantilica.core.registry import FetcherInfo
 from quantilica.core.sync import FreshnessPolicy
 
 from . import alerts, discover
+from ._catalog_base import DatasetEntry
 from .catalog import GROUP_ALIASES, GROUPS, list_datasets, resolve_group
 from .storage import DataRepository
 
-# Resolver canônico (elimina a duplicação de _resolve_groups):
+# O SDK declara o callback como ``dict[str, Any]``; o catálogo ANP é tipado
+# (``TypedDict``), então o ``cast`` só reafirma o que o plugin já entrega.
 resolve_groups = make_resolve_groups(
-    GROUPS, {alias: [canon] for alias, canon in GROUP_ALIASES.items()}
+    cast("dict[str, dict[str, Any]]", GROUPS),
+    {alias: [canon] for alias, canon in GROUP_ALIASES.items()},
 )
 
 
@@ -64,7 +67,11 @@ def path_builder(
     Returns:
         Path: The constructed local file path.
     """
-    return DataRepository(output_dir).path_for_entry(entry, last_modified=last_modified)
+    return DataRepository(output_dir).path_for_entry(
+        # O contrato do SDK é ``dict[str, Any]``; o catálogo entrega ``DatasetEntry``.
+        cast(DatasetEntry, entry),
+        last_modified=last_modified,
+    )
 
 
 logger = logging.getLogger(__name__)

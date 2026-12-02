@@ -798,18 +798,24 @@ def _stacked_tables(
         for name in ("planilha", "tabela", "tabela_fonte")
     }
     for name in columns:
-        values = [r.get(name) for r in records]
+        column_values = [r.get(name) for r in records]
         if name == "Mês":
-            frame[name] = pl.Series(name, values, pl.String)
+            frame[name] = pl.Series(name, column_values, pl.String)
             continue
-        parsed = [v if isinstance(v, float) else _number(v) for v in values]
-        blank = [v is None or str(v).strip().casefold() in _NULL_TOKENS for v in values]
+        parsed = [v if isinstance(v, float) else _number(v) for v in column_values]
+        blank = [
+            v is None or str(v).strip().casefold() in _NULL_TOKENS
+            for v in column_values
+        ]
         if all(p is not None or b for p, b in zip(parsed, blank, strict=True)):
             frame[name] = pl.Series(name, parsed, pl.Float64)
         else:
             frame[name] = pl.Series(
                 name,
-                [None if b else str(v) for v, b in zip(values, blank, strict=True)],
+                [
+                    None if b else str(v)
+                    for v, b in zip(column_values, blank, strict=True)
+                ],
             )
     return pl.DataFrame(frame)
 
@@ -1227,6 +1233,8 @@ def _dates_to_rows(
             f"cabeçalho fora do esperado: colunas desconhecidas {unknown}, "
             f"colunas ausentes {missing}"
         )
+    # O ``raise`` acima cobre ``source_variable is None`` (entra em ``missing``).
+    assert source_variable is not None
 
     wide = df.select([*renames, source_variable, *dates]).rename(renames)
     texts = [t.strip() for t in wide[source_variable].drop_nulls().unique().to_list()]
@@ -1806,12 +1814,14 @@ def read_excel(
         if header:
             raw = frame
             options = header
-            numbers = None
+            numbers: Callable[[], pl.DataFrame | None] | None = None
             if header.get("tables"):
                 options = {**header, "origin": parse_filename(path)["base_id"]}
 
-                def numbers() -> pl.DataFrame | None:
+                def read_typed_sheet() -> pl.DataFrame | None:
                     return _typed_sheet(source, index)
+
+                numbers = read_typed_sheet
 
             frame = _real_header(
                 frame, headerless=True, options=options, numbers=numbers

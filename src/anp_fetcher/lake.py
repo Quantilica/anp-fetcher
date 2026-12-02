@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING, Any
 try:
     import polars as pl
     import pyarrow.parquet as pq
+    from pyarrow import ArrowException
     from quantilica.analytics import lake as analytics_lake
     from quantilica.analytics.lake import META_FILE_KEY, LakeWriter, origin_matches
     from quantilica.core.lake import (
@@ -894,7 +895,7 @@ def _prune_zip_parts(
                 owner = (pq.ParquetFile(path).metadata.metadata or {}).get(
                     META_FILE_KEY.encode()
                 )
-            except (OSError, pq.lib.ArrowException):
+            except (OSError, ArrowException):
                 continue
             if owner is None:
                 continue
