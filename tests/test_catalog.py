@@ -923,8 +923,7 @@ def test_producao_terra_2020_removed_dead_urls():
     """A ANP nunca publicou producao-terra-2020-{q}trim.csv
     (404 confirmado por probe GET Range em 2026-10-18). O dado de 2020 só
     existe como producao-terra-{q}-trim.csv, já coberto pelo grupo
-    producao-fdp-terra — entradas removidas do catálogo para evitar 404
-    (plano crons-fetchers-skip-postgres §2.4)."""
+    producao-fdp-terra — entradas removidas do catálogo para evitar 404."""
     dead = [e for e in GROUPS["producao-terra"]["entries"] if e["year"] == 2020]
     assert dead == []
     live = [e for e in GROUPS["producao-fdp-terra"]["entries"] if e["year"] == 2020]

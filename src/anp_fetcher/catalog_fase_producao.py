@@ -162,8 +162,7 @@ def _terra_entries(today: dt.date | None = None) -> list[DatasetEntry]:
     # próprias. Os trimestres de 2020 nunca seguiram esse padrão:
     # producao-terra-2020-{N}trim.csv dá 404 — o mesmo dado de 2020 só
     # existe como producao-terra-{N}-trim.csv, já coberto pelo grupo
-    # producao-fdp-terra — removido do catálogo para evitar 404
-    # (plano crons-fetchers-skip-postgres §2.4).
+    # producao-fdp-terra — removido do catálogo para evitar 404.
     for year in (2016, 2017, 2018):
         for quarter in range(1, 5):
             entries.append(
