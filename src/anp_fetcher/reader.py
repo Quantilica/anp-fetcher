@@ -50,6 +50,8 @@ from quantilica.core.exceptions import StorageError
 from quantilica.core.files import decompress_archive, extracted_archive
 from quantilica.core.manifests import DownloadManifest, read_manifest_sidecar
 
+from anp_fetcher.ragged import repair_ragged_csv
+
 logger = logging.getLogger(__name__)
 
 # Layouts do storage do anp-fetcher (o stamp @YYYYMMDD é opcional — ausente
@@ -1413,6 +1415,61 @@ def _check_truncated(path: Path, enc: str, quote: str | None, kwargs: dict) -> N
     )
 
 
+def _read_repaired(path: Path, kwargs: dict[str, Any]) -> pl.DataFrame | None:
+    """Lê o CSV depois de refazer, sem perda, as linhas fora da largura do cabeçalho.
+
+    Reúne em texto o separador não protegido por aspas e separa a linha inteira entre
+    aspas (:mod:`anp_fetcher.ragged`). Só vale quando o reparo mudou alguma linha e a
+    leitura estrita do resultado passa; do contrário devolve ``None`` e o recuo
+    tolerante segue com o arquivo original.
+    """
+    if kwargs.get("n_rows") is not None:  # leitura parcial: o arquivo não é reescrito
+        return None
+    with tempfile.TemporaryDirectory(
+        prefix=".anp-ragged-", dir=scratch_dir(), ignore_cleanup_errors=True
+    ) as tmp:
+        dest = Path(tmp) / "repaired.csv"
+        for enc in ("utf-8", "latin-1"):
+            try:
+                stats = repair_ragged_csv(
+                    path,
+                    dest,
+                    encoding=enc,
+                    separator=kwargs["separator"],
+                    skip_rows=kwargs.get("skip_rows", 0),
+                    has_header=kwargs.get("has_header", True),
+                )
+            except UnicodeDecodeError:
+                continue
+            break
+        else:
+            return None
+        if stats is None or not stats.changed:
+            return None
+        try:
+            df = read_brazilian_csv(dest, encoding="utf-8", decimal=",", **kwargs)
+        except Exception:
+            return None
+    lines = ", ".join(map(str, stats.lines[:20])) + (
+        ", ..." if len(stats.lines) > 20 else ""
+    )
+    logger.warning(
+        "%s: %d de %d linhas fora da largura do cabeçalho refeitas sem perda de "
+        "conteúdo (linhas de dados %s): %d com separador dentro do texto reunido "
+        "numa coluna (%d com mais de uma coluna possível, valendo a mais à esquerda), "
+        "%d inteiras entre aspas separadas em colunas, %d com campos vazios a mais",
+        path.name,
+        len(stats.lines),
+        stats.rows,
+        lines,
+        stats.merged,
+        stats.ambiguous,
+        stats.unwrapped,
+        stats.trimmed,
+    )
+    return df
+
+
 def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFrame:
     """Lê um CSV da ANP de 8 bits (utf-8 com fallback latin-1).
 
@@ -1453,6 +1510,9 @@ def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFra
             # paralelo do polars recusa ("CSV malformed: expected N rows"). Por
             # último, sem tratar aspas: em revendas-glp elas fazem parte do texto
             # (D"AGUA, "O EDGAR") e, lidas como delimitador, engolem linhas.
+            repaired = _read_repaired(path, kwargs)
+            if repaired is not None:
+                return repaired
             logger.warning("%s: %s; relendo de forma tolerante", path, exc2)
             attempts = [(q, enc) for q in ('"', None) for enc in ("utf-8", "latin-1")]
             for quote, enc in attempts:

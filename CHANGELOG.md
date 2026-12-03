@@ -7,6 +7,9 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Corrigido
+
+- **Linhas com campos a mais ou inteiras entre aspas são lidas sem perda.** Dois defeitos de exportação (visto em `prorrogacoes-815`) faziam o leitor estrito recusar o arquivo e a releitura tolerante cortar conteúdo, o que acima de 1% das linhas virava erro do arquivo: texto com vírgula (ou o separador do arquivo) sem aspas, que ganha uma coluna a mais, e o registro inteiro entre aspas, que cai todo na primeira coluna. O novo módulo `anp_fetcher.ragged` refaz essas linhas antes da releitura tolerante: reúne os campos a mais, com o separador original, numa só coluna, separa a linha entre aspas nas colunas e apara campos vazios no fim. O conteúdo nunca muda (juntar as células com o separador devolve a linha de origem). A coluna que recebe o texto vem do perfil das linhas bem formadas do mesmo arquivo (vazio, número, data ou texto): só vale a posição em que todos os valores cabem nas colunas onde cairiam e que aceita texto, o que afasta o excesso de colunas numéricas e de data. Sobrando mais de uma posição, vale a mais à esquerda, e a linha é contada como ambígua; acima de 10% das linhas ambíguas, ou com menos de 5 linhas de perfil, o arquivo não é refeito. O reparo só roda no recuo (depois de a leitura estrita falhar), registra em WARNING quantas linhas refez, de que tipo e quais, e só vale se a leitura estrita do resultado passar; do contrário segue a releitura tolerante de sempre, com a contagem e o limite de 1% do que corta.
 ### Alterado
 
 - Piso do extra `quantilica-core[docs]` sobe de 0.19.0 para 0.22.0, o mesmo da dependência base.
