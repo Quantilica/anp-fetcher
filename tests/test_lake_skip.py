@@ -19,7 +19,7 @@ import anp_fetcher.lake as lake_mod  # noqa: E402
 from anp_fetcher.lake import converter  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 
-GLP = "shpc-glp"
+GLP = "shpc-glp-mensal"
 POCO = "producao-poco-abertos"
 CSV = (
     "Regiao;Estado;Municipio;Produto;Valor de Venda;Valor de Compra\n"

@@ -55,7 +55,7 @@ def test_converter_datasets() -> None:
 
 def test_convert_end_to_end(tmp_path: Path) -> None:
     raw_dir = tmp_path / "raw"
-    group = "shpc-glp"
+    group = "shpc-glp-mensal"
     group_dir = raw_dir / _GROUP_DIRS[group]
     group_dir.mkdir(parents=True)
     raw_csv = group_dir / f"{group}_2024-05@20240601.csv"
@@ -90,7 +90,7 @@ def test_convert_end_to_end(tmp_path: Path) -> None:
 
 def test_cli_convert(tmp_path: Path) -> None:
     raw_dir = tmp_path / "raw"
-    group = "shpc-glp"
+    group = "shpc-glp-mensal"
     group_dir = raw_dir / _GROUP_DIRS[group]
     group_dir.mkdir(parents=True)
     (group_dir / f"{group}_2024-05@20240601.csv").write_text(
@@ -145,10 +145,10 @@ def test_granularidades_misturadas_viram_datasets_separados(tmp_path: Path) -> N
     assert res.converted == 3
     for ds in (group, f"{group}-anual", f"{group}-historico"):
         assert check_dataset(lake_dir / SOURCE_ID / ds) == [], ds
-    assert scan_dataset(lake_dir / SOURCE_ID / group).collect().columns[-2:] == [
-        "ano",
-        "mes",
-    ]
+    # ``producao-terra-s1_2000-01`` é o 1º semestre (nome de antes de novembro de 2026)
+    frame = scan_dataset(lake_dir / SOURCE_ID / group).collect()
+    assert frame.columns[-2:] == ["ano", "semestre"]
+    assert frame["semestre"].to_list() == ["S1"]
 
 
 def test_semestral_lake_conversion(tmp_path: Path) -> None:

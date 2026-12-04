@@ -3,8 +3,11 @@
 Each raw file lands in
 ``<lake>/anp/<group>/[ano=<ano>/][mes=<mes>/]<file_key>.parquet``.
 Monthly datasets (e.g. Preços de Combustíveis) are partitioned by ``ano=/mes=``;
-annual statistical reports by ``ano=``; and static datasets are stored unpartitioned.
-Data contracts are validated and cast when available.
+semestral series by ``ano=/semestre=``; annual statistical reports by ``ano=``; and
+static datasets are stored unpartitioned. A dataset has one layout only: a group
+that publishes in more than one cadence (``producao-fdp-terra``: quarterly,
+semestral, annual) puts each cadence in its own dataset (``-semestral``,
+``-anual``, ``-historico``). Data contracts are validated and cast when available.
 
 Um ZIP com vários membros de dados rende um Parquet por membro
 (``<zip>__<membro>.parquet``); ver :func:`route_group`.
@@ -12,6 +15,7 @@ Um ZIP com vários membros de dados rende um Parquet por membro
 
 from __future__ import annotations
 
+import functools
 import glob
 import logging
 import re
@@ -19,7 +23,8 @@ import tempfile
 import threading
 import unicodedata
 import zipfile
-from collections.abc import Iterator
+from collections import defaultdict
+from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -46,7 +51,7 @@ except ImportError as exc:
     ) from exc
 
 from anp_fetcher import __version__
-from anp_fetcher.catalog import ALL_GROUP_KEYS, resolve_group
+from anp_fetcher.catalog import ALL_GROUP_KEYS, GROUPS, resolve_group
 from anp_fetcher.reader import (
     QualityReport,
     collect_notes,
@@ -159,15 +164,31 @@ def _format_rank(path: Path) -> tuple[str, int, str]:
     return base, _FORMAT_RANK.get(path.suffix.lower(), 5), stamp
 
 
-def _best_by_base(files: list[Path]) -> dict[str, tuple[int, str, Path]]:
-    """Arquivo escolhido de cada conteúdo: ``base -> (rank, stamp, path)``."""
+def _best_by_base(
+    files: list[Path], group: str | None = None
+) -> dict[str, tuple[int, str, Path]]:
+    """Arquivo escolhido de cada conteúdo: ``base -> (rank, stamp, path)``.
+
+    Com ``group``, o semestre legado (``x_2004-01``) e o de hoje (``x_2004-S1``) são
+    o mesmo conteúdo (:func:`_canonical_base`) e só um fica. Vence o formato
+    preferido; no mesmo formato, a versão mais recente (a sem versão é a mais
+    antiga); empatados, o nome de hoje; por fim o primeiro da lista (``raw_files``
+    ordena, e a escolha não depende de quem chegou primeiro).
+    """
     best: dict[str, tuple[int, str, Path]] = {}
+    legacy: dict[str, bool] = {}
     for path in files:
         base, rank, stamp = _format_rank(path)
-        current = best.get(base)
-        # Formato preferido primeiro; no mesmo formato, a versão mais recente.
-        if current is None or (rank, current[1]) < (current[0], stamp):
-            best[base] = (rank, stamp, path)
+        canonical = _canonical_base(group, path, base)
+        old = canonical != base
+        current = best.get(canonical)
+        if current is None or (rank, current[1], not legacy[canonical]) < (
+            current[0],
+            stamp,
+            not old,
+        ):
+            best[canonical] = (rank, stamp, path)
+            legacy[canonical] = old
     return best
 
 
@@ -180,8 +201,83 @@ def pick_one_format(files: list[Path]) -> list[Path]:
     return sorted(path for _, _, path in _best_by_base(files).values())
 
 
-def resolve_partitions(meta: dict[str, Any]) -> tuple[list[str], dict[str, str]]:
-    """Determine partition keys and values from filename metadata."""
+@dataclass(frozen=True)
+class _Cadence:
+    """Como o catálogo numera os períodos de uma série: meses, semestres ou os dois."""
+
+    months: frozenset[int] = frozenset()
+    semestral: bool = False
+
+
+@functools.cache
+def _cadences(group: str) -> dict[str, tuple[_Cadence, dict[int, _Cadence]]]:
+    """``base_id -> (cadência da série, cadência por ano)``, lida do catálogo.
+
+    É daqui que se sabe o que um ``-NN`` do nome quer dizer: até novembro de 2026 o
+    semestre era gravado como ``-01``/``-02`` (``shpc-glp_2004-01``), igual a um mês,
+    e esses nomes continuam no bruto ao lado dos ``-S1``/``-S2`` de hoje. "Mês ou
+    semestre?" não se responde pelos dígitos, e sim pelo que o catálogo declara para a
+    série (e para o ano, quando a série muda de cadência).
+    """
+    months: defaultdict[tuple[str, int | None], set[int]] = defaultdict(set)
+    semestral: defaultdict[tuple[str, int | None], bool] = defaultdict(bool)
+    info = GROUPS.get(group)
+    for entry in info["entries"] if info else ():
+        for year in (None, entry["year"]):
+            slot = (entry["base_id"], year)
+            if entry["semester"]:
+                semestral[slot] = True
+            elif entry["month"]:
+                months[slot].add(entry["month"])
+    bases = {base for base, _ in (*months, *semestral)}
+    out: dict[str, tuple[_Cadence, dict[int, _Cadence]]] = {}
+    for base in bases:
+        overall = _Cadence(frozenset(months[base, None]), semestral[base, None])
+        years = {
+            year for b, year in (*months, *semestral) if b == base and year is not None
+        }
+        out[base] = (
+            overall,
+            {
+                year: _Cadence(frozenset(months[base, year]), semestral[base, year])
+                for year in years
+            },
+        )
+    return out
+
+
+def _period_kind(group: str | None, base_id: str | None, year: int, number: int) -> str:
+    """``"semestre"`` ou ``"mes"``: o que o ``-NN`` de ``base_id`` numera em ``year``.
+
+    Sem o catálogo dizendo outra coisa, é mês (a leitura literal do nome). Série só de
+    semestres: semestre. Série que tem os dois (``producao-fdp-terra``: semestres até
+    2015, trimestres a partir de 2016, cujo "mês" é o último do trimestre): vale o
+    ano; sem o ano, o número que o catálogo usa como mês é mês, e 1 ou 2 é semestre.
+    """
+    table = _cadences(group).get(base_id or "") if group else None
+    if table is None:
+        return "mes"
+    overall, by_year = table
+    cadence = by_year.get(year, overall)
+    if cadence.semestral and not cadence.months:
+        return "semestre"
+    if cadence.semestral and number not in cadence.months and number in (1, 2):
+        return "semestre"
+    return "mes"
+
+
+def resolve_partitions(
+    meta: dict[str, Any], group: str | None = None
+) -> tuple[list[str], dict[str, str]]:
+    """Determine partition keys and values from filename metadata.
+
+    O ``-NN`` de ``2004-01`` é ambíguo (mês ou semestre legado). Com ``group``, o
+    catálogo decide (:func:`_period_kind`); sem ele, vale o literal: mês.
+
+    Raises:
+        ValueError: Se o período do nome não existe (mês 13, semestre 3): o nome não
+            vira partição com um valor que não diz nada.
+    """
     partition = meta.get("partition")
     if not partition:
         return [], {}
@@ -195,6 +291,14 @@ def resolve_partitions(meta: dict[str, Any]) -> tuple[list[str], dict[str, str]]
 
     m_ym = _YM.match(partition)
     if m_ym:
+        number = int(m_ym["mes"])
+        kind = _period_kind(group, meta.get("base_id"), int(m_ym["ano"]), number)
+        if kind == "semestre":
+            if number not in (1, 2):
+                raise ValueError(f"semestre {m_ym['mes']} em {partition!r}: só 1 ou 2")
+            return ["ano", "semestre"], {"ano": m_ym["ano"], "semestre": f"S{number}"}
+        if not 1 <= number <= 12:
+            raise ValueError(f"mês {m_ym['mes']} em {partition!r}: só 01 a 12")
         return ["ano", "mes"], {"ano": m_ym["ano"], "mes": m_ym["mes"]}
 
     m_y = _Y.match(partition)
@@ -202,6 +306,27 @@ def resolve_partitions(meta: dict[str, Any]) -> tuple[list[str], dict[str, str]]
         return ["ano"], {"ano": m_y["ano"]}
 
     return ["particao"], {"particao": partition}
+
+
+_PERIOD_TAIL = re.compile(r"^(?P<head>.+)_(?P<ano>\d{4})-(?P<parte>\d{2})$")
+
+
+def _canonical_base(group: str | None, path: Path, base: str) -> str:
+    """``base`` com o semestre legado escrito como hoje: ``x_2004-01`` -> ``x_2004-S1``.
+
+    Dois nomes que dão a mesma partição do mesmo conteúdo são o mesmo arquivo; esta é
+    a chave que os junta (ver :func:`_best_by_base`).
+    """
+    match = _PERIOD_TAIL.match(base)
+    if group is None or match is None:
+        return base
+    try:
+        keys, vals = resolve_partitions(parse_filename(path), group)
+    except ValueError:
+        return base
+    if keys == ["ano", "semestre"]:
+        return f"{match['head']}_{match['ano']}-{vals['semestre']}"
+    return base
 
 
 #: ``base_id`` do catálogo -> dataset do lake, para grupos cujos arquivos têm esquemas
@@ -220,28 +345,58 @@ DATASET_ROUTES: dict[str, dict[str, str]] = {
     },
 }
 
-_COARSER_SUFFIX = {("ano",): "-anual", (): "-historico"}
+#: Sufixo do dataset de cada layout que não é o mais fino do grupo. Layout fora da
+#: tabela vira ``-`` + as chaves (``-ano-uf``): nunca divide o dataset do grupo.
+_COARSER_SUFFIX = {
+    ("ano",): "-anual",
+    (): "-historico",
+    ("ano", "semestre"): "-semestral",
+    ("ano", "trimestre"): "-trimestral",
+}
+
+#: Duração do último nível de partição: desempata layouts de mesma profundidade
+#: (``ano/mes`` é mais fino que ``ano/semestre``).
+_PERIOD_RANK = {"mes": 0, "trimestre": 1, "semestre": 2, "ano": 3}
+
+
+def finest_layout(layouts: Iterable[Sequence[str]]) -> list[str]:
+    """O layout que fica com o nome do grupo: o mais fundo e, a igual profundidade,
+    o de período mais curto (``mes`` < ``trimestre`` < ``semestre`` < ``ano``)."""
+
+    def order(keys: Sequence[str]) -> tuple[int, int]:
+        return -len(keys), _PERIOD_RANK.get(keys[-1], 0) if keys else 0
+
+    return list(min(layouts, key=order, default=()))
 
 
 def dataset_for_granularity(
     group: str,
     part_keys: list[str],
-    finest: int,
+    finest: int | Sequence[str],
     path: Path | None = None,
 ) -> str:
     """Dataset de um arquivo num grupo que mistura granularidades.
 
-    Uma tabela Hive precisa da mesma profundidade de partições em todos os arquivos.
-    Em ``producao-terra`` convivem séries mensais (``_2000-01``), anuais (``_2016``) e
-    históricas (``-1941-1966``): a mais fina fica com o nome do grupo e as demais vão
-    para ``<grupo>-anual`` ou ``<grupo>-historico``.
+    Uma tabela Hive precisa do mesmo layout de partições em todos os arquivos, e
+    não só da mesma profundidade: ``ano/mes`` e ``ano/semestre`` no mesmo dataset são
+    chaves diferentes. Em ``producao-terra`` convivem séries mensais (``_2000-01``),
+    anuais (``_2016``) e históricas (``-1941-1966``); em ``producao-fdp-terra``,
+    trimestres (``ano/mes``), semestres (``ano/semestre``) e anos: o mais fino fica
+    com o nome do grupo e os demais vão para ``<grupo>-semestral``, ``-anual`` ou
+    ``-historico``.
+
+    ``finest`` é o layout mais fino do grupo (:func:`finest_layout`) ou, na forma
+    antiga, só a profundidade dele.
     """
     routes = DATASET_ROUTES.get(group)
     if routes is not None and path is not None:
         # Explícito por ``base_id`` (o do catálogo), nunca por trecho do nome.
         # Base não listada fica no dataset do grupo, sem adivinhação.
         return routes.get(parse_filename(path)["base_id"], group)
-    if len(part_keys) >= finest:
+    if isinstance(finest, int):
+        if len(part_keys) >= finest:
+            return group
+    elif list(part_keys) == list(finest):
         return group
     suffix = _COARSER_SUFFIX.get(tuple(part_keys), "-" + "-".join(part_keys))
     return group + suffix
@@ -265,6 +420,10 @@ class Routed:
     #: motivo de o item ficar fora do lake (membro sem tabela declarada): ``convert``
     #: avisa e segue, sem erro nem dataset novo
     ignored: str | None = None
+    #: período do nome que não existe (mês 13, semestre 3): ``convert`` conta como erro
+    #: do arquivo e não grava nada; o inventário o mantém "esperado", para a auditoria
+    #: apontar a lacuna em vez de a partição sair com um valor sem sentido
+    error: str | None = None
 
 
 @dataclass(frozen=True)
@@ -280,6 +439,7 @@ class _Plan:
     #: dataset próprio da tabela (ZIP com layouts diferentes); ``None`` = do grupo
     table: str | None = None
     ignored: str | None = None
+    error: str | None = None
 
 
 _PMQC_MEMBER = re.compile(r"(?P<ano>\d{4})_(?P<mes>\d{2})\.csv$", re.IGNORECASE)
@@ -590,7 +750,7 @@ def _zip_parts(group: str, plan: _Plan) -> list[_Plan]:
 _PRESAL = "presal"
 
 
-def _dataset_of(group: str, plan: _Plan, finest: int) -> str:
+def _dataset_of(group: str, plan: _Plan, finest: int | Sequence[str]) -> str:
     """O dataset de um item: o da tabela, o ``-presal`` ou o da granularidade."""
     if plan.table:
         return plan.table
@@ -685,7 +845,10 @@ def _recorded_whole_zips(
     for path in chosen:
         if path.suffix.lower() != ".zip":
             continue
-        keys, vals = resolve_partitions(parse_filename(path))
+        try:
+            keys, vals = resolve_partitions(parse_filename(path), group)
+        except ValueError:
+            continue  # período inválido: ``route_group`` o reporta
         if group == "pmqc" and keys == ["ano"]:
             continue
         key = file_key(path)
@@ -709,25 +872,36 @@ def _recorded_whole_zips(
     return found
 
 
+def _plan_of(group: str, path: Path) -> _Plan:
+    """O plano de um arquivo: partições pelo nome, ou o ``error`` do período."""
+    try:
+        keys, vals = resolve_partitions(parse_filename(path), group)
+    except ValueError as exc:
+        return _Plan(path, [], {}, error=f"{path.name}: {exc}")
+    return _Plan(path, keys, vals)
+
+
 def route_group(
     group: str, src_group_dir: Path, lake_dir: Path | None = None
 ) -> tuple[list[Routed], list[tuple[Path, str]]]:
     """Roteia os arquivos de um grupo: os convertidos e os ignorados, com motivo.
 
     Regra única de :meth:`LakeConverter.convert` e :meth:`LakeConverter.inventory`:
-    um arquivo por conteúdo (:func:`pick_one_format`), partições pelo nome
-    (:func:`resolve_partitions`) e dataset pela granularidade do grupo
-    (:func:`dataset_for_granularity`). ZIP com vários membros de dados rende um
-    item por membro (:func:`_zip_parts`). Os arquivos descartados voltam com o
-    motivo do inventário: ``"gemeo"`` (mesmo conteúdo em outro formato),
-    ``"nao_tabular"`` (formato que o leitor não abre) ou ``"superado"``
-    (versão anterior do mesmo formato).
+    um arquivo por conteúdo (:func:`pick_one_format`; o semestre ``-01`` de antes de
+    novembro de 2026 e o ``-S1`` de hoje são o mesmo conteúdo), partições pelo nome
+    (:func:`resolve_partitions`, com o catálogo dizendo o que o ``-NN`` numera) e
+    dataset pelo layout do grupo (:func:`dataset_for_granularity`): um dataset nunca
+    mistura layouts. Nome com período que não existe rende um item com ``error``. ZIP
+    com vários membros de dados rende um item por membro (:func:`_zip_parts`). Os
+    arquivos descartados voltam com o motivo do inventário: ``"gemeo"`` (mesmo
+    conteúdo em outro formato), ``"nao_tabular"`` (formato que o leitor não abre) ou
+    ``"superado"`` (versão anterior do mesmo conteúdo, inclusive sob o nome antigo).
 
     Com ``lake_dir``, um ZIP que o lake já tem inteiro e em dia não é aberto para
     rotear (ver :func:`_recorded_whole_zips`); sem ele, todo ZIP é aberto.
     """
     files = raw_files(src_group_dir)
-    best = _best_by_base(files)
+    best = _best_by_base(files, group)
 
     chosen = sorted(path for _, _, path in best.values())
     # JSON com extensão .zip: o leitor não abre, e não pode tomar o lugar do mês
@@ -735,7 +909,7 @@ def route_group(
     whole = _recorded_whole_zips(group, chosen, lake_dir)
     json_as_zip = {p for p in chosen if p not in whole and _is_json_in_zip_clothing(p)}
     chosen = [p for p in chosen if p not in json_as_zip]
-    resolved = [_Plan(f, *resolve_partitions(parse_filename(f))) for f in chosen]
+    resolved = [_plan_of(group, f) for f in chosen]
     expanded_away: set[Path] = set()
     if group == "pmqc":
         # ZIP anual (um CSV por mês): vira os meses do mesmo dataset dos mensais.
@@ -776,22 +950,25 @@ def route_group(
     for plan in resolved:
         parts = (
             _zip_parts(group, plan)
-            if plan.member is None and plan.path not in whole
+            if plan.member is None and plan.path not in whole and not plan.error
             else []
         )
         expanded.extend(parts or [plan])
     resolved = expanded
-    finest = max((len(plan.keys) for plan in resolved if not plan.table), default=0)
+    finest = finest_layout(
+        plan.keys for plan in resolved if not plan.table and not plan.error
+    )
     routed = [
         Routed(
             path=plan.path,
-            dataset_id=_dataset_of(group, plan, finest),
+            dataset_id=group if plan.error else _dataset_of(group, plan, finest),
             partition_keys=plan.keys,
             partition_values=plan.vals,
             member=plan.member,
             key_name=plan.key_name,
             literals=plan.literals,
             ignored=plan.ignored,
+            error=plan.error,
         )
         for plan in resolved
     ]
@@ -812,7 +989,8 @@ def route_group(
         if not is_tabular(path):
             ignored.append((path, "nao_tabular"))
             continue
-        chosen_path = best[_format_rank(path)[0]][2]
+        base = _canonical_base(group, path, _format_rank(path)[0])
+        chosen_path = best[base][2]
         reason = (
             "gemeo" if chosen_path.suffix.lower() != path.suffix.lower() else "superado"
         )
@@ -1125,6 +1303,10 @@ class LakeConverter:
                     and LAKE_DATASET_ALIASES.get(dataset_id) not in target_datasets
                 ):
                     failed[item.path] += 1  # fora da seleção: ZIP incompleto
+                    continue
+                if item.error:
+                    result.errors.append(item.error)
+                    failed[item.path] += 1
                     continue
                 if item.ignored:
                     result.warnings.append(f"{label}: {item.ignored}")

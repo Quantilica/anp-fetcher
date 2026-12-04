@@ -40,15 +40,18 @@ def _write(path: Path, content: str) -> Path:
 
 def test_inventory_routes_files_to_their_datasets(tmp_path: Path) -> None:
     raw = tmp_path / "raw"
-    _write(raw / _GROUP_DIRS["shpc-glp"] / "shpc-glp_2024-05@20240601.csv", SHPC_CSV)
+    _write(
+        raw / _GROUP_DIRS["shpc-glp-mensal"] / "shpc-glp-mensal_2024-05@20240601.csv",
+        SHPC_CSV,
+    )
     _write(
         raw / _GROUP_DIRS["royalties"] / "royalties_2024@20240601.csv", ROYALTIES_CSV
     )
 
     items = _by_name(converter.inventory(raw))
 
-    assert items["shpc-glp_2024-05@20240601.csv"].dataset == "shpc-glp"
-    assert items["shpc-glp_2024-05@20240601.csv"].skip_reason is None
+    assert items["shpc-glp-mensal_2024-05@20240601.csv"].dataset == "shpc-glp-mensal"
+    assert items["shpc-glp-mensal_2024-05@20240601.csv"].skip_reason is None
     assert items["royalties_2024@20240601.csv"].dataset == "royalties"
     assert items["royalties_2024@20240601.csv"].skip_reason is None
 
@@ -76,20 +79,20 @@ def test_inventory_marks_twin_and_superseded(tmp_path: Path) -> None:
 
 def test_inventory_marks_non_tabular_and_skips_leftovers(tmp_path: Path) -> None:
     raw = tmp_path / "raw"
-    group_dir = raw / _GROUP_DIRS["shpc-glp"]
-    _write(group_dir / "shpc-glp_2024-05@20240601.csv", SHPC_CSV)
+    group_dir = raw / _GROUP_DIRS["shpc-glp-mensal"]
+    _write(group_dir / "shpc-glp-mensal_2024-05@20240601.csv", SHPC_CSV)
     (group_dir / "layout@20240601.pdf").write_bytes(b"%PDF-1.4\n")
-    (group_dir / "shpc-glp_2024-05@20240601.csv.manifest.json").write_text(
+    (group_dir / "shpc-glp-mensal_2024-05@20240601.csv.manifest.json").write_text(
         "{}", encoding="utf-8"
     )
-    (group_dir / ".shpc-glp_2024-05@20240601.csv.123.tmp").write_text(
+    (group_dir / ".shpc-glp-mensal_2024-05@20240601.csv.123.tmp").write_text(
         "resto", encoding="utf-8"
     )
 
     items = _by_name(converter.inventory(raw))
 
-    assert set(items) == {"shpc-glp_2024-05@20240601.csv", "layout@20240601.pdf"}
-    assert items["shpc-glp_2024-05@20240601.csv"].dataset == "shpc-glp"
+    assert set(items) == {"shpc-glp-mensal_2024-05@20240601.csv", "layout@20240601.pdf"}
+    assert items["shpc-glp-mensal_2024-05@20240601.csv"].dataset == "shpc-glp-mensal"
     assert items["layout@20240601.pdf"].skip_reason == "nao_tabular"
     assert items["layout@20240601.pdf"].dataset is None
 
@@ -110,9 +113,9 @@ def test_inventory_separates_mixed_granularities(tmp_path: Path) -> None:
 
 def test_inventory_matches_convert(tmp_path: Path) -> None:
     raw = tmp_path / "raw"
-    group_dir = raw / _GROUP_DIRS["shpc-glp"]
-    _write(group_dir / "shpc-glp_2024-05@20240601.csv", SHPC_CSV)
-    _write(group_dir / "shpc-glp_2024-05@20240601.json", "[]")
+    group_dir = raw / _GROUP_DIRS["shpc-glp-mensal"]
+    _write(group_dir / "shpc-glp-mensal_2024-05@20240601.csv", SHPC_CSV)
+    _write(group_dir / "shpc-glp-mensal_2024-05@20240601.json", "[]")
     (group_dir / "layout@20240601.pdf").write_bytes(b"%PDF-1.4\n")
     lake = tmp_path / "lake"
 
@@ -125,17 +128,22 @@ def test_inventory_matches_convert(tmp_path: Path) -> None:
 
     planned = {item.dataset for item in items if item.dataset}
     written = {p.name for p in (lake / "anp").iterdir() if p.is_dir()}
-    assert planned == written == {"shpc-glp"}
+    assert planned == written == {"shpc-glp-mensal"}
 
 
 def test_inventory_is_the_optional_contract_member(tmp_path: Path) -> None:
     raw = tmp_path / "raw"
-    _write(raw / _GROUP_DIRS["shpc-glp"] / "shpc-glp_2024-05@20240601.csv", SHPC_CSV)
+    _write(
+        raw / _GROUP_DIRS["shpc-glp-mensal"] / "shpc-glp-mensal_2024-05@20240601.csv",
+        SHPC_CSV,
+    )
 
     items = converter_inventory(converter, raw)
 
     assert items is not None
-    assert [Path(item.path).name for item in items] == ["shpc-glp_2024-05@20240601.csv"]
+    assert [Path(item.path).name for item in items] == [
+        "shpc-glp-mensal_2024-05@20240601.csv"
+    ]
 
 
 def test_inventory_covers_files_outside_group_dirs(tmp_path: Path) -> None:

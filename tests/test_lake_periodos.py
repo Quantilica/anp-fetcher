@@ -1,0 +1,371 @@
+"""O período do nome do bruto: semestre legado, trimestre, mês inválido.
+
+Os nomes vêm do bruto real. Até novembro de 2026 o semestre era gravado como
+``-01``/``-02`` (igual a um mês) e esses arquivos continuam ao lado dos ``-S1``/``-S2``
+de hoje, com o mesmo conteúdo. O lake deve ter um só layout por dataset e cada
+período uma só vez.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("quantilica.analytics.lake")
+pytest.importorskip("duckdb")
+import polars as pl  # noqa: E402
+from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
+
+from anp_fetcher.catalog import GROUPS  # noqa: E402
+from anp_fetcher.lake import (  # noqa: E402
+    SOURCE_ID,
+    converter,
+    dataset_for_granularity,
+    finest_layout,
+    resolve_partitions,
+    route_group,
+)
+from anp_fetcher.reader import parse_filename  # noqa: E402
+from anp_fetcher.storage import _GROUP_DIRS, DataRepository  # noqa: E402
+
+CSV = "Regiao;Estado;Municipio;Produto;Valor de Venda\nSE;SP;SAO PAULO;GLP;105,50\n"
+
+
+def _touch(directory: Path, *names: str, content: str = CSV) -> Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        (directory / name).write_text(content, encoding="utf-8")
+    return directory
+
+
+def _route(group: str, directory: Path) -> dict[str, tuple[str, list[str], dict]]:
+    routed, _ = route_group(group, directory)
+    return {
+        r.path.name: (r.dataset_id, r.partition_keys, r.partition_values)
+        for r in routed
+    }
+
+
+FDP = "producao-fdp-terra"
+PT = "producao-terra"
+S1, S2 = "ano=2004/semestre=S1", "ano=2004/semestre=S2"
+
+
+@pytest.mark.parametrize(
+    ("group", "name", "partition"),
+    [
+        # semestre legado (-01/-02) e o de hoje (-S1/-S2): a mesma partição
+        ("shpc-glp", "shpc-glp_2004-01.csv", S1),
+        ("shpc-glp", "shpc-glp_2004-02.csv", S2),
+        ("shpc-glp", "shpc-glp_2004-S1@20261202.csv", S1),
+        ("shpc-ca", "shpc-ca_2025-01.zip", "ano=2025/semestre=S1"),
+        ("shpc-ca", "shpc-ca_2026-S1@20261203.zip", "ano=2026/semestre=S1"),
+        (PT, "producao-terra-s2_2015-02.csv", "ano=2015/semestre=S2"),
+        (PT, "producao-terra-s1_2015-S1@20261202.csv", "ano=2015/semestre=S1"),
+        # trimestre no base_id, ano, faixa de anos
+        (PT, "producao-terra-01_2016.csv", "ano=2016"),
+        (PT, "producao-terra_1983.csv", "ano=1983"),
+        (PT, "producao-terra-1941-1966.csv", ""),
+        # fdp-terra: semestre legado e de hoje, "mês" do trimestre, ano
+        (FDP, "producao-fdp-terra_1989-01.csv", "ano=1989/semestre=S1"),
+        (FDP, "producao-fdp-terra_1989-02.csv", "ano=1989/semestre=S2"),
+        (FDP, "producao-fdp-terra_2015-S2@20261202.csv", "ano=2015/semestre=S2"),
+        (FDP, "producao-fdp-terra_2016-03@20261202.csv", "ano=2016/mes=03"),
+        (FDP, "producao-fdp-terra_2019-12.csv", "ano=2019/mes=12"),
+        (FDP, "producao-fdp-terra_1988@20261202.csv", "ano=1988"),
+        # séries mensais de verdade: -01 e -02 seguem sendo janeiro e fevereiro
+        ("shpc-glp-mensal", "shpc-glp-mensal_2026-01@20260301.csv", "ano=2026/mes=01"),
+        ("shpc-glp-mensal", "shpc-glp-mensal_2026-02@20260301.csv", "ano=2026/mes=02"),
+        ("blocos-contrato", "blocos-contrato_2025-02@20260301.csv", "ano=2025/mes=02"),
+    ],
+)
+def test_nomes_reais_do_bruto(
+    tmp_path: Path, group: str, name: str, partition: str
+) -> None:
+    directory = _touch(tmp_path / _GROUP_DIRS[group], name)
+    _, keys, values = _route(group, directory)[name]
+    assert "/".join(f"{k}={values[k]}" for k in keys) == partition
+
+
+def test_datasets_de_um_grupo_que_publica_em_varias_cadencias(
+    tmp_path: Path,
+) -> None:
+    """Cada cadência no seu dataset: o mais fino leva o nome do grupo."""
+    names = {
+        "producao-fdp-terra_2016-03@20261202.csv": FDP,
+        "producao-fdp-terra_2019-12.csv": FDP,
+        "producao-fdp-terra_1989-01.csv": f"{FDP}-semestral",
+        "producao-fdp-terra_1989-S1@20261202.csv": f"{FDP}-semestral",
+        "producao-fdp-terra_1988@20261202.csv": f"{FDP}-anual",
+    }
+    directory = _touch(tmp_path / _GROUP_DIRS[FDP], *names)
+    routed = _route(FDP, directory)
+    # o legado 1989-01 cede ao 1989-S1 (mesmo conteúdo): só um dos dois é roteado
+    assert {n: ds for n, (ds, _, _) in routed.items()} == {
+        n: ds for n, ds in names.items() if n != "producao-fdp-terra_1989-01.csv"
+    }
+    routed = _route(
+        PT,
+        _touch(
+            tmp_path / _GROUP_DIRS[PT],
+            *[
+                "producao-terra-s1_2000-01.csv",
+                "producao-terra-01_2016.csv",
+                "producao-terra-1941-1966.csv",
+            ],
+        ),
+    )
+    assert {n: ds for n, (ds, _, _) in routed.items()} == {
+        "producao-terra-s1_2000-01.csv": PT,
+        "producao-terra-01_2016.csv": f"{PT}-anual",
+        "producao-terra-1941-1966.csv": f"{PT}-historico",
+    }
+
+
+def test_semestre_legado_e_o_de_hoje_viram_uma_partição(tmp_path: Path) -> None:
+    """O 1º semestre de 2004 sob os dois nomes entra no lake uma vez só."""
+    directory = _touch(
+        tmp_path / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-01.csv",
+        "shpc-glp_2004-S1@20261202.csv",
+        "shpc-glp_2004-02.csv",
+        "shpc-glp_2004-S2@20261202.csv",
+        "shpc-glp_2026-S1@20261129.csv",
+    )
+    routed, ignored = route_group("shpc-glp", directory)
+    assert sorted(r.path.name for r in routed) == [
+        "shpc-glp_2004-S1@20261202.csv",
+        "shpc-glp_2004-S2@20261202.csv",
+        "shpc-glp_2026-S1@20261129.csv",
+    ]
+    assert {r.dataset_id for r in routed} == {"shpc-glp"}
+    assert {tuple(r.partition_keys) for r in routed} == {("ano", "semestre")}
+    assert sorted((p.name, why) for p, why in ignored) == [
+        ("shpc-glp_2004-01.csv", "superado"),
+        ("shpc-glp_2004-02.csv", "superado"),
+    ]
+
+
+def test_sem_o_nome_de_hoje_o_legado_vale(tmp_path: Path) -> None:
+    """Semestre que só existe sob o nome antigo não some: é o semestre, não o mês."""
+    directory = _touch(tmp_path / _GROUP_DIRS["shpc-glp"], "shpc-glp_2004-01.csv")
+    routed, ignored = route_group("shpc-glp", directory)
+    assert [(r.dataset_id, r.partition_values) for r in routed] == [
+        ("shpc-glp", {"ano": "2004", "semestre": "S1"})
+    ]
+    assert ignored == []
+
+
+def test_versao_mais_nova_vence_sob_qualquer_nome(tmp_path: Path) -> None:
+    """Empate de nome não decide: a versão mais recente do conteúdo é a que fica."""
+    directory = _touch(
+        tmp_path / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-01@20261205.csv",  # legado, mas mais novo
+        "shpc-glp_2004-S1@20261202.csv",
+    )
+    routed, ignored = route_group("shpc-glp", directory)
+    assert [r.path.name for r in routed] == ["shpc-glp_2004-01@20261205.csv"]
+    assert [(p.name, why) for p, why in ignored] == [
+        ("shpc-glp_2004-S1@20261202.csv", "superado")
+    ]
+
+
+def test_semestre_legado_preferencia_do_nome_de_hoje_no_empate(
+    tmp_path: Path,
+) -> None:
+    directory = _touch(
+        tmp_path / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-01@20261202.csv",
+        "shpc-glp_2004-S1@20261202.csv",
+    )
+    routed, _ = route_group("shpc-glp", directory)
+    assert [r.path.name for r in routed] == ["shpc-glp_2004-S1@20261202.csv"]
+
+
+def test_mensal_de_verdade_nao_vira_semestre(tmp_path: Path) -> None:
+    """``-01`` e ``-S1`` na série mensal seguem sendo coisas diferentes."""
+    directory = _touch(
+        tmp_path / _GROUP_DIRS["shpc-glp-mensal"],
+        "shpc-glp-mensal_2026-01@20260301.csv",
+        "shpc-glp-mensal_2026-02@20260301.csv",
+    )
+    routed, ignored = route_group("shpc-glp-mensal", directory)
+    assert len(routed) == 2 and ignored == []
+    assert {tuple(r.partition_keys) for r in routed} == {("ano", "mes")}
+
+
+@pytest.mark.parametrize(
+    ("group", "name"),
+    [
+        ("shpc-glp-mensal", "shpc-glp-mensal_2026-13@20261201.csv"),
+        ("shpc-glp-mensal", "shpc-glp-mensal_2026-00@20261201.csv"),
+        ("shpc-glp", "shpc-glp_2004-05.csv"),  # semestre 5
+        ("producao-fdp-terra", "producao-fdp-terra_2016-00.csv"),
+    ],
+)
+def test_periodo_que_nao_existe_e_erro_e_nao_partição(
+    tmp_path: Path, group: str, name: str
+) -> None:
+    directory = _touch(tmp_path / "raw" / _GROUP_DIRS[group], name)
+    with pytest.raises(ValueError, match="só"):
+        resolve_partitions(parse_filename(directory / name), group)
+    routed, _ = route_group(group, directory)
+    assert [(r.path.name, bool(r.error)) for r in routed] == [(name, True)]
+
+    result = converter.convert(tmp_path / "raw", tmp_path / "lake", datasets=[group])
+    assert result.converted == 0
+    assert len(result.errors) == 1 and name in result.errors[0]
+    assert not (tmp_path / "lake" / SOURCE_ID).exists() or not list(
+        (tmp_path / "lake" / SOURCE_ID).rglob("*.parquet")
+    )
+
+
+def test_periodo_invalido_nao_derruba_os_outros_arquivos(tmp_path: Path) -> None:
+    raw = tmp_path / "raw"
+    _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-S1@20261202.csv",
+        "shpc-glp_2004-07.csv",
+    )
+    result = converter.convert(raw, tmp_path / "lake", datasets=["shpc-glp"])
+    assert result.converted == 1
+    assert len(result.errors) == 1 and "shpc-glp_2004-07.csv" in result.errors[0]
+    # o inventário segue esperando um Parquet do arquivo com erro: a auditoria o aponta
+    items = {Path(i.path).name: i for i in converter.inventory(raw)}
+    assert items["shpc-glp_2004-07.csv"].skip_reason is None
+    assert items["shpc-glp_2004-07.csv"].dataset == "shpc-glp"
+
+
+def test_lake_semestral_sem_duplicar_linhas(tmp_path: Path) -> None:
+    """Ponta a ponta: legado + atual rendem 1 linha por semestre, em um só layout."""
+    raw = tmp_path / "raw"
+    directory = raw / _GROUP_DIRS["shpc-ca"]
+    _touch(directory, "shpc-ca_2024-01.csv", "shpc-ca_2024-S1@20261202.csv")
+    _touch(directory, "shpc-ca_2024-02.csv", "shpc-ca_2024-S2@20261202.csv")
+    lake = tmp_path / "lake"
+    result = converter.convert(raw, lake, datasets=["shpc-ca"])
+    assert not result.errors, result.errors
+    assert result.converted == 2
+
+    parquets = sorted(
+        p.relative_to(lake / SOURCE_ID).as_posix()
+        for p in (lake / SOURCE_ID).rglob("*.parquet")
+    )
+    assert parquets == [
+        "shpc-ca/ano=2024/semestre=S1/shpc-ca_2024-S1.parquet",
+        "shpc-ca/ano=2024/semestre=S2/shpc-ca_2024-S2.parquet",
+    ]
+    assert check_dataset(lake / SOURCE_ID / "shpc-ca") == []
+    frame = scan_dataset(lake / SOURCE_ID / "shpc-ca").collect()
+    assert frame.height == 2
+    assert sorted(frame["semestre"].to_list()) == ["S1", "S2"]
+
+    # segunda rodada: nada a fazer, e o legado continua fora
+    again = converter.convert(raw, lake, datasets=["shpc-ca"])
+    assert again.converted == 0 and again.skipped == 2 and not again.errors
+
+
+def test_fdp_terra_um_layout_por_dataset(tmp_path: Path) -> None:
+    raw = tmp_path / "raw"
+    _touch(
+        raw / _GROUP_DIRS["producao-fdp-terra"],
+        "producao-fdp-terra_1989-01.csv",
+        "producao-fdp-terra_1989-S1@20261202.csv",
+        "producao-fdp-terra_2016-03@20261202.csv",
+        "producao-fdp-terra_2016-06@20261202.csv",
+        "producao-fdp-terra_1988@20261202.csv",
+        "producao-fdp-terra_1966@20261202.csv",
+    )
+    result = converter.convert(raw, tmp_path / "lake", datasets=["producao-fdp-terra"])
+    assert not result.errors, result.errors
+    assert result.converted == 5
+    layouts: dict[str, set[str]] = defaultdict(set)
+    for path in (tmp_path / "lake" / SOURCE_ID).rglob("*.parquet"):
+        rel = path.relative_to(tmp_path / "lake" / SOURCE_ID).parts
+        layouts[rel[0]].add("/".join(p.split("=")[0] for p in rel[1:-1]))
+    assert dict(layouts) == {
+        "producao-fdp-terra": {"ano/mes"},
+        "producao-fdp-terra-semestral": {"ano/semestre"},
+        "producao-fdp-terra-anual": {"ano"},
+    }
+    for dataset in layouts:
+        assert check_dataset(tmp_path / "lake" / SOURCE_ID / dataset) == []
+
+
+def test_finest_layout_e_sufixos() -> None:
+    mes, sem, ano = ["ano", "mes"], ["ano", "semestre"], ["ano"]
+    assert finest_layout([ano, sem, mes, []]) == mes
+    assert finest_layout([ano, sem, []]) == sem
+    assert finest_layout([["ano", "trimestre"], sem]) == ["ano", "trimestre"]
+    assert finest_layout([]) == []
+    assert dataset_for_granularity("g", sem, mes) == "g-semestral"
+    assert dataset_for_granularity("g", mes, mes) == "g"
+    assert dataset_for_granularity("g", ["ano", "trimestre"], mes) == "g-trimestral"
+    # layout que a tabela não conhece: sufixo pelas chaves, nunca o dataset do grupo
+    assert dataset_for_granularity("g", ["ano", "uf"], mes) == "g-ano-uf"
+    # forma antiga (profundidade): inalterada
+    assert dataset_for_granularity("g", ano, 2) == "g-anual"
+    assert dataset_for_granularity("g", mes, 2) == "g"
+
+
+def _entry_names(entry, *, legacy: bool) -> str:
+    """Nome de um arquivo bruto de ``entry``: o de hoje ou o semestral legado."""
+    path = DataRepository(Path("raw")).path_for_entry(
+        entry, last_modified=__import__("datetime").date(2026, 12, 2)
+    )
+    name = path.name
+    if legacy and entry["semester"]:
+        name = name.replace(f"-S{entry['semester']}@", f"-{entry['semester']:02d}@")
+        name = name.split("@")[0] + "." + entry["ext"]  # o legado não tinha versão
+    return name
+
+
+def test_catalogo_inteiro_nunca_mistura_layout_nem_repete_periodo(
+    tmp_path: Path,
+) -> None:
+    """Invariante de todos os grupos, com os nomes do catálogo e os semestres legados.
+
+    Em cada dataset: um layout só; e um período não aparece em dois arquivos do mesmo
+    conteúdo (o mesmo ``base_id`` e as mesmas partições).
+    """
+    for group, info in GROUPS.items():
+        if group not in _GROUP_DIRS:
+            continue
+        directory = tmp_path / _GROUP_DIRS[group]
+        for entry in info["entries"]:
+            if entry["ext"] not in {"csv", "xls", "xlsx"}:
+                continue
+            _touch(
+                directory,
+                _entry_names(entry, legacy=False),
+                _entry_names(entry, legacy=True),
+            )
+        if not directory.exists():
+            continue
+        routed, _ = route_group(group, directory)
+        assert not [r.error for r in routed if r.error], group
+        layouts: dict[str, set[tuple[str, ...]]] = defaultdict(set)
+        seen: dict[tuple, Path] = {}
+        for r in routed:
+            layouts[r.dataset_id].add(tuple(r.partition_keys))
+            period = (
+                r.dataset_id,
+                parse_filename(r.path)["base_id"],
+                tuple(r.partition_values.items()),
+            )
+            assert period not in seen, (group, seen[period].name, r.path.name)
+            seen[period] = r.path
+        mixed = {d: k for d, k in layouts.items() if len(k) > 1}
+        assert not mixed, (group, mixed)
+
+
+def test_particoes_do_lake_sao_hive_validas(tmp_path: Path) -> None:
+    """``semestre=S1`` volta como texto e ``ano`` como inteiro (tipos do descritor)."""
+    raw = tmp_path / "raw"
+    _touch(raw / _GROUP_DIRS["shpc-glp"], "shpc-glp_2004-01.csv")
+    converter.convert(raw, tmp_path / "lake", datasets=["shpc-glp"])
+    frame = scan_dataset(tmp_path / "lake" / SOURCE_ID / "shpc-glp").collect()
+    assert frame.schema["semestre"] == pl.String
+    assert frame["semestre"].to_list() == ["S1"]
