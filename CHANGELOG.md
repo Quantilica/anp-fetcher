@@ -7,6 +7,25 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+**Aviso de esquema: esta versão muda nomes de coluna e pede reconstrução do lake.** Os nomes mudam em `plataformas-operacao`, `producao-terra`, `producao-mar`, `producao-fdp-terra` e `producao-fdp-mar` (colchetes saem), em `amostras-rochas-fluidos-depositarias` (esquema novo) e nos painéis `ie`, `pb`, `pp`, `vdpb` e `ppg` (coluna `unidade`); o número de linhas cai em quase todos os grupos (linhas vazias saem) e os tipos mudam em `tancagem` e `pdi-prh`. Reconstrua o lake (`--force`).
+
+### Alterado
+
+- **Colchetes em volta do nome inteiro da coluna saem.** `[SIGLA DA INSTALAÇÃO]` passa a `SIGLA DA INSTALAÇÃO` (`plataformas-operacao`, `producao-terra`, `producao-mar`, `producao-fdp-terra`, `producao-fdp-mar`); colchete no meio do nome (`Vazão [m³]`) fica.
+- **Depositárias (`amostras-rochas-fluidos-depositarias`) saem num esquema só.** Os 274 formulários tinham 12 conjuntos de colunas (`SERVIÇOS`, `SERVIÇO [Detalhes]`, número+nome+detalhes em três colunas; `VALOR (R$)`, `VALOR 2018 (R$)`, `Valor unitário (R$)`, `Valores unitários (R$)`, `VALOR (USD)`, `VALOR`, `z`, uma segunda ou terceira coluna de preço). Agora: `servico` (com o número à frente quando ele vem em coluna própria), `detalhes`, `unidade`, `valor`/`valor_2`/`valor_3` em `Float64`, `valor_texto`/`valor_2_texto`/`valor_3_texto` com a célula quando não é número (`25 % valor serviços`, `Não se aplica`) e `moeda`/`moeda_2`/`moeda_3` (`BRL`, `USD`, `EUR`, tirada do parêntese do rótulo ou do prefixo da célula; nula quando nada a diz). Um leiaute com mais de três colunas de preço ou sem `UNIDADE` é erro do arquivo, não descarte silencioso.
+- **Painéis (`ie`, `pb`, `pp`, `vdpb`, `ppg`) ganham a coluna `unidade`**, o parêntese final do título da tabela (`b`, `m³`, `10³ m³`, `US$ FOB`, `bep`...), em todas as tabelas.
+- **`movimentacao-gn` de 2021 passa a ter `unidade`.** A safra de 2021 escreve o nome da variável sem parêntese (`Alocação`, `Pressão Média`) e a unidade saía nula nos 12 arquivos. Agora vem do mapa das safras seguintes (`alocacao` em `%`, as demais em `mil m³`, `pressao-media` em `kgf/cm²`); `alocacao` de 2021 fica entre 0 e 100, como nas outras safras, e o aviso da conversão diz quando o mapa foi usado.
+- **`tancagem` tem tipos e cabeçalho iguais em todos os meses.** `Data` é data e `TancagemM3` é `Float64`; a safra 2026-09 (data `dd/mm/aaaa`, separador `;`) e a planilha de 2022-10 (linha em branco e colunas intercaladas no topo) leem como as demais. `date_columns` aceita uma lista de formatos tentados em ordem, e a hora zerada de uma data de planilha (`2022-10-03 00:00:00`) vale como a data.
+- **`pdi-prh` tem cabeçalho e valores numéricos.** O cabeçalho (`Empresa` e os anos) ia para o dado porque os anos são números; agora há um override de especificação por arquivo (`FILE_SPECS`, por grupo e `base_id`), que não muda os outros arquivos do `pdi`. Os valores `R$ 1.700.649,95` viram `Float64`; `R$ -` é nulo e entra na contagem de sentinelas da qualidade.
+- **`spec_for(group, base_id=None)`** aceita o `base_id` do arquivo para o override por arquivo.
+
+### Corrigido
+
+- **CSV que termina as linhas só com CR (Mac antigo) é lido linha a linha.** `prorrogacoes-708_2024-05` saía com 0 linhas e 342 colunas; agora, 85 linhas e 5 colunas (84 de dado e a nota de rodapé que todos os meses trazem). A normalização para LF só dispara quando o início do arquivo não tem LF sem CR e tem mais CR soltos que pares CRLF; um arquivo CRLF com um CR a mais no fim não muda.
+- **Linhas totalmente vazias não viram registros.** A fonte exporta linhas só de separadores e de espaços (processos sancionadores: 70,8% das linhas; `shpc-ca`, `amostras-rochas-fluidos`, `producao-poco-abertos`, `pdi` e outros). A leitura as descarta (célula nula ou só com espaços; fora do `wide_dates`) e o aviso da conversão traz a contagem (`N de M linhas totalmente vazias descartadas`). A linha só com um marcador de coluna tipada (`-`) fica: é sentinela contada, não linha vazia.
+- **Linha inteira entre aspas lida como um campo só é separada em colunas.** O leitor aceitava a linha curta e a completava com nulos (em `tancagem` o registro inteiro ia para `Data`, 41 a 52 linhas por arquivo em 6 meses); agora o reparo sem perda de `anp_fetcher.ragged` a separa.
+- **`rename` da especificação vale também para o CSV**, não só para a planilha com preâmbulo.
+
 ## [2.13.0] - 2026-12-04
 
 Esta versão muda o layout do lake e pede reconstrução completa.
