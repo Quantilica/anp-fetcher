@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [2.14.0] - 2026-12-04
+
 **Aviso de esquema: esta versão muda nomes de coluna e pede reconstrução do lake.** Os nomes mudam em `plataformas-operacao`, `producao-terra`, `producao-mar`, `producao-fdp-terra` e `producao-fdp-mar` (colchetes saem), em `amostras-rochas-fluidos-depositarias` (esquema novo) e nos painéis `ie`, `pb`, `pp`, `vdpb` e `ppg` (coluna `unidade`); o número de linhas cai em quase todos os grupos (linhas vazias saem) e os tipos mudam em `tancagem` e `pdi-prh`. Reconstrua o lake (`--force`).
 
 ### Alterado
