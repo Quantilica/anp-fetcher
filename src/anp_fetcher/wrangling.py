@@ -329,7 +329,17 @@ def convert_group(groups: list[str], input_dir: Path, output_dir: Path) -> int:
         if group not in _GROUP_DIRS:
             logger.warning("Grupo desconhecido (sem diretório): %s", group)
             continue
-        for raw_file in _iter_group_files(input_dir, _GROUP_DIRS[group]):
+        # Um arquivo por conteúdo, como no lake: o semestre legado (``-01``) e o de
+        # hoje (``-S1``) são o mesmo arquivo, e converter os dois duplicaria as linhas.
+        # Import local: ``lake`` importa este módulo.
+        from anp_fetcher.lake import _best_by_base
+
+        files = _iter_group_files(input_dir, _GROUP_DIRS[group])
+        chosen = {path for _, _, path in _best_by_base(files, group).values()}
+        for raw_file in files:
+            if raw_file not in chosen:
+                logger.debug("Pulando %s (versão ou nome superado)", raw_file.name)
+                continue
             written = convert_one(group, raw_file, output_dir)
             total += len(written)
     return total

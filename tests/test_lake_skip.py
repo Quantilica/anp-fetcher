@@ -21,6 +21,8 @@ from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 
 GLP = "shpc-glp-mensal"
 POCO = "producao-poco-abertos"
+#: o anual do grupo (que tem meses no catálogo) fica no ``-anual``
+POCO_DS = f"{POCO}-anual"
 CSV = (
     "Regiao;Estado;Municipio;Produto;Valor de Venda;Valor de Compra\n"
     "SE;SP;SAO PAULO;GLP;{valor};80,00\n"
@@ -183,11 +185,11 @@ def test_zip_gravado_inteiro_por_conversor_antigo_ainda_e_reaberto(
     raw, lake = _bruto(tmp_path), tmp_path / "lake"
     zpath = raw / _GROUP_DIRS[POCO] / "producao-poco-da_2005@20261105.zip"
     LakeWriter(
-        lake / "anp" / POCO,
+        lake / "anp" / POCO_DS,
         DatasetDescriptor(
             source_id="anp",
-            dataset_id=POCO,
-            alias=POCO,
+            dataset_id=POCO_DS,
+            alias=POCO_DS,
             partition_keys=["ano"],
             partition_types=partition_types_for(["ano"]),
         ),
@@ -197,7 +199,7 @@ def test_zip_gravado_inteiro_por_conversor_antigo_ainda_e_reaberto(
 
     assert not res.errors, res.errors
     assert res.converted == 2  # um Parquet por membro; o inteiro sai
-    nomes = sorted(p.stem for p in (lake / "anp" / POCO).rglob("*.parquet"))
+    nomes = sorted(p.stem for p in (lake / "anp" / POCO_DS).rglob("*.parquet"))
     assert nomes == [
         "producao-poco-da_2005__2005_producao_mar",
         "producao-poco-da_2005__2005_producao_terra",
@@ -219,11 +221,11 @@ def _gravar_inteiro(raw: Path, lake: Path, tag: str) -> Path:
 
     zpath = raw / _GROUP_DIRS[POCO] / ZIP_POCO
     LakeWriter(
-        lake / "anp" / POCO,
+        lake / "anp" / POCO_DS,
         DatasetDescriptor(
             source_id="anp",
-            dataset_id=POCO,
-            alias=POCO,
+            dataset_id=POCO_DS,
+            alias=POCO_DS,
             partition_keys=["ano"],
             partition_types=partition_types_for(["ano"]),
         ),
@@ -234,7 +236,7 @@ def _gravar_inteiro(raw: Path, lake: Path, tag: str) -> Path:
 
 
 def _nomes(lake: Path) -> list[str]:
-    return sorted(p.stem for p in (lake / "anp" / POCO).rglob("*.parquet"))
+    return sorted(p.stem for p in (lake / "anp" / POCO_DS).rglob("*.parquet"))
 
 
 def test_force_reroteia_o_zip_que_o_lake_tem_inteiro(
@@ -260,7 +262,7 @@ def test_force_reroteia_o_zip_que_o_lake_tem_inteiro(
 @pytest.mark.parametrize(
     "tag",
     [
-        "anp-fetcher 2.12.0 roteamento=2",  # roteamento de outra revisão
+        "anp-fetcher 2.12.0 roteamento=1",  # roteamento de outra revisão
         "anp-fetcher 99.0.0",  # versão futura sem revisão: não se presume
         "anp-fetcher 2.6.2",  # anterior aos membros (lia só o primeiro)
         "quantilica-analytics",
@@ -292,8 +294,26 @@ def test_so_a_mesma_revisao_de_roteamento_dispensa_abrir_o_zip(
 def test_gravado_antes_da_revisao_no_rodape_vale_como_revisao_1(
     tmp_path: Path, aberturas: list[str], tag: str
 ) -> None:
+    """Sem revisão no rodapé, a de 2.7 a 2.11 é a 1: com a 2 em vigor, o ZIP reabre."""
+    assert lake_mod._routing_revision(tag) == 1 != lake_mod._ROUTING_REVISION
     raw, lake = _bruto(tmp_path), tmp_path / "lake"
     _gravar_inteiro(raw, lake, tag)
+    aberturas.clear()
+
+    res = converter.convert(raw, lake, datasets=[POCO])
+
+    assert not res.errors, res.errors
+    assert res.converted == 2
+    assert _nomes(lake) == MEMBROS
+
+
+def test_mesma_revisao_de_roteamento_nao_abre_o_zip(
+    tmp_path: Path, aberturas: list[str]
+) -> None:
+    raw, lake = _bruto(tmp_path), tmp_path / "lake"
+    _gravar_inteiro(
+        raw, lake, f"anp-fetcher 2.12.0 roteamento={lake_mod._ROUTING_REVISION}"
+    )
     aberturas.clear()
 
     res = converter.convert(raw, lake, datasets=[POCO])

@@ -164,6 +164,18 @@ def _format_rank(path: Path) -> tuple[str, int, str]:
     return base, _FORMAT_RANK.get(path.suffix.lower(), 5), stamp
 
 
+def _canonical_key(group: str | None, path: Path) -> str | None:
+    """O ``file_key`` canônico do arquivo, ou ``None`` se o dele já é o canônico.
+
+    O Parquet leva o nome do ``file_key``. Gravar cada período sob a chave canônica
+    (``shpc-glp_2004-S1`` também para ``shpc-glp_2004-01.csv``) faz o nome vencedor
+    de uma rodada sobrescrever o da anterior, em vez de deixar os dois no lake.
+    """
+    key = file_key(path)
+    canonical = _canonical_base(group, path, key)
+    return canonical if canonical != key else None
+
+
 def _best_by_base(
     files: list[Path], group: str | None = None
 ) -> dict[str, tuple[int, str, Path]]:
@@ -264,6 +276,31 @@ def _year_ranges(group: str) -> frozenset[tuple[str, int]]:
         match = _YEAR_RANGE_ID.search(entry["id"])
         if match and entry["year"] is not None and match["de"] < match["ate"]:
             found.add((entry["base_id"], entry["year"]))
+    return frozenset(found)
+
+
+@functools.cache
+def catalog_layouts(group: str) -> frozenset[tuple[str, ...]]:
+    """Os layouts de partição que o catálogo do grupo prevê (o que seus arquivos terão).
+
+    É o que decide qual layout fica com o nome do grupo: a decisão não pode depender
+    de quais arquivos o bruto tem hoje (uma visão parcial renomearia o dataset e
+    deixaria órfãos). Ano ausente e faixa de anos: sem partição; semestre:
+    ``ano/semestre``; mês: ``ano/mes`` (no fdp, o último mês do trimestre); resto:
+    ``ano``.
+    """
+    ranges = _year_ranges(group)
+    info = GROUPS.get(group)
+    found: set[tuple[str, ...]] = set()
+    for entry in info["entries"] if info else ():
+        if entry["year"] is None or (entry["base_id"], entry["year"]) in ranges:
+            found.add(())
+        elif entry["semester"]:
+            found.add(("ano", "semestre"))
+        elif entry["month"]:
+            found.add(("ano", "mes"))
+        else:
+            found.add(("ano",))
     return frozenset(found)
 
 
@@ -450,6 +487,10 @@ class Routed:
     #: motivo de o item ficar fora do lake (membro sem tabela declarada): ``convert``
     #: avisa e segue, sem erro nem dataset novo
     ignored: str | None = None
+    #: ``file_key`` com que o Parquet é gravado, quando não é o do arquivo: o semestre
+    #: legado (``-01``) grava como o de hoje (``-S1``); ``None`` = o ``file_key`` do
+    #: arquivo (ou o do membro, ver ``key_name``)
+    canonical_key: str | None = None
     #: período do nome que não existe (mês 13, semestre 3): ``convert`` conta como erro
     #: do arquivo e não grava nada; o inventário o mantém "esperado", para a auditoria
     #: apontar a lacuna em vez de a partição sair com um valor sem sentido
@@ -799,14 +840,17 @@ def _is_json_in_zip_clothing(path: Path) -> bool:
     return head[:1] in (b"{", b"[")
 
 
-#: Revisão da regra que roteia ZIP (um Parquet por membro de dados; ZIP de membro
-#: único vai inteiro). É gravada no rodapé de cada Parquet (``quantilica.converter``,
-#: ``anp-fetcher <versão> roteamento=<revisão>``) e conferida por **igualdade**: um
-#: ZIP registrado como inteiro só deixa de ser aberto para rotear se foi gravado com
-#: esta mesma revisão. Suba-a quando a regra de roteamento mudar (membros, chaves,
-#: datasets, partições): os ZIPs gravados com outra voltam a ser abertos.
-_ROUTING_REVISION = 1
-#: Antes de a revisão ir no rodapé, a regra desta revisão valia de ``2.7.0`` (o
+#: Revisão da regra de roteamento: para onde vai cada arquivo (dataset, partições,
+#: chave do Parquet) e como o ZIP é aberto (um Parquet por membro de dados; ZIP de
+#: membro único vai inteiro). É gravada no rodapé de cada Parquet
+#: (``quantilica.converter``, ``anp-fetcher <versão> roteamento=<revisão>``) e
+#: conferida por **igualdade**: um ZIP registrado como inteiro só deixa de ser aberto
+#: para rotear se foi gravado com esta mesma revisão. Suba-a quando a regra mudar
+#: (membros, chaves, datasets, partições): os ZIPs gravados com outra voltam a ser
+#: abertos. A revisão 2 trouxe o semestre legado (``-01``) sob a chave canônica
+#: (``-S1``), a faixa de anos sem partição e o layout do grupo vindo do catálogo.
+_ROUTING_REVISION = 2
+#: Antes de a revisão ir no rodapé, a regra da revisão 1 valia de ``2.7.0`` (o
 #: primeiro conversor que separa os membros do ZIP) a ``2.11.x``: o rodapé só trazia
 #: ``anp-fetcher <versão>``. O roteamento (``route_group``, ``_zip_parts``,
 #: ``zip_data_members`` e os helpers que eles chamam) é idêntico nessas versões; um
@@ -881,7 +925,7 @@ def _recorded_whole_zips(
             continue  # período inválido: ``route_group`` o reporta
         if group == "pmqc" and keys == ["ano"]:
             continue
-        key = file_key(path)
+        key = _canonical_key(group, path) or file_key(path)
         # Só calcula o sha256 de quem já tem Parquet no lake (de um ZIP fora do
         # alvo ou novo nem se fala).
         pastas = []
@@ -988,9 +1032,16 @@ def route_group(
         )
         expanded.extend(parts or [plan])
     resolved = expanded
-    finest = finest_layout(
-        plan.keys for plan in resolved if not plan.table and not plan.error
-    )
+    # O layout do nome do grupo vem do catálogo, não dos arquivos que há: o mesmo
+    # arquivo cai no mesmo dataset com qualquer subconjunto do bruto. Um layout que o
+    # catálogo não prevê nunca toma o nome do grupo (vira ``-<chaves>``); sem catálogo
+    # (grupo fora dele), valem os arquivos.
+    # Os itens que vêm de abrir um ZIP (um por membro) trazem o layout do próprio ZIP,
+    # que o catálogo não vê; entram junto.
+    expanded_keys = [p.keys for p in resolved if p.member is not None and not p.table]
+    present = [p.keys for p in resolved if not p.table and not p.error]
+    declared = [list(k) for k in catalog_layouts(group)]
+    finest = finest_layout([*declared, *expanded_keys] or present)
     routed = [
         Routed(
             path=plan.path,
@@ -1002,6 +1053,9 @@ def route_group(
             literals=plan.literals,
             ignored=plan.ignored,
             error=plan.error,
+            canonical_key=(
+                None if plan.member is not None else _canonical_key(group, plan.path)
+            ),
         )
         for plan in resolved
     ]
@@ -1115,24 +1169,115 @@ def _prune_zip_parts(
                 owner_key == key or owner_key.startswith(f"{key}__")
             ):
                 continue
-            path.unlink()
+            _drop_parquet(path, dataset)
             removed += 1
             dropped += 1
-            folder = path.parent
-            while folder != dataset:  # partições que ficaram vazias
-                try:
-                    folder.rmdir()
-                except OSError:
-                    break
-                folder = folder.parent
-        if dropped and not any(dataset.rglob("*.parquet")):
-            # dataset sem dados: sai o descritor e a pasta, se nada mais sobrou
-            for leftover in ("_dataset.json", ".lock"):
-                (dataset / leftover).unlink(missing_ok=True)
+        if dropped:
+            _drop_dataset_if_empty(dataset)
+    return removed
+
+
+def _drop_parquet(path: Path, dataset: Path) -> None:
+    """Apaga o Parquet e as partições que ficaram vazias."""
+    path.unlink()
+    folder = path.parent
+    while folder != dataset:
+        try:
+            folder.rmdir()
+        except OSError:
+            break
+        folder = folder.parent
+
+
+def _drop_dataset_if_empty(dataset: Path) -> None:
+    """Dataset sem dados: sai o descritor e a pasta, se nada mais sobrou."""
+    if any(dataset.rglob("*.parquet")):
+        return
+    for leftover in ("_dataset.json", ".lock"):
+        (dataset / leftover).unlink(missing_ok=True)
+    try:
+        dataset.rmdir()
+    except OSError:
+        pass
+
+
+def _group_dataset_names(group: str, routed: list[Routed]) -> set[str]:
+    """Os datasets do lake que o roteamento do grupo usa ou já usou.
+
+    O do grupo, os de cada cadência (``-semestral``, ``-anual``, ``-historico``...) e
+    os que o roteamento devolve agora. Nunca o de outro grupo: ``shpc-glp-mensal`` é
+    um grupo, não o ``-mensal`` de ``shpc-glp``.
+    """
+    names = {group, *(group + suffix for suffix in _COARSER_SUFFIX.values())}
+    names |= {item.dataset_id for item in routed}
+    return {
+        name
+        for name in names
+        if name == group
+        or any(item.dataset_id == name for item in routed)
+        or name not in _GROUP_DIRS
+    }
+
+
+def _prune_orphans(
+    lake_dir: Path, group: str, files: list[Path], routed: list[Routed]
+) -> list[Path]:
+    """Apaga os Parquets de um arquivo do grupo que agora vai para outro caminho.
+
+    Um lake construído por uma versão que roteava de outro jeito (o semestre legado
+    como ``mes=``, a faixa de anos em ``ano=``) fica com Parquets que o roteamento de
+    hoje não produz mais, ao lado dos novos, e as linhas dobram. O rodapé de cada
+    Parquet (``quantilica.file_key``) diz de que arquivo bruto ele veio; só cai o que
+    é de um arquivo bruto **deste grupo** (qualquer versão ou nome) e não está entre os
+    caminhos que o roteamento atual produz. O que é de outro arquivo, de um arquivo
+    que sumiu do bruto ou de outro grupo, não se toca. Só nos datasets do grupo.
+
+    Returns:
+        list[Path]: Os Parquets apagados.
+    """
+    base = lake_dir / SOURCE_ID
+    if not base.is_dir():
+        return []
+    expected: set[Path] = set()
+    for item in routed:
+        if item.ignored or item.error:
+            continue
+        folder = partition_dir(
+            base / item.dataset_id,
+            {key: item.partition_values[key] for key in item.partition_keys},
+        )
+        expected.add(folder / f"{_item_key(item) or file_key(item.path)}.parquet")
+    known: set[str] = set()
+    for path in files:
+        known.add(file_key(path))
+        canonical = _canonical_key(group, path)
+        if canonical:
+            known.add(canonical)
+    removed: list[Path] = []
+    for name in sorted(_group_dataset_names(group, routed)):
+        dataset = base / name
+        if not dataset.is_dir():
+            continue
+        dropped = 0
+        for path in sorted(dataset.rglob("*.parquet")):
+            if path in expected or any(
+                part.startswith(".") for part in path.relative_to(dataset).parts
+            ):
+                continue
             try:
-                dataset.rmdir()
-            except OSError:
-                pass
+                owner = (pq.ParquetFile(path).metadata.metadata or {}).get(
+                    META_FILE_KEY.encode()
+                )
+            except (OSError, ArrowException):
+                continue
+            if owner is None or owner.decode().split("__", 1)[0] not in known:
+                continue
+            logger.warning("%s: órfão de roteamento anterior, removido", path)
+            _drop_parquet(path, dataset)
+            removed.append(path)
+            dropped += 1
+        if dropped:
+            _drop_dataset_if_empty(dataset)
     return removed
 
 
@@ -1151,10 +1296,23 @@ def _digest(path: Path) -> str:
 
 
 def _item_key(item: Routed) -> str | None:
-    """O ``file_key`` de um item de ZIP aberto por membro; ``None`` = o do arquivo."""
+    """O ``file_key`` de um item que não é o do arquivo; ``None`` = o do arquivo.
+
+    Um membro de ZIP tem o composto; um arquivo inteiro de nome legado, o canônico.
+    """
     if item.member is None:
-        return None
+        return item.canonical_key
     return composite_file_key(item.path, item.key_name or Path(item.member).name)
+
+
+def _derived_group(dataset: str) -> str | None:
+    """O grupo de um dataset por cadência (``<grupo>-semestral``, ``-anual``...)."""
+    name = dataset.removesuffix(f"-{_PRESAL}")
+    for suffix in _COARSER_SUFFIX.values():
+        group = name.removesuffix(suffix)
+        if group != name and group in _GROUP_DIRS:
+            return group
+    return None
 
 
 def _table_group(dataset: str) -> str | None:
@@ -1276,7 +1434,12 @@ class LakeConverter:
             target_datasets = set(datasets)
             for d in datasets:
                 aliased = LAKE_DATASET_ALIASES.get(d, d)
-                resolved = resolve_group(aliased) or _table_group(aliased) or aliased
+                resolved = (
+                    resolve_group(aliased)
+                    or _table_group(aliased)
+                    or _derived_group(aliased)
+                    or aliased
+                )
                 if resolved in _GROUP_DIRS and resolved not in target_groups:
                     target_groups.append(resolved)
                 elif resolved not in _GROUP_DIRS:
@@ -1398,6 +1561,16 @@ class LakeConverter:
                 ):
                     _prune_zip_parts(lake_dir, scope, path, produced[path])
 
+            if (not target_datasets or group in target_datasets) and not any(
+                failed.values()
+            ):
+                # conversão completa do grupo, sem falha: o que sobrou de um
+                # roteamento anterior sai (nunca com seleção parcial nem com erro)
+                for orphan in _prune_orphans(
+                    lake_dir, group, raw_files(input_dir / _GROUP_DIRS[group]), routed
+                ):
+                    result.warnings.append(f"{orphan.name}: órfão removido")
+
         return result
 
     @staticmethod
@@ -1447,6 +1620,8 @@ class LakeConverter:
                 file_key_override = composite_file_key(raw_file, label)
             elif sheet is not None:
                 file_key_override = composite_file_key(raw_file, sheet)
+            else:
+                file_key_override = item.canonical_key
 
             writer.quality_metadata = quality.to_metadata()
             try:

@@ -8,6 +8,7 @@ período uma só vez.
 
 from __future__ import annotations
 
+import itertools
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -177,6 +178,13 @@ def test_versao_mais_nova_vence_sob_qualquer_nome(tmp_path: Path) -> None:
     assert [r.path.name for r in routed] == ["shpc-glp_2004-01@20261205.csv"]
     assert [(p.name, why) for p, why in ignored] == [
         ("shpc-glp_2004-S1@20261202.csv", "superado")
+    ]
+    # o vencedor tem nome legado, mas o Parquet leva a chave canônica: se na rodada
+    # seguinte vencer o outro, ele sobrescreve este, não fica ao lado
+    result = converter.convert(tmp_path, tmp_path / "lake", datasets=["shpc-glp"])
+    assert not result.errors, result.errors
+    assert _parquets(tmp_path / "lake") == [
+        "shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1.parquet"
     ]
 
 
@@ -432,3 +440,226 @@ def test_particoes_do_lake_sao_hive_validas(tmp_path: Path) -> None:
     frame = scan_dataset(tmp_path / "lake" / SOURCE_ID / "shpc-glp").collect()
     assert frame.schema["semestre"] == pl.String
     assert frame["semestre"].to_list() == ["S1"]
+
+
+def _glp(value: str) -> str:
+    return CSV.replace("105,50", value)
+
+
+def _parquets(lake: Path) -> list[str]:
+    return sorted(
+        p.relative_to(lake / SOURCE_ID).as_posix()
+        for p in (lake / SOURCE_ID).rglob("*.parquet")
+    )
+
+
+def _valores(lake: Path, dataset: str = "shpc-glp") -> list[str]:
+    frame = scan_dataset(lake / SOURCE_ID / dataset).collect()
+    return sorted(frame["Valor de Venda"].to_list())
+
+
+def test_duas_rodadas_legado_depois_atual_nao_deixam_dois_parquets(
+    tmp_path: Path,
+) -> None:
+    """Rodada 1 só com o nome legado; na 2 chega o de hoje: um Parquet, o mais novo."""
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    directory = _touch(raw / _GROUP_DIRS["shpc-glp"], "shpc-glp_2004-01.csv")
+    primeiro = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not primeiro.errors and primeiro.converted == 1
+    # o Parquet leva a chave canônica, mesmo vindo do arquivo de nome legado
+    alvo = "shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1.parquet"
+    assert _parquets(lake) == [alvo]
+
+    _touch(directory, "shpc-glp_2004-S1@20261202.csv", content=_glp("99,90"))
+    segundo = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not segundo.errors
+    assert _parquets(lake) == [alvo]
+    assert _valores(lake) == ["99,90"] or _valores(lake) == [99.9]
+    assert check_dataset(lake / SOURCE_ID / "shpc-glp") == []
+
+
+def test_duas_rodadas_quando_o_vencedor_vira(tmp_path: Path) -> None:
+    """O legado fica mais novo que o de hoje na 2ª rodada: ele vence, sem sobra."""
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    directory = _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-S1@20261202.csv",
+        "shpc-glp_2004-01.csv",
+    )
+    converter.convert(raw, lake, datasets=["shpc-glp"])
+    alvo = "shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1.parquet"
+    assert _parquets(lake) == [alvo]
+
+    _touch(directory, "shpc-glp_2004-01@20261205.csv", content=_glp("77,70"))
+    result = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not result.errors
+    assert _parquets(lake) == [alvo]
+    assert _valores(lake) in (["77,70"], [77.7])
+
+
+def test_o_mesmo_arquivo_cai_no_mesmo_dataset_com_qualquer_subconjunto(
+    tmp_path: Path,
+) -> None:
+    """O destino de um arquivo não depende de quais outros o bruto tem."""
+    nomes = {
+        FDP: [
+            "producao-fdp-terra_1989-S1@20261202.csv",
+            "producao-fdp-terra_1989-02.csv",
+            "producao-fdp-terra_2016-03@20261202.csv",
+            "producao-fdp-terra_1988@20261202.csv",
+            "producao-fdp-terra_1974@20261202.csv",
+        ],
+        PT: [
+            "producao-terra-s1_2000-S1@20261124.csv",
+            "producao-terra-01_2016.csv",
+            "producao-terra-1941-1966.csv",
+        ],
+        "producao-fdp-mar": [
+            "producao-fdp-mar_2019@20261202.csv",
+            "producao-fdp-mar_1979@20261202.csv",
+        ],
+    }
+    for group, todos in nomes.items():
+        cheio = _route(group, _touch(tmp_path / "todos" / group, *todos))
+        for tamanho in (1, 2):
+            for subconjunto in itertools.combinations(todos, tamanho):
+                nome = "_".join(str(abs(hash(n)))[:6] for n in subconjunto)
+                parcial = _route(group, _touch(tmp_path / nome / group, *subconjunto))
+                for arquivo, destino in parcial.items():
+                    assert destino == cheio[arquivo], (group, subconjunto, arquivo)
+
+
+def _gravar_antigo(
+    lake: Path, dataset: str, keys: list[str], values: dict[str, str], raw: Path
+) -> Path:
+    """Um Parquet como o conversor anterior o gravava: partição e chave do bruto."""
+    from quantilica.analytics.lake import LakeWriter
+    from quantilica.core.lake import DatasetDescriptor, partition_types_for
+
+    writer = LakeWriter(
+        lake / SOURCE_ID / dataset,
+        DatasetDescriptor(
+            source_id=SOURCE_ID,
+            dataset_id=dataset,
+            alias=dataset,
+            partition_keys=keys,
+            partition_types=partition_types_for(keys),
+        ),
+    )
+    written = writer.write_polars(pl.DataFrame({"x": [1]}), raw, partitions=values)
+    return Path(written.outputs[0])
+
+
+def test_lake_de_roteamento_anterior_perde_os_orfaos(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    glp = _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-01.csv",
+        "shpc-glp_2004-S1@20261202.csv",
+    )
+    fdp = _touch(
+        raw / _GROUP_DIRS[FDP],
+        "producao-fdp-terra_1974@20261202.csv",
+        "producao-fdp-terra_1988@20261202.csv",
+    )
+    antigo_mes = _gravar_antigo(
+        lake,
+        "shpc-glp",
+        ["ano", "mes"],
+        {"ano": "2004", "mes": "01"},
+        glp / "shpc-glp_2004-01.csv",
+    )
+    faixa = _gravar_antigo(
+        lake,
+        f"{FDP}-anual",
+        ["ano"],
+        {"ano": "1974"},
+        fdp / "producao-fdp-terra_1974@20261202.csv",
+    )
+    # de outro grupo (shpc-glp-mensal não é o ``-mensal`` de shpc-glp) e de arquivo que
+    # o bruto não tem mais: ficam
+    outro = _touch(raw / "fora", "shpc-glp-mensal_2026-01@20260301.csv")
+    mensal = _gravar_antigo(
+        lake,
+        "shpc-glp-mensal",
+        ["ano", "mes"],
+        {"ano": "2026", "mes": "01"},
+        outro / "shpc-glp-mensal_2026-01@20260301.csv",
+    )
+    sumido = _touch(raw / "fora", "shpc-glp_1999-S1@20261202.csv")
+    de_arquivo_sumido = _gravar_antigo(
+        lake,
+        "shpc-glp",
+        ["ano", "semestre"],
+        {"ano": "1999", "semestre": "S1"},
+        sumido / "shpc-glp_1999-S1@20261202.csv",
+    )
+
+    result = converter.convert(raw, lake, datasets=["shpc-glp", FDP])
+    assert not result.errors, result.errors
+    assert not antigo_mes.exists() and not faixa.exists()
+    assert mensal.exists() and de_arquivo_sumido.exists()
+    assert sum("órfão removido" in w for w in result.warnings) == 2
+    assert _parquets(lake) == [
+        f"{FDP}-anual/ano=1988/producao-fdp-terra_1988.parquet",
+        f"{FDP}-historico/producao-fdp-terra_1974.parquet",
+        "shpc-glp-mensal/ano=2026/mes=01/shpc-glp-mensal_2026-01.parquet",
+        "shpc-glp/ano=1999/semestre=S1/shpc-glp_1999-S1.parquet",
+        "shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1.parquet",
+    ]
+    assert not (lake / SOURCE_ID / "producao-fdp-terra-anual" / "ano=1974").exists()
+
+
+def test_orfaos_nao_saem_com_selecao_parcial_nem_com_erro(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    glp = _touch(raw / _GROUP_DIRS["shpc-glp"], "shpc-glp_2004-S1@20261202.csv")
+    antigo = _gravar_antigo(
+        lake,
+        "shpc-glp",
+        ["ano", "mes"],
+        {"ano": "2004", "mes": "01"},
+        _touch(raw / "fora", "shpc-glp_2004-01.csv") / "shpc-glp_2004-01.csv",
+    )
+    # dataset derivado: seleção parcial do grupo, não limpa
+    converter.convert(raw, lake, datasets=["shpc-glp-historico"])
+    assert antigo.exists()
+    # arquivo com período inválido no grupo: nada é apagado
+    _touch(glp, "shpc-glp_2004-09.csv")
+    result = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert len(result.errors) == 1
+    assert antigo.exists()
+
+
+def test_dataset_por_cadencia_e_selecionavel(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _touch(
+        raw / _GROUP_DIRS[FDP],
+        "producao-fdp-terra_1974@20261202.csv",
+        "producao-fdp-terra_1988@20261202.csv",
+        "producao-fdp-terra_1989-S1@20261202.csv",
+        "producao-fdp-terra_2016-03@20261202.csv",
+    )
+    result = converter.convert(raw, lake, datasets=[f"{FDP}-historico"])
+    assert not result.errors, result.errors
+    assert _parquets(lake) == [f"{FDP}-historico/producao-fdp-terra_1974.parquet"]
+    result = converter.convert(raw, lake, datasets=[f"{FDP}-semestral", f"{FDP}-anual"])
+    assert not result.errors, result.errors
+    assert _parquets(lake) == [
+        f"{FDP}-anual/ano=1988/producao-fdp-terra_1988.parquet",
+        f"{FDP}-historico/producao-fdp-terra_1974.parquet",
+        f"{FDP}-semestral/ano=1989/semestre=S1/producao-fdp-terra_1989-S1.parquet",
+    ]
+    desconhecido = converter.convert(raw, lake, datasets=["producao-fdp-terra-xyz"])
+    assert desconhecido.errors
+
+
+def test_convert_group_sem_arquivo_legado_duplicado(tmp_path: Path) -> None:
+    from anp_fetcher.wrangling import convert_group
+
+    raw, out = tmp_path / "raw", tmp_path / "out"
+    _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-01.csv",
+        "shpc-glp_2004-S1@20261202.csv",
+    )
+    assert convert_group(["shpc-glp"], raw, out) == 1

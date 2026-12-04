@@ -59,7 +59,7 @@ def test_zip_mar_e_terra_viram_dois_parquets_com_ambiente(tmp_path: Path) -> Non
     assert not res.errors, res.errors
     assert res.converted == 2
 
-    dataset = lake / SOURCE_ID / "producao-poco-abertos"
+    dataset = lake / SOURCE_ID / "producao-poco-abertos-anual"
     assert check_dataset(dataset) == []
     assert _files(dataset) == [
         "producao-poco-da_2005__2005_producao_mar",
@@ -148,7 +148,7 @@ def test_anual_consolidado_vale_mais_que_os_meses(tmp_path: Path) -> None:
     )
     res = converter.convert(tmp_path / "raw", tmp_path / "lake")
     assert not res.errors, res.errors
-    dataset = tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos"
+    dataset = tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos-anual"
     assert _files(dataset) == [
         "producao-poco-da_2013__2013_01_producao_terra",
         "producao-poco-da_2013__2013_02_producao_terra",
@@ -170,7 +170,7 @@ def test_gemeos_csv_e_json_do_zip_convertem_so_o_csv(tmp_path: Path) -> None:
     res = converter.convert(tmp_path / "raw", tmp_path / "lake")
     assert not res.errors, res.errors
     assert res.converted == 2
-    dataset = tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos"
+    dataset = tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos-anual"
     assert scan_dataset(dataset).collect().height == 4
 
 
@@ -530,21 +530,27 @@ def test_upgrade_do_lake_apaga_o_layout_antigo_e_nao_duplica(tmp_path: Path) -> 
     old = list(old_dataset.rglob("producao-poco-da_2005.parquet"))
     assert len(old) == 1
     # outro Parquet do mesmo dataset, de outro ZIP, que não pode sair
+    zip_2006 = tmp_path / "fora" / "producao-poco-da_2006@20261105.zip"
+    _zip(zip_2006, {"2006/2006_producao_mar.csv": _poco_csv("M", 1)})
+    writer.write_polars(pl.DataFrame({"x": [9]}), zip_2006, partitions={"ano": "2006"})
     other = old_dataset / "ano=2006" / "producao-poco-da_2006.parquet"
-    other.parent.mkdir(parents=True)
-    other.write_bytes(old[0].read_bytes())
+    assert other.exists()
 
     res = converter.convert(tmp_path / "raw", lake, force=True)
     assert not res.errors, res.errors
     assert not old[0].exists()
     assert other.exists()
-    names = sorted(p.stem for p in old_dataset.rglob("*.parquet"))
-    assert names == [
+    # o anual de um grupo com meses no catálogo é o ``-anual``; o do ``old_dataset``
+    # (o nome do grupo) só guarda o que é de outro ZIP
+    new_dataset = lake / SOURCE_ID / "producao-poco-abertos-anual"
+    assert sorted(p.stem for p in old_dataset.rglob("*.parquet")) == [
+        "producao-poco-da_2006"
+    ]
+    assert sorted(p.stem for p in new_dataset.rglob("*.parquet")) == [
         "producao-poco-da_2005__2005_producao_mar",
         "producao-poco-da_2005__2005_producao_terra",
-        "producao-poco-da_2006",
     ]
-    assert scan_dataset(old_dataset / "ano=2005").collect().height == 8  # sem dobrar
+    assert scan_dataset(new_dataset / "ano=2005").collect().height == 8  # sem dobrar
 
     # sem force também (o skip dos membros não impede a limpeza)
     old[0].parent.mkdir(exist_ok=True)
@@ -633,12 +639,14 @@ def test_membro_com_nome_cp437_e_em_subpasta(tmp_path: Path) -> None:
         assert any("produc╞o" in n for n in zf.namelist())
     res = converter.convert(tmp_path / "raw", tmp_path / "lake")
     assert not res.errors, res.errors
-    df = scan_dataset(tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos").collect()
+    df = scan_dataset(
+        tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos-anual"
+    ).collect()
     assert df.group_by("ambiente").len().sort("ambiente").rows() == [
         ("mar", 2),
         ("terra", 3),
     ]
-    assert _files(tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos") == [
+    assert _files(tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos-anual") == [
         "producao-poco-da_2015__2015_producao_mar",
         "producao-poco-da_2015__2015_producao_produco_terra",
     ]
@@ -711,7 +719,9 @@ def test_cabecalho_real_no_csv_com_titulo_subcabecalho_e_linha_repetida(
     )
     res = converter.convert(tmp_path / "raw", tmp_path / "lake")
     assert not res.errors, res.errors
-    df = scan_dataset(tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos").collect()
+    df = scan_dataset(
+        tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos-anual"
+    ).collect()
     assert (
         df.height == 4
     )  # só as linhas de dado; título, subcabeçalho e repetições fora
@@ -861,7 +871,7 @@ def test_zip_que_passa_de_varios_membros_para_um_so_nao_deixa_os_antigos(
     )
     res = converter.convert(tmp_path / "raw", tmp_path / "lake")
     assert res.converted == 2
-    dataset = tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos"
+    dataset = tmp_path / "lake" / SOURCE_ID / "producao-poco-abertos-anual"
     assert len(_files(dataset)) == 2
 
     # edição nova do ZIP, só com o mar: o terra de antes não pode ficar
