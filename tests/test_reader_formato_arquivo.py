@@ -12,6 +12,7 @@ xlsxwriter = pytest.importorskip("xlsxwriter")
 
 from anp_fetcher.reader import (  # noqa: E402
     QualityReport,
+    _cr_only,
     collect_notes,
     normalize_dtypes,
     read_csv,
@@ -156,6 +157,59 @@ def test_linha_inteira_entre_aspas_vira_colunas(tmp_path: Path) -> None:
     assert df["Nome"].to_list()[5:] == ["D'PADUA - DESTILACAO, PRODUCAO", "OUTRA"]
     assert df["Volume"].to_list()[5:] == ["3000", "5"]
     assert df["Uf"].null_count() == 0
+
+
+CAB_ASPAS = "Data,Nome,Uf,Municipio,Volume\n"
+
+
+def _embrulhada(i: int) -> str:
+    return f'"2022-06-01,""EMPRESA {i}, FILIAL"",PB,RIO TINTO,{i}"\n'
+
+
+@pytest.mark.parametrize("boas", [0, 3])
+def test_linhas_entre_aspas_com_pouca_linha_bem_formada(
+    tmp_path: Path, boas: int
+) -> None:
+    """Separar a linha inteira não precisa do perfil das colunas."""
+    path = tmp_path / "p.csv"
+    path.write_text(
+        CAB_ASPAS
+        + "2022-06-01,ACME,SP,CAMPINAS,10\n" * boas
+        + "".join(_embrulhada(i) for i in range(10)),
+        encoding="utf-8",
+    )
+    with collect_notes() as notes:
+        df = read_csv(path, {"separator": ","})
+    assert df.height == boas + 10
+    assert df["Uf"].null_count() == 0
+    assert df["Nome"].to_list()[boas:] == [f"EMPRESA {i}, FILIAL" for i in range(10)]
+    assert notes == []
+
+
+def test_linha_entre_aspas_de_largura_errada_avisa(tmp_path: Path) -> None:
+    path = tmp_path / "p.csv"
+    path.write_text(
+        CAB_ASPAS
+        + "2022-06-01,ACME,SP,CAMPINAS,10\n" * 6
+        + '"2022-06-01,ACME,SP"\n' * 2,
+        encoding="utf-8",
+    )
+    with collect_notes() as notes:
+        df = read_csv(path, {"separator": ","})
+    assert df.height == 8  # nada se perde
+    assert len(notes) == 1
+    assert "2 linha(s)" in notes[0] and "primeira coluna" in notes[0]
+
+
+def test_cr_dentro_de_aspas_num_arquivo_crlf_nao_reescreve_o_texto(
+    tmp_path: Path,
+) -> None:
+    linhas = [f'{i};"um\rdois\rtres {i}";x' for i in range(4)]
+    path = tmp_path / "p.csv"
+    path.write_bytes(("a;b;c\r\n" + "\r\n".join(linhas) + "\r\n").encode("latin-1"))
+    assert not _cr_only(path)
+    df = read_csv(path, {})
+    assert df["b"].to_list() == [f"um\rdois\rtres {i}" for i in range(4)]
 
 
 # --- tancagem ---------------------------------------------------------------------

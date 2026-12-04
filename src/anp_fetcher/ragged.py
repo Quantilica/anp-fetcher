@@ -142,11 +142,18 @@ def _positions(record: list[str], width: int, kinds: list[set[str]]) -> list[int
 
 
 def _repair(
-    record: list[str], width: int, kinds: list[set[str]], separator: str
+    record: list[str],
+    width: int,
+    kinds: list[set[str]],
+    separator: str,
+    *,
+    profiled: bool = True,
 ) -> tuple[list[str], str] | None:
     """Linha refeita e o que se fez (``trimmed``, ``unwrapped``, ``merged``...).
 
-    ``None`` quando a linha não tem como ser refeita.
+    ``None`` quando a linha não tem como ser refeita. Separar a linha inteira entre
+    aspas e aparar campos vazios no fim não dependem do perfil das colunas; reunir
+    campos a mais numa coluna sim, e só vale com ``profiled`` (evidência bastante).
     """
     if len(record) == 1 and width > 1 and separator in record[0]:
         try:
@@ -161,6 +168,8 @@ def _repair(
         trimmed.pop()
     if len(trimmed) == width:
         return trimmed, "trimmed"
+    if not profiled:
+        return None
     positions = _positions(trimmed, width, kinds)
     if not positions:
         return None
@@ -187,7 +196,9 @@ def repair_ragged_csv(
     Returns:
         RepairStats | None: A contagem do reparo, ou ``None`` se o arquivo não pode
             ser refeito: não percorre como CSV (aspas que engolem o resto, campo
-            gigante), tem pouca evidência ou palpites demais.
+            gigante) ou tem palpites demais. Com menos de :data:`MIN_PROFILE_ROWS`
+            linhas bem formadas só se separa a linha inteira entre aspas e se
+            aparam campos vazios; reunir campos a mais exige o perfil.
 
     Raises:
         UnicodeDecodeError: Se ``encoding`` não decodifica o arquivo.
@@ -200,8 +211,9 @@ def repair_ragged_csv(
             skip_rows=skip_rows,
             has_header=has_header,
         )
-        if not width or used < MIN_PROFILE_ROWS:
+        if not width:
             return None
+        profiled = used >= MIN_PROFILE_ROWS
         stats = RepairStats()
         with (
             open(src, encoding=encoding, newline="") as fh,
@@ -214,7 +226,7 @@ def repair_ragged_csv(
                 stats.rows += is_data
                 fixed = None
                 if is_data and count == 1 and len(record) != width:
-                    fixed = _repair(record, width, kinds, separator)
+                    fixed = _repair(record, width, kinds, separator, profiled=profiled)
                     if fixed is None and len(record) > width:
                         stats.untouched += 1
                 if fixed is None:

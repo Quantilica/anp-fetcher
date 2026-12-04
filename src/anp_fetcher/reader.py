@@ -1542,24 +1542,29 @@ def _read_repaired(path: Path, kwargs: dict[str, Any]) -> pl.DataFrame | None:
     return df
 
 
-def _unwrapped_rows(df: pl.DataFrame, separator: str) -> bool:
-    """Há linha inteira entre aspas lida como um campo só (as demais colunas vazias)?
+def _count_unwrapped(df: pl.DataFrame, separator: str) -> int:
+    """Quantas linhas têm o registro inteiro na primeira coluna (as demais nulas)?
 
     O leitor aceita a linha curta e a completa com nulos: o registro todo
     (``2022-06-01,"D'PADUA - ...",PB,...``) fica na primeira coluna. O reparo
     (:mod:`anp_fetcher.ragged`) separa essa linha sem perda.
     """
     if df.width < 3 or df.height == 0 or df.schema[df.columns[0]] != pl.String:
-        return False
+        return 0
     first, rest = df.columns[0], df.columns[1:]
-    return bool(
+    return int(
         df.select(
             (
                 pl.col(first).str.contains(separator, literal=True)
                 & pl.all_horizontal(pl.col(c).is_null() for c in rest)
-            ).any()
+            ).sum()
         ).item()
     )
+
+
+def _unwrapped_rows(df: pl.DataFrame, separator: str) -> bool:
+    """Há linha inteira entre aspas lida como um campo só (as demais colunas vazias)?"""
+    return _count_unwrapped(df, separator) > 0
 
 
 def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFrame:
@@ -1578,10 +1583,21 @@ def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFra
     """
     df = _read_csv_8bit_as_is(path, spec, **extra)
     separator = _sniff_separator(path, spec.get("separator", ";"))
-    if extra.get("n_rows") is None and _unwrapped_rows(df, separator):
-        repaired = _read_repaired(path, _csv_kwargs(path, spec, extra))
-        if repaired is not None:
-            return repaired
+    if extra.get("n_rows") is not None or not _unwrapped_rows(df, separator):
+        return df
+    repaired = _read_repaired(path, _csv_kwargs(path, spec, extra))
+    if repaired is not None:
+        df = repaired
+    left = _count_unwrapped(df, separator)
+    if left:
+        # Nada se perde (o registro segue inteiro na primeira coluna), mas as
+        # colunas ficam erradas: avisa em vez de entregar o quadro em silêncio.
+        _note(
+            f"{path.name}: {left} linha(s) com o registro inteiro na primeira coluna "
+            "e as demais vazias que não foi possível separar em colunas "
+            "(largura interna diferente da do cabeçalho, registro em mais de uma "
+            "linha física ou campos a mais ambíguos)"
+        )
     return df
 
 
@@ -1755,13 +1771,16 @@ _EOL_SAMPLE = 1 << 20
 def _cr_only(path: Path) -> bool:
     """O arquivo de 8 bits termina as linhas só com CR (``\\r``, Mac antigo)?
 
-    Vale quando o início do arquivo (1 MiB) não tem LF sem CR antes e tem mais CR
-    sem LF depois que pares CRLF. Um CRLF a mais no fim (``...\\r\\n`` depois de
-    ``\\r``) ou um CR solto no fim de um arquivo CRLF não mudam a decisão: este
-    segundo, de longe o caso comum, segue como está.
+    Vale quando o início do arquivo (1 MiB), sem contar o que está entre aspas, não
+    tem LF sem CR antes e tem mais CR sem LF depois que pares CRLF. Um CRLF a mais
+    no fim (``...\\r\\n`` depois de ``\\r``) ou um CR solto no fim de um arquivo CRLF
+    não mudam a decisão: este segundo, de longe o caso comum, segue como está.
     """
     with path.open("rb") as fh:
         sample = fh.read(_EOL_SAMPLE)
+    # Só o que está fora das aspas termina linha: CR ou LF dentro de um campo
+    # entre aspas é texto (as aspas dobradas ``""`` mantêm a paridade).
+    sample = b"\x00".join(sample.split(b'"')[::2])
     if sample.endswith(b"\r"):
         sample = sample[:-1]  # o LF que o completa pode estar além da amostra
     crlf = sample.count(b"\r\n")
@@ -2347,8 +2366,9 @@ def normalize_dtypes(
             ``numeric_pattern``, regex que casa o nome inteiro de outras colunas
             numéricas; ``numeric_prefix``, regex do prefixo tirado antes, como
             ``R$``), ``date_columns`` (coluna → formato ``strptime``, ou lista de
-            formatos tentados em ordem) e, opcionalmente, ``null_values`` e
-            ``max_invalid_frac``.
+            formatos tentados por linha, o primeiro que converte vale; nunca
+            liste pares ambíguos como ``%d/%m/%Y`` e ``%m/%d/%Y``) e,
+            opcionalmente, ``null_values`` e ``max_invalid_frac``.
         report (QualityReport | None): Recebe, se informado, as conversões para nulo.
 
     Returns:
