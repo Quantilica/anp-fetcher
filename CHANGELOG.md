@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [2.13.0] - 2026-12-04
+
+Esta versão muda o layout do lake e pede reconstrução completa.
+
 ### Corrigido
 
 - **Coluna de dados com o nome da partição fica a cargo do quantilica-analytics.** O conversor descartava toda coluna com o nome de uma chave de partição (`Ano` sob `ano=`), mesmo quando os valores diferiam da partição. Agora o escritor do quantilica-analytics 0.17.0 decide: renomeia para `ano_dado` a coluna que só difere no caso e descarta a de mesmo nome quando repete a partição. Requer `quantilica-analytics>=0.17.0`.
