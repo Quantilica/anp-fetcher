@@ -50,6 +50,7 @@ from quantilica.core.exceptions import StorageError
 from quantilica.core.files import decompress_archive, extracted_archive
 from quantilica.core.manifests import DownloadManifest, read_manifest_sidecar
 
+from anp_fetcher.depositarias import normalize_depositarias
 from anp_fetcher.ragged import repair_ragged_csv
 
 logger = logging.getLogger(__name__)
@@ -977,6 +978,12 @@ def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
     return out
 
 
+#: Normalizadores de esquema do CSV, por nome (``spec["normalizer"]``).
+_NORMALIZERS: dict[str, Callable[[pl.DataFrame], pl.DataFrame]] = {
+    "depositarias": normalize_depositarias
+}
+
+
 def _drop_empty_rows(df: pl.DataFrame) -> pl.DataFrame:
     """Descarta as linhas sem nenhum valor (célula nula ou só com espaços).
 
@@ -998,7 +1005,10 @@ def _drop_empty_rows(df: pl.DataFrame) -> pl.DataFrame:
     dropped = df.height - int(keep.sum())
     if not dropped:
         return df
-    _note(f"{dropped} de {df.height} linhas totalmente vazias descartadas")
+    _note(
+        f"{dropped} de {df.height} linhas totalmente vazias descartadas",
+        logging.INFO,
+    )
     return df.filter(keep)
 
 
@@ -1036,9 +1046,9 @@ def collect_notes() -> Iterator[list[str]]:
         _NOTES.reset(token)
 
 
-def _note(message: str) -> None:
+def _note(message: str, level: int = logging.WARNING) -> None:
     """Registra um aviso de leitura: no log e na lista de :func:`collect_notes`."""
-    logger.warning("%s", message)
+    logger.log(level, "%s", message)
     notes = _NOTES.get()
     if notes is not None:
         notes.append(message)
@@ -1295,7 +1305,10 @@ def _dates_to_rows(
     filled = sorted(v for v, u in parts.values() if u is None and v in known)
     if filled:
         parts = {t: (v, u or known.get(v)) for t, (v, u) in parts.items()}
-        _note(f"unidade preenchida pelas safras seguintes: {', '.join(filled)}")
+        _note(
+            f"unidade preenchida pelas safras seguintes: {', '.join(filled)}",
+            logging.INFO,
+        )
     stripped = pl.col(source_variable).str.strip_chars()
     wide = wide.with_columns(
         stripped.replace_strict(
@@ -1657,7 +1670,9 @@ def read_csv(path: Path, spec: dict[str, Any]) -> pl.DataFrame:
         _RELEASED.reset(token)
     df = _null_text_markers(df, spec)
     # Largo por dia: a linha que o ``wide_dates`` já tratou não se descarta aqui.
-    return df if spec.get("wide_dates") else _drop_empty_rows(df)
+    df = df if spec.get("wide_dates") else _drop_empty_rows(df)
+    normalizer = spec.get("normalizer")
+    return _NORMALIZERS[normalizer](df) if normalizer else df
 
 
 def _null_text_markers(df: pl.DataFrame, spec: dict[str, Any]) -> pl.DataFrame:
@@ -1725,7 +1740,7 @@ def _read_csv_frame(path: Path, spec: dict[str, Any]) -> pl.DataFrame:
     if spec.get("wide_dates"):
         df = _clean_columns(_keep_blank_days(df))
         return _dates_to_rows(df, spec["wide_dates"], _file_month(path))
-    return _clean_columns(df)
+    return _apply_rename(_clean_columns(df), spec)
 
 
 def _file_month(path: Path) -> str | None:
@@ -1968,6 +1983,20 @@ def _excel_path(path: Path, tmp_dir: Path) -> Path:
     return fixed
 
 
+def _apply_rename(frame: pl.DataFrame, spec: dict[str, Any]) -> pl.DataFrame:
+    """Dá os nomes canônicos de ``spec["rename"]`` (nome -> regex dos nomes da fonte).
+
+    Vale para o CSV e para a planilha: a fonte escreve a mesma coluna de formas
+    diferentes (``Município``/``Municípios``), e o nome do lake é um só.
+    """
+    renames = {}
+    for canonical, pattern in spec.get("rename", {}).items():
+        for col in frame.columns:
+            if re.fullmatch(pattern, col.strip(), re.IGNORECASE):
+                renames[col] = canonical
+    return frame.rename(renames) if renames else frame
+
+
 def _with_preamble(
     frame: pl.DataFrame, raw: pl.DataFrame, path: Path, spec: dict[str, Any]
 ) -> pl.DataFrame:
@@ -1986,13 +2015,7 @@ def _with_preamble(
     texto do preâmbulo vai para ``<coluna>_fonte``. Dado que não consta do
     preâmbulo (ou do nome) fica nulo, com aviso.
     """
-    renames = {}
-    for canonical, pattern in spec.get("rename", {}).items():
-        for col in frame.columns:
-            if re.fullmatch(pattern, col.strip(), re.IGNORECASE):
-                renames[col] = canonical
-    if renames:
-        frame = frame.rename(renames)
+    frame = _apply_rename(frame, spec)
     top = [c for row in raw.head(_HEADER_SCAN).rows() for v in row if (c := _cell(v))]
     from_name = spec.get("preamble_from_name", {})
     base_id = parse_filename(path)["base_id"]

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import logging
+import re
 from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
@@ -193,19 +194,28 @@ PROCESSING_SPECS: dict[str, dict[str, Any]] = {
 }
 
 
-# Overrides por arquivo, ``(grupo, base_id)``: um arquivo do grupo que a especificação
-# do grupo não lê (``pdi-prh``) sem estragar os outros do mesmo grupo.
+# Overrides por arquivo: ``(grupo, regex do base_id, especificação)``. Um arquivo do
+# grupo que a especificação do grupo não lê, sem estragar os outros do mesmo grupo; o
+# que casa se soma ao grupo, na ordem.
 #
 # ``pdi-prh``: aportes por empresa e ano, em ``R$ 1.700.649,95`` (``R$ -`` é zero
 # aportado, que a fonte escreve assim). Acima do cabeçalho há o título e o rótulo
 # ``Ano/Aporte``; os anos (numéricos) fazem o detector comum não achar o cabeçalho.
-FILE_SPECS: dict[tuple[str, str], dict[str, Any]] = {
-    ("pdi", "pdi-prh"): {
-        "header": {"anchor": r"^empresa$"},
-        "numeric_pattern": r"\d{4}|total.*",
-        "numeric_prefix": r"^R\$\s*",
-    },
-}
+#
+# ``arf-depositarias-*``: cada empresa tem o seu formulário de preços; todos vão para o
+# esquema fixo de :mod:`anp_fetcher.depositarias`.
+FILE_SPECS: list[tuple[str, str, dict[str, Any]]] = [
+    (
+        "pdi",
+        r"pdi-prh",
+        {
+            "header": {"anchor": r"^empresa$"},
+            "numeric_pattern": r"\d{4}|total.*",
+            "numeric_prefix": r"^R\$\s*",
+        },
+    ),
+    ("amostras-rochas-fluidos", r"arf-depositarias-.*", {"normalizer": "depositarias"}),
+]
 
 
 def spec_for(group: str, base_id: str | None = None) -> dict[str, Any]:
@@ -219,11 +229,11 @@ def spec_for(group: str, base_id: str | None = None) -> dict[str, Any]:
     Returns:
         dict[str, Any]: A especificação efetiva do grupo (ou do arquivo).
     """
-    return {
-        **DEFAULT_SPEC,
-        **PROCESSING_SPECS.get(group, {}),
-        **FILE_SPECS.get((group, base_id or ""), {}),
-    }
+    spec = {**DEFAULT_SPEC, **PROCESSING_SPECS.get(group, {})}
+    for file_group, pattern, override in FILE_SPECS:
+        if file_group == group and re.fullmatch(pattern, base_id or ""):
+            spec.update(override)
+    return spec
 
 
 def _log_quality(name: str, quality: QualityReport) -> None:
