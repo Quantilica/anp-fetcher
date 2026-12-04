@@ -114,6 +114,7 @@ def test_painel_empilha_as_tabelas_com_nomes_legiveis_e_so_o_dado(
         "planilha",
         "tabela",
         "tabela_fonte",
+        "unidade",
         "Mês",
         *[f"ANO {ano}" for ano in range(2000, 2012)],
         "VARIAÇÃO DO ACUMULADO NO ANO (%)",
@@ -160,7 +161,14 @@ def test_painel_tipa_os_valores_como_numero(tmp_path: Path) -> None:
 def test_painel_com_a_tabela_na_segunda_coluna(tmp_path: Path) -> None:
     # ``vendas``: a primeira coluna da planilha fica vazia
     df = read_file(_painel(tmp_path / "v.xlsx", recuo=1), spec_for("vdpb"))
-    assert df.columns[:5] == ["planilha", "tabela", "tabela_fonte", "Mês", "ANO 2000"]
+    assert df.columns[:6] == [
+        "planilha",
+        "tabela",
+        "tabela_fonte",
+        "unidade",
+        "Mês",
+        "ANO 2000",
+    ]
     assert df.height == 26
     assert df["Mês"][0] == "Janeiro"
 
@@ -386,7 +394,7 @@ def test_painel_aceita_cabecalho_com_mes_e_um_ano_so(tmp_path: Path) -> None:
         ["Voltar ao índice"],
     ]
     df = read_file(_planilha(tmp_path / "x.xlsx", rows), spec_for("pp"))
-    assert df.columns[3:] == ["Mês", "ANO 2027"]
+    assert df.columns[3:] == ["unidade", "Mês", "ANO 2027"]
     assert df["Mês"].to_list() == ["Janeiro", "Fevereiro", "Total do Ano"]
     assert df["ANO 2027"].to_list() == [1.5, 2.5, 4.0]
 
@@ -447,3 +455,19 @@ def test_planilha_municipal_nao_faz_a_leitura_tipada(
     )
     read_file(_painel(tmp_path / "p.xlsx"), spec_for("pp"))
     assert chamadas == [1]
+
+
+def test_painel_unidade_e_o_parentese_final_do_titulo(tmp_path: Path) -> None:
+    rows = [
+        *_tabela("Produção por Unidade da Federação - 2000-2011 (b)", [2000, 2001]),
+        *_tabela("Produção¹ por Grande Região² - 2010-2011 (10³ m³)¹", [2010, 2011]),
+        *_tabela("Importação por país - 2010-2011", [2010, 2011]),
+    ]
+    df = read_file(_planilha(tmp_path / "x.xlsx", rows), spec_for("pp"))
+    assert df.group_by("tabela", maintain_order=True).agg(
+        pl.col("unidade").unique()
+    ).to_dicts() == [
+        {"tabela": "Produção por Unidade da Federação (b)", "unidade": ["b"]},
+        {"tabela": "Produção por Grande Região (10³ m³)", "unidade": ["10³ m³"]},
+        {"tabela": "Importação por país", "unidade": [None]},
+    ]

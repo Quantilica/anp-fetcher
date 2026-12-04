@@ -1631,7 +1631,11 @@ class LakeConverter:
                         ) as tmp:
                             source_path = _materialize(item, Path(tmp))
                             item_spec = _headerless_spec(
-                                spec, item, routed, source_path, Path(tmp)
+                                spec_for(group, parse_filename(item.path)["base_id"]),
+                                item,
+                                routed,
+                                source_path,
+                                Path(tmp),
                             )
                             self._write_item(
                                 writer, group, item_spec, item, source_path, result

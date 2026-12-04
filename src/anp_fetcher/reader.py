@@ -727,6 +727,17 @@ def _number(text: str | None) -> float | None:
         return None
 
 
+def _title_unit(title: str | None) -> str | None:
+    """A unidade do título de uma tabela de painel: o parêntese final, ou ``None``.
+
+    Marcas de nota depois do parêntese (``(m³)¹``) não contam.
+    """
+    if not title:
+        return None
+    match = _TRAILING_UNIT.search(_FOOTNOTE_MARK.sub("", title))
+    return (match.group(1).strip() or None) if match else None
+
+
 def _stacked_tables(
     df: pl.DataFrame,
     anchor: str,
@@ -747,8 +758,9 @@ def _stacked_tables(
 
     Colunas à frente do dado: ``planilha`` (``origin``: a planilha de onde veio, já
     que ``ie-b`` e ``ie-m3`` repetem as tabelas em US$), ``tabela`` (o título sem
-    marcas de nota nem período) e ``tabela_fonte`` (o título como vem). Colunas só
-    com números viram ``Float64``; ``-``, ``...`` e ``n/d`` são nulos. Com
+    marcas de nota nem período), ``tabela_fonte`` (o título como vem) e ``unidade`` (o
+    parêntese final do título, ``m³`` em ``... - Produção (m³)``; nulo sem ele).
+    Colunas só com números viram ``Float64``; ``-``, ``...`` e ``n/d`` são nulos. Com
     ``numbers`` (a mesma planilha lida com tipos, alinhada célula a célula) os
     valores são os do arquivo, não o texto arredondado do leitor.
     """
@@ -789,6 +801,7 @@ def _stacked_tables(
                     "planilha": origin,
                     "tabela": _clean_title(source),
                     "tabela_fonte": source,
+                    "unidade": _title_unit(source),
                     **values,
                 }
             )
@@ -799,7 +812,7 @@ def _stacked_tables(
     columns = ["Mês", *years, *(n for n in order[1:] if n not in years)]
     frame: dict[str, pl.Series] = {
         name: pl.Series(name, [r[name] for r in records], pl.String)
-        for name in ("planilha", "tabela", "tabela_fonte")
+        for name in ("planilha", "tabela", "tabela_fonte", "unidade")
     }
     for name in columns:
         column_values = [r.get(name) for r in records]
@@ -1233,8 +1246,9 @@ def _dates_to_rows(
     fonte escreve de forma diferente de uma safra para outra (``Nome da variável``/
     ``Nome da Variável``, ``Instalação do Gasoduto``/``de Gasoduto``); o casamento
     ignora acento, caixa e ``do``/``de``. ``options["variable"]`` é a coluna do nome
-    da variável, que vira ``variavel`` (estável), ``unidade`` (o parêntese final) e
-    ``variavel_fonte`` (o texto como vem). As colunas de data viram ``data`` (Date)
+    da variável, que vira ``variavel`` (estável), ``unidade`` (o parêntese final; sem
+    ele, a de ``options["units"]``, variável -> unidade) e ``variavel_fonte`` (o texto
+    como vem). As colunas de data viram ``data`` (Date)
     e ``valor`` (Float64); célula vazia, ``-`` ou ``#N/D`` fica como ``valor``
     nulo, a linha não some. Veja :func:`_date_columns` para a coluna sem nome.
 
@@ -1275,6 +1289,13 @@ def _dates_to_rows(
     wide = df.select([*renames, source_variable, *dates]).rename(renames)
     texts = [t.strip() for t in wide[source_variable].drop_nulls().unique().to_list()]
     parts = {t: _split_variable(t) for t in texts}
+    # rótulo sem parêntese (a safra de 2021 escreve ``Alocação``, as seguintes
+    # ``Alocação (%)``): a unidade vem do mapa das safras com parêntese
+    known = options.get("units", {})
+    filled = sorted(v for v, u in parts.values() if u is None and v in known)
+    if filled:
+        parts = {t: (v, u or known.get(v)) for t, (v, u) in parts.items()}
+        _note(f"unidade preenchida pelas safras seguintes: {', '.join(filled)}")
     stripped = pl.col(source_variable).str.strip_chars()
     wide = wide.with_columns(
         stripped.replace_strict(
@@ -1323,7 +1344,11 @@ def _is_utf8(path: Path) -> bool:
 
 def _typed(spec: dict[str, Any]) -> bool:
     """O grupo tem colunas numéricas ou de data?"""
-    return bool(spec.get("numeric_columns") or spec.get("date_columns"))
+    return bool(
+        spec.get("numeric_columns")
+        or spec.get("numeric_pattern")
+        or spec.get("date_columns")
+    )
 
 
 def _read_na_values(spec: dict[str, Any]) -> list[str] | None:
@@ -1646,7 +1671,18 @@ def _null_text_markers(df: pl.DataFrame, spec: dict[str, Any]) -> pl.DataFrame:
     """
     released = sorted(_released_markers(spec))
     typed = {*spec.get("numeric_columns", []), *spec.get("date_columns", {})}
-    cols = [c for c in df.columns if c not in typed and df[c].dtype == pl.Utf8]
+    like = (
+        re.compile(spec["numeric_pattern"], re.IGNORECASE)
+        if spec.get("numeric_pattern")
+        else None
+    )
+    cols = [
+        c
+        for c in df.columns
+        if c not in typed
+        and df[c].dtype == pl.Utf8
+        and not (like and like.fullmatch(c))
+    ]
     if not released or not cols:
         return df
     return df.with_columns(
@@ -2284,10 +2320,12 @@ def normalize_dtypes(
 
     Args:
         df (pl.DataFrame): O DataFrame a normalizar.
-        spec (dict[str, Any]): Especificação com ``numeric_columns``,
-            ``date_columns`` (coluna → formato ``strptime``, ou lista de formatos
-            tentados em ordem) e, opcionalmente,
-            ``null_values`` e ``max_invalid_frac``.
+        spec (dict[str, Any]): Especificação com ``numeric_columns`` (e
+            ``numeric_pattern``, regex que casa o nome inteiro de outras colunas
+            numéricas; ``numeric_prefix``, regex do prefixo tirado antes, como
+            ``R$``), ``date_columns`` (coluna → formato ``strptime``, ou lista de
+            formatos tentados em ordem) e, opcionalmente, ``null_values`` e
+            ``max_invalid_frac``.
         report (QualityReport | None): Recebe, se informado, as conversões para nulo.
 
     Returns:
@@ -2299,6 +2337,9 @@ def normalize_dtypes(
             exemplos.
     """
     numeric = list(spec.get("numeric_columns", []))
+    if spec.get("numeric_pattern"):
+        pattern = re.compile(spec["numeric_pattern"], re.IGNORECASE)
+        numeric += [c for c in df.columns if pattern.fullmatch(c) and c not in numeric]
     dates = dict(spec.get("date_columns", {}))
     sentinels = {str(v).strip().lower() for v in _null_values(spec)} | {""}
     tolerance = float(spec.get("max_invalid_frac", 0.0))
@@ -2316,6 +2357,18 @@ def normalize_dtypes(
         for col in dict.fromkeys([*numeric, *dates])
         if col in df.columns and df[col].dtype == pl.Utf8
     ]
+    if spec.get("numeric_prefix"):
+        # ``R$ 1.700.649,95`` e ``R$ -``: o prefixo sai, o resto segue o fluxo comum
+        df = df.with_columns(
+            [
+                pl.col(c)
+                .str.replace(spec["numeric_prefix"], "")
+                .str.strip_chars()
+                .alias(c)
+                for c in numeric
+                if c in typed
+            ]
+        )
     for col in typed:
         found = _count_sentinels(df[col], sentinels)
         if found:

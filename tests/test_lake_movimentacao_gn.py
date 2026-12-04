@@ -153,7 +153,12 @@ def test_nomes_iguais_entre_safras(tmp_path: Path) -> None:
     ("fonte", "variavel", "unidade"),
     [
         ("Volume Realizado (mil m³)", "volume-realizado", "mil m³"),
-        ("Volume Realizado", "volume-realizado", None),
+        # sem parêntese: a unidade vem do mapa das safras que a trazem (2021)
+        ("Volume Realizado", "volume-realizado", "mil m³"),
+        ("Alocação", "alocacao", "%"),
+        ("Pressão Média", "pressao-media", "kgf/cm²"),
+        # variável fora do mapa e sem parêntese segue sem unidade
+        ("Variável Nova", "variavel-nova", None),
         ("Pressão Média (kgf/cm²)", "pressao-media", "kgf/cm²"),
         ("Alocação (%)", "alocacao", "%"),
         ("Alocação Petrobras(%)", "alocacao-petrobras", "%"),
@@ -255,7 +260,8 @@ def test_lake_um_esquema_para_todas_as_safras(tmp_path: Path) -> None:
     df = scan_dataset(dataset).collect()
     assert df.height == 2 * 28 + 30
     assert df["data"].dt.month().unique().sort().to_list() == [2, 4]
-    assert df.filter(pl.col("ano") == 2021)["unidade"].null_count() == 2 * 28
+    # a safra de 2021 escreve ``Volume Realizado`` sem unidade: o mapa a preenche
+    assert df.filter(pl.col("ano") == 2021)["unidade"].to_list() == ["mil m³"] * 2 * 28
 
 
 def test_valores_das_colunas_renomeadas_sao_levados(tmp_path: Path) -> None:

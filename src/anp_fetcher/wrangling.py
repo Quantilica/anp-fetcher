@@ -129,6 +129,23 @@ _MOVIMENTACAO_GN_SPEC: dict[str, Any] = {
             "Nome do Contrato da Instalação de Gasoduto",
         ],
         "variable": "Nome da Variável",
+        # Unidade das variáveis cujo rótulo vem sem parêntese (a safra de 2021:
+        # ``Alocação``, ``Pressão Média``), tirada das safras seguintes, que a trazem
+        # (``Alocação (%)``). ``alocacao`` fica em 0-100 também em 2021.
+        "units": {
+            "alocacao": "%",
+            "desequilibrio-diario": "mil m³",
+            "desequilibrio-diario-acumulado": "mil m³",
+            "empacotamento": "mil m³",
+            "gas-de-uso-no-sistema": "mil m³",
+            "gas-nao-contado": "mil m³",
+            "perdas-extraordinarias": "mil m³",
+            "perdas-operacionais": "mil m³",
+            "pressao-media": "kgf/cm²",
+            "volume-programado": "mil m³",
+            "volume-realizado": "mil m³",
+            "volume-solicitado": "mil m³",
+        },
     }
 }
 
@@ -176,16 +193,37 @@ PROCESSING_SPECS: dict[str, dict[str, Any]] = {
 }
 
 
-def spec_for(group: str) -> dict[str, Any]:
+# Overrides por arquivo, ``(grupo, base_id)``: um arquivo do grupo que a especificação
+# do grupo não lê (``pdi-prh``) sem estragar os outros do mesmo grupo.
+#
+# ``pdi-prh``: aportes por empresa e ano, em ``R$ 1.700.649,95`` (``R$ -`` é zero
+# aportado, que a fonte escreve assim). Acima do cabeçalho há o título e o rótulo
+# ``Ano/Aporte``; os anos (numéricos) fazem o detector comum não achar o cabeçalho.
+FILE_SPECS: dict[tuple[str, str], dict[str, Any]] = {
+    ("pdi", "pdi-prh"): {
+        "header": {"anchor": r"^empresa$"},
+        "numeric_pattern": r"\d{4}|total.*",
+        "numeric_prefix": r"^R\$\s*",
+    },
+}
+
+
+def spec_for(group: str, base_id: str | None = None) -> dict[str, Any]:
     """Devolve a especificação de processamento de um grupo (default + overrides).
 
     Args:
         group (str): O id canônico do grupo.
+        base_id (str | None): O ``base_id`` do arquivo, para o override por arquivo
+            (:data:`FILE_SPECS`); sem ele vale a especificação do grupo.
 
     Returns:
-        dict[str, Any]: A especificação efetiva do grupo.
+        dict[str, Any]: A especificação efetiva do grupo (ou do arquivo).
     """
-    return {**DEFAULT_SPEC, **PROCESSING_SPECS.get(group, {})}
+    return {
+        **DEFAULT_SPEC,
+        **PROCESSING_SPECS.get(group, {}),
+        **FILE_SPECS.get((group, base_id or ""), {}),
+    }
 
 
 def _log_quality(name: str, quality: QualityReport) -> None:
@@ -273,8 +311,8 @@ def convert_one(
         list[Path]: Os Parquet(s) escrito(s), ou lista vazia se pulado.
     """
     group_dir = _GROUP_DIRS[group]
-    spec = spec_for(group)
     meta = parse_filename(raw_file)
+    spec = spec_for(group, meta["base_id"])
     source_path = raw_file
 
     if raw_file.name.endswith(".manifest.json"):
@@ -377,9 +415,9 @@ def extract_schema(
             group_dir = _GROUP_DIRS.get(group)
             if not group_dir:
                 continue
-            spec = spec_for(group)
             for raw_file in _iter_group_files(input_dir, group_dir):
                 meta = parse_filename(raw_file)
+                spec = spec_for(group, meta["base_id"])
                 try:
                     data = read_file(raw_file, spec)
                 except Exception as exc:
