@@ -1504,8 +1504,31 @@ def _read_repaired(path: Path, kwargs: dict[str, Any]) -> pl.DataFrame | None:
     return df
 
 
+def _unwrapped_rows(df: pl.DataFrame, separator: str) -> bool:
+    """Há linha inteira entre aspas lida como um campo só (as demais colunas vazias)?
+
+    O leitor aceita a linha curta e a completa com nulos: o registro todo
+    (``2022-06-01,"D'PADUA - ...",PB,...``) fica na primeira coluna. O reparo
+    (:mod:`anp_fetcher.ragged`) separa essa linha sem perda.
+    """
+    if df.width < 3 or df.height == 0 or df.schema[df.columns[0]] != pl.String:
+        return False
+    first, rest = df.columns[0], df.columns[1:]
+    return bool(
+        df.select(
+            (
+                pl.col(first).str.contains(separator, literal=True)
+                & pl.all_horizontal(pl.col(c).is_null() for c in rest)
+            ).any()
+        ).item()
+    )
+
+
 def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFrame:
     """Lê um CSV da ANP de 8 bits (utf-8 com fallback latin-1).
+
+    Linha inteira entre aspas (defeito de exportação que o leitor aceita sem erro)
+    é separada em colunas (:func:`_unwrapped_rows`).
 
     Args:
         path (Path): Caminho do arquivo CSV.
@@ -1515,6 +1538,17 @@ def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFra
     Returns:
         pl.DataFrame: O DataFrame lido com tipos inferidos.
     """
+    df = _read_csv_8bit_as_is(path, spec, **extra)
+    separator = _sniff_separator(path, spec.get("separator", ";"))
+    if extra.get("n_rows") is None and _unwrapped_rows(df, separator):
+        repaired = _read_repaired(path, _csv_kwargs(path, spec, extra))
+        if repaired is not None:
+            return repaired
+    return df
+
+
+def _csv_kwargs(path: Path, spec: dict[str, Any], extra: dict[str, Any]) -> dict:
+    """Opções do leitor do polars para o CSV do grupo."""
     kwargs: dict[str, Any] = {
         "separator": _sniff_separator(path, spec.get("separator", ";")),
         "infer_schema_length": spec.get("infer_schema_length", 0),
@@ -1525,6 +1559,14 @@ def _read_csv_8bit(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFra
     if spec.get("skip_rows"):
         kwargs["skip_rows"] = spec["skip_rows"]
     kwargs.update(extra)
+    return kwargs
+
+
+def _read_csv_8bit_as_is(
+    path: Path, spec: dict[str, Any], **extra: Any
+) -> pl.DataFrame:
+    """A leitura de :func:`_read_csv_8bit` sem o reparo de linhas entre aspas."""
+    kwargs = _csv_kwargs(path, spec, extra)
     encoding = spec.get("encoding")
     try:
         return read_brazilian_csv(
@@ -2243,7 +2285,8 @@ def normalize_dtypes(
     Args:
         df (pl.DataFrame): O DataFrame a normalizar.
         spec (dict[str, Any]): Especificação com ``numeric_columns``,
-            ``date_columns`` (coluna → formato ``strptime``) e, opcionalmente,
+            ``date_columns`` (coluna → formato ``strptime``, ou lista de formatos
+            tentados em ordem) e, opcionalmente,
             ``null_values`` e ``max_invalid_frac``.
         report (QualityReport | None): Recebe, se informado, as conversões para nulo.
 
@@ -2301,11 +2344,17 @@ def normalize_dtypes(
     for col, fmt in dates.items():
         if col in typed:
             raw = df[col]
-            text = pl.col(col)
-            if "%H" not in fmt:
-                # data de planilha lida como texto: ``2022-10-03 00:00:00``
-                text = text.str.replace(_MIDNIGHT, "")
-            df = df.with_columns(text.str.strptime(pl.Date, fmt, strict=False))
+            # um formato, ou vários em ordem (a fonte mudou de ``2026-04-30`` para
+            # ``30/09/2026`` entre meses do mesmo grupo)
+            formats = [fmt] if isinstance(fmt, str) else list(fmt)
+            parsed = []
+            for one in formats:
+                text = pl.col(col)
+                if "%H" not in one:
+                    # data de planilha lida como texto: ``2022-10-03 00:00:00``
+                    text = text.str.replace(_MIDNIGHT, "")
+                parsed.append(text.str.strptime(pl.Date, one, strict=False))
+            df = df.with_columns(pl.coalesce(parsed).alias(col))
             _check_conversion(col, raw, df[col], tolerance, report)
     code_cols = [
         c for c in df.columns if any(k in c.lower() for k in ("ibge", "cnpj", "poco"))

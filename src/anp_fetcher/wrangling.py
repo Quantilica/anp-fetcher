@@ -139,7 +139,8 @@ _MOVIMENTACAO_GN_SPEC: dict[str, Any] = {
 _TANCAGEM_SPEC: dict[str, Any] = {
     "header": {"anchor": r"^data$"},
     "numeric_columns": ["TancagemM3"],
-    "date_columns": {"Data": "%Y-%m-%d"},
+    # a safra de 2026-09 traz ``30/09/2026`` e ponto e vírgula
+    "date_columns": {"Data": ["%Y-%m-%d", "%d/%m/%Y"]},
 }
 
 # Saldos (``IMPORTADO / EXPORTADO``, ``DISPÊNDIO / RECEITA``) têm sinal: ``-9999`` pode
