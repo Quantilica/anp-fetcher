@@ -610,16 +610,26 @@ def test_lake_de_roteamento_anterior_perde_os_orfaos(tmp_path: Path) -> None:
     assert not (lake / SOURCE_ID / "producao-fdp-terra-anual" / "ano=1974").exists()
 
 
-def test_orfaos_nao_saem_com_selecao_parcial_nem_com_erro(tmp_path: Path) -> None:
+def _glp_com_orfao_legado(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
+    """Bruto com o legado e o de hoje, e um lake com o legado gravado em mes=."""
     raw, lake = tmp_path / "raw", tmp_path / "lake"
-    glp = _touch(raw / _GROUP_DIRS["shpc-glp"], "shpc-glp_2004-S1@20261202.csv")
+    glp = _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-01.csv",
+        "shpc-glp_2004-S1@20261202.csv",
+    )
     antigo = _gravar_antigo(
         lake,
         "shpc-glp",
         ["ano", "mes"],
         {"ano": "2004", "mes": "01"},
-        _touch(raw / "fora", "shpc-glp_2004-01.csv") / "shpc-glp_2004-01.csv",
+        glp / "shpc-glp_2004-01.csv",
     )
+    return raw, lake, glp, antigo
+
+
+def test_orfaos_nao_saem_com_selecao_parcial_nem_com_erro(tmp_path: Path) -> None:
+    raw, lake, glp, antigo = _glp_com_orfao_legado(tmp_path)
     # dataset derivado: seleção parcial do grupo, não limpa
     converter.convert(raw, lake, datasets=["shpc-glp-historico"])
     assert antigo.exists()
@@ -628,6 +638,142 @@ def test_orfaos_nao_saem_com_selecao_parcial_nem_com_erro(tmp_path: Path) -> Non
     result = converter.convert(raw, lake, datasets=["shpc-glp"])
     assert len(result.errors) == 1
     assert antigo.exists()
+    # conversão completa e sem erro: o órfão sai
+    (glp / "shpc-glp_2004-09.csv").unlink()
+    result = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not result.errors, result.errors
+    assert not antigo.exists()
+    assert _parquets(lake) == ["shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1.parquet"]
+
+
+def test_orfao_de_nome_legado_que_saiu_da_visao_tambem_cai(tmp_path: Path) -> None:
+    """A chave do rodapé é canonizada: o ``-01`` saiu do bruto e o ``-S1`` ficou."""
+    raw, lake, glp, antigo = _glp_com_orfao_legado(tmp_path)
+    (glp / "shpc-glp_2004-01.csv").unlink()
+    result = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not result.errors, result.errors
+    assert not antigo.exists()
+    assert _parquets(lake) == ["shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1.parquet"]
+
+
+def test_orfao_que_nao_da_para_apagar_vira_aviso_e_o_resto_segue(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw, lake, _, antigo = _glp_com_orfao_legado(tmp_path)
+    _touch(raw / _GROUP_DIRS[FDP], "producao-fdp-terra_1988@20261202.csv")
+    original = Path.unlink
+
+    def preso(self: Path, *args: object, **kwargs: object) -> None:
+        if self == antigo:
+            raise PermissionError("em uso por outro processo")
+        original(self, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(Path, "unlink", preso)
+    result = converter.convert(raw, lake, datasets=["shpc-glp", FDP])
+    assert not result.errors, result.errors
+    assert antigo.exists()
+    assert any("não foi possível apagar" in w for w in result.warnings)
+    # o grupo seguinte rodou
+    assert any(p.startswith(f"{FDP}-anual/") for p in _parquets(lake))
+    # solto, a próxima rodada limpa
+    monkeypatch.setattr(Path, "unlink", original)
+    converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not antigo.exists()
+
+
+def test_limpeza_de_orfaos_usa_o_lock_do_dataset(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import anp_fetcher.lake as lake_mod
+
+    raw, lake, _, antigo = _glp_com_orfao_legado(tmp_path)
+    travados: list[str] = []
+    original = lake_mod.dataset_lock
+
+    def registra(dataset: Path, **kwargs: object):
+        travados.append(dataset.name)
+        return original(dataset, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(lake_mod, "dataset_lock", registra)
+    converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert "shpc-glp" in travados and not antigo.exists()
+
+
+def _duas_abas(monkeypatch: pytest.MonkeyPatch) -> None:
+    import anp_fetcher.lake as lake_mod
+
+    def varias(*args: object, **kwargs: object) -> dict[str, pl.DataFrame]:
+        return {
+            "Aba 1": pl.DataFrame({"x": ["a", "b"]}),
+            "Aba 2": pl.DataFrame({"x": ["c"]}),
+        }
+
+    monkeypatch.setattr(lake_mod, "read_file", varias)
+
+
+def test_abas_gravadas_nao_sao_orfas(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``<chave>__<aba>.parquet`` é saída do roteamento, não sobra a limpar."""
+    _duas_abas(monkeypatch)
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _touch(raw / _GROUP_DIRS["shpc-glp"], "shpc-glp_2004-S1@20261202.csv")
+    esperado = [
+        "shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1__aba_1.parquet",
+        "shpc-glp/ano=2004/semestre=S1/shpc-glp_2004-S1__aba_2.parquet",
+    ]
+    for rodada in range(3):  # a 2ª e a 3ª pulam o item; as abas continuam lá
+        result = converter.convert(raw, lake, datasets=["shpc-glp"])
+        assert not result.errors, result.errors
+        assert _parquets(lake) == esperado, rodada
+        assert not any("órfão" in w for w in result.warnings)
+
+
+def test_partes_de_arquivo_grande_nao_sao_orfas(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``<chave>-001.parquet`` (``max_part_bytes``) também é saída do roteamento."""
+    import anp_fetcher.lake as lake_mod
+
+    inicial = lake_mod._QualityLakeWriter.__init__
+
+    def com_partes(self, *args: object, **kwargs: object) -> None:
+        inicial(self, *args, max_part_bytes=2000, **kwargs)  # type: ignore[misc]
+
+    monkeypatch.setattr(lake_mod._QualityLakeWriter, "__init__", com_partes)
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    corpo = "".join(f"SE;SP;SAO PAULO;GLP;{i},50\n" for i in range(3000))
+    _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-S1@20261202.csv",
+        content="Regiao;Estado;Municipio;Produto;Valor de Venda\n" + corpo,
+    )
+    primeira = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not primeira.errors, primeira.errors
+    partes = _parquets(lake)
+    assert len(partes) > 1 and all("-0" in p.rsplit("_", 1)[-1] for p in partes), partes
+    segunda = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert _parquets(lake) == partes
+    assert not any("órfão" in w for w in segunda.warnings)
+
+
+def test_legado_sozinho_nao_sobrescreve_parquet_de_versao_mais_nova(
+    tmp_path: Path,
+) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    directory = _touch(
+        raw / _GROUP_DIRS["shpc-glp"],
+        "shpc-glp_2004-S1@20261202.csv",
+        content=_glp("99,90"),
+    )
+    converter.convert(raw, lake, datasets=["shpc-glp"])
+    # a visão perde o nome de hoje e fica só com o legado, sem versão e mais antigo
+    (directory / "shpc-glp_2004-S1@20261202.csv").unlink()
+    _touch(directory, "shpc-glp_2004-01.csv", content=_glp("11,10"))
+    result = converter.convert(raw, lake, datasets=["shpc-glp"])
+    assert not result.errors, result.errors
+    assert result.converted == 0 and result.skipped == 1
+    assert _valores(lake) in (["99,90"], [99.9])
 
 
 def test_dataset_por_cadencia_e_selecionavel(tmp_path: Path) -> None:
