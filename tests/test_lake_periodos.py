@@ -8,6 +8,7 @@ período uma só vez.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -75,6 +76,11 @@ S1, S2 = "ano=2004/semestre=S1", "ano=2004/semestre=S2"
         (FDP, "producao-fdp-terra_2016-03@20261202.csv", "ano=2016/mes=03"),
         (FDP, "producao-fdp-terra_2019-12.csv", "ano=2019/mes=12"),
         (FDP, "producao-fdp-terra_1988@20261202.csv", "ano=1988"),
+        # faixa de anos com o último ano no nome: não é o ano, vai sem partição
+        (FDP, "producao-fdp-terra_1966@20261202.csv", ""),
+        (FDP, "producao-fdp-terra_1974@20261202.csv", ""),
+        ("producao-fdp-mar", "producao-fdp-mar_1979@20261202.csv", ""),
+        ("producao-fdp-mar", "producao-fdp-mar_2019@20261202.csv", "ano=2019"),
         # séries mensais de verdade: -01 e -02 seguem sendo janeiro e fevereiro
         ("shpc-glp-mensal", "shpc-glp-mensal_2026-01@20260301.csv", "ano=2026/mes=01"),
         ("shpc-glp-mensal", "shpc-glp-mensal_2026-02@20260301.csv", "ano=2026/mes=02"),
@@ -99,6 +105,8 @@ def test_datasets_de_um_grupo_que_publica_em_varias_cadencias(
         "producao-fdp-terra_1989-01.csv": f"{FDP}-semestral",
         "producao-fdp-terra_1989-S1@20261202.csv": f"{FDP}-semestral",
         "producao-fdp-terra_1988@20261202.csv": f"{FDP}-anual",
+        "producao-fdp-terra_1966@20261202.csv": f"{FDP}-historico",
+        "producao-fdp-terra_1982@20261202.csv": f"{FDP}-historico",
     }
     directory = _touch(tmp_path / _GROUP_DIRS[FDP], *names)
     routed = _route(FDP, directory)
@@ -289,9 +297,62 @@ def test_fdp_terra_um_layout_por_dataset(tmp_path: Path) -> None:
         "producao-fdp-terra": {"ano/mes"},
         "producao-fdp-terra-semestral": {"ano/semestre"},
         "producao-fdp-terra-anual": {"ano"},
+        "producao-fdp-terra-historico": {""},
     }
     for dataset in layouts:
         assert check_dataset(tmp_path / "lake" / SOURCE_ID / dataset) == []
+
+
+def test_faixa_de_anos_vai_sem_particao_e_mantem_a_coluna_ano(tmp_path: Path) -> None:
+    """``producao-fdp-terra_1974`` é 1970-1974: sem ``ano=1974`` em linha de 1971."""
+    raw = tmp_path / "raw"
+    content = "Ano,Mês/Ano,Campo\n1971,03/1971,X\n1974,12/1974,Y\n"
+    _touch(
+        raw / _GROUP_DIRS[FDP], "producao-fdp-terra_1974@20261202.csv", content=content
+    )
+    _touch(raw / _GROUP_DIRS[FDP], "producao-fdp-terra_1988@20261202.csv")
+    result = converter.convert(raw, tmp_path / "lake", datasets=[FDP])
+    assert not result.errors, result.errors
+    parquets = [
+        p.relative_to(tmp_path / "lake" / SOURCE_ID).as_posix()
+        for p in (tmp_path / "lake" / SOURCE_ID).rglob("*.parquet")
+    ]
+    assert f"{FDP}-historico/producao-fdp-terra_1974.parquet" in parquets
+    frame = pl.read_parquet(
+        tmp_path
+        / "lake"
+        / SOURCE_ID
+        / f"{FDP}-historico/producao-fdp-terra_1974.parquet"
+    )
+    assert frame["Ano"].to_list() == ["1971", "1974"]
+    assert "ano" not in frame.columns
+
+
+def test_catalogo_faixa_de_anos_nunca_particiona_por_ano(tmp_path: Path) -> None:
+    """Em todo grupo, o arquivo cujo ``id`` é uma faixa (``-AAAA-AAAA``) sai sem ano."""
+    faixas = 0
+    for group, info in GROUPS.items():
+        if group not in _GROUP_DIRS:
+            continue
+        ranges = [
+            e
+            for e in info["entries"]
+            if re.search(r"-(\d{4})-(\d{4})$", e["id"]) and e["year"] is not None
+        ]
+        if not ranges:
+            continue
+        directory = tmp_path / _GROUP_DIRS[group]
+        for entry in ranges:
+            _touch(directory, _entry_names(entry, legacy=False))
+        routed, _ = route_group(group, directory)
+        assert len(routed) == len(ranges), group
+        for r in routed:
+            assert r.partition_keys == [], (group, r.path.name)
+            assert r.dataset_id.endswith("-historico") or not any(
+                x.partition_keys for x in routed
+            ), (group, r.path.name, r.dataset_id)
+        faixas += len(routed)
+    assert faixas >= 16  # fdp-terra (6) e fdp-mar (10), hoje
 
 
 def test_finest_layout_e_sufixos() -> None:
@@ -350,9 +411,11 @@ def test_catalogo_inteiro_nunca_mistura_layout_nem_repete_periodo(
         seen: dict[tuple, Path] = {}
         for r in routed:
             layouts[r.dataset_id].add(tuple(r.partition_keys))
+            meta = parse_filename(r.path)
             period = (
                 r.dataset_id,
-                parse_filename(r.path)["base_id"],
+                meta["base_id"],
+                meta["year"],
                 tuple(r.partition_values.items()),
             )
             assert period not in seen, (group, seen[period].name, r.path.name)

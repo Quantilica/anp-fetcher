@@ -39,7 +39,7 @@ dataset:
   dados_pessoais: nenhum
   eras:
   - desde: '1954'
-    mudanca: arquivos plurianuais (1941-1979 a 2016-2018) e anuais (2019 a 2021) com cabeçalho sem colchetes; a coluna `Ano` do CSV é descartada pelo conversor porque `ano` é partição; o arquivo de 1941-1979 não informa a instalação
+    mudanca: arquivos plurianuais (1941-1979 a 2016-2018) e anuais (2019 a 2021) com cabeçalho sem colchetes; as faixas plurianuais ficam em `producao-fdp-mar-historico` (sem partição, com a coluna `Ano`) e os anuais, em `producao-fdp-mar`, perdem a coluna `Ano` porque `ano` é partição; o arquivo de 1941-1979 não informa a instalação
   - desde: '2019'
     mudanca: o arquivo de 2019 está em Latin-1, e os de 2019 e 2020 trazem a maior parte das linhas inteiras entre aspas, que no lake viram linhas vazias (veja Cuidados de uso)
   - desde: '2022'
@@ -70,12 +70,12 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 | Granularidade | espacial: poço (nome ANP), com campo, bacia, estado e instalação; ambiente mar; temporal: mês de referência (`Mês/Ano`, MM/AAAA) |
 | Formato bruto | CSV (UTF-8 com BOM ou, no arquivo de 2019 em mar, Latin-1), separado por vírgula, com decimal em vírgula e CRLF |
 | Estado no lake | convertido |
-| Partições | `ano` |
+| Partições | `ano` (sem partição em `producao-fdp-mar-historico`) |
 | Chave | — |
 | Colunas | 41 |
 | Unidades de medida | `Produção de Óleo (m³)`: m³ por mês; `Produção de Condensado (m³)`: m³ por mês; `Produção de Água (m³)`: m³ por mês; `Injeção de Água para Recuperação Secundária (m³)`: m³ por mês; `Injeção de Água para Descarte (m³)`: m³ por mês; `Injeção de Polímeros (m³)`: m³ por mês; `Injeção de Outros Fluidos (m³)`: m³ por mês; `Produção de Gás Associado (Mm³)`: mil m³ por mês; `Produção de Gás Não Associado (Mm³)`: mil m³ por mês; `Injeção de Gás (Mm³)`: mil m³ por mês; `Injeção de Gás Carbônico (Mm³)`: mil m³ por mês; `Injeção de Nitrogênio (Mm³)`: mil m³ por mês; `Injeção de Vapor de Água (t)`: t por mês |
 | Dados pessoais | nenhum |
-| Eras | 1954: arquivos plurianuais (1941-1979 a 2016-2018) e anuais (2019 a 2021) com cabeçalho sem colchetes; a coluna `Ano` do CSV é descartada pelo conversor porque `ano` é partição; o arquivo de 1941-1979 não informa a instalação; 2019: o arquivo de 2019 está em Latin-1, e os de 2019 e 2020 trazem a maior parte das linhas inteiras entre aspas, que no lake viram linhas vazias (veja Cuidados de uso); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`, que então é mantida como coluna; `Ambiente` passa de `Mar` a `MAR` |
+| Eras | 1954: arquivos plurianuais (1941-1979 a 2016-2018) e anuais (2019 a 2021) com cabeçalho sem colchetes; as faixas plurianuais ficam em `producao-fdp-mar-historico` (sem partição, com a coluna `Ano`) e os anuais, em `producao-fdp-mar`, perdem a coluna `Ano` porque `ano` é partição; o arquivo de 1941-1979 não informa a instalação; 2019: o arquivo de 2019 está em Latin-1, e os de 2019 e 2020 trazem a maior parte das linhas inteiras entre aspas, que no lake viram linhas vazias (veja Cuidados de uso); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`, que então é mantida como coluna; `Ambiente` passa de `Mar` a `MAR` |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 2.10.0 |
 
@@ -153,7 +153,7 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 
 ## No lake
 
-- Dataset `anp/producao-fdp-mar`, particionado por `ano`: um Parquet por CSV, `ano=<ano>/producao-fdp-mar_<ano>.parquet`. Nos arquivos plurianuais, `ano` é o **último** ano da faixa (`ano=1979` contém 1954 a 1979, `ano=2015` contém 2013 a 2015); o ano do dado está em `Mês/Ano`.
+- Dataset `anp/producao-fdp-mar`, particionado por `ano`: um Parquet por CSV, `ano=<ano>/producao-fdp-mar_<ano>.parquet`. Os 10 arquivos plurianuais (`1941-1979` a `2016-2018`) vão para `anp/producao-fdp-mar-historico`, sem partição e com a coluna `Ano`: o nome do bruto traz só o último ano da faixa (`producao-fdp-mar_1979` é o `1941-1979`), e particionar por ele gravaria `ano=1979` em linhas de 1954 a 1978.
 - Todas as colunas são texto, com o cabeçalho da fonte (inclusive os colchetes de 2022 em diante). A coluna `Ano` do CSV não chega ao lake, exceto na forma `[Ano]`, porque `ano` já é partição.
 
 ## Cuidados de uso
@@ -165,7 +165,7 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 - **Unidades.** `(m³)` é metro cúbico e `(Mm³)` é mil metros cúbicos (milhares de m³), a notação da ANP; gás e líquidos não estão na mesma unidade. O volume é do mês de referência, não uma vazão diária.
 - **Defeito do arquivo de origem: linhas inteiras entre aspas.** Em alguns CSV, a maioria das linhas de dados vem com a linha toda dentro de aspas (por exemplo `"2019,01/2019,Alagoas,Alagoas,PARU,..."`), e o leitor do conversor as trata como um único campo. Nas amostras: `producao-mar-2019` (15.155 de 22.173 linhas) e `producao-mar-2020`, e em terra o arquivo trimestral de 2021. Nos datasets sem a coluna `Ano` essas linhas viram linhas totalmente vazias; em `producao-mar`, a linha inteira fica dentro da coluna `Ano`. Os volumes dessas linhas se perdem no lake. Conferido só nas amostras.
 - **Cabeçalho muda de grafia.** A partir de 2022 os nomes das colunas chegam entre colchetes (`[Ano]`, `[Mês/Ano]`, `[Poço]`...), e o conversor não os remove: o mesmo campo vira duas colunas no esquema (`Poço` e `[Poço]`), cada uma preenchida só nos arquivos da sua era (sem colchetes até 2021, com colchetes de 2022 em diante). Ao empilhar, una por nome com `union_by_name` e `coalesce` dos pares, ou renomeie removendo os colchetes.
-- **Duplicata no lake.** `producao-fdp-mar` e `producao-mar` convertem os mesmos 18 arquivos; empilhar os dois dobra os volumes. A diferença é só o esquema: este tem a partição `ano`, mas, nos plurianuais, ela é o último ano da faixa.
+- **Duplicata no lake.** `producao-fdp-mar` e `producao-mar` convertem os mesmos 18 arquivos; empilhar os dois dobra os volumes. A diferença é só o layout: este tem a partição `ano` nos anuais e as faixas plurianuais em `producao-fdp-mar-historico`.
 - **Perda de linhas em 2019 e 2020.** Como a coluna `Ano` é descartada, as linhas que o CSV traz inteiras entre aspas aparecem como linhas totalmente vazias: 15.155 das 22.173 em `ano=2019` e 13.972 das 21.815 em `ano=2020` (22.173 menos 7.018 e 21.815 menos 7.843 com `Mês/Ano` preenchido). Elas têm de ser lidas do CSV de origem.
 - **Sem instalação nos arquivos antigos.** No arquivo de 1941-1979, `Instalação` vale `Não Informado` em todas as linhas e as colunas de injeção estão vazias.
 - **`Ambiente` em duas grafias.** `Mar` nos arquivos até 2021 e `MAR` de 2022 em diante; use `upper()`.

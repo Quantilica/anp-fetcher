@@ -40,7 +40,7 @@ dataset:
   dados_pessoais: nenhum
   eras:
   - desde: '1941'
-    mudanca: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), em `producao-fdp-terra-anual` (1941-1966 na amostra)
+    mudanca: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), as faixas plurianuais em `producao-fdp-terra-historico` (sem partição) e os anuais em `producao-fdp-terra-anual` (1941-1966 na amostra)
   - desde: '1989'
     mudanca: arquivos semestrais de 1989 a 2015, em `producao-fdp-terra-semestral` (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição
   - desde: '2016'
@@ -75,12 +75,12 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 | Granularidade | espacial: poço (nome ANP), com campo, bacia, estado e instalação; ambiente terra; temporal: mês de referência (`Mês/Ano`, MM/AAAA) |
 | Formato bruto | CSV (UTF-8 com BOM ou, no arquivo de 2019 em mar, Latin-1), separado por vírgula, com decimal em vírgula e CRLF |
 | Estado no lake | convertido |
-| Partições | `ano`, `mes` (`ano`, `semestre` em `producao-fdp-terra-semestral`; `ano` em `producao-fdp-terra-anual`) |
+| Partições | `ano`, `mes` (`ano`, `semestre` em `producao-fdp-terra-semestral`; `ano` em `producao-fdp-terra-anual`; sem partição em `producao-fdp-terra-historico`) |
 | Chave | — |
 | Colunas | 41 |
 | Unidades de medida | `Produção de Óleo (m³)`: m³ por mês; `Produção de Condensado (m³)`: m³ por mês; `Produção de Água (m³)`: m³ por mês; `Injeção de Água para Recuperação Secundária (m³)`: m³ por mês; `Injeção de Água para Descarte (m³)`: m³ por mês; `Injeção de Polímeros (m³)`: m³ por mês; `Injeção de Outros Fluidos (m³)`: m³ por mês; `Produção de Gás Associado (Mm³)`: mil m³ por mês; `Produção de Gás Não Associado (Mm³)`: mil m³ por mês; `Injeção de Gás (Mm³)`: mil m³ por mês; `Injeção de Gás Carbônico (Mm³)`: mil m³ por mês; `Injeção de Nitrogênio (Mm³)`: mil m³ por mês; `Injeção de Vapor de Água (t)`: t por mês |
 | Dados pessoais | nenhum |
-| Eras | 1941: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), em `producao-fdp-terra-anual` (1941-1966 na amostra); 1989: arquivos semestrais de 1989 a 2015, em `producao-fdp-terra-semestral` (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição; 2016: arquivos trimestrais de 2016 a 2026 (partições `ano` e `mes`, em que `mes` é o último mês do trimestre: 03, 06, 09 ou 12); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`; `Ambiente` passa de `Terra` a `TERRA`; 2026: no arquivo do 1º trimestre de 2026 da amostra, volumes a partir de mil usam ponto de milhar (`2.229,59`) |
+| Eras | 1941: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), as faixas plurianuais em `producao-fdp-terra-historico` (sem partição) e os anuais em `producao-fdp-terra-anual` (1941-1966 na amostra); 1989: arquivos semestrais de 1989 a 2015, em `producao-fdp-terra-semestral` (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição; 2016: arquivos trimestrais de 2016 a 2026 (partições `ano` e `mes`, em que `mes` é o último mês do trimestre: 03, 06, 09 ou 12); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`; `Ambiente` passa de `Terra` a `TERRA`; 2026: no arquivo do 1º trimestre de 2026 da amostra, volumes a partir de mil usam ponto de milhar (`2.229,59`) |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 2.10.0 |
 
@@ -100,13 +100,14 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 |---|---|---|---|
 | `producao-fdp-terra` | `ano` e `mes` (último mês do trimestre) | trimestrais (2016 em diante) | 2019 2º tri (39.998 linhas), 2025 1º tri (29.802), 2026 1º tri (20.389) |
 | `producao-fdp-terra-semestral` | `ano` e `semestre` (`S1`, `S2`) | semestrais (1989 a 2015) | 1995 S1 (41.532 linhas), 2008 S2 (56.245) |
-| `producao-fdp-terra-anual` | `ano` | históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988) | 1941-1966 em `ano=1966` (47.254 linhas, dez/1941 a dez/1966) |
+| `producao-fdp-terra-anual` | `ano` | anuais (1983 a 1988) | 1985 (49.330 linhas) |
+| `producao-fdp-terra-historico` | nenhuma | históricos plurianuais (1941-1966 a 1981-1982), 6 arquivos | 1941-1966 (47.254 linhas, dez/1941 a dez/1966) |
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 1966 | `producao-fdp-terra-anual` (20) |
+| 1966 | `producao-fdp-terra-historico` (21) |
 | 1995 | `producao-fdp-terra-semestral` (20) |
 | 2008 | `producao-fdp-terra-semestral` (20) |
 | 2019 | `producao-fdp-terra` (20) |
@@ -120,26 +121,26 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
 |---|---|---|---|---|---|---|
-| `Mês/Ano` | `Mês/Ano` | texto | Mês e ano da produção, no formato MM/AAAA (texto). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Estado` | `Estado` | texto | Estado da Federação (nome por extenso) do poço; vazio em algumas linhas. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar em que se localiza o poço. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Campo` | `Campo` | texto | Nome do campo. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Poço` | `Poço` | texto | Nome do poço, atribuído conforme a Resolução ANP nº 699/2017. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Ambiente` | `Ambiente` | texto | Ambiente geográfico da produção, terra ou mar (`Mar`/`Terra` nos arquivos antigos e `MAR`/`TERRA` nos de 2022 em diante). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Instalação` | `Instalação` | texto | Instalação à qual o poço está interligado (`Não Informado` nos arquivos antigos, que não trazem instalação). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Produção de Óleo (m³)` | `Produção de Óleo (m³)` | texto | Volume de óleo produzido no mês, em m³ (texto com vírgula decimal). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Produção de Condensado (m³)` | `Produção de Condensado (m³)` | texto | Volume de condensado produzido no mês, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Produção de Gás Associado (Mm³)` | `Produção de Gás Associado (Mm³)` | texto | Volume de gás natural associado produzido no mês, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Produção de Gás Não Associado (Mm³)` | `Produção de Gás Não Associado (Mm³)` | texto | Volume de gás natural não associado produzido no mês, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Produção de Água (m³)` | `Produção de Água (m³)` | texto | Volume de água produzida no mês, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Gás (Mm³)` | `Injeção de Gás (Mm³)` | texto | Volume de gás natural injetado para recuperação secundária e/ou armazenamento, em milhares de m³ (o metadado da ANP escreve `(m³)` no nome e `milhares de metros cúbicos` na descrição). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Água para Recuperação Secundária (m³)` | `Injeção de Água para Recuperação Secundária (m³)` | texto | Volume de água injetada para recuperação secundária, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Água para Descarte (m³)` | `Injeção de Água para Descarte (m³)` | texto | Volume de água injetada para descarte, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Gás Carbônico (Mm³)` | `Injeção de Gás Carbônico (Mm³)` | texto | Volume de gás carbônico injetado, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Nitrogênio (Mm³)` | `Injeção de Nitrogênio (Mm³)` | texto | Volume de nitrogênio injetado, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Vapor de Água (t)` | `Injeção de Vapor de Água (t)` | texto | Vapor de água injetado, em toneladas (o metadado fala em "volume", mas a unidade é massa). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Polímeros (m³)` | `Injeção de Polímeros (m³)` | texto | Volume de polímeros injetado, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
-| `Injeção de Outros Fluidos (m³)` | `Injeção de Outros Fluidos (m³)` | texto | Volume de outros tipos de fluidos injetado, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual` |
+| `Mês/Ano` | `Mês/Ano` | texto | Mês e ano da produção, no formato MM/AAAA (texto). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Estado` | `Estado` | texto | Estado da Federação (nome por extenso) do poço; vazio em algumas linhas. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar em que se localiza o poço. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Campo` | `Campo` | texto | Nome do campo. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Poço` | `Poço` | texto | Nome do poço, atribuído conforme a Resolução ANP nº 699/2017. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Ambiente` | `Ambiente` | texto | Ambiente geográfico da produção, terra ou mar (`Mar`/`Terra` nos arquivos antigos e `MAR`/`TERRA` nos de 2022 em diante). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Instalação` | `Instalação` | texto | Instalação à qual o poço está interligado (`Não Informado` nos arquivos antigos, que não trazem instalação). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Produção de Óleo (m³)` | `Produção de Óleo (m³)` | texto | Volume de óleo produzido no mês, em m³ (texto com vírgula decimal). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Produção de Condensado (m³)` | `Produção de Condensado (m³)` | texto | Volume de condensado produzido no mês, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Produção de Gás Associado (Mm³)` | `Produção de Gás Associado (Mm³)` | texto | Volume de gás natural associado produzido no mês, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Produção de Gás Não Associado (Mm³)` | `Produção de Gás Não Associado (Mm³)` | texto | Volume de gás natural não associado produzido no mês, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Produção de Água (m³)` | `Produção de Água (m³)` | texto | Volume de água produzida no mês, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Gás (Mm³)` | `Injeção de Gás (Mm³)` | texto | Volume de gás natural injetado para recuperação secundária e/ou armazenamento, em milhares de m³ (o metadado da ANP escreve `(m³)` no nome e `milhares de metros cúbicos` na descrição). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Água para Recuperação Secundária (m³)` | `Injeção de Água para Recuperação Secundária (m³)` | texto | Volume de água injetada para recuperação secundária, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Água para Descarte (m³)` | `Injeção de Água para Descarte (m³)` | texto | Volume de água injetada para descarte, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Gás Carbônico (Mm³)` | `Injeção de Gás Carbônico (Mm³)` | texto | Volume de gás carbônico injetado, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Nitrogênio (Mm³)` | `Injeção de Nitrogênio (Mm³)` | texto | Volume de nitrogênio injetado, em milhares de m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Vapor de Água (t)` | `Injeção de Vapor de Água (t)` | texto | Vapor de água injetado, em toneladas (o metadado fala em "volume", mas a unidade é massa). Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Polímeros (m³)` | `Injeção de Polímeros (m³)` | texto | Volume de polímeros injetado, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
+| `Injeção de Outros Fluidos (m³)` | `Injeção de Outros Fluidos (m³)` | texto | Volume de outros tipos de fluidos injetado, em m³. Cabeçalho sem colchetes, nos arquivos até 2021. | — | 1966 a 2019-06 | `producao-fdp-terra`, `producao-fdp-terra-anual`, `producao-fdp-terra-historico` |
 | `[Ano]` | `[Ano]` | texto | Ano de referência da produção (texto). Cabeçalho com colchetes, nos arquivos de 2022 em diante. | — | 2025-03 a 2026-03 | `producao-fdp-terra` |
 | `[Mês/Ano]` | `[Mês/Ano]` | texto | Mês e ano da produção, no formato MM/AAAA (texto). Cabeçalho com colchetes, nos arquivos de 2022 em diante. | — | 2025-03 a 2026-03 | `producao-fdp-terra` |
 | `[Estado]` | `[Estado]` | texto | Estado da Federação (nome por extenso) do poço; vazio em algumas linhas. Cabeçalho com colchetes, nos arquivos de 2022 em diante. | — | 2025-03 a 2026-03 | `producao-fdp-terra` |
@@ -164,8 +165,8 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 
 ## No lake
 
-- Datasets do lake com esquema comum: `anp/producao-fdp-terra` (partições `ano` e `mes=03|06|09|12`, os trimestres de 2016 em diante), `anp/producao-fdp-terra-semestral` (partições `ano` e `semestre=S1|S2`, 1989 a 2015) e `anp/producao-fdp-terra-anual` (partição `ano`). Um Parquet por CSV: `producao-fdp-terra_<período>.parquet`. Até novembro de 2026 o fetcher gravava o semestre no bruto como `-01`/`-02`; esses arquivos, de mesmo conteúdo que os `-S1`/`-S2`, não duplicam o lake: vale o nome de hoje, ou a versão mais recente.
-- Todas as colunas são texto, com o cabeçalho da fonte (inclusive os colchetes de 2022 em diante). A coluna `Ano` do CSV não chega ao lake, exceto na forma `[Ano]`, porque `ano` é partição. Nos arquivos plurianuais, `ano` é o último ano da faixa (o `1941-1966` fica em `ano=1966`).
+- Datasets do lake com esquema comum: `anp/producao-fdp-terra` (partições `ano` e `mes=03|06|09|12`, os trimestres de 2016 em diante), `anp/producao-fdp-terra-semestral` (partições `ano` e `semestre=S1|S2`, 1989 a 2015) e `anp/producao-fdp-terra-anual` (partição `ano`, 1983 a 1988) e `anp/producao-fdp-terra-historico` (sem partição, as 6 faixas de 1941 a 1982). Um Parquet por CSV: `producao-fdp-terra_<período>.parquet`. Até novembro de 2026 o fetcher gravava o semestre no bruto como `-01`/`-02`; esses arquivos, de mesmo conteúdo que os `-S1`/`-S2`, não duplicam o lake: vale o nome de hoje, ou a versão mais recente.
+- Todas as colunas são texto, com o cabeçalho da fonte (inclusive os colchetes de 2022 em diante). A coluna `Ano` do CSV não chega ao lake, exceto na forma `[Ano]`, nos datasets particionados por `ano`, porque `ano` é partição. Os arquivos plurianuais vão para `producao-fdp-terra-historico`, sem partição: o nome do bruto traz só o último ano da faixa (`producao-fdp-terra_1966` é o `1941-1966`), e particionar por ele gravaria `ano=1966` em linhas de 1941 a 1965. Ali a coluna `Ano` fica, com o ano de cada linha.
 
 ## Cuidados de uso
 

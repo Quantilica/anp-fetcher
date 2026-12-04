@@ -246,6 +246,36 @@ def _cadences(group: str) -> dict[str, tuple[_Cadence, dict[int, _Cadence]]]:
     return out
 
 
+_YEAR_RANGE_ID = re.compile(r"-(?P<de>\d{4})-(?P<ate>\d{4})$")
+
+
+@functools.cache
+def _year_ranges(group: str) -> frozenset[tuple[str, int]]:
+    """``(base_id, ano)`` dos arquivos do catálogo que cobrem uma faixa de anos.
+
+    Esses arquivos levam no nome só o último ano (``producao-fdp-terra_1974`` é
+    1970-1974; o ``id`` do catálogo diz ``-1970-1974``). Partir por esse ano grava
+    ``ano=1974`` em linhas de 1970 a 1973 e descarta a coluna ``Ano``, que é a única
+    a dizer o ano certo. A faixa não é um ano: vai sem partição (``-historico``).
+    """
+    info = GROUPS.get(group)
+    found: set[tuple[str, int]] = set()
+    for entry in info["entries"] if info else ():
+        match = _YEAR_RANGE_ID.search(entry["id"])
+        if match and entry["year"] is not None and match["de"] < match["ate"]:
+            found.add((entry["base_id"], entry["year"]))
+    return frozenset(found)
+
+
+def _is_year_range(group: str | None, meta: dict[str, Any]) -> bool:
+    """Se o arquivo de nome ``meta`` cobre uma faixa de anos, não um ano."""
+    return (
+        group is not None
+        and meta.get("year") is not None
+        and (meta["base_id"], meta["year"]) in _year_ranges(group)
+    )
+
+
 def _period_kind(group: str | None, base_id: str | None, year: int, number: int) -> str:
     """``"semestre"`` ou ``"mes"``: o que o ``-NN`` de ``base_id`` numera em ``year``.
 
@@ -874,8 +904,11 @@ def _recorded_whole_zips(
 
 def _plan_of(group: str, path: Path) -> _Plan:
     """O plano de um arquivo: partições pelo nome, ou o ``error`` do período."""
+    meta = parse_filename(path)
+    if _is_year_range(group, meta) and meta["part"] is None:
+        return _Plan(path, [], {})
     try:
-        keys, vals = resolve_partitions(parse_filename(path), group)
+        keys, vals = resolve_partitions(meta, group)
     except ValueError as exc:
         return _Plan(path, [], {}, error=f"{path.name}: {exc}")
     return _Plan(path, keys, vals)

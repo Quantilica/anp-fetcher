@@ -78,6 +78,8 @@ O `anp-fetcher` coleta os dados abertos e os dados estatísticos publicados pela
 
 O conversor divide alguns grupos em mais de um dataset do lake quando o grupo mistura granularidades (por exemplo, séries mensais, anuais e históricas) ou várias tabelas (`movimentacao-derivados`, `amostras-rochas-fluidos`, `royalties`). A página do grupo reúne os datasets do lake correspondentes: o esquema de referência é a união das colunas deles, e a coluna *Arquivos* do dicionário diz de qual dataset do lake cada coluna vem. `converter.datasets()` devolve os 63 grupos, não os datasets finos do lake.
 
+Dois cuidados de uso valem para vários grupos. Um arquivo que cobre uma faixa de anos (`producao-fdp-terra_1974` é o 1970-1974; o nome do bruto traz só o último ano) vai para o dataset `-historico` do grupo, sem partição e com a coluna `Ano`, nunca para `ano=<último ano>`. E há séries publicadas em dois grupos, com o mesmo conteúdo: `producao-terra` e `producao-fdp-terra` (80 arquivos em comum), `producao-mar` e `producao-fdp-mar`, e os SHPC semestrais (`shpc-ca`, `shpc-glp`) contra os mensais (`shpc-gasolina-etanol`, `shpc-diesel-gnv`, `shpc-glp-mensal`) de 2023 em diante. O lake guarda as duas cópias: escolha uma série por período antes de somar.
+
 ## Esquemas de referência
 
 Os esquemas (`*.schema.json`) foram gerados por conversão local, com o código do conversor atual, de uma amostra de arquivos de cada grupo (até 6 por grupo, entre o primeiro, o último e intermediários do catálogo; alguns grupos com mais, indicados na página). Colunas e períodos de arquivos fora da amostra podem faltar. Nomes de coluna com espaço nas pontas constam sem os espaços, porque a verificação da documentação compara os nomes depois de aparar a tabela.
