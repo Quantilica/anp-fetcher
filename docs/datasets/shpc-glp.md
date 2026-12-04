@@ -138,7 +138,7 @@ A fonte não traz tabela de códigos; as listas de `Produto`, `Unidade de Medida
 
 ## No lake
 
-- Dataset `anp/shpc-glp`, particionado por `ano` e `semestre` (`S1`, `S2`); um Parquet por arquivo da fonte, no padrão `ano=<AAAA>/semestre=<S1|S2>/shpc-glp_<AAAA>-<S1|S2>.parquet`.
+- Dataset `anp/shpc-glp`, particionado por `ano` e `semestre` (`S1`, `S2`); um Parquet por arquivo da fonte, no padrão `ano=<AAAA>/semestre=<S1|S2>/shpc-glp_<AAAA>-<S1|S2>.parquet`. Até novembro de 2026 o fetcher gravava o semestre no bruto como `-01`/`-02` (`shpc-glp_2004-01`); esses arquivos têm o mesmo conteúdo dos `-S1`/`-S2` e o conversor os trata como o mesmo semestre: um Parquet por semestre, sem linhas duplicadas.
 - Todas as 16 colunas da fonte são mantidas, com os mesmos nomes (inclusive espaços e maiúsculas); `Data da Coleta` vira data, `Valor de Venda` e `Valor de Compra` viram decimal (ponto decimal) e as demais ficam como texto. Os espaços sobrando antes do CNPJ na fonte (` 49.051.667/0001-02`) são removidos.
 
 ## Cuidados de uso

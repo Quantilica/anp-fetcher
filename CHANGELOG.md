@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Corrigido
+
+- **O semestre gravado como `-01`/`-02` já não vira mês nem duplica o lake.** Até novembro de 2026 o storage escrevia o semestre como `<base>_<ano>-01`/`-02`, igual a um mês, e esses arquivos ficaram no bruto ao lado dos `-S1`/`-S2` de hoje, com o mesmo conteúdo. O conversor os lia como `ano=/mes=`: `shpc-ca`, `shpc-glp`, `producao-terra` e `producao-fdp-terra` saíam com dois layouts no mesmo dataset (`ano=/mes=` e `ano=/semestre=`) e cada semestre duas vezes. Agora o catálogo diz o que o `-NN` numera (semestre numa série semestral; mês numa mensal; nas séries que têm os dois, vale o ano) e o semestre legado e o de hoje são o mesmo conteúdo: fica a versão mais recente e, no empate, o nome de hoje; o outro volta do inventário como `superado`.
+- **Um dataset nunca mistura layouts.** `producao-fdp-terra` publica trimestres (2016 em diante, `ano=/mes=`), semestres (1989 a 2015) e anos. O dataset do grupo fica com o layout mais fino (`ano=/mes=`) e os semestres vão para `producao-fdp-terra-semestral`, ao lado do `-anual` que já existia. Antes só a profundidade das partições separava os datasets, e `ano=/mes=` e `ano=/semestre=` têm a mesma.
+- **Período que não existe no nome (mês 13, semestre 3) é erro do arquivo**, não uma partição com valor sem sentido. O inventário segue esperando o Parquet, e a auditoria aponta a lacuna.
+
 ## [2.12.1] - 2026-12-03
 
 ### Corrigido

@@ -20,7 +20,6 @@ dataset:
     estado: convertido
     particoes:
     - ano
-    - semestre
     - mes
     chave: []
     colunas: 41
@@ -43,7 +42,7 @@ dataset:
   - desde: '1941'
     mudanca: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), em `producao-fdp-terra-anual` (1941-1966 na amostra)
   - desde: '1989'
-    mudanca: arquivos semestrais de 1989 a 2015 (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição
+    mudanca: arquivos semestrais de 1989 a 2015, em `producao-fdp-terra-semestral` (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição
   - desde: '2016'
     mudanca: 'arquivos trimestrais de 2016 a 2026 (partições `ano` e `mes`, em que `mes` é o último mês do trimestre: 03, 06, 09 ou 12)'
   - desde: '2022'
@@ -76,12 +75,12 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 | Granularidade | espacial: poço (nome ANP), com campo, bacia, estado e instalação; ambiente terra; temporal: mês de referência (`Mês/Ano`, MM/AAAA) |
 | Formato bruto | CSV (UTF-8 com BOM ou, no arquivo de 2019 em mar, Latin-1), separado por vírgula, com decimal em vírgula e CRLF |
 | Estado no lake | convertido |
-| Partições | `ano`, `semestre`, `mes` |
+| Partições | `ano`, `mes` (`ano`, `semestre` em `producao-fdp-terra-semestral`; `ano` em `producao-fdp-terra-anual`) |
 | Chave | — |
 | Colunas | 41 |
 | Unidades de medida | `Produção de Óleo (m³)`: m³ por mês; `Produção de Condensado (m³)`: m³ por mês; `Produção de Água (m³)`: m³ por mês; `Injeção de Água para Recuperação Secundária (m³)`: m³ por mês; `Injeção de Água para Descarte (m³)`: m³ por mês; `Injeção de Polímeros (m³)`: m³ por mês; `Injeção de Outros Fluidos (m³)`: m³ por mês; `Produção de Gás Associado (Mm³)`: mil m³ por mês; `Produção de Gás Não Associado (Mm³)`: mil m³ por mês; `Injeção de Gás (Mm³)`: mil m³ por mês; `Injeção de Gás Carbônico (Mm³)`: mil m³ por mês; `Injeção de Nitrogênio (Mm³)`: mil m³ por mês; `Injeção de Vapor de Água (t)`: t por mês |
 | Dados pessoais | nenhum |
-| Eras | 1941: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), em `producao-fdp-terra-anual` (1941-1966 na amostra); 1989: arquivos semestrais de 1989 a 2015 (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição; 2016: arquivos trimestrais de 2016 a 2026 (partições `ano` e `mes`, em que `mes` é o último mês do trimestre: 03, 06, 09 ou 12); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`; `Ambiente` passa de `Terra` a `TERRA`; 2026: no arquivo do 1º trimestre de 2026 da amostra, volumes a partir de mil usam ponto de milhar (`2.229,59`) |
+| Eras | 1941: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), em `producao-fdp-terra-anual` (1941-1966 na amostra); 1989: arquivos semestrais de 1989 a 2015, em `producao-fdp-terra-semestral` (partições `ano` e `semestre`); a coluna `Ano` do CSV é descartada porque `ano` é partição; 2016: arquivos trimestrais de 2016 a 2026 (partições `ano` e `mes`, em que `mes` é o último mês do trimestre: 03, 06, 09 ou 12); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`; `Ambiente` passa de `Terra` a `TERRA`; 2026: no arquivo do 1º trimestre de 2026 da amostra, volumes a partir de mil usam ponto de milhar (`2.229,59`) |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 2.10.0 |
 
@@ -95,11 +94,12 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 ## Conteúdo
 
 - **Um poço em um mês.** Cada linha traz a produção (óleo, condensado, gás associado e não associado, água) ou a injeção de um poço terrestre, com campo, bacia, estado e instalação.
-- **Duas tabelas no lake**, por profundidade de partição (o conversor exige a mesma profundidade em todos os arquivos de um dataset):
+- **Três tabelas no lake**, uma por cadência de publicação (o conversor exige o mesmo layout de partições em todos os arquivos de um dataset):
 
 | Dataset do lake | Partições | Arquivos de origem | Amostra |
 |---|---|---|---|
-| `producao-fdp-terra` | `ano` e `semestre` (1989 a 2015) ou `ano` e `mes` (2016 em diante) | semestrais e trimestrais | 1995 S1 (41.532 linhas), 2008 S2 (56.245), 2019 2º tri (39.998), 2025 1º tri (29.802), 2026 1º tri (20.389) |
+| `producao-fdp-terra` | `ano` e `mes` (último mês do trimestre) | trimestrais (2016 em diante) | 2019 2º tri (39.998 linhas), 2025 1º tri (29.802), 2026 1º tri (20.389) |
+| `producao-fdp-terra-semestral` | `ano` e `semestre` (`S1`, `S2`) | semestrais (1989 a 2015) | 1995 S1 (41.532 linhas), 2008 S2 (56.245) |
 | `producao-fdp-terra-anual` | `ano` | históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988) | 1941-1966 em `ano=1966` (47.254 linhas, dez/1941 a dez/1966) |
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
@@ -107,8 +107,8 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 | Ano | Arquivos (colunas) |
 |---|---|
 | 1966 | `producao-fdp-terra-anual` (20) |
-| 1995 | `producao-fdp-terra` (20) |
-| 2008 | `producao-fdp-terra` (20) |
+| 1995 | `producao-fdp-terra-semestral` (20) |
+| 2008 | `producao-fdp-terra-semestral` (20) |
 | 2019 | `producao-fdp-terra` (20) |
 | 2025 | `producao-fdp-terra` (21) |
 | 2026 | `producao-fdp-terra` (21) |
@@ -164,7 +164,7 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 
 ## No lake
 
-- Datasets do lake com esquema comum: `anp/producao-fdp-terra` (partições `ano`, `semestre=S1|S2` e `mes=03|06|09|12`; cada arquivo tem só uma das duas últimas) e `anp/producao-fdp-terra-anual` (partição `ano`). Um Parquet por CSV: `producao-fdp-terra_<período>.parquet`.
+- Datasets do lake com esquema comum: `anp/producao-fdp-terra` (partições `ano` e `mes=03|06|09|12`, os trimestres de 2016 em diante), `anp/producao-fdp-terra-semestral` (partições `ano` e `semestre=S1|S2`, 1989 a 2015) e `anp/producao-fdp-terra-anual` (partição `ano`). Um Parquet por CSV: `producao-fdp-terra_<período>.parquet`. Até novembro de 2026 o fetcher gravava o semestre no bruto como `-01`/`-02`; esses arquivos, de mesmo conteúdo que os `-S1`/`-S2`, não duplicam o lake: vale o nome de hoje, ou a versão mais recente.
 - Todas as colunas são texto, com o cabeçalho da fonte (inclusive os colchetes de 2022 em diante). A coluna `Ano` do CSV não chega ao lake, exceto na forma `[Ano]`, porque `ano` é partição. Nos arquivos plurianuais, `ano` é o último ano da faixa (o `1941-1966` fica em `ano=1966`).
 
 ## Cuidados de uso
@@ -178,7 +178,7 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 - **Cabeçalho muda de grafia.** A partir de 2022 os nomes das colunas chegam entre colchetes (`[Ano]`, `[Mês/Ano]`, `[Poço]`...), e o conversor não os remove: o mesmo campo vira duas colunas no esquema (`Poço` e `[Poço]`), cada uma preenchida só nos arquivos da sua era (sem colchetes até 2021, com colchetes de 2022 em diante). Ao empilhar, una por nome com `union_by_name` e `coalesce` dos pares, ou renomeie removendo os colchetes.
 - **Duplicata no lake.** 80 arquivos são comuns a `producao-terra`; empilhar os dois grupos dobra os volumes (na amostra, o 1º trimestre de 2025 tem 29.802 linhas e 4.025.387 bytes nos dois).
 - **Lacuna.** Os trimestres de 2026 posteriores ao 1º (que a ANP já publica) e o de 2019 com o nome `producao-terra-2019-4trim.csv` não estão neste grupo; veja `producao-terra` para eles.
-- **`ano` e `semestre`/`mes` são partições.** Em `ano=2019/mes=06` estão abril a junho de 2019 (3 meses na amostra); `mes` é o último mês do trimestre, não o mês do dado. O mês do dado está em `Mês/Ano`.
+- **`ano` e `semestre`/`mes` são partições.** Em `ano=2019/mes=06` estão abril a junho de 2019 (3 meses na amostra); `mes` é o último mês do trimestre, não o mês do dado. Em `producao-fdp-terra-semestral`, `ano=2015/semestre=S2` traz julho a dezembro. O mês do dado está em `Mês/Ano`.
 - **`Ambiente` em duas grafias.** `Terra` até 2021 e `TERRA` de 2022 em diante.
 - **Dados pessoais.** Não há dados pessoais: nomes de poços, campos e instalações, sem dados de pessoas.
 

@@ -163,7 +163,7 @@ Os metadados descrevem a era mais nova, dos nomes sem colchetes: as colunas com 
 
 ## No lake
 
-- Datasets do lake com esquema comum: `anp/producao-terra` (partições `ano` e `semestre=S1|S2`), `anp/producao-terra-anual` (partição `ano`) e `anp/producao-terra-historico` (sem partição). Um Parquet por CSV.
+- Datasets do lake com esquema comum: `anp/producao-terra` (partições `ano` e `semestre=S1|S2`), `anp/producao-terra-anual` (partição `ano`) e `anp/producao-terra-historico` (sem partição). Um Parquet por CSV. Até novembro de 2026 o fetcher gravava o semestre no bruto como `-01`/`-02` (`producao-terra-s1_2004-01`); esses arquivos têm o mesmo conteúdo dos `-S1`/`-S2` e o conversor os trata como o mesmo semestre: um Parquet por semestre, sem linhas duplicadas.
 - Todas as colunas são texto, com o cabeçalho da fonte (inclusive os colchetes de 2022 em diante). A coluna `Ano` do CSV não chega ao lake nos arquivos particionados por `ano`, exceto na forma `[Ano]`; em `producao-terra-historico`, que não é particionado, `Ano` existe.
 
 ## Cuidados de uso
