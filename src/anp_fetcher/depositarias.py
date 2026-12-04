@@ -47,7 +47,7 @@ _MOEDA_CELULA = re.compile(r"(R\$|US\$|USD|EUR|€|\$)\s*(.*)", re.IGNORECASE | 
 _MOEDAS = {"r$": "BRL", "us$": "USD", "usd": "USD", "eur": "EUR", "€": "EUR", "$": None}
 _DECIMAL_VIRGULA = re.compile(r"[-+]?\d{1,3}(\.\d{3})*(,\d+)?|[-+]?\d+(,\d+)?")
 _DECIMAL_PONTO = re.compile(r"[-+]?\d+\.\d{1,2}")
-_DECIMAL_US = re.compile(r"[-+]?\d{1,3}(,\d{3})+\.\d+")  # 1,300.00
+_DECIMAL_US = re.compile(r"[-+]?\d{1,3}(,\d{3})+(\.\d+)?")  # 1,300.00 ou 1,300
 
 
 def _text(value: str | None) -> str | None:
@@ -123,8 +123,14 @@ def _prefix_currency(text: str) -> tuple[str | None, str]:
     return None, text
 
 
-def _amount(text: str) -> float | None:
-    """O número de ``96,60``, ``1.234,56``, ``122.78`` ou ``1,300.00``; ou ``None``."""
+def _amount(text: str, currency: str | None = None) -> float | None:
+    """O número de ``96,60``, ``1.234,56``, ``122.78`` ou ``1,300.00``; ou ``None``.
+
+    Em dólar (``currency == "USD"``) o formato americano vale primeiro: ``1,300`` é
+    mil e trezentos, não 1,3. Nas demais moedas a vírgula é o decimal.
+    """
+    if currency == "USD" and _DECIMAL_US.fullmatch(text):
+        return float(text.replace(",", ""))
     if _DECIMAL_VIRGULA.fullmatch(text):
         return float(text.replace(".", "").replace(",", "."))
     if _DECIMAL_PONTO.fullmatch(text):
@@ -149,7 +155,7 @@ def _price(
             currencies.append(None)
             continue
         prefix, rest = _prefix_currency(text)
-        amount = _amount(rest)
+        amount = _amount(rest, prefix or label_currency)
         amounts.append(amount)
         texts.append(None if amount is not None else text)
         currencies.append((prefix or label_currency) if amount is not None else None)

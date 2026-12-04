@@ -330,6 +330,10 @@ def test_o_esquema_e_o_mesmo_em_todos_os_leiautes(tmp_path: Path) -> None:
         ("$1.374,57", 1374.57, None, None),
         ("US$ 12,50", 12.5, None, "USD"),
         ("122.78", 122.78, None, None),
+        ("US$ 1,300", 1300.0, None, "USD"),
+        ("US$ 1,300.50", 1300.5, None, "USD"),
+        ("US$ 1.234,56", 1234.56, None, "USD"),
+        ("R$ 1,300", 1.3, None, "BRL"),
         ("R$ -", None, "R$ -", None),
         ("25 % valor serviços", None, "25 % valor serviços", None),
         ("Não se aplica", None, "Não se aplica", None),
@@ -355,3 +359,12 @@ def test_leiaute_desconhecido_e_erro_nao_descarte() -> None:
         normalize_depositarias(
             pl.DataFrame({"SERVIÇOS": ["x"], "UNIDADE": ["c"], **precos})
         )
+
+
+def test_virgula_de_milhar_em_coluna_de_dolar() -> None:
+    df = pl.DataFrame(
+        {"SERVIÇOS": ["x"], "UNIDADE": ["caixa"], "VALOR (US$)": ["1,300"]},
+        schema=dict.fromkeys(["SERVIÇOS", "UNIDADE", "VALOR (US$)"], pl.String),
+    )
+    out = normalize_depositarias(df).to_dicts()[0]
+    assert (out["valor"], out["moeda"]) == (1300.0, "USD")
