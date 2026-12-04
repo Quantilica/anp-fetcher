@@ -1677,7 +1677,6 @@ class LakeConverter:
     ) -> None:
         """Lê ``source_path`` (o arquivo ou o membro já extraído) e grava no lake."""
         raw_file = item.path
-        part_keys_lower = [k.lower() for k in item.partition_keys]
         with collect_notes() as notes:
             data = read_file(source_path, spec)
         result.warnings.extend(f"{raw_file.name}: {note}" for note in notes)
@@ -1694,9 +1693,9 @@ class LakeConverter:
                 # colunas diferentes no mesmo dataset: a coluna os separa.
                 recorte = parse_filename(raw_file)["base_id"].removeprefix("pe-")
                 norm = norm.with_columns(pl.lit(recorte).alias("recorte"))
-            drop_part_cols = [c for c in norm.columns if c.lower() in part_keys_lower]
-            if drop_part_cols:
-                norm = norm.drop(drop_part_cols)
+            # Coluna de dados com o nome de uma chave de partição (``Ano`` sob
+            # ``ano=``) fica para o escritor do quantilica-analytics, que a
+            # descarta quando repete a partição ou a renomeia (``ano_dado``).
             existing = {c.lower() for c in norm.columns}
             norm = norm.with_columns(
                 [
