@@ -132,12 +132,23 @@ _MOVIMENTACAO_GN_SPEC: dict[str, Any] = {
     }
 }
 
+# Tancagem: o CSV mensal já traz o cabeçalho na primeira linha; a planilha de
+# 2022-10 abre por linha em branco e coluna de preenchimento (célula mesclada), e o
+# cabeçalho é a linha que começa por ``Data``. Tipos iguais em todos os meses
+# (``Data`` é a data do mês, ``TancagemM3`` o volume em m³).
+_TANCAGEM_SPEC: dict[str, Any] = {
+    "header": {"anchor": r"^data$"},
+    "numeric_columns": ["TancagemM3"],
+    "date_columns": {"Data": "%Y-%m-%d"},
+}
+
 # Saldos (``IMPORTADO / EXPORTADO``, ``DISPÊNDIO / RECEITA``) têm sinal: ``-9999`` pode
 # ser valor, não marcador de ausência.
 _NULL_VALUES_COM_SINAL = [v for v in DEFAULT_NULL_VALUES if v != "-9999"]
 
 PROCESSING_SPECS: dict[str, dict[str, Any]] = {
     "movimentacao-gn": _MOVIMENTACAO_GN_SPEC,
+    "tancagem": _TANCAGEM_SPEC,
     "ie": _PAINEL_SPEC,
     "pp": _PAINEL_SPEC,
     "pb": _PAINEL_SPEC,

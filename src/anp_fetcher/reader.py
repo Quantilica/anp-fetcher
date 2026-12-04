@@ -387,6 +387,8 @@ def _transcode_to_utf8(path: Path, codec: str, target: Path) -> Path:
 
 
 _CONTROL_RUN = re.compile(r"[\x00-\x1f\x7f-\x9f]+")
+# ``[SIGLA DA INSTALAÇÃO]``: colchetes em volta do nome inteiro (e sem outros dentro)
+_BRACKETED = re.compile(r"\[([^\[\]]*[^\[\]\s][^\[\]]*)\]")
 _NUMBER = re.compile(r"[-+]?\d+([.,]\d+)*(e[-+]?\d+)?%?", re.IGNORECASE)
 _BLANK_NAME = re.compile(r"(_duplicated_\d+|__blank_\d+)?")
 MAX_COLUMN_NAME = 128
@@ -924,6 +926,8 @@ def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
       coluna é descartada quando não tem nenhum valor; com valores, ganha o
       nome estável ``coluna_<posição>`` (posição 1-based no arquivo).
     - Nome com mais de 128 caracteres é cortado; repetido ganha ``_2``, ``_3``.
+    - Colchetes em volta do nome inteiro (``[SIGLA DA INSTALAÇÃO]``) saem; colchete
+      no meio do nome (``Vazão [m³]``) fica.
 
     Espaços das pontas ou repetidos, e nomes como ``__UNNAMED__N``, não mudam.
     """
@@ -944,6 +948,9 @@ def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
             name = f"coluna_{pos}"
         elif not _valid_name(name):
             name = _CONTROL_RUN.sub(" ", name).strip()[:MAX_COLUMN_NAME].rstrip()
+        wrapped = _BRACKETED.fullmatch(name.strip())
+        if wrapped:
+            name = wrapped.group(1).strip()
         candidate, n = name, 1
         while candidate in seen:
             n += 1
@@ -957,6 +964,33 @@ def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
     return out
 
 
+def _drop_empty_rows(df: pl.DataFrame) -> pl.DataFrame:
+    """Descarta as linhas sem nenhum valor (célula nula ou só com espaços).
+
+    A fonte exporta linhas só de separadores (``;;;;``), de rodapé e de espaçamento
+    entre blocos; viravam registros nulos no lake. Quantas saíram vai para o aviso
+    da conversão (:func:`_note`). Frame sem colunas ou sem linhas passa como está.
+    """
+    if df.width == 0 or df.height == 0:
+        return df
+    filled = [
+        (
+            pl.col(c).str.strip_chars().replace("", None).is_not_null()
+            if df.schema[c] == pl.String
+            else pl.col(c).is_not_null()
+        )
+        for c in df.columns
+    ]
+    keep = df.select(pl.any_horizontal(filled)).to_series()
+    dropped = df.height - int(keep.sum())
+    if not dropped:
+        return df
+    _note(f"{dropped} de {df.height} linhas totalmente vazias descartadas")
+    return df.filter(keep)
+
+
+# hora zerada que a planilha acrescenta à data (``2022-10-03 00:00:00``)
+_MIDNIGHT = r"[ T]00:00:00(\.0+)?$"
 _DATE_HEADER = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*$")
 # data repetida no cabeçalho: o leitor renomeia a 2ª (``_duplicated_0``, ``_2``)
 _DATE_COPY = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}(_duplicated_\d+|_\d+)$")
@@ -1554,7 +1588,9 @@ def read_csv(path: Path, spec: dict[str, Any]) -> pl.DataFrame:
         df = _read_csv_frame(path, spec)
     finally:
         _RELEASED.reset(token)
-    return _null_text_markers(df, spec)
+    df = _null_text_markers(df, spec)
+    # Largo por dia: a linha que o ``wide_dates`` já tratou não se descarta aqui.
+    return df if spec.get("wide_dates") else _drop_empty_rows(df)
 
 
 def _null_text_markers(df: pl.DataFrame, spec: dict[str, Any]) -> pl.DataFrame:
@@ -1620,17 +1656,68 @@ def _file_month(path: Path) -> str | None:
     return partition if partition and re.fullmatch(r"\d{4}-\d{2}", partition) else None
 
 
+_EOL_SAMPLE = 1 << 20
+
+
+def _cr_only(path: Path) -> bool:
+    """O arquivo de 8 bits termina as linhas só com CR (``\\r``, Mac antigo)?
+
+    Vale quando o início do arquivo (1 MiB) não tem LF sem CR antes e tem mais CR
+    sem LF depois que pares CRLF. Um CRLF a mais no fim (``...\\r\\n`` depois de
+    ``\\r``) ou um CR solto no fim de um arquivo CRLF não mudam a decisão: este
+    segundo, de longe o caso comum, segue como está.
+    """
+    with path.open("rb") as fh:
+        sample = fh.read(_EOL_SAMPLE)
+    if sample.endswith(b"\r"):
+        sample = sample[:-1]  # o LF que o completa pode estar além da amostra
+    crlf = sample.count(b"\r\n")
+    bare_cr = sample.count(b"\r") - crlf
+    bare_lf = sample.count(b"\n") - crlf
+    return bare_lf == 0 and bare_cr > crlf
+
+
+def _rewrite_lf(path: Path, target: Path) -> Path:
+    """Regrava ``path`` com ``\\n`` no lugar de ``\\r\\n`` e ``\\r`` (em blocos)."""
+    carry = b""
+    with path.open("rb") as src, target.open("wb") as dst:
+        while chunk := src.read(1 << 24):
+            chunk = carry + chunk
+            carry = b""
+            if chunk.endswith(b"\r"):  # o LF do par pode abrir o próximo bloco
+                chunk, carry = chunk[:-1], b"\r"
+            dst.write(chunk.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
+        if carry:
+            dst.write(b"\n")
+    return target
+
+
+def _read_csv_lf(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFrame:
+    """Lê o CSV de 8 bits; fim de linha só com CR vira LF antes (senão é 1 linha só).
+
+    O polars só quebra linha em LF ou CRLF: um arquivo com CR puro vira uma linha
+    de cabeçalho enorme (``prorrogacoes-708_2024-05``: 0 linhas x 342 colunas).
+    """
+    if not _cr_only(path):
+        return _read_csv_8bit(path, spec, **extra)
+    with tempfile.TemporaryDirectory(
+        prefix=".anp-eol-", dir=scratch_dir(), ignore_cleanup_errors=True
+    ) as tmp:
+        clean = _rewrite_lf(path, Path(tmp) / "lf.csv")
+        return _read_csv_8bit(clean, spec, **extra)
+
+
 def _read_csv_text(path: Path, spec: dict[str, Any], **extra: Any) -> pl.DataFrame:
     """Lê o CSV como texto, regravando antes em UTF-8 o que não é de 8 bits."""
     codec = _transcode_codec(path, eight_bit=spec.get("encoding") is None)
     if codec is None:
-        return _read_csv_8bit(path, spec, **extra)
+        return _read_csv_lf(path, spec, **extra)
     # No scratch do `lake build` quando definido, senão no temp do sistema.
     with tempfile.TemporaryDirectory(
         prefix=".anp-utf8-", dir=scratch_dir(), ignore_cleanup_errors=True
     ) as tmp:
         utf8 = _transcode_to_utf8(path, codec, Path(tmp) / "utf8.csv")
-        return _read_csv_8bit(utf8, {**spec, "encoding": "utf-8"}, **extra)
+        return _read_csv_lf(utf8, {**spec, "encoding": "utf-8"}, **extra)
 
 
 def _first_csv_row(path: Path, spec: dict[str, Any]) -> list[str]:
@@ -1886,9 +1973,12 @@ def read_excel(
             frame = _real_header(
                 frame, headerless=True, options=options, numbers=numbers
             )
+            # antes das colunas literais do preâmbulo: elas não são dado da linha
+            frame = _drop_empty_rows(frame)
             if spec.get("preamble") and "tabela" not in frame.columns:
                 frame = _with_preamble(frame, raw, path, spec)
-        return _clean_columns(frame)
+            return _clean_columns(frame)
+        return _drop_empty_rows(_clean_columns(frame))
 
     with tempfile.TemporaryDirectory(
         dir=scratch_dir(), ignore_cleanup_errors=True
@@ -2211,7 +2301,11 @@ def normalize_dtypes(
     for col, fmt in dates.items():
         if col in typed:
             raw = df[col]
-            df = df.with_columns(pl.col(col).str.strptime(pl.Date, fmt, strict=False))
+            text = pl.col(col)
+            if "%H" not in fmt:
+                # data de planilha lida como texto: ``2022-10-03 00:00:00``
+                text = text.str.replace(_MIDNIGHT, "")
+            df = df.with_columns(text.str.strptime(pl.Date, fmt, strict=False))
             _check_conversion(col, raw, df[col], tolerance, report)
     code_cols = [
         c for c in df.columns if any(k in c.lower() for k in ("ibge", "cnpj", "poco"))
