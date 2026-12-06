@@ -113,6 +113,10 @@ _SYNC_PARTIAL = 3
 class AnpFetcherApp(FetcherApp):
     """``FetcherApp`` que avisa quando um grupo inteiro responde HTTP 404."""
 
+    # O servidor da ANP não manda ``Last-Modified`` nem ``ETag``: o sidecar
+    # registra que a data de origem é a da coleta, e não uma data desconhecida.
+    default_modified_source = "coleta"
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         self._dead_groups: set[str] = set()
         super().__init__(*args, **kwargs)
