@@ -23,6 +23,7 @@ from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
 from anp_fetcher.catalog import GROUPS  # noqa: E402
 from anp_fetcher.lake import (  # noqa: E402
     SOURCE_ID,
+    DatasetNaoDeclaradoError,
     converter,
     dataset_for_granularity,
     finest_layout,
@@ -372,8 +373,9 @@ def test_finest_layout_e_sufixos() -> None:
     assert dataset_for_granularity("g", sem, mes) == "g-semestral"
     assert dataset_for_granularity("g", mes, mes) == "g"
     assert dataset_for_granularity("g", ["ano", "trimestre"], mes) == "g-trimestral"
-    # layout que a tabela não conhece: sufixo pelas chaves, nunca o dataset do grupo
-    assert dataset_for_granularity("g", ["ano", "uf"], mes) == "g-ano-uf"
+    # layout que a tabela não conhece: erro, nunca o dataset do grupo nem um id novo
+    with pytest.raises(DatasetNaoDeclaradoError, match="não tem dataset declarado"):
+        dataset_for_granularity("g", ["ano", "uf"], mes)
     # forma antiga (profundidade): inalterada
     assert dataset_for_granularity("g", ano, 2) == "g-anual"
     assert dataset_for_granularity("g", mes, 2) == "g"

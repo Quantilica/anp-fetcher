@@ -35,7 +35,12 @@ try:
     import pyarrow.parquet as pq
     from pyarrow import ArrowException
     from quantilica.analytics import lake as analytics_lake
-    from quantilica.analytics.lake import META_FILE_KEY, LakeWriter, origin_matches
+    from quantilica.analytics.lake import (
+        META_FILE_KEY,
+        LakeError,
+        LakeWriter,
+        origin_matches,
+    )
     from quantilica.core.lake import (
         DatasetDescriptor,
         composite_file_key,
@@ -413,8 +418,109 @@ DATASET_ROUTES: dict[str, dict[str, str]] = {
     },
 }
 
+
+class DatasetNaoDeclaradoError(LakeError):
+    """Um arquivo levaria a um dataset que o conversor não declara."""
+
+
+#: Ids que o conversor pode gravar além dos datasets de ``datasets()`` (um por
+#: grupo do catálogo). É a lista fixa de tudo o que o roteamento consegue produzir
+#: com o catálogo de hoje; um arquivo que levaria a outro id vira erro em
+#: :func:`route_group`, nunca um dataset novo em silêncio. Acrescentar um id aqui
+#: exige a página dele em ``docs/datasets`` (Fase F do plano de identificadores):
+#: por ora estes ids são gravados mas não declarados por ``datasets()``.
+VARIANTES_DECLARADAS: frozenset[str] = frozenset(
+    {
+        # rotas do grupo ``royalties`` (``DATASET_ROUTES``)
+        "participacoes_especiais",
+        "preco_referencia_gn",
+        "preco_referencia_petroleo",
+        "royalties_estado",
+        "royalties_municipio",
+        "royalties_uniao",
+        # layout mais grosso que o do grupo (``_COARSER_SUFFIX``) e o ``-presal``
+        "pmqc-anual",
+        "ppg-historico",
+        "ppg-presal",
+        "producao-fdp-mar-historico",
+        "producao-fdp-terra-anual",
+        "producao-fdp-terra-historico",
+        "producao-fdp-terra-semestral",
+        "producao-poco-abertos-anual",
+        "producao-poco-abertos-anual-presal",
+        "producao-poco-abertos-presal",
+        "producao-terra-anual",
+        "producao-terra-historico",
+        "vdpb-historico",
+        # ``amostras-rochas-fluidos``: uma tabela por membro do ZIP (``_ARF_TABLES``)
+        "amostras-rochas-fluidos-calha",
+        "amostras-rochas-fluidos-celulas",
+        "amostras-rochas-fluidos-depositarias",
+        "amostras-rochas-fluidos-fluidos",
+        "amostras-rochas-fluidos-laminas",
+        "amostras-rochas-fluidos-laterais",
+        "amostras-rochas-fluidos-plugues",
+        "amostras-rochas-fluidos-testemunhos",
+        # ``movimentacao-derivados``: uma tabela por membro do ZIP (``_MDPG_TABLES``);
+        # os anexos de lubrificante são A a J, item a item
+        "movimentacao-derivados-asfalto-vendas-distribuidor-atual",
+        "movimentacao-derivados-asfalto-vendas-distribuidor-historico",
+        "movimentacao-derivados-asfalto-vendas-distribuidor-uf-atual",
+        "movimentacao-derivados-aviacao-entregas-distribuidor-atual",
+        "movimentacao-derivados-aviacao-entregas-fornecedor-atual",
+        "movimentacao-derivados-aviacao-entregas-historico",
+        "movimentacao-derivados-aviacao-vendas-atual",
+        "movimentacao-derivados-aviacao-vendas-historico",
+        "movimentacao-derivados-aviacao-vendas-uf-atual",
+        "movimentacao-derivados-glp-entregas-distribuidor-atual",
+        "movimentacao-derivados-glp-entregas-fornecedor-atual",
+        "movimentacao-derivados-glp-entregas-historico",
+        "movimentacao-derivados-glp-vendas-atual",
+        "movimentacao-derivados-glp-vendas-historico",
+        "movimentacao-derivados-glp-vendas-uf-atual",
+        "movimentacao-derivados-liquidos-entregas-distribuidor-atual",
+        "movimentacao-derivados-liquidos-entregas-fornecedor-atual",
+        "movimentacao-derivados-liquidos-entregas-historico",
+        "movimentacao-derivados-liquidos-importacao-distribuidores",
+        "movimentacao-derivados-liquidos-vendas-atual",
+        "movimentacao-derivados-liquidos-vendas-historico",
+        "movimentacao-derivados-logistica-abastecimento-nacional",
+        "movimentacao-derivados-logistica-vendas-congeneres",
+        "movimentacao-derivados-logistica-vendas-mercado",
+        "movimentacao-derivados-lubrificante-anexo-a",
+        "movimentacao-derivados-lubrificante-anexo-b",
+        "movimentacao-derivados-lubrificante-anexo-c",
+        "movimentacao-derivados-lubrificante-anexo-d",
+        "movimentacao-derivados-lubrificante-anexo-e",
+        "movimentacao-derivados-lubrificante-anexo-f",
+        "movimentacao-derivados-lubrificante-anexo-g",
+        "movimentacao-derivados-lubrificante-anexo-h",
+        "movimentacao-derivados-lubrificante-anexo-i",
+        "movimentacao-derivados-lubrificante-anexo-j",
+        "movimentacao-derivados-solvente-vendas-distribuidor-atual",
+        "movimentacao-derivados-solvente-vendas-distribuidor-historico",
+        "movimentacao-derivados-solvente-vendas-distribuidor-uf-atual",
+        "movimentacao-derivados-solvente-vendas-produtor-atual",
+        "movimentacao-derivados-solvente-vendas-produtor-historico",
+        "movimentacao-derivados-solvente-vendas-produtor-uf-atual",
+        "movimentacao-derivados-trr-vendas-distribuidor-atual",
+        "movimentacao-derivados-trr-vendas-distribuidor-historico",
+        "movimentacao-derivados-trr-vendas-distribuidor-uf-atual",
+        "movimentacao-derivados-trr-vendas-trr-atual",
+        "movimentacao-derivados-trr-vendas-trr-historico",
+        "movimentacao-derivados-trr-vendas-trr-uf-atual",
+    }
+)
+
+
+def known_outputs() -> frozenset[str]:
+    """Todo id que o conversor pode gravar: os de ``datasets()`` e as variantes."""
+    return frozenset(LakeConverter().datasets()) | VARIANTES_DECLARADAS
+
+
 #: Sufixo do dataset de cada layout que não é o mais fino do grupo. Layout fora da
-#: tabela vira ``-`` + as chaves (``-ano-uf``): nunca divide o dataset do grupo.
+#: tabela é erro (:class:`DatasetNaoDeclaradoError`): nunca divide o dataset do grupo
+#: nem cria um id em silêncio.
 _COARSER_SUFFIX = {
     ("ano",): "-anual",
     (): "-historico",
@@ -455,6 +561,12 @@ def dataset_for_granularity(
 
     ``finest`` é o layout mais fino do grupo (:func:`finest_layout`) ou, na forma
     antiga, só a profundidade dele.
+
+    Raises:
+        DatasetNaoDeclaradoError: se o layout do arquivo não tem sufixo em
+            ``_COARSER_SUFFIX`` (não há mais o ``-`` + chaves de antes). Que o id
+            resultante esteja na lista :data:`KNOWN_OUTPUTS` é conferido por
+            :func:`route_group`.
     """
     routes = DATASET_ROUTES.get(group)
     if routes is not None and path is not None:
@@ -466,7 +578,13 @@ def dataset_for_granularity(
             return group
     elif list(part_keys) == list(finest):
         return group
-    suffix = _COARSER_SUFFIX.get(tuple(part_keys), "-" + "-".join(part_keys))
+    suffix = _COARSER_SUFFIX.get(tuple(part_keys))
+    if suffix is None:
+        raise DatasetNaoDeclaradoError(
+            f"grupo '{group}': o layout de partições {list(part_keys)} não tem "
+            "dataset declarado; declare-o (com página em docs/datasets) antes de "
+            "convertê-lo"
+        )
     return group + suffix
 
 
@@ -959,6 +1077,32 @@ def _plan_of(group: str, path: Path) -> _Plan:
     return _Plan(path, keys, vals)
 
 
+def _checked_dataset(
+    group: str, plan: _Plan, finest: int | Sequence[str], known: frozenset[str]
+) -> tuple[str, str | None]:
+    """``(dataset, erro)`` de um item: o id só vale se estiver em ``known``.
+
+    Um item com erro de período, ou que ``convert`` ignora (membro sem tabela
+    declarada), fica no dataset do grupo e não é conferido. Um id fora da lista
+    (variante de granularidade, tabela de ZIP, anexo de lubrificante, ``-presal``)
+    vira o erro do item: o ``convert`` o conta e não grava, o inventário o mantém
+    esperado para a auditoria apontar a lacuna.
+    """
+    if plan.error:
+        return group, plan.error
+    label = f"{plan.path.name}[{plan.member}]" if plan.member else plan.path.name
+    try:
+        dataset = _dataset_of(group, plan, finest)
+    except DatasetNaoDeclaradoError as exc:
+        return (group, None) if plan.ignored else (group, f"{label}: {exc}")
+    if plan.ignored or dataset in known:
+        return dataset, None
+    return group, (
+        f"{label}: levaria ao dataset '{dataset}', que o conversor não declara; "
+        "declare-o (com página em docs/datasets) antes de convertê-lo"
+    )
+
+
 def route_group(
     group: str, src_group_dir: Path, lake_dir: Path | None = None
 ) -> tuple[list[Routed], list[tuple[Path, str]]]:
@@ -1043,22 +1187,24 @@ def route_group(
     present = [p.keys for p in resolved if not p.table and not p.error]
     declared = [list(k) for k in catalog_layouts(group)]
     finest = finest_layout([*declared, *expanded_keys] or present)
+    known = known_outputs()
     routed = [
         Routed(
             path=plan.path,
-            dataset_id=group if plan.error else _dataset_of(group, plan, finest),
+            dataset_id=dataset,
             partition_keys=plan.keys,
             partition_values=plan.vals,
             member=plan.member,
             key_name=plan.key_name,
             literals=plan.literals,
             ignored=plan.ignored,
-            error=plan.error,
+            error=error,
             canonical_key=(
                 None if plan.member is not None else _canonical_key(group, plan.path)
             ),
         )
         for plan in resolved
+        for dataset, error in [_checked_dataset(group, plan, finest, known)]
     ]
 
     routed_paths = {item.path for item in routed}

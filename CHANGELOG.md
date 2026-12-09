@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Alterado
+
+- O conversor do lake deixa de criar datasets novos em silêncio. Os ids que ele pode gravar são os dos grupos declarados mais uma lista fixa de variantes (`VARIANTES_DECLARADAS`: rotas de `royalties`, layouts mais grossos que o do grupo como `-anual`, `-historico` e `-semestral`, o `-presal`, as tabelas de `amostras-rochas-fluidos` e de `movimentacao-derivados`, com os anexos de lubrificante de A a J). Um arquivo que levaria a qualquer outro id (um layout de partição fora da tabela, que antes virava `<grupo>-<chaves>`, ou um anexo de lubrificante fora de A a J) gera um erro claro do arquivo no `convert`, e o inventário o mantém esperado para a auditoria apontar a lacuna. Nada muda para os arquivos que já eram convertidos.
+
 ## [2.15.0] - 2026-12-06
 
 ### Adicionado

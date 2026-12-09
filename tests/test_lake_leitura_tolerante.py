@@ -12,7 +12,7 @@ from anp_fetcher.lake import converter  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 
 # grupo sem ``encoding`` no spec: é o que cai no recuo tolerante
-GLP = "vdpb-abertos"
+GLP = "vdpb"
 CABECALHO = "ANO;MES;VENDAS\n"
 BOA = "2024;1;105,50\n"
 LONGA = "2024;1;105,50;SOBRA\n"
