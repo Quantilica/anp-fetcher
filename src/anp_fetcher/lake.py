@@ -427,7 +427,7 @@ class DatasetNaoDeclaradoError(LakeError):
 #: grupo do catálogo). É a lista fixa de tudo o que o roteamento consegue produzir
 #: com o catálogo de hoje; um arquivo que levaria a outro id vira erro em
 #: :func:`route_group`, nunca um dataset novo em silêncio. Acrescentar um id aqui
-#: exige a página dele em ``docs/datasets`` (Fase F do plano de identificadores):
+#: exige a página dele em ``docs/datasets``:
 #: por ora estes ids são gravados mas não declarados por ``datasets()``.
 VARIANTES_DECLARADAS: frozenset[str] = frozenset(
     {
