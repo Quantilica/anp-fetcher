@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "pocos-exploratorios",
-  "gerado_em": "2026-11-16T01:44:45+00:00",
+  "gerado_em": "2026-12-14T22:00:19+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -85,7 +85,31 @@
         "large_string"
       ],
       "periodo_inicio": "2023-03",
-      "periodo_fim": "2024-01"
+      "periodo_fim": "2024-07"
+    },
+    {
+      "nome": "ano_dado",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2023-08",
+      "periodo_fim": "2023-08"
+    },
+    {
+      "nome": "Quantidade de Poços Exploratórios",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2023-08",
+      "periodo_fim": "2023-08"
+    },
+    {
+      "nome": "Notificação de Descoberta",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2023-08",
+      "periodo_fim": "2023-08"
     },
     {
       "nome": "BACIAS AGRUPADAS",
@@ -108,15 +132,15 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2024-11",
-      "periodo_fim": "2024-11"
+      "periodo_inicio": "2024-08",
+      "periodo_fim": "2024-12"
     },
     {
       "nome": "FLUIDO NOTIFICAÇÃO DESCOBERTA",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2024-11",
+      "periodo_inicio": "2024-08",
       "periodo_fim": "2026-07"
     },
     {
@@ -124,7 +148,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2025-09",
+      "periodo_inicio": "2025-01",
       "periodo_fim": "2026-07"
     },
     {
@@ -132,9 +156,9 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2025-09",
+      "periodo_inicio": "2025-01",
       "periodo_fim": "2026-07"
     }
   ],
-  "arquivos": 6
+  "arquivos": 41
 }

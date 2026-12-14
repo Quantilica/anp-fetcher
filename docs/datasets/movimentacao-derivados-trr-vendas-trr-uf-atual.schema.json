@@ -1,0 +1,69 @@
+{
+  "fonte": "anp",
+  "dataset": "movimentacao-derivados-trr-vendas-trr-uf-atual",
+  "gerado_em": "2026-12-14T22:00:13+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "Ano",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Mês",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Código do Produto",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Nome do Produto",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "UF de Origem",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Região de Origem",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "UF de Destino",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Região de Destino",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Mercado Destinatário",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Quantidade de Produto (mil m³)",
+      "tipos": [
+        "large_string"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

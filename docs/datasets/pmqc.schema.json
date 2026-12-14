@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "pmqc",
-  "gerado_em": "2026-11-16T01:38:55+00:00",
+  "gerado_em": "2026-12-14T22:00:18+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -12,153 +12,153 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "IdNumeric",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "GrupoProduto",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Produto",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "RazaoSocialPosto",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "CnpjPosto",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Distribuidora",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Endereço",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Complemento",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Bairro",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Município",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Latitude",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Longitude",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Uf",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "RegiaoPolitica",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Ensaio",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Resultado",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "UnidadeEnsaio",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     },
     {
       "nome": "Conforme",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2016-02",
-      "periodo_fim": "2026-06"
+      "periodo_inicio": "2016-01",
+      "periodo_fim": "2026-09"
     }
   ],
-  "arquivos": 37
+  "arquivos": 129
 }

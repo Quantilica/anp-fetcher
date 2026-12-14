@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "pb",
-  "gerado_em": "2026-11-16T03:18:35+00:00",
+  "gerado_em": "2026-12-14T22:00:15+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -18,6 +18,12 @@
     },
     {
       "nome": "tabela_fonte",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "unidade",
       "tipos": [
         "large_string"
       ]

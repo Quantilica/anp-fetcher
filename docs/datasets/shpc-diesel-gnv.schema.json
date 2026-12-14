@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "shpc-diesel-gnv",
-  "gerado_em": "2026-11-16T01:27:26+00:00",
+  "gerado_em": "2026-12-14T22:00:38+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -13,7 +13,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Estado - Sigla",
@@ -21,7 +21,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Municipio",
@@ -29,7 +29,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Revenda",
@@ -37,7 +37,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "CNPJ da Revenda",
@@ -45,7 +45,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Nome da Rua",
@@ -53,7 +53,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Numero Rua",
@@ -61,7 +61,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Complemento",
@@ -69,7 +69,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Bairro",
@@ -77,7 +77,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Cep",
@@ -85,7 +85,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Produto",
@@ -93,7 +93,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Data da Coleta",
@@ -101,7 +101,7 @@
         "date32[day]"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Valor de Venda",
@@ -109,7 +109,7 @@
         "double"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Valor de Compra",
@@ -117,7 +117,7 @@
         "double"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Unidade de Medida",
@@ -125,7 +125,7 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "Bandeira",
@@ -133,8 +133,8 @@
         "large_string"
       ],
       "periodo_inicio": "2023-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     }
   ],
-  "arquivos": 6
+  "arquivos": 47
 }

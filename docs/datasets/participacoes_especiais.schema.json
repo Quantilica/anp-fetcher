@@ -1,0 +1,57 @@
+{
+  "fonte": "anp",
+  "dataset": "participacoes_especiais",
+  "gerado_em": "2026-12-14T22:00:15+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "competencia",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "caixa",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "campo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "valor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "recorte",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "estado",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "municipio",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "conta",
+      "tipos": [
+        "large_string"
+      ]
+    }
+  ],
+  "arquivos": 4
+}

@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "rodadas",
-  "gerado_em": "2026-11-16T01:34:34+00:00",
+  "gerado_em": "2026-12-14T22:00:35+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "nome": "Bonus Mínimo",
+      "nome": " Bonus Mínimo ",
       "tipos": [
         "large_string"
       ]
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "nome": "Bônus",
+      "nome": " Bônus ",
       "tipos": [
         "large_string"
       ]
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "nome": "PEM (R$)",
+      "nome": " PEM (R$) ",
       "tipos": [
         "large_string"
       ]

@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "blocos-contrato",
-  "gerado_em": "2026-11-16T01:29:38+00:00",
+  "gerado_em": "2026-12-14T22:00:10+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -172,7 +172,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2024-02",
+      "periodo_inicio": "2024-01",
       "periodo_fim": "2026-07"
     },
     {
@@ -180,9 +180,9 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2024-02",
+      "periodo_inicio": "2024-01",
       "periodo_fim": "2026-07"
     }
   ],
-  "arquivos": 6
+  "arquivos": 40
 }

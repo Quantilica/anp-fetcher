@@ -1,0 +1,171 @@
+{
+  "fonte": "anp",
+  "dataset": "amostras-rochas-fluidos-laminas",
+  "gerado_em": "2026-12-14T22:00:09+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "Baciasedimentar",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Códigodopoço(API)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Nomedopoço(ANP)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Profundidadedalâmina(m)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Tipodeamostradeorigem",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Quantidadedelâminasdelgadas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Quantidadedelâminasbioestratigráficas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Datadeconclusãodopoço",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2017"
+    },
+    {
+      "nome": "Depositária",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Município/Estado",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Bacia sedimentar",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Código do poço (API)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Nome do poço (ANP)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Profundidade da lâmina (m)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Tipo de amostra de origem",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Quantidade de lâminas delgadas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Quantidade de lâminas bioestratigráficas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "Data de conclusão do poço",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coluna_11",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "coluna_12",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    }
+  ],
+  "arquivos": 8
+}

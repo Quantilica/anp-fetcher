@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "sondas-operacao",
-  "gerado_em": "2026-11-16T01:43:40+00:00",
+  "gerado_em": "2026-12-14T22:00:41+00:00",
   "particoes": [
     "ano"
   ],
@@ -39,5 +39,5 @@
       "periodo_fim": "2025"
     }
   ],
-  "arquivos": 6
+  "arquivos": 13
 }

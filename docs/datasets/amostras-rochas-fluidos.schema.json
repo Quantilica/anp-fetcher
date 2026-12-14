@@ -1,10 +1,8 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos",
-  "gerado_em": "2026-11-16T01:43:11+00:00",
-  "particoes": [
-    "ano"
-  ],
+  "gerado_em": "2026-12-14T22:00:05+00:00",
+  "particoes": [],
   "colunas": [
     {
       "nome": "Poço",
@@ -22,9 +20,7 @@
       "nome": "Depositária",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "Depósito",
@@ -87,461 +83,47 @@
       ]
     },
     {
-      "nome": "Bacia sedimentar",
+      "nome": "Bacia Sedimentar",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "Código do poço (API)",
+      "nome": "Nome do Poço ANP",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "Nomedopoço(ANP)",
+      "nome": "Profundidade da Amostra (m)",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
+      ]
     },
     {
-      "nome": "Total de caixas",
+      "nome": "Quantidade de Lâminas Delgadas",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "Profundidade topo (m)",
+      "nome": "Quantidade de Lâminas Bioestratigráficas",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "Profundidade base (m)",
+      "nome": "Tamanho das Lâminas* (LxAxP em milímetros)",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "Data de conclusão do poço",
+      "nome": "Observações**",
       "tipos": [
         "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Município/Estado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome do poço (ANP)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Identificador da caixa",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Profundidade da lâmina (m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Tipo de amostra de origem",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Quantidade de células bioestratigráficas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2021"
-    },
-    {
-      "nome": "SERVIÇOS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "UNIDADE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "VALOR (R$)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "membro",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "VALOR 2018 (R$)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2018"
-    },
-    {
-      "nome": "VALOR (R$)_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2020"
-    },
-    {
-      "nome": "VALOR 2020 (R$)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2020"
-    },
-    {
-      "nome": "VALOR",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "SERVIÇO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "coluna_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Detalhes",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valores unitários (R$)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "coluna_6",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "VALOR (USD)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "SERVIÇO [Detalhes]",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "coluna_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Valor unitário (R$)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "z",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Valor unitário (R$) incl. impostos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "coluna_5",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "coluna_4",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Tipo fluido",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Quantidade de amostras",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Volume (L)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Tipo de container",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Tipo de fluido",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Quantidade de amostra",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Baciasedimentar",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Códigodopoço(API)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Profundidadedalâmina(m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Tipodeamostradeorigem",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Quantidadedelâminasdelgadas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Quantidadedelâminasbioestratigráficas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Datadeconclusãodopoço",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Quantidade de lâminas delgadas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Quantidade de lâminas bioestratigráficas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "coluna_11",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "coluna_12",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "Profundidade (m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Número do testemunho",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Profundidade do plugue (m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Orientação do plugue (H ou V)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Município",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Profundidade bas (m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2025"
+      ]
     }
   ],
-  "arquivos": 319
+  "arquivos": 4
 }

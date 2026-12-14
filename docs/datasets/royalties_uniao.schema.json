@@ -1,0 +1,83 @@
+{
+  "fonte": "anp",
+  "dataset": "royalties_uniao",
+  "gerado_em": "2026-12-14T22:00:36+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "competencia",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "caixa",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "estados",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "municipios",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "fundo especial",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "comando da marinha",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "mct",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "fundo social",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "educacao e saude",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
+    }
+  ],
+  "arquivos": 17
+}

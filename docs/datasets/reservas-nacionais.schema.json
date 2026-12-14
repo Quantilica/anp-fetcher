@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "reservas-nacionais",
-  "gerado_em": "2026-11-16T03:13:38+00:00",
+  "gerado_em": "2026-12-14T22:00:35+00:00",
   "particoes": [
     "ano"
   ],
@@ -97,6 +97,14 @@
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2021"
+    },
+    {
+      "nome": "ano_dado",
+      "tipos": [
+        "int64"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2025"
     }
   ],
   "arquivos": 6

@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "pads-andamento",
-  "gerado_em": "2026-11-16T01:31:41+00:00",
+  "gerado_em": "2026-12-14T22:00:14+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -72,23 +72,23 @@
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIAS AGRUPADAS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024-01",
-      "periodo_fim": "2026-07"
-    },
-    {
       "nome": "AMBIENTE",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2024-01",
+      "periodo_inicio": "2023-12",
       "periodo_fim": "2026-07"
     },
     {
       "nome": "CONTRATADOS",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2023-12",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "BACIAS AGRUPADAS",
       "tipos": [
         "large_string"
       ],
@@ -100,9 +100,9 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2024-11",
+      "periodo_inicio": "2024-02",
       "periodo_fim": "2026-07"
     }
   ],
-  "arquivos": 6
+  "arquivos": 41
 }

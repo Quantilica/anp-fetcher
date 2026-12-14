@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-gn",
-  "gerado_em": "2026-11-16T01:42:20+00:00",
+  "gerado_em": "2026-12-14T22:00:14+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -144,5 +144,5 @@
       "periodo_fim": "2026-06"
     }
   ],
-  "arquivos": 6
+  "arquivos": 66
 }

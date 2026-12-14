@@ -1,0 +1,179 @@
+{
+  "fonte": "anp",
+  "dataset": "producao-terra-anual",
+  "gerado_em": "2026-12-14T22:00:31+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "ano_dado",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Mês/Ano",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Estado",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Bacia",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Campo",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Poço",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Ambiente",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Instalação",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Produção de Óleo (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Produção de Condensado (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Produção de Gás Associado (Mm³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Produção de Gás Não Associado (Mm³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Produção de Água (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Gás (Mm³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Água para Recuperação Secundária (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Água para Descarte (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Gás Carbônico (Mm³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Nitrogênio (Mm³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Vapor de Água (t)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Polímeros (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Injeção de Outros Fluidos (m³)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "1983",
+      "periodo_fim": "2026"
+    }
+  ],
+  "arquivos": 44
+}

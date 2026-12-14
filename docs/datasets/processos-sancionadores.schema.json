@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "processos-sancionadores",
-  "gerado_em": "2026-11-16T01:33:36+00:00",
+  "gerado_em": "2026-12-14T22:00:23+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -64,7 +64,7 @@
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "MULTA APLICADA",
+      "nome": " MULTA APLICADA   ",
       "tipos": [
         "large_string"
       ],
@@ -72,13 +72,29 @@
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "RECURSO",
+      "nome": " RECURSO ",
       "tipos": [
         "large_string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "MULTA APLICADA  ",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2023-04",
+      "periodo_fim": "2023-05"
+    },
+    {
+      "nome": "RECURSO",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2023-04",
+      "periodo_fim": "2023-05"
     }
   ],
-  "arquivos": 6
+  "arquivos": 42
 }

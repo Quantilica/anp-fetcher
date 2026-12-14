@@ -1,0 +1,91 @@
+{
+  "fonte": "anp",
+  "dataset": "amostras-rochas-fluidos-celulas",
+  "gerado_em": "2026-12-14T22:00:05+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "Bacia sedimentar",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Código do poço (API)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Nome do poço (ANP)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Profundidade da lâmina (m)",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Tipo de amostra de origem",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Quantidade de lâminas bioestratigráficas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "Data de conclusão do poço",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Município/Estado",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Depositária",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "Quantidade de células bioestratigráficas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2021"
+    }
+  ],
+  "arquivos": 2
+}

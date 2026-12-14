@@ -1,0 +1,83 @@
+{
+  "fonte": "anp",
+  "dataset": "preco_referencia_petroleo",
+  "gerado_em": "2026-12-14T22:00:23+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "data",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "contrato",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "campo",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "corrente",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "preco",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "campo  ",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "preço",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "código do campo",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coluna_7",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    }
+  ],
+  "arquivos": 8
+}

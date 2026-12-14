@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "producao-zona",
-  "gerado_em": "2026-11-16T01:40:41+00:00",
+  "gerado_em": "2026-12-14T22:00:33+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -21,7 +21,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Período",
@@ -29,7 +29,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Época",
@@ -37,7 +37,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Idade",
@@ -45,7 +45,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Grupo",
@@ -53,7 +53,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Formação",
@@ -61,7 +61,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Membro",
@@ -69,7 +69,7 @@
         "large_string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2023-10"
+      "periodo_fim": "2025-06"
     },
     {
       "nome": "Nome poço ANP",
@@ -224,5 +224,5 @@
       "periodo_fim": "2026-09"
     }
   ],
-  "arquivos": 6
+  "arquivos": 144
 }

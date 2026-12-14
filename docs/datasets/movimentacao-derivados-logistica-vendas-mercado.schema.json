@@ -1,0 +1,39 @@
+{
+  "fonte": "anp",
+  "dataset": "movimentacao-derivados-logistica-vendas-mercado",
+  "gerado_em": "2026-12-14T22:00:12+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "Período",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "UF Destino",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Produto",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Vendedor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Qtd  Produto Líquido",
+      "tipos": [
+        "large_string"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

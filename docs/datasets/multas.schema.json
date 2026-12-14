@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "multas",
-  "gerado_em": "2026-11-16T01:36:38+00:00",
+  "gerado_em": "2026-12-14T22:00:14+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "nome": "Vencimento",
+      "nome": "Vencimento ",
       "tipos": [
         "large_string"
       ]
@@ -65,7 +65,31 @@
       ]
     },
     {
+      "nome": "Vencimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": " Valor  da Multa Aplicada ",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": " Valor Total Pago (*) (**)  ",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
       "nome": "Valor  da Multa Aplicada",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Valor Total Pago (*) (**) ",
       "tipos": [
         "large_string"
       ]
@@ -90,6 +114,18 @@
     },
     {
       "nome": "Vencimento da Multa",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": " Valor da Multa ",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": " Valor Total Pago ",
       "tipos": [
         "large_string"
       ]
