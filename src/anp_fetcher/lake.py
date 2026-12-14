@@ -1656,6 +1656,33 @@ class LakeConverter:
             | (VARIANTES_DECLARADAS - NUNCA_GRAVADOS)
         )
 
+    def build_units(self) -> list[str]:
+        """Ids que o ``lake build`` converte, uma tarefa cada: os grupos do catálogo.
+
+        ``convert(datasets=[grupo])`` grava o grupo inteiro (todas as suas variantes
+        e rotas) e poda os órfãos dele, de modo que uma tarefa por variante de
+        :meth:`datasets` repetiria o trabalho do grupo. Gancho opcional do
+        ``quantilica-analytics`` que traz o ``build_units``; um analytics anterior
+        ignora e planeja uma tarefa por id de :meth:`datasets`, o que funciona
+        igual, só com trabalho repetido.
+        """
+        return self.groups()
+
+    def build_unit_of(self, dataset_id: str) -> str:
+        """O grupo que grava ``dataset_id`` (uma variante, uma rota ou o grupo).
+
+        Mesmo caminho de resolução do :meth:`convert`; um id que o conversor não
+        conhece volta como veio (o ``convert`` o recusa como desconhecido).
+        """
+        aliased = LAKE_DATASET_ALIASES.get(dataset_id, dataset_id)
+        resolved = (
+            resolve_group(aliased)
+            or _table_group(aliased)
+            or _derived_group(aliased)
+            or aliased
+        )
+        return resolved if resolved in _GROUP_DIRS else dataset_id
+
     def convert(
         self,
         input_dir: Path,

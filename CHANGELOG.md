@@ -7,9 +7,13 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `LakeConverter.build_units()` e `LakeConverter.build_unit_of(dataset_id)`, ganchos do `lake build`, lidos pela próxima versão do `quantilica-analytics` (ainda não publicada): o build planeja **uma tarefa por grupo do catálogo** (63, como antes de `datasets()` listar os datasets finos), e `--datasets <id fino>` (`ppg-presal`, `royalties_uniao`, `movimentacao-derivados-trr-vendas-trr-atual`...) planeja a tarefa do grupo que o grava. As variantes e as rotas são gravadas pela tarefa do grupo, que também poda os órfãos dele (inclusive os de `royalties_*`, que `datasets()` não lista), e a variante deixa de ser convertida duas vezes. Com um `quantilica-analytics` que ainda não lê os ganchos o build funciona igual, mas planeja uma tarefa por id de `datasets()` (134), cada variante refazendo o trabalho do grupo, e `royalties` deixa de podar órfãos; o piso do `quantilica-analytics` sobe quando o analytics com os ganchos for publicado, e o build volta a 63 tarefas com ele.
+
 ### Alterado
 
-- `LakeConverter.datasets()` devolve os 134 datasets que o conversor grava no lake (62 grupos do catálogo, cada um com o próprio nome, e 72 variantes: layouts mais grossos como `-anual`, `-historico` e `-semestral`, o `-presal`, as rotas de `royalties` e as tabelas dos ZIPs de `amostras-rochas-fluidos` e `movimentacao-derivados`), no lugar dos 63 grupos do catálogo. O grupo `royalties` sai da lista, porque só grava pelas rotas (`royalties_uniao` etc.), e o `pmqc-anual`, que o conversor nunca grava (o ZIP anual do `pmqc` vira os meses do dataset `pmqc`), segue só como id aceito pelo roteamento. Quem planeja a conversão pela lista (`convert --dataset <id>` por dataset) passa a ter uma tarefa por dataset fino. Os grupos do catálogo ficam em `LakeConverter.groups()`, que `convert()` e `inventory()` percorrem.
+- `LakeConverter.datasets()` devolve os 134 datasets que o conversor grava no lake (62 grupos do catálogo, cada um com o próprio nome, e 72 variantes: layouts mais grossos como `-anual`, `-historico` e `-semestral`, o `-presal`, as rotas de `royalties` e as tabelas dos ZIPs de `amostras-rochas-fluidos` e `movimentacao-derivados`), no lugar dos 63 grupos do catálogo. O grupo `royalties` sai da lista, porque só grava pelas rotas (`royalties_uniao` etc.), e o `pmqc-anual`, que o conversor nunca grava (o ZIP anual do `pmqc` vira os meses do dataset `pmqc`), segue só como id aceito pelo roteamento. Os grupos do catálogo ficam em `LakeConverter.groups()`, que `convert()` e `inventory()` percorrem.
 - `convert(datasets=[...])` aceita todo id declarado em `datasets()`, mesmo quando nenhum arquivo bruto o rende naquele momento; só o que o conversor não conhece é "dataset desconhecido".
 
 ### Documentação

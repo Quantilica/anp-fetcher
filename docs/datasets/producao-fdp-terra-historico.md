@@ -9,7 +9,7 @@ dataset:
   licenca: Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15).
   periodicidade: mensal na fonte (o arquivo corrente é atualizado a cada mês, com defasagem de dois meses após o mês de produção); os arquivos são publicados por trimestre (2016 em diante), semestre, ano ou faixa de anos
   cobertura:
-    inicio: '1966'
+    inicio: '1941'
     fim: '1982'
   unidade: 'um poço terrestre em um mês de referência: uma linha de produção ou de injeção, com os volumes do mês'
   granularidade:
@@ -68,7 +68,7 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 | Página oficial | https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/fase-de-desenvolvimento-e-producao |
 | Licença | Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | mensal na fonte (o arquivo corrente é atualizado a cada mês, com defasagem de dois meses após o mês de produção); os arquivos são publicados por trimestre (2016 em diante), semestre, ano ou faixa de anos |
-| Cobertura | 1966 a 1982 |
+| Cobertura | 1941 a 1982 |
 | Unidade (uma linha) | um poço terrestre em um mês de referência: uma linha de produção ou de injeção, com os volumes do mês |
 | Granularidade | espacial: poço (nome ANP), com campo, bacia, estado e instalação; ambiente terra; temporal: mês de referência (`Mês/Ano`, MM/AAAA) |
 | Formato bruto | CSV (UTF-8 com BOM ou, no arquivo de 2019 em mar, Latin-1), separado por vírgula, com decimal em vírgula e CRLF |

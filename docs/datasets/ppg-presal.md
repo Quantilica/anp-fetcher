@@ -10,7 +10,7 @@ dataset:
   periodicidade: mensal para as séries nacionais (atualizadas até 29/10/2026 na coleta); anual (ZIP por ano) para poços; as planilhas por campo cobrem 2009 a 2016 e não são mais atualizadas
   cobertura:
     inicio: '2014'
-    fim: em-curso
+    fim: '2023'
   unidade: 'depende da tabela: um mês de um bloco de série nacional por ano (colunas `ANO <aaaa>`, em `ppg-historico`); um poço em um mês (`ppg` e `ppg-presal`); um campo em um mês (`ppg`, planilhas de campo)'
   granularidade:
     espacial: Brasil (total nacional, nas séries; os filtros por estado e localização da planilha ficam em `(Tudo)`); poço, com campo, bacia e estado (por poço); campo, bacia e estado (por campo)
@@ -69,7 +69,7 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 | Página oficial | https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-estatisticos/dados-estatisticos |
 | Licença | Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | mensal para as séries nacionais (atualizadas até 29/10/2026 na coleta); anual (ZIP por ano) para poços; as planilhas por campo cobrem 2009 a 2016 e não são mais atualizadas |
-| Cobertura | 2014 a em-curso |
+| Cobertura | 2014 a 2023 |
 | Unidade (uma linha) | depende da tabela: um mês de um bloco de série nacional por ano (colunas `ANO <aaaa>`, em `ppg-historico`); um poço em um mês (`ppg` e `ppg-presal`); um campo em um mês (`ppg`, planilhas de campo) |
 | Granularidade | espacial: Brasil (total nacional, nas séries; os filtros por estado e localização da planilha ficam em `(Tudo)`); poço, com campo, bacia e estado (por poço); campo, bacia e estado (por campo); temporal: mês: coluna `Mês` e uma coluna por ano (séries nacionais); `Período` AAAA/MM (por poço e por campo, 2009) |
 | Formato bruto | XLSX (as séries nacionais, com extensão `.xls`, e as planilhas por campo, `.xls` em 2009 e `.xlsx` em 2016) e ZIP anual de XLSX por ambiente (por poço) |

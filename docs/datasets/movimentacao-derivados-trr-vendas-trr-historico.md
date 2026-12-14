@@ -10,8 +10,8 @@ dataset:
   licenca: Não informada especificamente para este conjunto; o rodapé do portal gov.br/anp declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15).
   periodicidade: mensal; a página informa as atualizações dos pacotes em 03/11/2026 e 13/11/2026 (combustíveis líquidos), com dados até setembro de 2026
   cobertura:
-    inicio: 2007-01
-    fim: 2026-09
+    inicio: 2009-04
+    fim: 2023-12
   unidade: 'depende da tabela: um agente (distribuidor, TRR, produtor, fornecedor ou coletor), um produto e um par origem-destino (região, UF ou localidade) num mês; ou, nas tabelas por UF, um produto e um par de UF num mês; ou, nos anexos de lubrificantes, um recorte próprio (veja a tabela em Conteúdo)'
   granularidade:
     espacial: agente regulado, região, UF ou município, conforme a tabela
@@ -75,7 +75,7 @@ Nove pacotes da ANP, cada um com várias tabelas CSV de movimentação de deriva
 | Página oficial | https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/dados-abertos-movimentacao-de-derivados-de-petroleo |
 | Licença | Não informada especificamente para este conjunto; o rodapé do portal gov.br/anp declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | mensal; a página informa as atualizações dos pacotes em 03/11/2026 e 13/11/2026 (combustíveis líquidos), com dados até setembro de 2026 |
-| Cobertura | 2007-01 a 2026-09 |
+| Cobertura | 2009-04 a 2023-12 |
 | Unidade (uma linha) | depende da tabela: um agente (distribuidor, TRR, produtor, fornecedor ou coletor), um produto e um par origem-destino (região, UF ou localidade) num mês; ou, nas tabelas por UF, um produto e um par de UF num mês; ou, nos anexos de lubrificantes, um recorte próprio (veja a tabela em Conteúdo) |
 | Granularidade | espacial: agente regulado, região, UF ou município, conforme a tabela; temporal: mês (`Ano` e `Mês`, ou `Período`) |
 | Formato bruto | ZIP com CSV (`;` e vírgula decimal, codificação ISO-8859, não UTF-8); sete ZIP de tabelas, um de fornecedores de etanol e um de logística; o ZIP de lubrificantes inclui `INDICE_ANEXOS.xlsx` |

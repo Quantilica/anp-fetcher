@@ -194,3 +194,37 @@ def test_anexo_de_lubrificante_fora_de_a_a_j_vira_erro(
     assert not (
         lake / SOURCE_ID / f"movimentacao-derivados-lubrificante-anexo-{letra.lower()}"
     ).exists()
+
+
+# --- unidades do build: uma tarefa por grupo -------------------------------------
+
+
+def test_build_units_sao_os_grupos():
+    assert converter.build_units() == converter.groups()
+    assert len(converter.build_units()) == 63
+
+
+def test_build_unit_of_leva_cada_dataset_declarado_ao_seu_grupo():
+    unidades = set(converter.build_units())
+    for dataset_id in converter.datasets():
+        assert converter.build_unit_of(dataset_id) in unidades, dataset_id
+    # grupos são a própria unidade; rotas e variantes vão para o grupo
+    assert converter.build_unit_of("ppg") == "ppg"
+    assert converter.build_unit_of("ppg-presal") == "ppg"
+    assert converter.build_unit_of("ppg-historico") == "ppg"
+    assert converter.build_unit_of("royalties_uniao") == "royalties"
+    assert converter.build_unit_of("preco_referencia_gn") == "royalties"
+    assert converter.build_unit_of("participacoes_especiais") == "royalties"
+    assert (
+        converter.build_unit_of("movimentacao-derivados-trr-vendas-trr-atual")
+        == "movimentacao-derivados"
+    )
+    # o que o conversor não conhece volta como veio (o convert o recusa)
+    assert converter.build_unit_of("nao-existe") == "nao-existe"
+
+
+def test_um_grupo_so_de_rotas_e_unidade_mas_nao_dataset():
+    # ``royalties`` não é dataset (só grava pelas rotas), mas é a unidade que as
+    # grava e poda os órfãos delas.
+    assert "royalties" not in converter.datasets()
+    assert "royalties" in converter.build_units()
