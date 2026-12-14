@@ -37,8 +37,8 @@ dataset:
   eras:
   - desde: '2026'
     mudanca: formato único observado no arquivo de 15/11/2026, com 14 colunas (não foi possível conferir versões antigas do arquivo)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Cadastro de revendas de GLP (gás de cozinha)
@@ -69,8 +69,8 @@ Cadastro dos revendedores de gás liquefeito de petróleo (GLP, o gás de cozinh
 | Unidades de medida | — |
 | Dados pessoais | `RAZAOSOCIAL` (razão social de pessoa jurídica (revenda), às vezes com o nome do titular); `CNPJ` (CNPJ de pessoa jurídica); `ENDERECO` (endereço do estabelecimento); `COMPLEMENTO` (endereço do estabelecimento); `BAIRRO` (endereço do estabelecimento); `CEP` (endereço do estabelecimento) |
 | Eras | 2026: formato único observado no arquivo de 15/11/2026, com 14 colunas (não foi possível conferir versões antigas do arquivo) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

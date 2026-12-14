@@ -35,8 +35,8 @@ dataset:
   - coluna: Nome
     categoria: nome de empresa ou grupo empresarial (pessoa jurídica)
   eras: []
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Relação de concessionários
@@ -67,8 +67,8 @@ A relação dos concessionários consolida os contratos ativos de exploração e
 | Unidades de medida | `% Participação`: % (percentual, 0 a 100) |
 | Dados pessoais | `CNPJ` (CNPJ de pessoa jurídica); `Nome Fantasia` (nome de empresa ou grupo empresarial (pessoa jurídica)); `Razão Social` (nome de empresa ou grupo empresarial (pessoa jurídica)); `Grupo` (nome de empresa ou grupo empresarial (pessoa jurídica)); `Nome` (nome de empresa ou grupo empresarial (pessoa jurídica)) |
 | Eras | nenhuma |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

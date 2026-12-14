@@ -41,8 +41,8 @@ dataset:
     mudanca: 'amostra de outubro de 2023: volta o prefixo `Volume` (`Volume Realizado (mil m³)`) e há alocações por carregador (`Alocação Compagas`, `Galp`, `Mercurio`, `SCGAS`, `SULGAS`, `Tradener`); a ANP revisou os dados de janeiro a abril de 2024 por causa da entrada em operação de um novo ponto de recebimento da TBG em Guaruva (Santa Catarina), segundo a página'
   - desde: '2025'
     mudanca: 'amostra de fevereiro de 2025: 44 carregadores distintos, contra 6 em 2021, 14 em 2022, 27 em 2023 e 64 em 2026 (o número de carregadores cresce a cada ano da amostra)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Movimentação de gás natural em gasodutos de transporte (dados consolidados diários)
@@ -73,8 +73,8 @@ Dados consolidados enviados pelos transportadores à ANP sobre a movimentação 
 | Unidades de medida | `valor`: mil m³, % ou kgf/cm², conforme a coluna `unidade` |
 | Dados pessoais | `Nome do Operador da instalação de Gasoduto` (razão social ou nome de pessoa jurídica); `Nome do Carregador que usa a Instalação de Gasoduto` (razão social ou nome de pessoa jurídica); `Nome do Contrato da Instalação de Gasoduto` (razão social ou nome de pessoa jurídica) |
 | Eras | 2021: arquivos de janeiro a dezembro de 2021 (amostra: janeiro e fevereiro): nomes de variável sem unidade (`Volume Realizado`), `unidade` vazia, com 12 variáveis (`Volume Solicitado`, `Volume Programado`, `Volume Realizado`, `Alocação`, `Pressão Média`, `Gás de Uso no Sistema`, `Gás Não Contado`, `Perdas Operacionais`, `Perdas Extraordinárias`, `Desequilíbrio Diário`, `Desequilíbrio Diário Acumulado` e `Empacotamento`); cabeçalho `Tipo da Instalação do Gasoduto`; 2022: amostra de maio de 2022: nomes de variável com unidade (`Solicitado (mil m³)`, `Programado (mil m³)`, `Realizado (mil m³)`) e variáveis de alocação por carregador (`Alocação Delta (%)`, `Alocação Petrobras (%)`); 2023: amostra de outubro de 2023: volta o prefixo `Volume` (`Volume Realizado (mil m³)`) e há alocações por carregador (`Alocação Compagas`, `Galp`, `Mercurio`, `SCGAS`, `SULGAS`, `Tradener`); a ANP revisou os dados de janeiro a abril de 2024 por causa da entrada em operação de um novo ponto de recebimento da TBG em Guaruva (Santa Catarina), segundo a página; 2025: amostra de fevereiro de 2025: 44 carregadores distintos, contra 6 em 2021, 14 em 2022, 27 em 2023 e 64 em 2026 (o número de carregadores cresce a cada ano da amostra) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

@@ -25,7 +25,7 @@ dataset:
     - ano
     - mes
     - Nº PROCESSO
-    colunas: 9
+    colunas: 11
   unidades_de_medida:
     ' MULTA APLICADA   ': R$ (reais)
   dados_pessoais:
@@ -38,8 +38,8 @@ dataset:
     mudanca: '9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, ` MULTA APLICADA   ` e ` RECURSO ` (as duas últimas com espaços no cabeçalho); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07'
   - desde: 2026-07
     mudanca: '`Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Processos sancionadores de exploração de petróleo e gás natural
@@ -66,12 +66,12 @@ Fotografia mensal dos processos administrativos sancionadores relativos à explo
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | `ano`, `mes`, `Nº PROCESSO` |
-| Colunas | 9 |
+| Colunas | 11 |
 | Unidades de medida | ` MULTA APLICADA   `: R$ (reais) |
 | Dados pessoais | `EMPRESA` (razão social de empresa autuada (pessoa jurídica)); `CNPJ/CPF` (CNPJ de pessoa jurídica (o campo admite CPF)) |
 | Eras | 2023-02: 9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, ` MULTA APLICADA   ` e ` RECURSO ` (as duas últimas com espaços no cabeçalho); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07; 2026-07: `Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -110,6 +110,8 @@ As descrições vêm dos metadados da ANP (documento «Processos sancionadores d
 | `SITUAÇÃO PROCESSUAL` | `SITUAÇÃO PROCESSUAL` | texto | Situação do andamento do processo administrativo no mês do arquivo (texto livre, por exemplo, «Encaminhado para registro no Cadin.») | — | todo |
 | ` MULTA APLICADA   ` | ` MULTA APLICADA   ` | texto | Valor da multa aplicada como resultado do processo, em reais, escrito como `R$ 65.000,00` (vazio enquanto não há multa); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | todo |
 | ` RECURSO ` | ` RECURSO ` | texto | Indica se houve recurso (`SIM`, `NÃO.`) ou descreve a decisão sobre o recurso (texto livre, por exemplo, «Indeferimento do Recurso»); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | todo |
+| `MULTA APLICADA  ` | `MULTA APLICADA  ` | texto | Valor da multa aplicada como resultado do processo, em reais, escrito como `R$ 65.000,00` (vazio enquanto não há multa); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim). Grafia da planilha de abril e maio de 2023, sem o espaço no início. | — | 2023-04 a 2023-05 |
+| `RECURSO` | `RECURSO` | texto | Indica se houve recurso (`SIM`, `NÃO.`) ou descreve a decisão sobre o recurso (texto livre, por exemplo, «Indeferimento do Recurso»); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim). Grafia da planilha de abril e maio de 2023, sem espaços nas pontas. | — | 2023-04 a 2023-05 |
 
 ## No lake
 

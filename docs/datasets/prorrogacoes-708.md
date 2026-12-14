@@ -34,8 +34,8 @@ dataset:
     mudanca: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados)
   - desde: 2026-07
     mudanca: '`Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Prorrogação de prazos da fase de exploração — Resolução ANP nº 708/2017
@@ -66,8 +66,8 @@ Fotografia mensal dos contratos de exploração e produção de petróleo e gás
 | Unidades de medida | — |
 | Dados pessoais | `Operador` (nome de empresas (pessoas jurídicas) operadoras) |
 | Eras | 2023-02: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados); 2026-07: `Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

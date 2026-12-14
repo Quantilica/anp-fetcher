@@ -47,8 +47,8 @@ dataset:
     mudanca: parte das linhas traz `DataColeta` com hora (`2017-07-20 00:00:00`), como também em 2021; o produto `DMA - MGO` aparece em 2016 e 2017
   - desde: '2026'
     mudanca: arquivos mensais (`pmqc_2026_<MM>.zip`); a ANP publicou em outubro de 2026 a versão revisada com abertura integral dos ensaios conformes e não conformes (antes só o "cadastro positivo", amostras julgadas conformes) e passou a documentar a regra de conformidade da amostra
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # PMQC — Programa de Monitoramento da Qualidade dos Combustíveis (ensaios por amostra)
@@ -79,8 +79,8 @@ O Programa de Monitoramento da Qualidade dos Combustíveis (PMQC) monitora a con
 | Unidades de medida | — |
 | Dados pessoais | `RazaoSocialPosto` (razão social de pessoa jurídica (posto)); `CnpjPosto` (CNPJ de pessoa jurídica); `Endereço` (localização do posto (endereço e coordenadas)); `Complemento` (localização do posto (endereço e coordenadas)); `Bairro` (localização do posto (endereço e coordenadas)); `Município` (localização do posto (endereço e coordenadas)); `Latitude` (localização do posto (endereço e coordenadas)); `Longitude` (localização do posto (endereço e coordenadas)) |
 | Eras | 2016: arquivo anual com um CSV por mês, a partir de fevereiro de 2016; ensaios auxiliares de campo (`Pres. Bar.`, `Temp. da Amostra`, `ME a 15ºC`, `Ponto de Fulgor estimado`) e `Massa Específica a 20ºC` com grau ordinal aparecem em 2016 e 2017 e não na amostra de 2021; 2017: parte das linhas traz `DataColeta` com hora (`2017-07-20 00:00:00`), como também em 2021; o produto `DMA - MGO` aparece em 2016 e 2017; 2026: arquivos mensais (`pmqc_2026_<MM>.zip`); a ANP publicou em outubro de 2026 a versão revisada com abertura integral dos ensaios conformes e não conformes (antes só o "cadastro positivo", amostras julgadas conformes) e passou a documentar a regra de conformidade da amostra |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

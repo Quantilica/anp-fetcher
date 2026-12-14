@@ -35,8 +35,8 @@ dataset:
     mudanca: a data de fabricação passa a `DD/MM/AAAA` (525 das 944 linhas de 2022) e, de 2023 em diante, o município vem só com o nome (as linhas com `, UF, Brasil` caem de 334 em 2022 para 4 em 2023 e 0 em 2025)
   - desde: '2025'
     mudanca: 'os resultados de conformidade passam a vir em maiúsculas (`CONFORME`: 469 das 679 linhas de 2025 e as 341 de 2026) e o CNPJ do detentor, só com dígitos (215 e 117 linhas)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Programa de Monitoramento dos Lubrificantes (PML) — resultados das amostras coletadas
@@ -67,8 +67,8 @@ O Programa de Monitoramento dos Lubrificantes (PML) acompanha sistematicamente a
 | Unidades de medida | `ANO`: ano civil (AAAA) |
 | Dados pessoais | `DETENTOR` (razão social e CNPJ do detentor do registro do lubrificante (pessoa jurídica)); `CNPJ_DETENTOR` (razão social e CNPJ do detentor do registro do lubrificante (pessoa jurídica)) |
 | Eras | 2016: 18 colunas em um só arquivo; município como `Município, UF, Brasil`, data de fabricação em `DD/MM/AA` e CNPJ formatado; 2022: a data de fabricação passa a `DD/MM/AAAA` (525 das 944 linhas de 2022) e, de 2023 em diante, o município vem só com o nome (as linhas com `, UF, Brasil` caem de 334 em 2022 para 4 em 2023 e 0 em 2025); 2025: os resultados de conformidade passam a vir em maiúsculas (`CONFORME`: 469 das 679 linhas de 2025 e as 341 de 2026) e o CNPJ do detentor, só com dígitos (215 e 117 linhas) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

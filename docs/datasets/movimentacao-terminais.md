@@ -40,8 +40,8 @@ dataset:
     mudanca: 'a partir de setembro de 2022, primeiro mês de referência com obrigação de publicidade no formato padronizado pela ANP (Resolução ANP nº 881/2022): o arquivo passa a ter 22.000 a 26.700 linhas por ano e 65 a 70 terminais'
   - desde: '2026'
     mudanca: 2026 (até setembro) tem 125 terminais distintos na amostra, contra 65 a 70 por ano em 2022 a 2025
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Movimentação dos terminais aquaviários de derivados de petróleo
@@ -72,8 +72,8 @@ Movimentação mensal dos terminais aquaviários autorizados pela ANP, compilada
 | Unidades de medida | `volume_m3`: m³ a 20 ºC; `codigo_anp_do_terminal`: código (adimensional); `sentido_da_operacao`: código (adimensional); `tipo_da_operacao`: código (adimensional); `modo_de_transporte`: código (adimensional); `codigo_anp_do_produto`: código (adimensional) |
 | Dados pessoais | `nome_do_terminal` (nome de terminal ou empresa operadora (pessoa jurídica)); `nome_da_instalacao` (nome de terminal ou empresa operadora (pessoa jurídica)) |
 | Eras | 2013: primeiros meses do arquivo: 8.137 linhas em 2013 (22 terminais), 7.300 a 9.100 linhas por ano até 2020; os metadados não explicam esses meses, anteriores à obrigação de publicidade; 2022: a partir de setembro de 2022, primeiro mês de referência com obrigação de publicidade no formato padronizado pela ANP (Resolução ANP nº 881/2022): o arquivo passa a ter 22.000 a 26.700 linhas por ano e 65 a 70 terminais; 2026: 2026 (até setembro) tem 125 terminais distintos na amostra, contra 65 a 70 por ano em 2022 a 2025 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

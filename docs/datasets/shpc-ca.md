@@ -51,8 +51,8 @@ dataset:
     mudanca: 'amostra do 1º semestre de 2020: aparece o produto DIESEL S10 e `Valor de Compra` ainda traz preço em parte das linhas, até 30/06/2020; o dicionário da ANP diz que a série de preço de distribuição vai até agosto de 2020'
   - desde: '2025'
     mudanca: 'amostra de 2025: surge o produto GASOLINA ADITIVADA e `Valor de Compra` vem vazio em todas as linhas; no 2º semestre de 2025 o CNPJ passa a vir só com os 14 dígitos, sem pontuação, e a unidade do GNV é grafada `R$ / m3`'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # SHPC — Preços de combustíveis automotivos, série semestral (2004 em diante)
@@ -83,8 +83,8 @@ Série histórica dos preços de revenda dos combustíveis automotivos (gasolina
 | Unidades de medida | `Valor de Venda`: R$ por litro (gasolina, etanol, diesel), R$ por m³ (GNV) ou R$ por botijão de 13 kg (GLP), conforme `Unidade de Medida`; `Valor de Compra`: R$ por litro, R$ por m³ ou R$ por botijão de 13 kg, conforme `Unidade de Medida` |
 | Dados pessoais | `Revenda` (razão social de pessoa jurídica (revenda)); `CNPJ da Revenda` (CNPJ de pessoa jurídica); `Nome da Rua` (endereço do estabelecimento da revenda); `Numero Rua` (endereço do estabelecimento da revenda); `Complemento` (endereço do estabelecimento da revenda); `Bairro` (endereço do estabelecimento da revenda); `Cep` (endereço do estabelecimento da revenda) |
 | Eras | 2004: arquivo do 1º semestre de 2004 (amostra: preços de 10/05/2004 a 30/06/2004), com `Valor de Compra` preenchido em parte das linhas e só os produtos GASOLINA, ETANOL, DIESEL e GNV; 2020: amostra do 1º semestre de 2020: aparece o produto DIESEL S10 e `Valor de Compra` ainda traz preço em parte das linhas, até 30/06/2020; o dicionário da ANP diz que a série de preço de distribuição vai até agosto de 2020; 2025: amostra de 2025: surge o produto GASOLINA ADITIVADA e `Valor de Compra` vem vazio em todas as linhas; no 2º semestre de 2025 o CNPJ passa a vir só com os 14 dígitos, sem pontuação, e a unidade do GNV é grafada `R$ / m3` |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

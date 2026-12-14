@@ -37,8 +37,8 @@ dataset:
     mudanca: '9 colunas: entra `REGIME CONTRATUAL`; a amostra não tem os meses entre 2023-12 e 2024-11'
   - desde: 2026-07
     mudanca: '10 colunas: entra `OPERADOR_DC`; `RODADA` e `REGIME CONTRATUAL` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Declarações de comercialidade na fase de exploração
@@ -69,8 +69,8 @@ Fotografia mensal das declarações de comercialidade de descobertas feitas nos 
 | Unidades de medida | — |
 | Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras); `OPERADOR_DC` (nome de empresas (pessoas jurídicas) operadoras) |
 | Eras | 2023-02: 7 colunas: `BLOCO` (singular) e `CAMPO/ ÁREA DE DESENVOLVIMENTO`, sem `AMBIENTE`; as datas do arquivo de 2023-02 vêm como `aaaa-mm-dd hh:mm:ss`; 2023-12: 8 colunas: `BLOCO(S)`, `AMBIENTE` e `ÁREA DE DESENVOLVIMENTO` (a coluna `CAMPO/ ÁREA DE DESENVOLVIMENTO` perde o prefixo); a amostra não tem os meses entre 2023-03 e 2023-12; 2024-11: 9 colunas: entra `REGIME CONTRATUAL`; a amostra não tem os meses entre 2023-12 e 2024-11; 2026-07: 10 colunas: entra `OPERADOR_DC`; `RODADA` e `REGIME CONTRATUAL` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -107,8 +107,8 @@ As descrições vêm dos metadados da ANP (documento «Declarações de comercia
 | `RODADA` | `RODADA` | texto | Rodada de licitação (ou ciclo de oferta permanente) de origem do bloco; pode listar mais de uma, separadas por vírgula, quando a linha reúne blocos de rodadas diferentes | — | todo |
 | `DATA DECLARAÇÃO COMERCIALIDADE` | `DATA DECLARAÇÃO COMERCIALIDADE` | texto | Data da declaração de comercialidade, em que o concessionário comunica à ANP a descoberta comercial (dd/mm/aaaa; no arquivo de 2023-02, aaaa-mm-dd hh:mm:ss) | — | todo |
 | `CAMPO/ ÁREA DE DESENVOLVIMENTO` | `CAMPO/ ÁREA DE DESENVOLVIMENTO` | texto | Nome do campo ou da área de desenvolvimento (nome da coluna na versão mais antiga do arquivo; equivale a ÁREA DE DESENVOLVIMENTO) | — | 2023-02 a 2023-03 |
-| `BLOCO(S)` | `BLOCO(S)` | texto | Nome do bloco ou dos blocos exploratórios da área; vários blocos aparecem separados por vírgula | — | 2023-12 a 2026-07 |
 | `AMBIENTE` | `AMBIENTE` | texto | Localização do bloco por ambiente: terra ou mar (a caixa do texto varia entre os arquivos: TERRA, Terra, MAR, Mar) | — | 2023-12 a 2026-07 |
+| `BLOCO(S)` | `BLOCO(S)` | texto | Nome do bloco ou dos blocos exploratórios da área; vários blocos aparecem separados por vírgula | — | 2023-12 a 2026-07 |
 | `ÁREA DE DESENVOLVIMENTO` | `ÁREA DE DESENVOLVIMENTO` | texto | Nome da área de desenvolvimento: área produtora de petróleo ou gás natural, de um ou mais reservatórios, a profundidades variáveis | — | 2023-12 a 2026-07 |
 | `REGIME CONTRATUAL` | `REGIME CONTRATUAL` | texto | Modalidade do regime contratual da área: Concessão ou Partilha | — | 2024-11 a 2026-07 |
 | `OPERADOR_DC` | `OPERADOR_DC` | texto | Operador no momento da declaração de comercialidade (descrição deduzida do nome e dos valores observados: difere de `OPERADOR` em 93 das 272 linhas de 2026-07); não consta do dicionário da ANP | — | 2026-07 |

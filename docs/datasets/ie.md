@@ -23,7 +23,7 @@ dataset:
     - planilha
     - tabela
     - Mês
-    colunas: 32
+    colunas: 33
   unidades_de_medida:
     ANO 2000: conforme `tabela`
     ANO 2001: conforme `tabela`
@@ -61,8 +61,8 @@ dataset:
     mudanca: 'nota da planilha: a partir de novembro de 2006 a série de exportações de derivados passou a incluir `Combustíveis para Aeronaves` e `Combustíveis para Navios`, e toda a série desde janeiro de 2000 foi revisada'
   - desde: '2012'
     mudanca: tabelas de etanol anidro e hidratado desde janeiro de 2012 (colunas `ANO 2000` a `ANO 2011` vazias nessas tabelas)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Importações e exportações — planilhas dos dados estatísticos (m³ e barris)
@@ -89,12 +89,12 @@ Duas planilhas Excel da ANP (uma em metros cúbicos, outra em barris) com 19 tab
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | `planilha`, `tabela`, `Mês` |
-| Colunas | 32 |
+| Colunas | 33 |
 | Unidades de medida | `ANO 2000`: conforme `tabela`; `ANO 2001`: conforme `tabela`; `ANO 2002`: conforme `tabela`; `ANO 2003`: conforme `tabela`; `ANO 2004`: conforme `tabela`; `ANO 2005`: conforme `tabela`; `ANO 2006`: conforme `tabela`; `ANO 2007`: conforme `tabela`; `ANO 2008`: conforme `tabela`; `ANO 2009`: conforme `tabela`; `ANO 2010`: conforme `tabela`; `ANO 2011`: conforme `tabela`; `ANO 2012`: conforme `tabela`; `ANO 2013`: conforme `tabela`; `ANO 2014`: conforme `tabela`; `ANO 2015`: conforme `tabela`; `ANO 2016`: conforme `tabela`; `ANO 2017`: conforme `tabela`; `ANO 2018`: conforme `tabela`; `ANO 2019`: conforme `tabela`; `ANO 2020`: conforme `tabela`; `ANO 2021`: conforme `tabela`; `ANO 2022`: conforme `tabela`; `ANO 2023`: conforme `tabela`; `ANO 2024`: conforme `tabela`; `ANO 2025`: conforme `tabela`; `ANO 2026`: conforme `tabela`; `VARIAÇÃO DO ACUMULADO NO ANO (%)`: % |
 | Dados pessoais | nenhum |
 | Eras | 2000: tabelas de petróleo, derivados e gás natural desde janeiro de 2000; 2006: nota da planilha: a partir de novembro de 2006 a série de exportações de derivados passou a incluir `Combustíveis para Aeronaves` e `Combustíveis para Navios`, e toda a série desde janeiro de 2000 foi revisada; 2012: tabelas de etanol anidro e hidratado desde janeiro de 2012 (colunas `ANO 2000` a `ANO 2011` vazias nessas tabelas) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -142,6 +142,7 @@ Sem dicionário de dados à parte, as descrições vêm do índice e das notas d
 | `planilha` | `PLANILHA` | texto | Nome do arquivo de origem, sem extensão (por exemplo `ie-m3` ou `ie-b`), acrescentado pelo conversor | — | — | `ie-b`, `ie-m3` |
 | `tabela` | `TABELA` | texto | Título da tabela dentro da planilha, sem o período e com a unidade entre parênteses (`m³`, `b`, `bep`, `10³ m³`, `US$ FOB`); nome normalizado pelo conversor a partir de `tabela_fonte` | — | — | `ie-b`, `ie-m3` |
 | `tabela_fonte` | `TABELA_FONTE` | texto | Título da tabela como está no índice da planilha, com o período da série e a unidade (por exemplo, `Importação de petróleo - 2000-2026 (m³)`) | — | — | `ie-b`, `ie-m3` |
+| `unidade` | `unidade` | texto | Unidade de medida dos valores do bloco, tirada do título da tabela na planilha (por exemplo `m³`, `barris` ou `mil m³`); vazia quando o título não a traz. Coluna criada pelo conversor. | — | — | — |
 | `Mês` | `MÊS` | texto | Mês da linha, por extenso (`Janeiro` a `Dezembro`), mais as linhas de resumo `Total do Ano` e, nas tabelas de preço médio, `Média do Ano` | — | — | `ie-b`, `ie-m3` |
 | `ANO 2000` | `ANO 2000` | decimal | Valor da tabela no ano 2000, para o mês da linha; a unidade está em `tabela` (m³, barris, bep, 10³ m³, US$ FOB ou US$/m³ FOB); vazio quando o mês ainda não tem dado | — | — | `ie-b`, `ie-m3` |
 | `ANO 2001` | `ANO 2001` | decimal | Valor da tabela no ano 2001, para o mês da linha; a unidade está em `tabela` (m³, barris, bep, 10³ m³, US$ FOB ou US$/m³ FOB); vazio quando o mês ainda não tem dado | — | — | `ie-b`, `ie-m3` |

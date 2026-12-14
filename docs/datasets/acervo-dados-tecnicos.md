@@ -52,8 +52,8 @@ dataset:
     mudanca: 'poços públicos de 2022 e 2023: datas sem hora; `TIPO` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto'
   - desde: '2023'
     mudanca: 'poços públicos de 2023: entra `ATINGIU_PRESAL`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Acervo de dados técnicos (BDEP)
@@ -84,8 +84,8 @@ O acervo de dados técnicos da ANP, armazenado no BDEP (Banco de Dados de Explor
 | Unidades de medida | `Topo (m)`: m (metros); `Base (m)`: m (metros); `LATITUDE`: graus decimais; `LONGITUDE`: graus decimais; `VOLUME`: GB (gigabytes); `TAMANHO (GB)`: GB (gigabytes); `LATITUDE_BASE_DD`: graus decimais; `LONGITUDE_BASE_DD`: graus decimais; `PROFUNDIDADE_VERTICAL_M`: m (metros); `PROFUNDIDADE_SONDADOR_M`: m (metros); `PROFUNDIDADE_MEDIDA_M`: m (metros); `MESA_ROTATIVA`: m (metros); `COTA_ALTIMETRICA_M`: m (metros); `LAMINA_D_AGUA_M`: m (metros) |
 | Dados pessoais | `OPERADOR` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `EMPRESA` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `E.A.D` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `Operadora` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo) |
 | Eras | 2019: listagens de poços públicos de 2019 a 2021 com `INICIO`, `TERMINO` e `CONCLUSAO` com hora (`dd/mm/aaaa 00:00`) e `TIPO` em texto; só o arquivo de 2019 tem `TITULARIDADE`; 2022: poços públicos de 2022 e 2023: datas sem hora; `TIPO` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto; 2023: poços públicos de 2023: entra `ATINGIU_PRESAL`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

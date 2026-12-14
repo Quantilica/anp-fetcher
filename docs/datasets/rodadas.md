@@ -42,8 +42,8 @@ dataset:
   - coluna: Empresa/Consórcio(*operador)
     categoria: nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos
   eras: []
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Rodadas de licitações de petróleo e gás natural
@@ -74,8 +74,8 @@ As rodadas de licitação são os leilões em que a União concede o direito de 
 | Unidades de medida | ` Bonus Mínimo `: R$ (reais); ` Bônus `: R$ (reais); ` PEM (R$) `: R$ (reais); `PEM (UT)`: unidades de trabalho (UT); `Conteúlo Local  - Exploração`: %; `Conteúdo Local Médio -  Desenvolvimento`: %; `Pontos`: pontos; `Prazo (dias) ²`: dias |
 | Dados pessoais | `Antes da cessão` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Cedente` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Cessionária` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Após efetivação da cessão` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Empresa/Consórcio(*operador)` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos) |
 | Eras | nenhuma |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

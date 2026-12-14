@@ -34,8 +34,8 @@ dataset:
   eras:
   - desde: '2026'
     mudanca: layout dos quatro CSV na coleta de 2026-11-15; o metadado da ANP (criado em junho de 2026) descreve as mesmas colunas, e o fetcher só guarda a versão corrente de cada arquivo
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Campos em desenvolvimento e produção — cadastro, concessionários, devolvidos e vértices
@@ -66,8 +66,8 @@ Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pel
 | Unidades de medida | `PARTICIPACAO (%)`: % (texto, vírgula decimal); `NUM_VERTICE`: adimensional (ordem do vértice) |
 | Dados pessoais | `RAZAO_SOCIAL/CONCESSIONARIO` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `CNPJ` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `OPERADOR` (nome de empresa operadora (pessoa jurídica) ou indicador de operador) |
 | Eras | 2026: layout dos quatro CSV na coleta de 2026-11-15; o metadado da ANP (criado em junho de 2026) descreve as mesmas colunas, e o fetcher só guarda a versão corrente de cada arquivo |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

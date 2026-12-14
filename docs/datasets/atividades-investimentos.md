@@ -30,8 +30,8 @@ dataset:
   eras:
   - desde: '2022'
     mudanca: série de 2022 a 2025 nos dois arquivos; o metadado da ANP (criado em junho de 2026) fala em "quinquênio", mas os arquivos coletados em 2026-11-15 trazem quatro anos
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Atividades e investimentos realizados na fase de produção, por bacia
@@ -62,8 +62,8 @@ Dois arquivos da fase de desenvolvimento e produção da ANP, com a mesma chave 
 | Unidades de medida | `Quantidade realizada`: depende de `Unidade da Atividade`: unidade, km ou km² (texto, vírgula decimal); `Investimento R$`: R$ (reais; texto com ponto de milhar e vírgula decimal); `Investimento US$`: US$ (dólares; texto com ponto de milhar e vírgula decimal); `Ano`: ano civil (AAAA) |
 | Dados pessoais | nenhum |
 | Eras | 2022: série de 2022 a 2025 nos dois arquivos; o metadado da ANP (criado em junho de 2026) fala em "quinquênio", mas os arquivos coletados em 2026-11-15 trazem quatro anos |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

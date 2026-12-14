@@ -36,8 +36,8 @@ dataset:
     mudanca: petróleo, gás natural e derivados desde janeiro de 2000; o arquivo de etanol começa em janeiro de 2012
   - desde: '2006'
     mudanca: segundo a nota da planilha de dados estatísticos, a partir de novembro de 2006 a série de exportações de derivados passou a incluir `COMBUSTÍVEIS PARA AERONAVES` e `COMBUSTÍVEIS PARA NAVIOS`, e toda a série desde janeiro de 2000 foi revisada; no CSV os dois produtos têm linhas de exportação desde 2000
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Importações e exportações de petróleo, gás natural, derivados e etanol (dados abertos)
@@ -68,8 +68,8 @@ Séries mensais do comércio exterior brasileiro de petróleo, gás natural, der
 | Unidades de medida | `IMPORTADO / EXPORTADO`: m³; `DISPÊNDIO / RECEITA`: US$ FOB; `IMPORTADO`: mil m³; `DISPÊNDIO`: US$ FOB |
 | Dados pessoais | nenhum |
 | Eras | 2000: petróleo, gás natural e derivados desde janeiro de 2000; o arquivo de etanol começa em janeiro de 2012; 2006: segundo a nota da planilha de dados estatísticos, a partir de novembro de 2006 a série de exportações de derivados passou a incluir `COMBUSTÍVEIS PARA AERONAVES` e `COMBUSTÍVEIS PARA NAVIOS`, e toda a série desde janeiro de 2000 foi revisada; no CSV os dois produtos têm linhas de exportação desde 2000 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

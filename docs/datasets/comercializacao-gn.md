@@ -30,8 +30,8 @@ dataset:
     mudanca: '`cgn-distribuidoras` e `cgn-produtores` começam em setembro de 2019 (84 meses até agosto de 2026)'
   - desde: '2021'
     mudanca: '`cgn-comercializadores` começa em dezembro de 2021 (57 meses até agosto de 2026)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Comercialização de gás natural: preços e volumes por agregação (distribuidoras, produtores e comercializadores)
@@ -62,8 +62,8 @@ Dados abertos de comercialização de gás natural divulgados mensalmente pela A
 | Unidades de medida | `Preço em Reais por MMBtu`: R$ por MMBtu (com impostos); `Volume em mil metros cúbicos/dia`: mil m³ por dia (média diária do mês) |
 | Dados pessoais | nenhum |
 | Eras | 2019: `cgn-distribuidoras` e `cgn-produtores` começam em setembro de 2019 (84 meses até agosto de 2026); 2021: `cgn-comercializadores` começa em dezembro de 2021 (57 meses até agosto de 2026) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

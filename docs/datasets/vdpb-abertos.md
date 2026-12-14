@@ -40,8 +40,8 @@ dataset:
     mudanca: arquivo de vendas de biodiesel B100 entre regiões, a partir de janeiro de 2017
   - desde: '2025'
     mudanca: arquivo de vendas de óleo diesel pelos produtores, a partir de janeiro de 2025
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Vendas de derivados de petróleo e biocombustíveis (dados abertos)
@@ -72,8 +72,8 @@ Vinte e três arquivos CSV da ANP sobre as vendas de derivados de petróleo e et
 | Unidades de medida | `VENDAS`: m³, litro, kg ou t, conforme o arquivo (veja a tabela em Conteúdo); `Vendas de Biodiesel`: m³; `P13`: kg; `OUTROS`: kg |
 | Dados pessoais | nenhum |
 | Eras | 1947: arquivos históricos por estado (1947 a 1989; etanol de 1980 a 1989; GLP de 1953; querosene de aviação de 1959); 1990: vendas mensais por UF e produto, e vendas anuais por município, a partir de 1990 (asfalto e GLP municipais a partir de 1992); 2007: até 2006 a fonte dos dados era o Demonstrativo de Controle de Produtos (DCP) e as vendas incluem o consumo próprio das distribuidoras; a partir de 2007 a fonte é o Sistema de Informações de Movimentação de Produtos (SIMP) e só entram as vendas; 2012: arquivo de vendas por segmento (posto revendedor, TRR e consumidor final) a partir de janeiro de 2012; o de GLP por vasilhame começa em 2007 e o de diesel por tipo em 2013; 2017: arquivo de vendas de biodiesel B100 entre regiões, a partir de janeiro de 2017; 2025: arquivo de vendas de óleo diesel pelos produtores, a partir de janeiro de 2025 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

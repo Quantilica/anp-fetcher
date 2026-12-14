@@ -9,7 +9,7 @@ dataset:
   licenca: Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15).
   periodicidade: mensal (publicado com dois meses de defasagem); o fetcher lê ZIP anuais de 2005 a 2020 e ZIP mensais de 2021 a 2023
   cobertura:
-    inicio: 2005-01
+    inicio: 2021-01
     fim: 2023-12
   unidade: um registro de produção de um poço em um mês (`Período`), com instalação de destino e, quando há, a corrente de petróleo; um mesmo poço pode ter mais de uma linha no mês
   granularidade:
@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 49
+    colunas: 60
   unidades_de_medida:
     Óleo (bbl/dia): bbl/dia
     Condensado (bbl/dia): bbl/dia
@@ -32,15 +32,11 @@ dataset:
     Gás Natural (Mm³/dia) Não Associado: mil m³/dia
     Gás Natural (Mm³/dia) Gás Total: mil m³/dia
     Volume Gás Royalties (Mm³/dia): mil m³/dia
-    Total Gás Natural (Mm³/dia): mil m³/dia
     Tempo de Produção (hs por mês): horas por mês
     Grau API: °API
     PCS GP (kJ/m³): kJ/m³
     Densidade GLP Gás: kg/m³
     Densidade GLP Líquido: kg/m³
-    OLEO_M3: m³ (período não informado)
-    CONDENSADO_M3: m³ (período não informado)
-    AGUA_M3: m³ (período não informado)
   dados_pessoais:
   - coluna: Operador
     categoria: nome fantasia de empresa operadora (pessoa jurídica)
@@ -51,8 +47,8 @@ dataset:
     mudanca: o ZIP de 2020 traz 12 CSV por ambiente e passa a ter 48 colunas, com corrente, grau API, frações de destilados, composição do gás, densidades e PCS; de setembro de 2020 em diante entra `Data de atualização` (49 colunas); aparece o arquivo de pré-sal
   - desde: '2021'
     mudanca: arquivos mensais (um ZIP por mês, com `producao_Mar`, `producao_Presal` e `producao_Terra`), 49 colunas
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Produção de petróleo e gás natural por poço (dados abertos)
@@ -72,19 +68,19 @@ Produção mensal de petróleo (óleo e condensado, em barris por dia), gás nat
 | Página oficial | https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/producao-de-petroleo-e-gas-natural-por-poco |
 | Licença | Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | mensal (publicado com dois meses de defasagem); o fetcher lê ZIP anuais de 2005 a 2020 e ZIP mensais de 2021 a 2023 |
-| Cobertura | 2005-01 a 2023-12 |
+| Cobertura | 2021-01 a 2023-12 |
 | Unidade (uma linha) | um registro de produção de um poço em um mês (`Período`), com instalação de destino e, quando há, a corrente de petróleo; um mesmo poço pode ter mais de uma linha no mês |
 | Granularidade | espacial: poço (nome ANP), com campo, bacia e estado; ambiente terra, mar ou pré-sal; temporal: mês de referência (`Período`, AAAA/MM) |
 | Formato bruto | ZIP com CSV por ambiente (terra, mar e, desde 2020, pré-sal), separados por vírgula, com decimal em vírgula e ponto de milhar; os ZIP anuais contêm um CSV por ambiente por ano (2005 a 2019) ou por mês (2020) |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 49 |
-| Unidades de medida | `Óleo (bbl/dia)`: bbl/dia; `Condensado (bbl/dia)`: bbl/dia; `Petróleo (bbl/dia)`: bbl/dia; `Água (bbl/dia)`: bbl/dia; `Gás Natural (Mm³/dia) Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Não Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Gás Total`: mil m³/dia; `Volume Gás Royalties (Mm³/dia)`: mil m³/dia; `Total Gás Natural (Mm³/dia)`: mil m³/dia; `Tempo de Produção (hs por mês)`: horas por mês; `Grau API`: °API; `PCS GP (kJ/m³)`: kJ/m³; `Densidade GLP Gás`: kg/m³; `Densidade GLP Líquido`: kg/m³; `OLEO_M3`: m³ (período não informado); `CONDENSADO_M3`: m³ (período não informado); `AGUA_M3`: m³ (período não informado) |
+| Colunas | 60 |
+| Unidades de medida | `Óleo (bbl/dia)`: bbl/dia; `Condensado (bbl/dia)`: bbl/dia; `Petróleo (bbl/dia)`: bbl/dia; `Água (bbl/dia)`: bbl/dia; `Gás Natural (Mm³/dia) Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Não Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Gás Total`: mil m³/dia; `Volume Gás Royalties (Mm³/dia)`: mil m³/dia; `Tempo de Produção (hs por mês)`: horas por mês; `Grau API`: °API; `PCS GP (kJ/m³)`: kJ/m³; `Densidade GLP Gás`: kg/m³; `Densidade GLP Líquido`: kg/m³ |
 | Dados pessoais | `Operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2005: ZIP anuais de 2005 a 2020 com 20 colunas no lake (produção em bbl/dia e Mm³/dia, instalação de destino a partir de 2009 e tempo de produção); o ZIP de 2008 da amostra não preenche `Instalação Destino` nem `Tipo Instalação`; 2020: o ZIP de 2020 traz 12 CSV por ambiente e passa a ter 48 colunas, com corrente, grau API, frações de destilados, composição do gás, densidades e PCS; de setembro de 2020 em diante entra `Data de atualização` (49 colunas); aparece o arquivo de pré-sal; 2021: arquivos mensais (um ZIP por mês, com `producao_Mar`, `producao_Presal` e `producao_Terra`), 49 colunas |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -121,62 +117,73 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 ## Variáveis
 
 As descrições vêm do metadado "Dados de Produção por Poço" (PDF da ANP, atualizado em 11/3/2026, que traz também o nome antigo e o atual de cada coluna). O metadado dá `Número do Contrato` como texto, o período como `AAAA/MM` e os percentuais como número; no lake tudo é texto.
-A coluna *Arquivos* mostra em que tabelas do lake a coluna aparece; `ambiente` é acrescentada pelo conversor.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Estado` | `Estado` | texto | Estado da federação onde foi perfurado o poço (nome por extenso; o metadado fala em sigla). | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar onde foi perfurado o poço. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Nome Poço ANP` | `Nome Poço ANP` | texto | Nome do poço segundo a Resolução ANP nº 699/2017. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Nome Poço Operador` | `Nome Poço Operador` | texto | Nome do poço no cadastro próprio do operador. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Campo` | `Campo` | texto | Nome do campo de produção onde foi perfurado o poço. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Operador` | `Operador` | texto | Nome fantasia do operador (concessionário). | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Número do Contrato` | `Número do Contrato` | texto | Número do contrato de concessão celebrado com a ANP. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Período` | `Período` | texto | Período (ano e mês, AAAA/MM). | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Óleo (bbl/dia)` | `Óleo (bbl/dia)` | texto | Volume de óleo, em barris por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Condensado (bbl/dia)` | `Condensado (bbl/dia)` | texto | Volume de condensado, em barris por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Petróleo (bbl/dia)` | `Petróleo (bbl/dia)` | texto | Volume de petróleo (óleo mais condensado), em barris por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Gás Natural (Mm³/dia) Associado` | `Gás Natural (Mm³/dia) Associado` | texto | Volume de gás natural associado, em milhares de m³ por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Gás Natural (Mm³/dia) Não Associado` | `Gás Natural (Mm³/dia) Não Associado` | texto | Volume de gás natural não associado, em milhares de m³ por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Gás Natural (Mm³/dia) Gás Total` | `Gás Natural (Mm³/dia) Gás Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Volume Gás Royalties (Mm³/dia)` | `Volume Gás Royalties (Mm³/dia)` | texto | Volume de gás sobre o qual incidem royalties, em milhares de m³ por dia (no metadado da ANP o nome atual é `(m³/mês)` e a descrição diz `Mm³/dia`). | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Água (bbl/dia)` | `Água (bbl/dia)` | texto | Volume de água produzida, em barris por dia. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Instalação Destino` | `Instalação Destino` | texto | Nome da instalação destinatária dos volumes produzidos no poço. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Tipo Instalação` | `Tipo Instalação` | texto | Tipo da instalação destinatária (`UEP` ou `INSTALACAO EMB/DESEMB` na amostra de 2023). | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Tempo de Produção (hs por mês)` | `Tempo de Produção (hs por mês)` | texto | Número de horas que o poço produziu no mês. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Período da Carga` | `Período da Carga` | texto | Período (AAAA/MM) da carga cujas características do petróleo e do gás acompanham a linha; o metadado não descreve a coluna. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Corrente` | `Corrente` | texto | Denominação de um tipo de hidrocarboneto com características físico-químicas próprias, formado pela mistura de hidrocarbonetos de diferentes campos. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Grau API` | `Grau API` | texto | Grau API do óleo produzido. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Fração de Destilados Leves Corte` | `Fração de Destilados Leves Corte` | texto | Temperatura de corte da fração de destilados leves (texto, como `< 290ºC`). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Fração de Destilados Leves Volume` | `Fração de Destilados Leves Volume` | texto | Percentual de destilados leves (texto com `%` e ponto decimal, como `34.8%`). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Fração de Destilados Médios Corte` | `Fração de Destilados Médios Corte` | texto | Temperaturas de corte da fração de destilados médios (texto, como `290ºC a 380ºC`). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Fração de Destilados Médios Volume` | `Fração de Destilados Médios Volume` | texto | Percentual de destilados médios (texto com `%` e ponto decimal). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Fração de Destilados Pesados Corte` | `Fração de Destilados Pesados Corte` | texto | Temperatura de corte da fração de destilados pesados (texto, como `> 380ºC`). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Fração de Destilados Pesados Volume` | `Fração de Destilados Pesados Volume` | texto | Percentual de destilados pesados (texto com `%` e ponto decimal). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Metano` | `% em Volumes Metano` | texto | Percentual em volume de metano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Etano` | `% em Volumes Etano` | texto | Percentual em volume de etano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Propano` | `% em Volumes Propano` | texto | Percentual em volume de propano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Iso-Butano` | `% em Volumes Iso-Butano` | texto | Percentual em volume de iso-butano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Butano` | `% em Volumes Butano` | texto | Percentual em volume de butano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Iso-Pentano` | `% em Volumes Iso-Pentano` | texto | Percentual em volume de iso-pentano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes n-Pentano` | `% em Volumes n-Pentano` | texto | Percentual em volume de n-pentano no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Hexanos` | `% em Volumes Hexanos` | texto | Percentual em volume de hexanos no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Heptanos` | `% em Volumes Heptanos` | texto | Percentual em volume de heptanos no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Octanos` | `% em Volumes Octanos` | texto | Percentual em volume de octanos no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Nonanos` | `% em Volumes Nonanos` | texto | Percentual em volume de nonanos no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Decanos` | `% em Volumes Decanos` | texto | Percentual em volume de decanos no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Undecanos` | `% em Volumes Undecanos` | texto | Percentual em volume de undecanos no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Oxigênio` | `% em Volumes Oxigênio` | texto | Percentual em volume de oxigênio no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Nitrogênio` | `% em Volumes Nitrogênio` | texto | Percentual em volume de nitrogênio no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `% em Volumes Gás Carbônico` | `% em Volumes Gás Carbônico` | texto | Percentual em volume de gás carbônico no gás. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Densidade GLP Gás` | `Densidade GLP Gás` | texto | Densidade do GLP em forma gasosa, em kg/m³. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Densidade GLP Líquido` | `Densidade GLP Líquido` | texto | Densidade do GLP em forma líquida, em kg/m³. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `PCS GP (kJ/m³)` | `PCS GP (kJ/m³)` | texto | Poder calorífico superior do gás de pirólise (descrição do metadado), em kJ/m³. | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `Data de atualização` | `Data de atualização` | texto | Data de atualização do conjunto de dados de produção mensal por poço (DD/MM/AAAA). | — | 2020 a 2023-02 | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
-| `ambiente` | `ambiente` | texto | Ambiente do arquivo de origem dentro do ZIP: `mar`, `terra` ou `presal` (coluna acrescentada pelo conversor, a partir do nome do membro do ZIP). O pré-sal é um subconjunto de mar. | — | todo | `producao-poco-abertos`, `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal` e mais 1 |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `Estado` | `Estado` | texto | Estado da federação onde foi perfurado o poço (nome por extenso; o metadado fala em sigla). | — | todo |
+| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar onde foi perfurado o poço. | — | todo |
+| `Nome Poço ANP` | `Nome Poço ANP` | texto | Nome do poço segundo a Resolução ANP nº 699/2017. | — | todo |
+| `Nome Poço Operador` | `Nome Poço Operador` | texto | Nome do poço no cadastro próprio do operador. | — | todo |
+| `Campo` | `Campo` | texto | Nome do campo de produção onde foi perfurado o poço. | — | todo |
+| `Operador` | `Operador` | texto | Nome fantasia do operador (concessionário). | — | todo |
+| `Número do Contrato` | `Número do Contrato` | texto | Número do contrato de concessão celebrado com a ANP. | — | todo |
+| `Período` | `Período` | texto | Período (ano e mês, AAAA/MM). | — | todo |
+| `Óleo (bbl/dia)` | `Óleo (bbl/dia)` | texto | Volume de óleo, em barris por dia. | — | todo |
+| `Condensado (bbl/dia)` | `Condensado (bbl/dia)` | texto | Volume de condensado, em barris por dia. | — | todo |
+| `Petróleo (bbl/dia)` | `Petróleo (bbl/dia)` | texto | Volume de petróleo (óleo mais condensado), em barris por dia. | — | todo |
+| `Gás Natural (Mm³/dia) Associado` | `Gás Natural (Mm³/dia) Associado` | texto | Volume de gás natural associado, em milhares de m³ por dia. | — | todo |
+| `Gás Natural (Mm³/dia) Não Associado` | `Gás Natural (Mm³/dia) Não Associado` | texto | Volume de gás natural não associado, em milhares de m³ por dia. | — | todo |
+| `Gás Natural (Mm³/dia) Gás Total` | `Gás Natural (Mm³/dia) Gás Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. | — | todo |
+| `Volume Gás Royalties (Mm³/dia)` | `Volume Gás Royalties (Mm³/dia)` | texto | Volume de gás sobre o qual incidem royalties, em milhares de m³ por dia (no metadado da ANP o nome atual é `(m³/mês)` e a descrição diz `Mm³/dia`). | — | todo |
+| `Água (bbl/dia)` | `Água (bbl/dia)` | texto | Volume de água produzida, em barris por dia. | — | todo |
+| `Instalação Destino` | `Instalação Destino` | texto | Nome da instalação destinatária dos volumes produzidos no poço. | — | todo |
+| `Tipo Instalação` | `Tipo Instalação` | texto | Tipo da instalação destinatária (`UEP` ou `INSTALACAO EMB/DESEMB` na amostra de 2023). | — | todo |
+| `Tempo de Produção (hs por mês)` | `Tempo de Produção (hs por mês)` | texto | Número de horas que o poço produziu no mês. | — | todo |
+| `Período da Carga` | `Período da Carga` | texto | Período (AAAA/MM) da carga cujas características do petróleo e do gás acompanham a linha; o metadado não descreve a coluna. | — | 2020 a 2023-02 |
+| `Corrente` | `Corrente` | texto | Denominação de um tipo de hidrocarboneto com características físico-químicas próprias, formado pela mistura de hidrocarbonetos de diferentes campos. | — | 2020 a 2023-02 |
+| `Grau API` | `Grau API` | texto | Grau API do óleo produzido. | — | 2020 a 2023-02 |
+| `Fração de Destilados Leves Corte` | `Fração de Destilados Leves Corte` | texto | Temperatura de corte da fração de destilados leves (texto, como `< 290ºC`). | — | 2020 a 2023-02 |
+| `Fração de Destilados Leves Volume` | `Fração de Destilados Leves Volume` | texto | Percentual de destilados leves (texto com `%` e ponto decimal, como `34.8%`). | — | 2020 a 2023-02 |
+| `Fração de Destilados Médios Corte` | `Fração de Destilados Médios Corte` | texto | Temperaturas de corte da fração de destilados médios (texto, como `290ºC a 380ºC`). | — | 2020 a 2023-02 |
+| `Fração de Destilados Médios Volume` | `Fração de Destilados Médios Volume` | texto | Percentual de destilados médios (texto com `%` e ponto decimal). | — | 2020 a 2023-02 |
+| `Fração de Destilados Pesados Corte` | `Fração de Destilados Pesados Corte` | texto | Temperatura de corte da fração de destilados pesados (texto, como `> 380ºC`). | — | 2020 a 2023-02 |
+| `Fração de Destilados Pesados Volume` | `Fração de Destilados Pesados Volume` | texto | Percentual de destilados pesados (texto com `%` e ponto decimal). | — | 2020 a 2023-02 |
+| `% em Volumes Metano` | `% em Volumes Metano` | texto | Percentual em volume de metano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Etano` | `% em Volumes Etano` | texto | Percentual em volume de etano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Propano` | `% em Volumes Propano` | texto | Percentual em volume de propano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Iso-Butano` | `% em Volumes Iso-Butano` | texto | Percentual em volume de iso-butano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Butano` | `% em Volumes Butano` | texto | Percentual em volume de butano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Iso-Pentano` | `% em Volumes Iso-Pentano` | texto | Percentual em volume de iso-pentano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes n-Pentano` | `% em Volumes n-Pentano` | texto | Percentual em volume de n-pentano no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Hexanos` | `% em Volumes Hexanos` | texto | Percentual em volume de hexanos no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Heptanos` | `% em Volumes Heptanos` | texto | Percentual em volume de heptanos no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Octanos` | `% em Volumes Octanos` | texto | Percentual em volume de octanos no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Nonanos` | `% em Volumes Nonanos` | texto | Percentual em volume de nonanos no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Decanos` | `% em Volumes Decanos` | texto | Percentual em volume de decanos no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Undecanos` | `% em Volumes Undecanos` | texto | Percentual em volume de undecanos no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Oxigênio` | `% em Volumes Oxigênio` | texto | Percentual em volume de oxigênio no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Nitrogênio` | `% em Volumes Nitrogênio` | texto | Percentual em volume de nitrogênio no gás. | — | 2020 a 2023-02 |
+| `% em Volumes Gás Carbônico` | `% em Volumes Gás Carbônico` | texto | Percentual em volume de gás carbônico no gás. | — | 2020 a 2023-02 |
+| `Densidade GLP Gás` | `Densidade GLP Gás` | texto | Densidade do GLP em forma gasosa, em kg/m³. | — | 2020 a 2023-02 |
+| `Densidade GLP Líquido` | `Densidade GLP Líquido` | texto | Densidade do GLP em forma líquida, em kg/m³. | — | 2020 a 2023-02 |
+| `PCS GP (kJ/m³)` | `PCS GP (kJ/m³)` | texto | Poder calorífico superior do gás de pirólise (descrição do metadado), em kJ/m³. | — | 2020 a 2023-02 |
+| `Data de atualização` | `Data de atualização` | texto | Data de atualização do conjunto de dados de produção mensal por poço (DD/MM/AAAA). | — | 2020 a 2023-02 |
+| `ambiente` | `ambiente` | texto | Ambiente do arquivo de origem dentro do ZIP: `mar`, `terra` ou `presal` (coluna acrescentada pelo conversor, a partir do nome do membro do ZIP). O pré-sal é um subconjunto de mar. | — | todo |
+| `Gás Natural (Mm³/dia) Assoc` | `Gás Natural (Mm³/dia) Assoc` | texto | Volume de gás natural associado, em milhares de m³ por dia. Nome da grafia de 2023 (nos demais anos, `Gás Natural (Mm³/dia) Associado`). | — | 2023 |
+| `Gás Natural (Mm³/dia) N Assoc` | `Gás Natural (Mm³/dia) N Assoc` | texto | Volume de gás natural não associado, em milhares de m³ por dia. Nome da grafia de 2023 (nos demais anos, `Gás Natural (Mm³/dia) Não Associado`). | — | 2023 |
+| `Gás Natural (Mm³/dia) Total` | `Gás Natural (Mm³/dia) Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. Nome da grafia de 2023 (nos demais anos, `Gás Natural (Mm³/dia) Gás Total`). | — | 2023 |
+| `Volume Gás Royalties (m³/mês)` | `Volume Gás Royalties (m³/mês)` | texto | Volume de gás sobre o qual incidem royalties, em milhares de m³ por dia (no metadado da ANP o nome atual é `(m³/mês)` e a descrição diz `Mm³/dia`). Nome da grafia de 2023 (nos demais anos, `Volume Gás Royalties (Mm³/dia)`). | — | 2023 |
+| `Fração de Destilados\|Lev\|Cort` | `Fração de Destilados\|Lev\|Cort` | texto | Temperatura de corte da fração de destilados leves (texto, como `< 290ºC`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Leves Corte`). | — | 2023 |
+| `Fração de Destilados\|Lev\|Vol` | `Fração de Destilados\|Lev\|Vol` | texto | Percentual de destilados leves (texto com `%` e ponto decimal, como `34.8%`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Leves Volume`). | — | 2023 |
+| `Fração de Destilados\|Méd\|Corte` | `Fração de Destilados\|Méd\|Corte` | texto | Temperaturas de corte da fração de destilados médios (texto, como `290ºC a 380ºC`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Médios Corte`). | — | 2023 |
+| `Fração de Destilados\|Méd\|Vol` | `Fração de Destilados\|Méd\|Vol` | texto | Percentual de destilados médios (texto com `%` e ponto decimal). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Médios Volume`). | — | 2023 |
+| `Fração de Destilados\|Pes\|Corte` | `Fração de Destilados\|Pes\|Corte` | texto | Temperatura de corte da fração de destilados pesados (texto, como `> 380ºC`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Pesados Corte`). | — | 2023 |
+| `Fração de Destilados\|Pes\|Vol` | `Fração de Destilados\|Pes\|Vol` | texto | Percentual de destilados pesados (texto com `%` e ponto decimal). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Pesados Volume`). | — | 2023 |
+| `PCS GP(kJ/m³)` | `PCS GP(kJ/m³)` | texto | Poder calorífico superior do gás de pirólise (descrição do metadado), em kJ/m³. Nome da grafia de 2023 (nos demais anos, `PCS GP (kJ/m³)`). | — | 2023 |
 
 ## No lake
 
+- **Este dataset.** `anp/producao-poco-abertos` é uma das 4 tabelas do lake do grupo `producao-poco-abertos`; cada uma tem página e esquema próprios: `producao-poco-abertos-anual`, `producao-poco-abertos-anual-presal`, `producao-poco-abertos-presal`. O lake tem 72 arquivo(s) Parquet neste dataset, com 60 colunas.
 - Datasets `anp/producao-poco-abertos` (`ano=<ano>/mes=<mm>/producao-poco-da_<ano>-<mm>__<ano>_<mm>_producao_<ambiente>.parquet`), `anp/producao-poco-abertos-presal` (mesmo padrão), `anp/producao-poco-abertos-anual` (`ano=<ano>/producao-poco-da_<ano>__<ano>[_<mm>]_producao_<ambiente>.parquet`) e `anp/producao-poco-abertos-anual-presal`. Um Parquet por CSV do ZIP.
 - Todas as colunas são texto; a coluna `ambiente` (`mar`, `terra` ou `presal`) é acrescentada pelo conversor a partir do nome do CSV dentro do ZIP.
 

@@ -31,8 +31,8 @@ dataset:
   eras:
   - desde: '1998'
     mudanca: 'ato mais antigo: outorga de 23/12/1998 (autorização de operação provisória do Gasoduto Guamaré-Pecém, da Petrobras); o arquivo vai até outorgas de setembro de 2026'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Autorizações de construção e operação de instalações de gás natural
@@ -63,8 +63,8 @@ Relação das autorizações que a ANP concedeu para construção e operação d
 | Unidades de medida | `Extensao`: km; `Diametro`: polegadas; `Capacidade`: milhões de m³ por dia (Mm³/dia) |
 | Dados pessoais | `Empresa` (razão social de pessoa jurídica) |
 | Eras | 1998: ato mais antigo: outorga de 23/12/1998 (autorização de operação provisória do Gasoduto Guamaré-Pecém, da Petrobras); o arquivo vai até outorgas de setembro de 2026 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

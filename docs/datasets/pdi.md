@@ -23,28 +23,28 @@ dataset:
     colunas: 41
   unidades_de_medida:
     Valor da Obrigação: R$ (reais; texto `R$ ` + dígitos, vírgula decimal)
-    VALOR CLAUSULA: R$ (reais; texto, ponto de milhar e vírgula decimal)
+    ' VALOR CLAUSULA ': R$ (reais; texto, ponto de milhar e vírgula decimal)
     PRAZO: não informada pelo metadado (provavelmente meses; inteiro em texto)
     Ano: ano civil (AAAA)
-    coluna_2: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_3: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_4: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_5: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_6: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_7: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_8: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_9: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos
-    coluna_10: R$ (reais; texto) nas linhas de empresa
+    '2019': R$ (reais) por ano
+    '2020': R$ (reais) por ano
+    '2021': R$ (reais) por ano
+    '2022': R$ (reais) por ano
+    '2023': R$ (reais) por ano
+    '2024': R$ (reais) por ano
+    '2025': R$ (reais) por ano
+    '2026': R$ (reais) por ano
+    Total por Empresa: R$ (reais), de 2019 em diante
   dados_pessoais:
   - coluna: Grupo Econômico
     categoria: nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)
-  - coluna: Aportes realizados pelas Petrolíferas no PRH-ANP - Cláusula PD&I
+  - coluna: Empresa
     categoria: nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)
   - coluna: EMPRESA RESPONSÁVEL
     categoria: nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)
   - coluna: DEMAIS PROPONENTES
     categoria: nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)
-  - coluna: EMPRESA PETROLÍFERA EXECUTORA
+  - coluna: 'EMPRESA PETROLÍFERA EXECUTORA '
     categoria: nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)
   - coluna: EMPRESA BRASILEIRA EXECUTORA
     categoria: nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)
@@ -63,8 +63,8 @@ dataset:
     mudanca: projetos pelo Regulamento Técnico ANP nº 3/2015 (datas de início de 2016 a 2026, atualizados trimestralmente), com áreas, temas e subtemas conforme o Anexo I da Resolução ANP nº 918/2023
   - desde: '2023'
     mudanca: 'credenciamento de unidades de pesquisa conforme a Resolução ANP nº 917/2023; o PRH-ANP traz os aportes de 2019 a 2026, conforme a Resolução ANP nº 918/2023 (metadado: RANP nº 918/23)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Pesquisa, Desenvolvimento e Inovação (PD&I) — obrigação, PRH-ANP, projetos e unidades credenciadas
@@ -92,11 +92,11 @@ A Lei nº 9.478/1997 deu à ANP a atribuição de estimular a pesquisa e a adoç
 | Partições | — |
 | Chave | — |
 | Colunas | 41 |
-| Unidades de medida | `Valor da Obrigação`: R$ (reais; texto `R$ ` + dígitos, vírgula decimal); `VALOR CLAUSULA`: R$ (reais; texto, ponto de milhar e vírgula decimal); `PRAZO`: não informada pelo metadado (provavelmente meses; inteiro em texto); `Ano`: ano civil (AAAA); `coluna_2`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_3`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_4`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_5`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_6`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_7`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_8`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_9`: R$ (reais; texto, `R$ -` quando zero) nas linhas de empresa; ano na linha de rótulos; `coluna_10`: R$ (reais; texto) nas linhas de empresa |
-| Dados pessoais | `Grupo Econômico` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `Aportes realizados pelas Petrolíferas no PRH-ANP - Cláusula PD&I` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA RESPONSÁVEL` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `DEMAIS PROPONENTES` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA PETROLÍFERA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA BRASILEIRA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `INSTITUIÇÃO EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `UNIDADE DE PESQUISA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA PETROLÍFERA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `INSTITUIÇÃO CREDENCIADA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)) |
+| Unidades de medida | `Valor da Obrigação`: R$ (reais; texto `R$ ` + dígitos, vírgula decimal); ` VALOR CLAUSULA `: R$ (reais; texto, ponto de milhar e vírgula decimal); `PRAZO`: não informada pelo metadado (provavelmente meses; inteiro em texto); `Ano`: ano civil (AAAA); `2019`: R$ (reais) por ano; `2020`: R$ (reais) por ano; `2021`: R$ (reais) por ano; `2022`: R$ (reais) por ano; `2023`: R$ (reais) por ano; `2024`: R$ (reais) por ano; `2025`: R$ (reais) por ano; `2026`: R$ (reais) por ano; `Total por Empresa`: R$ (reais), de 2019 em diante |
+| Dados pessoais | `Grupo Econômico` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `Empresa` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA RESPONSÁVEL` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `DEMAIS PROPONENTES` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA PETROLÍFERA EXECUTORA ` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA BRASILEIRA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `INSTITUIÇÃO EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `UNIDADE DE PESQUISA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA PETROLÍFERA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `INSTITUIÇÃO CREDENCIADA EXECUTORA` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)) |
 | Eras | 1992: projetos pelo Regulamento Técnico ANP nº 5/2005 (datas de início de 1992 a 2017); revogado pela Resolução ANP nº 50/2015, com regra de transição que permitiu contratar projetos por ele até 31/03/2017, e por isso sem nova atualização; 2016: projetos pelo Regulamento Técnico ANP nº 3/2015 (datas de início de 2016 a 2026, atualizados trimestralmente), com áreas, temas e subtemas conforme o Anexo I da Resolução ANP nº 918/2023; 2023: credenciamento de unidades de pesquisa conforme a Resolução ANP nº 917/2023; o PRH-ANP traz os aportes de 2019 a 2026, conforme a Resolução ANP nº 918/2023 (metadado: RANP nº 918/23) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -112,7 +112,7 @@ Os cinco arquivos do catálogo, todos no lake:
 | Arquivo | Linhas | Colunas | Período | Observação |
 |---|---|---|---|---|
 | `pdi-obrigacao` | 780 | 4 | 1998 a 2025 | uma linha por campo, grupo econômico e ano; 59 campos e 17 grupos; `Valor da Obrigação` em texto `R$ 1884529,15` |
-| `pdi-prh` | 18 | 10 | 2019 a 2026 | tabela larga de aportes por empresa e ano, lida com a linha de título como cabeçalho (colunas `coluna_2` a `coluna_10`) |
+| `pdi-prh` | 18 | 10 | 2019 a 2026 | tabela larga de aportes por empresa e ano (`Empresa`, `2019` a `2026`, `Total por Empresa`) |
 | `pdi-projetos-rt-3-2015` | 7.974 | 17 | início 2016 a 2026 | 5.682 projetos e 2.292 linhas totalmente vazias do fim do arquivo; todos têm `ÁREA`, `TEMA` e `SUBTEMA` |
 | `pdi-projetos-rt-5-2005` | 10.102 | 9 | início 1992 a 2017 | 10.102 projetos; término de 1996 a 2023; só 1.091 têm autorização |
 | `pdi-unidades-pesquisa` | 4.486 | 5 | credenciamentos de 2013 a 2026 | 1.166 credenciamentos em 26 UFs, uma linha por credenciamento, área, tema e subtema |
@@ -125,7 +125,7 @@ Os cinco arquivos do catálogo, todos no lake:
 ## Variáveis
 
 As descrições vêm dos metadados em PDF da ANP de cada arquivo ("Obrigação de Investimentos em PD&I", "Investimentos realizados no PRH-ANP", "Projetos de PD&I - RT 3/2015", "Projetos de PD&I - RT 5/2005" e "Credenciamento de unidades de pesquisa: áreas, temas e subtemas"); as contagens vêm da amostra do lake (2026-11-15), que cobre os cinco arquivos inteiros. Os metadados dão valores e datas como número e data, mas o lake os guarda como texto.
-As colunas `ÁREA`, `TEMA` e `SUBTEMA` (projetos RT 3/2015 e unidades de pesquisa) e `EMPRESA BRASILEIRA EXECUTORA` (RT 3/2015 e RT 5/2005) são compartilhadas; `Área`, de `pdi-obrigacao`, é outra coluna (campo). Os nomes das colunas `EMPRESA PETROLÍFERA EXECUTORA`, `VALOR CLAUSULA` e a do título do PRH têm espaços no início ou no fim na fonte; aqui constam sem eles. A coluna *Arquivos* diz em quais tabelas cada coluna aparece.
+As colunas `ÁREA`, `TEMA` e `SUBTEMA` (projetos RT 3/2015 e unidades de pesquisa) e `EMPRESA BRASILEIRA EXECUTORA` (RT 3/2015 e RT 5/2005) são compartilhadas; `Área`, de `pdi-obrigacao`, é outra coluna (campo). Os nomes das colunas `EMPRESA PETROLÍFERA EXECUTORA ` e ` VALOR CLAUSULA ` têm espaços no início ou no fim na fonte, e o lake os guarda como estão; a tabela abaixo os escreve entre crases, com os espaços. A coluna *Arquivos* diz em quais tabelas cada coluna aparece.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
 |---|---|---|---|---|---|---|
@@ -133,16 +133,16 @@ As colunas `ÁREA`, `TEMA` e `SUBTEMA` (projetos RT 3/2015 e unidades de pesquis
 | `Grupo Econômico` | `Grupo Econômico` | texto | Nome da empresa petrolífera (grupo econômico) que gerou a obrigação (17 grupos, como `Petrobras`, `Shell`, `Repsol Sinopec`); só em `pdi-obrigacao`. | — | — | `pdi-obrigacao` |
 | `Valor da Obrigação` | `Valor da Obrigação` | texto | Valor da obrigação gerada, em reais, como texto `R$ ` seguido de dígitos com vírgula decimal e sem ponto de milhar (`R$ 1884529,15`); só em `pdi-obrigacao`. | — | — | `pdi-obrigacao` |
 | `Ano` | `Ano` | texto | Ano em que a obrigação foi gerada (de 1998 a 2025); só em `pdi-obrigacao`. | — | — | `pdi-obrigacao` |
-| `Aportes realizados pelas Petrolíferas no PRH-ANP - Cláusula PD&I` | `Aportes realizados pelas Petrolíferas no PRH-ANP - Cláusula PD&I` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Título do quadro, que o conversor tomou como nome da coluna; nas linhas de dados traz o nome da empresa aportante (`Equinor`, `Petrobras`, `Shell`, `Consórcio Libra` e outras), `Empresa` (linha de rótulos) ou `Total Aportado / Ano` (linha de totais). | — | — | `pdi-prh` |
-| `coluna_2` | `coluna_2` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2019, em reais (`R$ 10.000.000,00`; `R$ -` quando não houve); a linha de rótulos `Ano/Aporte` traz esse texto e a de rótulos `Empresa` traz o ano `2019`. | — | — | `pdi-prh` |
-| `coluna_3` | `coluna_3` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2020, em reais. | — | — | `pdi-prh` |
-| `coluna_4` | `coluna_4` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2021, em reais. | — | — | `pdi-prh` |
-| `coluna_5` | `coluna_5` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2022, em reais. | — | — | `pdi-prh` |
-| `coluna_6` | `coluna_6` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2023, em reais. | — | — | `pdi-prh` |
-| `coluna_7` | `coluna_7` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2024, em reais. | — | — | `pdi-prh` |
-| `coluna_8` | `coluna_8` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2025, em reais. | — | — | `pdi-prh` |
-| `coluna_9` | `coluna_9` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Aportes de 2026, em reais. | — | — | `pdi-prh` |
-| `coluna_10` | `coluna_10` | texto | Parte do arquivo `pdi-prh`, que é uma tabela larga (uma coluna por ano de aporte) e foi lida pelo conversor com a linha de título como cabeçalho (ver Cuidados de uso). Total aportado pela petrolífera desde 2019, em reais (`Total por Empresa` no cabeçalho original); a última linha traz o total de todas as empresas, R$ 468.404.806,28. | — | — | `pdi-prh` |
+| `Empresa` | `Empresa` | texto | Petrolífera aportante do PRH-ANP, uma por linha (`Equinor`, `Petrobras`, `Shell`, `Consórcio Libra` e outras). Só em `pdi-prh`. | — | — | — |
+| `2019` | `2019` | decimal | Aporte da empresa no PRH-ANP em 2019, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2019 | — |
+| `2020` | `2020` | decimal | Aporte da empresa no PRH-ANP em 2020, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2020 | — |
+| `2021` | `2021` | decimal | Aporte da empresa no PRH-ANP em 2021, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2021 | — |
+| `2022` | `2022` | decimal | Aporte da empresa no PRH-ANP em 2022, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2022 | — |
+| `2023` | `2023` | decimal | Aporte da empresa no PRH-ANP em 2023, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2023 | — |
+| `2024` | `2024` | decimal | Aporte da empresa no PRH-ANP em 2024, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2024 | — |
+| `2025` | `2025` | decimal | Aporte da empresa no PRH-ANP em 2025, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2025 | — |
+| `2026` | `2026` | decimal | Aporte da empresa no PRH-ANP em 2026, em reais (número); vazio quando a empresa não aportou no ano (a fonte escreve `R$ -`). Só em `pdi-prh`. | R$ | 2026 | — |
+| `Total por Empresa` | `Total por Empresa` | decimal | Total aportado pela empresa no PRH-ANP de 2019 em diante, em reais (número). Só em `pdi-prh`. | R$ | — | — |
 | `Nº ANP` | `Nº ANP` | texto | Número do projeto atribuído no momento da primeira carga no I-Engine (`25098-5`); só em `pdi-projetos-rt-3-2015` (5.682 projetos distintos). | — | — | `pdi-projetos-rt-3` |
 | `TITULO` | `TITULO` | texto | Título do projeto informado no Plano de Trabalho (PTR); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `EMPRESA RESPONSÁVEL` | `EMPRESA RESPONSÁVEL` | texto | Empresa petrolífera que realiza a carga do PTR no I-Engine (22 empresas, `PETROBRAS` em 4.715 projetos); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
@@ -152,14 +152,14 @@ As colunas `ÁREA`, `TEMA` e `SUBTEMA` (projetos RT 3/2015 e unidades de pesquis
 | `ÁREA` | `ÁREA` | texto | Área conforme o Anexo I da Resolução ANP nº 918/2023 (7 valores, como `EXPLORAÇÃO E PRODUÇÃO DE PETRÓLEO E GÁS NATURAL - ONSHORE E OFFSHORE`, `TEMAS TRANSVERSAIS`, `ABASTECIMENTO`); em `pdi-projetos-rt-3-2015` (informada no PTR) e em `pdi-unidades-pesquisa` (área em que a unidade está credenciada). | — | — | `pdi-projetos-rt-3`, `pdi-unidades-pesquisa` |
 | `TEMA` | `TEMA` | texto | Tema conforme o Anexo I da Resolução ANP nº 918/2023 (24 valores); em `pdi-projetos-rt-3-2015` (informado no PTR) e em `pdi-unidades-pesquisa`. | — | — | `pdi-projetos-rt-3`, `pdi-unidades-pesquisa` |
 | `SUBTEMA` | `SUBTEMA` | texto | Subtema conforme o Anexo I da Resolução ANP nº 918/2023 (137 valores no total); em `pdi-projetos-rt-3-2015` (informado no PTR) e em `pdi-unidades-pesquisa`. | — | — | `pdi-projetos-rt-3`, `pdi-unidades-pesquisa` |
-| `EMPRESA PETROLÍFERA EXECUTORA` | `EMPRESA PETROLÍFERA EXECUTORA` | texto | Empresa petrolífera que executa o projeto, conforme o PTR (campo pode estar vazio; preenchido em 2.738 linhas); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
+| `EMPRESA PETROLÍFERA EXECUTORA ` | `EMPRESA PETROLÍFERA EXECUTORA ` | texto | Empresa petrolífera que executa o projeto, conforme o PTR (campo pode estar vazio; preenchido em 2.738 linhas); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `EMPRESA BRASILEIRA EXECUTORA` | `EMPRESA BRASILEIRA EXECUTORA` | texto | Empresa brasileira que executa o projeto, conforme o PTR (campo pode estar vazio); em `pdi-projetos-rt-3-2015` (496 linhas) e em `pdi-projetos-rt-5-2005` (62 linhas; o `-` da fonte vira vazio). | — | — | `pdi-projetos-rt-3`, `pdi-projetos-rt-5` |
 | `INSTITUIÇÃO EXECUTORA` | `INSTITUIÇÃO EXECUTORA` | texto | Instituição credenciada que executa o projeto, conforme o PTR (campo pode estar vazio; 3.141 linhas); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `UNIDADE DE PESQUISA EXECUTORA` | `UNIDADE DE PESQUISA EXECUTORA` | texto | Unidade de pesquisa, vinculada a uma instituição credenciada, que executa o projeto, conforme o PTR (campo pode estar vazio; 3.128 linhas), como `UFRGS - LAMEF - LABORATÓRIO DE METALURGIA FÍSICA`; só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `Nº AUTORIZAÇÃO` | `Nº AUTORIZAÇÃO` | texto | Número da autorização informado no PTR, se o projeto passou por autorização (campo pode estar vazio; 581 linhas), como `1290/2024`; só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `DATA INÍCIO` | `DATA INÍCIO` | texto | Data de início do projeto informada no PTR (DD/MM/AAAA, texto), de 01/03/2016 a 01/07/2026; só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `PRAZO` | `PRAZO` | texto | Prazo de execução estimado do projeto, informado no PTR (inteiro em texto: 36, 24, 48, 12 e 30 são os mais comuns); o metadado não informa a unidade, e os valores sugerem meses (dedução); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
-| `VALOR CLAUSULA` | `VALOR CLAUSULA` | texto | Valor de recursos da cláusula de PD&I estimado para a execução do projeto, informado no PTR, em reais, como texto `R$ 3.012.578,00` (ponto de milhar e vírgula decimal); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
+| ` VALOR CLAUSULA ` | ` VALOR CLAUSULA ` | texto | Valor de recursos da cláusula de PD&I estimado para a execução do projeto, informado no PTR, em reais, como texto `R$ 3.012.578,00` (ponto de milhar e vírgula decimal); só em `pdi-projetos-rt-3-2015`. | — | — | `pdi-projetos-rt-3` |
 | `Nº PROJETO` | `Nº PROJETO` | texto | Número do projeto atribuído pela ANP (`18989-4`); só em `pdi-projetos-rt-5-2005` (10.102 projetos distintos). | — | — | `pdi-projetos-rt-5` |
 | `TÍTULO` | `TÍTULO` | texto | Título do projeto; só em `pdi-projetos-rt-5-2005` (10.066 títulos distintos). | — | — | `pdi-projetos-rt-5` |
 | `EMPRESA PETROLÍFERA` | `EMPRESA PETROLÍFERA` | texto | Empresa petrolífera responsável pelo projeto, uma ou mais separadas por `; ` (21 valores; `PETROBRAS` em 9.823 projetos); só em `pdi-projetos-rt-5-2005`. | — | — | `pdi-projetos-rt-5` |
@@ -174,14 +174,14 @@ As colunas `ÁREA`, `TEMA` e `SUBTEMA` (projetos RT 3/2015 e unidades de pesquis
 ## No lake
 
 - Dataset `anp/pdi`, sem partição: um Parquet por arquivo, `pdi-obrigacao.parquet`, `pdi-prh.parquet`, `pdi-projetos-rt-3-2015.parquet`, `pdi-projetos-rt-5-2005.parquet` e `pdi-unidades-pesquisa.parquet`.
-- Todas as colunas são texto. O conversor mantém os nomes do cabeçalho (acentos, `º`, espaços), inclusive os espaços no início ou no fim de três nomes (o esquema desta documentação os grava sem esses espaços), e converte o `-` usado como vazio no RT 5/2005 em valor nulo.
-- `pdi-prh` não tem um cabeçalho de verdade: a primeira linha do CSV é o título do quadro, e o conversor a usa como nome da coluna 1 e nomeia as outras `coluna_2` a `coluna_10`; as duas linhas de rótulos (`Ano/Aporte` e `Empresa`, com os anos) viram linhas de dados.
+- As colunas são texto, exceto as de `pdi-prh` (`2019` a `2026` e `Total por Empresa`, decimais). O conversor mantém os nomes do cabeçalho (acentos, `º`, espaços), inclusive os espaços no início ou no fim de três nomes, e converte o `-` usado como vazio no RT 5/2005 em valor nulo.
+- `pdi-prh` tem cabeçalho (`Empresa`, os anos de `2019` a `2026` e `Total por Empresa`) e valores numéricos: `R$ 1.700.649,95` vira número (`Float64`) e `R$ -` vira nulo (desde a versão 2.14.0; antes o cabeçalho ia para o dado e as colunas se chamavam `coluna_2` a `coluna_10`).
 
 ## Cuidados de uso
 
-- **`pdi-prh` é uma tabela larga mal lida.** As 18 linhas incluem uma linha `Ano/Aporte`, uma linha `Empresa` com os anos nas colunas e a linha `Total Aportado / Ano`; descarte essas três para obter só as empresas, e use os anos de `coluna_2` a `coluna_9` (2019 a 2026). Os valores são `R$ -` quando nada foi aportado e vazios para `CNOOC` antes de 2026.
+- **`pdi-prh` é uma tabela larga.** Há uma coluna por ano de aporte (`2019` a `2026`) e `Total por Empresa`, e a fonte traz também uma linha de totais; confira a coluna `Empresa` antes de somar por empresa, para não contar o total duas vezes. `R$ -` (nada aportado) é nulo, e `CNOOC` não tem valor antes de 2026.
 - **Linhas vazias em `pdi-projetos-rt-3-2015`.** Das 7.974 linhas, 2.292 não têm nenhum campo (o CSV termina com linhas `;;;;`); filtre `"Nº ANP" IS NOT NULL`. A coluna `VALOR CLAUSULA` vem como texto vazio nessas linhas, não como nulo.
-- **Valores monetários em texto, em dois formatos.** `Valor da Obrigação` vem como `R$ 1884529,15` (sem ponto de milhar) e `VALOR CLAUSULA` e o PRH como `R$ 3.012.578,00` (com ponto de milhar); tire `R$ `, o ponto de milhar e troque a vírgula antes de converter.
+- **Valores monetários em texto, em dois formatos.** `Valor da Obrigação` vem como `R$ 1884529,15` (sem ponto de milhar) e `VALOR CLAUSULA` como `R$ 3.012.578,00` (com ponto de milhar); o PRH já vem como número; tire `R$ `, o ponto de milhar e troque a vírgula antes de converter.
 - **`Área` e `ÁREA` não são a mesma coisa.** Em `pdi-obrigacao` é o nome do campo; nos projetos RT 3/2015 e nas unidades é a área temática do Anexo I da Resolução 918/2023. Como diferem só na caixa, cuidado com consultas que ignoram caixa (o DuckDB, por exemplo, une as duas ao empilhar com `union_by_name`).
 - **Datas em texto e fora da faixa.** `DATA INÍCIO` e as datas do RT 5/2005 vêm em `DD/MM/AAAA`; no RT 3/2015, a data mais recente (01/07/2026) é posterior ao rótulo "projetos iniciados até 30/06/2026" da página; ordene só depois de converter.
 - **`PRAZO` sem unidade.** O metadado não diz a unidade; os valores (12, 24, 36, 48, 60) sugerem meses, mas isso é dedução.

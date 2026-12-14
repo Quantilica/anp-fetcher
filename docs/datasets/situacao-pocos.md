@@ -27,8 +27,8 @@ dataset:
   eras:
   - desde: '2026'
     mudanca: layout da coleta de 2026-11-15 (24 colunas), o mesmo descrito no metadado de junho de 2026; só a versão corrente do arquivo é guardada
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Situação dos poços
@@ -59,8 +59,8 @@ Relação dos poços já perfurados em território nacional, com a situação at
 | Unidades de medida | — |
 | Dados pessoais | `Operador_atual` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2026: layout da coleta de 2026-11-15 (24 colunas), o mesmo descrito no metadado de junho de 2026; só a versão corrente do arquivo é guardada |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

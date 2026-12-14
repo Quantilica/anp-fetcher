@@ -45,8 +45,8 @@ dataset:
   eras:
   - desde: '2026'
     mudanca: 'janela de coleta da amostra do lake: de 19/10/2026 a 13/11/2026, as quatro semanas anteriores à atualização de 13/11/2026'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # SHPC — Preços das últimas quatro semanas (diesel, gasolina, etanol, GNV e GLP)
@@ -77,8 +77,8 @@ Os preços de revenda coletados pela ANP nas quatro semanas mais recentes de pes
 | Unidades de medida | `Valor de Venda`: R$ por litro (gasolina, etanol, diesel), R$ por m³ (GNV) ou R$ por botijão de 13 kg (GLP), conforme `Unidade de Medida`; `Valor de Compra`: R$ por litro, R$ por m³ ou R$ por botijão de 13 kg, conforme `Unidade de Medida` |
 | Dados pessoais | `Revenda` (razão social de pessoa jurídica (revenda)); `CNPJ da Revenda` (CNPJ de pessoa jurídica); `Nome da Rua` (endereço do estabelecimento da revenda); `Numero Rua` (endereço do estabelecimento da revenda); `Complemento` (endereço do estabelecimento da revenda); `Bairro` (endereço do estabelecimento da revenda); `Cep` (endereço do estabelecimento da revenda) |
 | Eras | 2026: janela de coleta da amostra do lake: de 19/10/2026 a 13/11/2026, as quatro semanas anteriores à atualização de 13/11/2026 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

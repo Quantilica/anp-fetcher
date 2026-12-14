@@ -46,8 +46,8 @@ dataset:
     mudanca: '20 colunas: a estratigrafia e a marca de pré-sal saem do arquivo; no arquivo de 2025-09, conferido fora da amostra, `Zona` traz códigos numéricos e os valores têm ponto de milhar'
   - desde: 2026-04
     mudanca: '`Data` passa a vir como DD/MM/AAAA, sempre dia 01 (`01/09/2026`)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Produção de petróleo e gás natural por zona produtora
@@ -78,8 +78,8 @@ Produção mensal de óleo, condensado, gás e água, e injeção de fluidos, po
 | Unidades de medida | `Óleo (m³/d)`: m³/dia; `Condensado (m³/d)`: m³/dia; `Petróleo (m³/d)`: m³/dia; `Água (m³/d)`: m³/dia; `Água injetada para descarte (m³/d)`: m³/dia; `Água injetada para rec. secundária (m³/d)`: m³/dia; `Outros fluidos injetados (m³/d)`: m³/dia; `Gás associado (Mil m³/d)`: mil m³/dia; `Gás não associado (Mil m³/d)`: mil m³/dia; `Gás total (Mil m³/d)`: mil m³/dia; `Gás injetado (Mil m³/d)`: mil m³/dia; `CO2 injetado (Mil m³/d)`: mil m³/dia; `N2 injetado (Mil m³/d)`: mil m³/dia; `Vapor injetado (t/d)`: t/dia |
 | Dados pessoais | nenhum |
 | Eras | 2014-10: 27 colunas, com a estratigrafia da zona (`Pré-sal`, `Período`, `Época`, `Idade`, `Grupo`, `Formação`, `Membro`); `Data` no formato MM/AAAA; 2025-07: 20 colunas: a estratigrafia e a marca de pré-sal saem do arquivo; no arquivo de 2025-09, conferido fora da amostra, `Zona` traz códigos numéricos e os valores têm ponto de milhar; 2026-04: `Data` passa a vir como DD/MM/AAAA, sempre dia 01 (`01/09/2026`) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

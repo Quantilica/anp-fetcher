@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 16
+    colunas: 19
   unidades_de_medida:
     PROFUNDIDADE FINAL (m): m
   dados_pessoais:
@@ -37,8 +37,8 @@ dataset:
     mudanca: '13 colunas: `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` e `FLUIDO NOTIFICAÇÃO DESCOBERTA`; o arquivo da amostra tem só 129 linhas'
   - desde: 2025-09
     mudanca: '14 colunas: entra `ATINGIU PRÉ-SAL?` e a coluna de data passa a se chamar `DATA 1ª DESCOBERTA`'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Poços exploratórios em blocos
@@ -65,12 +65,12 @@ Dados gerais dos poços exploratórios que tiveram a perfuração iniciada a par
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 16 |
+| Colunas | 19 |
 | Unidades de medida | `PROFUNDIDADE FINAL (m)`: m |
 | Dados pessoais | `OPERADOR` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2023-03: 10 colunas: sem `BACIAS AGRUPADAS`, sem profundidade final e sem a marca de pré-sal; `DATA DA NOTIFICAÇÃO DE DESCOBERTA`; 2024-01: 12 colunas: entram `BACIAS AGRUPADAS` e `PROFUNDIDADE FINAL (m)`; 2024-11: 13 colunas: `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` e `FLUIDO NOTIFICAÇÃO DESCOBERTA`; o arquivo da amostra tem só 129 linhas; 2025-09: 14 colunas: entra `ATINGIU PRÉ-SAL?` e a coluna de data passa a se chamar `DATA 1ª DESCOBERTA` |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -109,6 +109,9 @@ As descrições vêm do metadado "Poços Exploratórios em Blocos" (DOCX da ANP)
 | `CONCLUSÃO DO POÇO` | `CONCLUSÃO DO POÇO` | texto | Data em que foi concluída a perfuração do poço exploratório (DD/MM/AAAA, texto); o metadado chama a coluna `CONCLUSÃO DA PERFURAÇÃO`. | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
 | `NOTIFICAÇÃO DE DESCOBERTA ?` | `NOTIFICAÇÃO DE DESCOBERTA ?` | texto | Indica se houve indícios de hidrocarbonetos notificados à ANP durante a perfuração do poço exploratório (`Sim` ou `Não`). | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
 | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | texto | Data da notificação da descoberta à ANP (DD/MM/AAAA); coluna dos arquivos de 2023 a 2024-01 (nome antigo de `DATA 1ª DESCOBERTA`). | — | 2023-03 a 2024-01 | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` |
+| `ano_dado` | `ano_dado` | texto | Coluna `Ano` da planilha de agosto de 2023 (a única que a traz), em texto; renomeada pelo escritor do lake porque o nome só difere da partição `ano` na caixa. | — | 2023-08 | — |
+| `Quantidade de Poços Exploratórios` | `Quantidade de Poços Exploratórios` | texto | Quantidade de poços exploratórios da linha, só na planilha de agosto de 2023, que difere das demais (descrição deduzida do nome). | — | 2023-08 | — |
+| `Notificação de Descoberta` | `Notificação de Descoberta` | texto | Indica se houve notificação de descoberta, só na planilha de agosto de 2023 (descrição deduzida do nome); nas demais o campo é `NOTIFICAÇÃO DE DESCOBERTA ?`. | — | 2023-08 | — |
 | `BACIAS AGRUPADAS` | `BACIAS AGRUPADAS` | texto | Agrupamento das bacias: `Margem Equatorial` e `Margem Leste` (mar), `Maduras` e `Nova Fronteira` (terra); não existe nos arquivos anteriores a 2024. | — | 2024-01 a 2026-07 | `pocos-exploratorios-01`, `pocos-exploratorios-07`, `pocos-exploratorios-09` e mais 1 |
 | `PROFUNDIDADE FINAL (m)` | `PROFUNDIDADE FINAL (m)` | texto | Profundidade final alcançada pelo poço, em metros (texto; não existe nos arquivos de 2023). | — | 2024-01 a 2026-07 | `pocos-exploratorios-01`, `pocos-exploratorios-07`, `pocos-exploratorios-09` e mais 1 |
 | `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | texto | Data em que foi notificada à ANP a primeira descoberta de hidrocarbonetos pelo poço exploratório; nome intermediário da coluna `DATA 1ª DESCOBERTA` (arquivo de 2024-11). | — | 2024-11 | `pocos-exploratorios-11` |

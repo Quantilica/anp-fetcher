@@ -33,8 +33,8 @@ dataset:
   eras:
   - desde: '2013'
     mudanca: sete arquivos bienais com as mesmas 12 colunas (2013-2014 a 2025-2026); o último vai até o início de 30/09/2026 na amostra
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Intervenções em poços
@@ -65,8 +65,8 @@ Relação das intervenções sofridas pelos poços, desde as perfurações até 
 | Unidades de medida | `Dias_em_intervenção`: dias |
 | Dados pessoais | `Operador_atual` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)); `Operador_epoca` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)); `Sonda` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)) |
 | Eras | 2013: sete arquivos bienais com as mesmas 12 colunas (2013-2014 a 2025-2026); o último vai até o início de 30/09/2026 na amostra |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

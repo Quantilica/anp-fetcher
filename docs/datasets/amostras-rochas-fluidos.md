@@ -10,7 +10,7 @@ dataset:
   periodicidade: 'anual (metadados da ANP): a consolidação do acervo e os valores das depositárias'
   cobertura:
     inicio: '2015'
-    fim: '2026'
+    fim: '2016'
   unidade: uma caixa, um intervalo ou uma amostra declarada por uma depositária (conforme o tipo), ou uma linha de serviço com valor numa tabela de depositária
   granularidade:
     espacial: poço e bacia sedimentar; município e estado do depósito (não do poço)
@@ -18,28 +18,9 @@ dataset:
   formato_bruto: ZIPs anuais com um CSV por tipo de amostra (consolidação) e um CSV por depositária (valores); CSV soltos para as DAAs de 2015 e 2016; separador ponto e vírgula
   lake:
     estado: convertido
-    particoes:
-    - ano
+    particoes: []
     chave: []
-    colunas: 70
-  unidades_de_medida:
-    Profundidade topo (m): m (metros)
-    Profundidade base (m): m (metros)
-    Profundidade da lâmina (m): m (metros)
-    Profundidadedalâmina(m): m (metros)
-    Profundidade (m): m (metros)
-    Profundidade do plugue (m): m (metros)
-    Profundidade bas (m): m (metros)
-    Volume (L): L (litros)
-    VALOR (R$): R$ (reais; em dólares na coluna `VALOR (USD)`)
-    VALOR 2018 (R$): R$ (reais; em dólares na coluna `VALOR (USD)`)
-    VALOR (R$)_2: R$ (reais; em dólares na coluna `VALOR (USD)`)
-    VALOR 2020 (R$): R$ (reais; em dólares na coluna `VALOR (USD)`)
-    VALOR: R$ (reais; em dólares na coluna `VALOR (USD)`)
-    Valores unitários (R$): R$ (reais; em dólares na coluna `VALOR (USD)`)
-    VALOR (USD): R$ (reais; em dólares na coluna `VALOR (USD)`)
-    Valor unitário (R$): R$ (reais; em dólares na coluna `VALOR (USD)`)
-    Valor unitário (R$) incl. impostos: R$ (reais; em dólares na coluna `VALOR (USD)`)
+    colunas: 20
   dados_pessoais: nenhum
   eras:
   - desde: '2017'
@@ -50,8 +31,8 @@ dataset:
     mudanca: '`Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas'
   - desde: '2024'
     mudanca: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Amostras de rochas e fluidos: acervo e valores das depositárias
@@ -71,19 +52,19 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Página oficial | https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/amostras-de-rochas-e-fluidos |
 | Licença | Não informada especificamente para este conjunto nos metadados; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | anual (metadados da ANP): a consolidação do acervo e os valores das depositárias |
-| Cobertura | 2015 a 2026 |
+| Cobertura | 2015 a 2016 |
 | Unidade (uma linha) | uma caixa, um intervalo ou uma amostra declarada por uma depositária (conforme o tipo), ou uma linha de serviço com valor numa tabela de depositária |
 | Granularidade | espacial: poço e bacia sedimentar; município e estado do depósito (não do poço); temporal: ano da consolidação (`ano`) e, nas DAAs de 2015 e 2016, o ano da declaração; data de conclusão do poço dentro da tabela |
 | Formato bruto | ZIPs anuais com um CSV por tipo de amostra (consolidação) e um CSV por depositária (valores); CSV soltos para as DAAs de 2015 e 2016; separador ponto e vírgula |
 | Estado no lake | convertido |
-| Partições | `ano` |
+| Partições | — |
 | Chave | — |
-| Colunas | 70 |
-| Unidades de medida | `Profundidade topo (m)`: m (metros); `Profundidade base (m)`: m (metros); `Profundidade da lâmina (m)`: m (metros); `Profundidadedalâmina(m)`: m (metros); `Profundidade (m)`: m (metros); `Profundidade do plugue (m)`: m (metros); `Profundidade bas (m)`: m (metros); `Volume (L)`: L (litros); `VALOR (R$)`: R$ (reais; em dólares na coluna `VALOR (USD)`); `VALOR 2018 (R$)`: R$ (reais; em dólares na coluna `VALOR (USD)`); `VALOR (R$)_2`: R$ (reais; em dólares na coluna `VALOR (USD)`); `VALOR 2020 (R$)`: R$ (reais; em dólares na coluna `VALOR (USD)`); `VALOR`: R$ (reais; em dólares na coluna `VALOR (USD)`); `Valores unitários (R$)`: R$ (reais; em dólares na coluna `VALOR (USD)`); `VALOR (USD)`: R$ (reais; em dólares na coluna `VALOR (USD)`); `Valor unitário (R$)`: R$ (reais; em dólares na coluna `VALOR (USD)`); `Valor unitário (R$) incl. impostos`: R$ (reais; em dólares na coluna `VALOR (USD)`) |
+| Colunas | 20 |
+| Unidades de medida | — |
 | Dados pessoais | nenhum |
 | Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -142,87 +123,38 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas sem nome do cabeçalho das tabelas de depositárias (`coluna_2` a `coluna_6`, `z`) não constam dos metadados, e suas descrições são deduzidas dos valores. A coluna *Arquivos* diz em quais tabelas finas a coluna aparece. O lake guarda tudo como texto.
+As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`servico`, `detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. O lake guarda as tabelas de consolidação como texto.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Poço` | `Poço` | texto | Nome do poço na ANP (DAA 2015 e DAA da Petrobras 2015) | — | — | `amostras-rochas-fluidos` |
-| `Caixas` | `Caixas` | texto | Número de caixas com as amostras desse poço | — | — | `amostras-rochas-fluidos` |
-| `Depositária` | `Depositária` | texto | Nome fantasia da empresa ou instituição que guarda a amostra (fiel depositária) | — | 2017 a 2025 | `amostras-rochas-fluidos`, `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas` e mais 5 |
-| `Depósito` | `Depósito` | texto | Empresa contratada pela depositária para guardar a amostra; às vezes, a própria depositária | — | — | `amostras-rochas-fluidos` |
-| `Cidade` | `Cidade` | texto | Cidade onde fica o depósito | — | — | `amostras-rochas-fluidos` |
-| `UF` | `UF` | texto | Sigla do estado onde fica o depósito | — | — | `amostras-rochas-fluidos` |
-| `Município/Estado do Depósito` | `Município/Estado do Depósito` | texto | Município e estado onde fica o depósito (DAA 2016) | — | — | `amostras-rochas-fluidos` |
-| `Poços e Levantamentos ↓` | `Poços e Levantamentos ↓` | texto | Nome do poço na ANP (DAA 2016), sem os hifens em parte das linhas (por exemplo, `1ALV3DBA`) | — | — | `amostras-rochas-fluidos` |
-| `Código API do poço` | `Código API do poço` | texto | Cadastro do poço na ANP (DAA 2016) | — | — | `amostras-rochas-fluidos` |
-| `Nº de caixas de amostras de calha` | `Nº de caixas de amostras de calha` | texto | Número de caixas com amostras de calha desse poço (DAA 2016) | — | — | `amostras-rochas-fluidos` |
-| `Nº de caixas de testemunhos` | `Nº de caixas de testemunhos` | texto | Número de caixas com testemunhos desse poço (DAA 2016) | — | — | `amostras-rochas-fluidos` |
-| `Nº de caixas de amostras laterais` | `Nº de caixas de amostras laterais` | texto | Número de caixas com amostras laterais desse poço (DAA 2016) | — | — | `amostras-rochas-fluidos` |
-| `Observações ↓` | `Observações ↓` | texto | Observações de preenchimento opcional (DAA 2016) | — | — | `amostras-rochas-fluidos` |
-| `Bacia sedimentar` | `Bacia sedimentar` | texto | Bacia de onde a amostra foi coletada (em maiúsculas, por exemplo `ALAGOAS MAR`, `POTIGUAR`) | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-fluidos` e mais 4 |
-| `Código do poço (API)` | `Código do poço (API)` | texto | Cadastro do poço na ANP, conforme a Resolução ANP nº 699/2017 (texto de 9 a 13 dígitos, na maioria 11 ou 12) | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-fluidos` e mais 4 |
-| `Nomedopoço(ANP)` | `Nomedopoço(ANP)` | texto | Nome do poço na ANP, conforme a Resolução ANP nº 699/2017 (por exemplo, `1-ALS-10`) | — | 2017 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-laminas`, `amostras-rochas-fluidos-laterais` e mais 1 |
-| `Total de caixas` | `Total de caixas` | texto | Número total de caixas onde essas amostras estão armazenadas no depósito | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-laterais`, `amostras-rochas-fluidos-plugues` e mais 1 |
-| `Profundidade topo (m)` | `Profundidade topo (m)` | texto | Profundidade medida de origem do topo da amostra (a mais rasa), em metros, em texto com vírgula decimal e, nos arquivos antigos, ponto de milhar (`2.445,00`) | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-fluidos`, `amostras-rochas-fluidos-testemunhos` |
-| `Profundidade base (m)` | `Profundidade base (m)` | texto | Profundidade medida de origem da base da amostra (a mais funda), em metros, em texto | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-fluidos`, `amostras-rochas-fluidos-testemunhos` |
-| `Data de conclusão do poço` | `Data de conclusão do poço` | texto | Data em que terminaram as atividades diretamente ligadas à perfuração do poço (dd/mm/aaaa); vazia em parte das linhas | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-fluidos` e mais 4 |
-| `Município/Estado` | `Município/Estado` | texto | Município e estado do depósito onde a amostra está guardada (não é o local do poço; por exemplo, `Aracaju/SE`, `DUQUE DE CAXIAS/RJ`) | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-fluidos` e mais 4 |
-| `Nome do poço (ANP)` | `Nome do poço (ANP)` | texto | Nome do poço na ANP, conforme a Resolução ANP nº 699/2017 (por exemplo, `1-ALS-10`) | — | 2017 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-fluidos` e mais 4 |
-| `Identificador da caixa` | `Identificador da caixa` | texto | Número sequencial da caixa onde está a amostra no depósito (em alguns arquivos recentes, código com letra, como `1-1R`) | — | 2018 a 2025 | `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-laterais`, `amostras-rochas-fluidos-plugues` |
-| `Profundidade da lâmina (m)` | `Profundidade da lâmina (m)` | texto | Profundidade medida de origem da lâmina, em metros, em texto; pode ser um intervalo (`90,00 - 120,00`) | — | 2018 a 2025 | `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-laminas` |
-| `Tipo de amostra de origem` | `Tipo de amostra de origem` | texto | Tipo de origem das amostras: CALH (calha), CLHC, LATE (lateral), PLUG (plugue), TEST (testemunho), e variações de grafia nos arquivos mais recentes (`Plugue`, `AC`) | — | 2018 a 2025 | `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-laminas` |
-| `Quantidade de células bioestratigráficas` | `Quantidade de células bioestratigráficas` | texto | Número de lâminas (células) bioestratigráficas geradas para a profundidade indicada; coluna do arquivo de 2021, que substitui as colunas de lâminas | — | 2021 | `amostras-rochas-fluidos-celulas` |
-| `SERVIÇOS` | `SERVIÇOS` | texto | Especificação de cada serviço oferecido pela depositária para atender às solicitações de acesso a amostras; as linhas de título de seção (`1. Amostra de Calha`) têm só este campo | — | todo | `amostras-rochas-fluidos-depositarias` |
-| `UNIDADE` | `UNIDADE` | texto | Forma de contabilização do serviço (caixa, unidade, por metro, SAA etc.) | — | todo | `amostras-rochas-fluidos-depositarias` |
-| `VALOR (R$)` | `VALOR (R$)` | texto | Valor, em reais, praticado por unidade do serviço, escrito como `R$ 901,00` | — | todo | `amostras-rochas-fluidos-depositarias` |
-| `membro` | `membro` | texto | Nome do arquivo de cada depositária dentro do ZIP anual (por exemplo, `ALVOPETRO_2019`), acrescentado pelo conversor; identifica a depositária da tabela | — | todo | `amostras-rochas-fluidos-depositarias` |
-| `VALOR 2018 (R$)` | `VALOR 2018 (R$)` | texto | Valor, em reais, praticado por unidade do serviço, na tabela de 2018 | — | 2018 | `amostras-rochas-fluidos-depositarias` |
-| `VALOR (R$)_2` | `VALOR (R$)_2` | texto | Segunda coluna de valor em reais da tabela de 2020 (o conversor repetiu o nome e acrescentou `_2`); significado não informado | — | 2020 | `amostras-rochas-fluidos-depositarias` |
-| `VALOR 2020 (R$)` | `VALOR 2020 (R$)` | texto | Valor, em reais, praticado por unidade do serviço, na tabela de 2020 | — | 2020 | `amostras-rochas-fluidos-depositarias` |
-| `VALOR` | `VALOR` | texto | Valor praticado por unidade do serviço, em reais, escrito sem o rótulo de moeda no cabeçalho (tabelas de 2021, 2024, 2025 e 2026) | — | 2021 a 2026 | `amostras-rochas-fluidos-depositarias` |
-| `SERVIÇO` | `SERVIÇO` | texto | Especificação do serviço oferecido pela depositária (nome da coluna nas tabelas de 2022 em diante) | — | 2022 a 2026 | `amostras-rochas-fluidos-depositarias` |
-| `coluna_2` | `coluna_2` | texto | Coluna sem nome no cabeçalho da tabela (o conversor a chamou `coluna_2`); nas tabelas de 2022 em diante traz o item do serviço ou o detalhe, conforme a depositária | — | 2022 a 2026 | `amostras-rochas-fluidos-depositarias` |
-| `Detalhes` | `Detalhes` | texto | Detalhamento do serviço (tabelas de 2022 em diante) | — | 2022 a 2026 | `amostras-rochas-fluidos-depositarias` |
-| `Valores unitários (R$)` | `Valores unitários (R$)` | texto | Valor unitário do serviço, em reais (tabelas de 2022 e 2023) | — | 2022 a 2023 | `amostras-rochas-fluidos-depositarias` |
-| `coluna_6` | `coluna_6` | texto | Coluna sem nome no cabeçalho da tabela (o conversor a chamou `coluna_6`); significado não informado | — | 2022 a 2023 | `amostras-rochas-fluidos-depositarias` |
-| `VALOR (USD)` | `VALOR (USD)` | texto | Valor, em dólares, praticado por unidade do serviço (tabelas de 2022 e 2023 de uma depositária) | — | 2022 a 2023 | `amostras-rochas-fluidos-depositarias` |
-| `SERVIÇO [Detalhes]` | `SERVIÇO [Detalhes]` | texto | Especificação e detalhe do serviço, em uma só coluna (tabelas de 2022 e 2023 com esse formato) | — | 2022 a 2023 | `amostras-rochas-fluidos-depositarias` |
-| `coluna_3` | `coluna_3` | texto | Coluna sem nome no cabeçalho da tabela (o conversor a chamou `coluna_3`); traz os valores unitários nas tabelas com cabeçalho `SERVIÇO [Detalhes]` | — | 2022 a 2023 | `amostras-rochas-fluidos-depositarias` |
-| `Valor unitário (R$)` | `Valor unitário (R$)` | texto | Valor unitário do serviço, em reais (tabelas de 2024 a 2026) | — | 2024 a 2026 | `amostras-rochas-fluidos-depositarias` |
-| `z` | `z` | texto | Coluna com o cabeçalho `z` numa tabela de 2024 e 2025; significado não informado | — | 2024 a 2025 | `amostras-rochas-fluidos-depositarias` |
-| `Valor unitário (R$) incl. impostos` | `Valor unitário (R$) incl. impostos` | texto | Valor unitário do serviço, em reais, com impostos incluídos (tabelas de 2024 e 2025 de uma depositária) | — | 2024 a 2025 | `amostras-rochas-fluidos-depositarias` |
-| `coluna_5` | `coluna_5` | texto | Coluna sem nome no cabeçalho da tabela (o conversor a chamou `coluna_5`); significado não informado | — | 2024 a 2025 | `amostras-rochas-fluidos-depositarias` |
-| `coluna_4` | `coluna_4` | texto | Coluna sem nome no cabeçalho da tabela (o conversor a chamou `coluna_4`); significado não informado | — | 2024 a 2025 | `amostras-rochas-fluidos-depositarias` |
-| `Tipo fluido` | `Tipo fluido` | texto | Fase dominante da amostra de fluido (por exemplo, água, óleo, fluido de perfuração); nome da coluna nos arquivos de 2017 a 2019 | — | 2017 a 2019 | `amostras-rochas-fluidos-fluidos` |
-| `Quantidade de amostras` | `Quantidade de amostras` | texto | Número de amostras de fluido; nome da coluna nos arquivos de 2017 a 2019 | — | 2017 a 2019 | `amostras-rochas-fluidos-fluidos` |
-| `Volume (L)` | `Volume (L)` | texto | Volume da amostra de fluido, em litros, em texto (na amostra de 2025 aparecem valores como `Menos de 5L`) | — | 2017 a 2025 | `amostras-rochas-fluidos-fluidos` |
-| `Tipo de container` | `Tipo de container` | texto | Tipo de material do recipiente da amostra de fluido (em geral garrafa de vidro âmbar); ausente no arquivo de 2017 | — | 2018 a 2025 | `amostras-rochas-fluidos-fluidos` |
-| `Tipo de fluido` | `Tipo de fluido` | texto | Fase dominante da amostra de fluido (por exemplo, água, óleo, lama de perfuração); a coluna fica vazia em parte das linhas de 2025 | — | 2021 a 2025 | `amostras-rochas-fluidos-fluidos` |
-| `Quantidade de amostra` | `Quantidade de amostra` | texto | Número de amostras de fluido; nome da coluna nos arquivos de 2021 em diante | — | 2021 a 2025 | `amostras-rochas-fluidos-fluidos` |
-| `Baciasedimentar` | `Baciasedimentar` | texto | Bacia de onde a amostra foi coletada (em maiúsculas, por exemplo `ALAGOAS MAR`, `POTIGUAR`) | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Códigodopoço(API)` | `Códigodopoço(API)` | texto | Cadastro do poço na ANP, conforme a Resolução ANP nº 699/2017 (texto de 9 a 13 dígitos, na maioria 11 ou 12) | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Profundidadedalâmina(m)` | `Profundidadedalâmina(m)` | texto | Profundidade medida de origem da lâmina, em metros, em texto; pode ser um intervalo (`90,00 - 120,00`) | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Tipodeamostradeorigem` | `Tipodeamostradeorigem` | texto | Tipo de origem das amostras: CALH (calha), CLHC, LATE (lateral), PLUG (plugue), TEST (testemunho), e variações de grafia nos arquivos mais recentes (`Plugue`, `AC`) | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Quantidadedelâminasdelgadas` | `Quantidadedelâminasdelgadas` | texto | Número de lâminas delgadas geradas para a profundidade indicada | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Quantidadedelâminasbioestratigráficas` | `Quantidadedelâminasbioestratigráficas` | texto | Número de lâminas bioestratigráficas geradas para a profundidade indicada (`-` ou vazio quando não há) | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Datadeconclusãodopoço` | `Datadeconclusãodopoço` | texto | Data em que terminaram as atividades diretamente ligadas à perfuração do poço (dd/mm/aaaa); vazia em parte das linhas | — | 2017 | `amostras-rochas-fluidos-laminas` |
-| `Quantidade de lâminas delgadas` | `Quantidade de lâminas delgadas` | texto | Número de lâminas delgadas geradas para a profundidade indicada | — | 2018 a 2025 | `amostras-rochas-fluidos-laminas` |
-| `Quantidade de lâminas bioestratigráficas` | `Quantidade de lâminas bioestratigráficas` | texto | Número de lâminas bioestratigráficas geradas para a profundidade indicada (`-` ou vazio quando não há) | — | 2018 a 2025 | `amostras-rochas-fluidos-laminas` |
-| `coluna_11` | `coluna_11` | texto | Coluna sem nome no arquivo de lâminas de 2024 (o conversor a chamou `coluna_11`), vazia na amostra; sem significado informado | — | 2024 | `amostras-rochas-fluidos-laminas` |
-| `coluna_12` | `coluna_12` | texto | Coluna sem nome no arquivo de lâminas de 2024 (o conversor a chamou `coluna_12`), vazia na amostra; sem significado informado | — | 2024 | `amostras-rochas-fluidos-laminas` |
-| `Profundidade (m)` | `Profundidade (m)` | texto | Profundidade medida de origem da amostra lateral, em metros, em texto | — | 2017 a 2025 | `amostras-rochas-fluidos-laterais` |
-| `Número do testemunho` | `Número do testemunho` | texto | Número sequencial de identificação do testemunho (às vezes com texto, como `1-1H` ou `Testemunho 1`) | — | 2017 a 2025 | `amostras-rochas-fluidos-plugues`, `amostras-rochas-fluidos-testemunhos` |
-| `Profundidade do plugue (m)` | `Profundidade do plugue (m)` | texto | Profundidade medida de onde foi coletado o plugue, em metros, em texto | — | 2017 a 2025 | `amostras-rochas-fluidos-plugues` |
-| `Orientação do plugue (H ou V)` | `Orientação do plugue (H ou V)` | texto | Orientação da coleta do plugue: H horizontal, V vertical | — | 2017 a 2025 | `amostras-rochas-fluidos-plugues` |
-| `Município` | `Município` | texto | Município e estado do depósito onde a amostra está guardada (nome da coluna nos arquivos de plugues de 2024 e 2025) | — | 2024 a 2025 | `amostras-rochas-fluidos-plugues` |
-| `Profundidade bas (m)` | `Profundidade bas (m)` | texto | Profundidade medida de origem da base da amostra, em metros; o nome da coluna tem erro de grafia («bas») nos arquivos de testemunhos de 2024 e 2025 | — | 2024 a 2025 | `amostras-rochas-fluidos-testemunhos` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `Poço` | `Poço` | texto | Nome do poço na ANP (DAA 2015 e DAA da Petrobras 2015) | — | — |
+| `Caixas` | `Caixas` | texto | Número de caixas com as amostras desse poço | — | — |
+| `Depositária` | `Depositária` | texto | Nome fantasia da empresa ou instituição que guarda a amostra (fiel depositária) | — | 2017 a 2025 |
+| `Depósito` | `Depósito` | texto | Empresa contratada pela depositária para guardar a amostra; às vezes, a própria depositária | — | — |
+| `Cidade` | `Cidade` | texto | Cidade onde fica o depósito | — | — |
+| `UF` | `UF` | texto | Sigla do estado onde fica o depósito | — | — |
+| `Município/Estado do Depósito` | `Município/Estado do Depósito` | texto | Município e estado onde fica o depósito (DAA 2016) | — | — |
+| `Poços e Levantamentos ↓` | `Poços e Levantamentos ↓` | texto | Nome do poço na ANP (DAA 2016), sem os hifens em parte das linhas (por exemplo, `1ALV3DBA`) | — | — |
+| `Código API do poço` | `Código API do poço` | texto | Cadastro do poço na ANP (DAA 2016) | — | — |
+| `Nº de caixas de amostras de calha` | `Nº de caixas de amostras de calha` | texto | Número de caixas com amostras de calha desse poço (DAA 2016) | — | — |
+| `Nº de caixas de testemunhos` | `Nº de caixas de testemunhos` | texto | Número de caixas com testemunhos desse poço (DAA 2016) | — | — |
+| `Nº de caixas de amostras laterais` | `Nº de caixas de amostras laterais` | texto | Número de caixas com amostras laterais desse poço (DAA 2016) | — | — |
+| `Observações ↓` | `Observações ↓` | texto | Observações de preenchimento opcional (DAA 2016) | — | — |
+| `Bacia Sedimentar` | `Bacia Sedimentar` | texto | Bacia sedimentar do poço (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
+| `Nome do Poço ANP` | `Nome do Poço ANP` | texto | Nome do poço no cadastro da ANP (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
+| `Profundidade da Amostra (m)` | `Profundidade da Amostra (m)` | texto | Profundidade da amostra, em metros (tabela de lâminas de 2016; descrição deduzida do nome). | m | — |
+| `Quantidade de Lâminas Delgadas` | `Quantidade de Lâminas Delgadas` | texto | Número de lâminas delgadas da amostra (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
+| `Quantidade de Lâminas Bioestratigráficas` | `Quantidade de Lâminas Bioestratigráficas` | texto | Número de lâminas bioestratigráficas da amostra (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
+| `Tamanho das Lâminas* (LxAxP em milímetros)` | `Tamanho das Lâminas* (LxAxP em milímetros)` | texto | Dimensões das lâminas (largura x altura x profundidade), em milímetros; o asterisco do nome remete a uma nota que o arquivo não traz (tabela de lâminas de 2016). | mm | — |
+| `Observações**` | `Observações**` | texto | Observações da depositária sobre a amostra; os asteriscos do nome remetem a notas que o arquivo não traz (tabela de lâminas de 2016). | — | — |
 
 ## No lake
 
+- **Este dataset.** `anp/amostras-rochas-fluidos` é uma das 9 tabelas do lake do grupo `amostras-rochas-fluidos`; cada uma tem página e esquema próprios: `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-depositarias`, `amostras-rochas-fluidos-fluidos`, `amostras-rochas-fluidos-laminas`, `amostras-rochas-fluidos-laterais`, `amostras-rochas-fluidos-plugues`, `amostras-rochas-fluidos-testemunhos`. O lake tem 4 arquivo(s) Parquet neste dataset, com 20 colunas.
 - Dataset `anp/amostras-rochas-fluidos` e oito datasets finos irmãos (`-calha`, `-celulas`, `-depositarias`, `-fluidos`, `-laminas`, `-laterais`, `-plugues` e `-testemunhos`); os de consolidação são particionados por `ano`, e as DAAs de 2015 e 2016 não têm partição.
 - Um Parquet por CSV: o nome é `<arquivo do ZIP>__<csv>.parquet` (por exemplo, `arf-consolidacao-2019__consolidacao_calha_2019.parquet`); nas depositárias, um por depositária e ano (274), com a coluna `membro`.
-- Todas as colunas são texto, com os números em vírgula decimal e, nos arquivos antigos, ponto de milhar (`2.445,00`).
-- Os cabeçalhos das depositárias mudam muito entre anos e entre empresas (cabeçalho em duas linhas, colunas sem nome, `z`); o conversor gravou as colunas sem nome como `coluna_N`.
+- As colunas das tabelas de consolidação são texto. Nas depositárias, `valor`, `valor_2` e `valor_3` são números (lidos de `R$ 118,67`, `96,60`, `1.234,56`) e o resto é texto.
+- Os cabeçalhos das depositárias mudam muito entre anos e entre empresas (cabeçalho em duas linhas, colunas sem nome, `z`). Desde a versão 2.14.0 o conversor leva todos ao mesmo esquema fixo: `servico`, `detalhes`, `unidade`, até três conjuntos `valor`/`valor_texto`/`moeda` e `membro`.
 
 ## Cuidados de uso
 
@@ -232,8 +164,8 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 - **Números em texto, com formatos diferentes.** `2.445,00` (2019), `407,00` (2017), `2956` (2024) e `516,00` (2025); remova o ponto de milhar só quando ele existir e troque a vírgula por ponto. `Volume (L)` tem valores como `Menos de 5L`.
 - **Dados faltantes.** `Data de conclusão do poço` está vazia em parte das linhas (por exemplo, na amostra de 2019); `Tipo de fluido` vazia em parte de 2025.
 - **O código do poço não tem tamanho fixo.** `Código do poço (API)` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.
-- **Colunas sem nome** nas tabelas de lâminas de 2024 (`coluna_11` e `coluna_12`) e nas de depositárias (`coluna_2` a `coluna_6`, `z`) são artefatos do cabeçalho do CSV da fonte.
-- **As tabelas das depositárias não têm estrutura uniforme.** Cada empresa e ano tem o seu layout (seções numeradas, colunas de detalhe e valor); só a coluna `membro` identifica a empresa. Para comparar preços é preciso tratar cada layout.
+- **Colunas sem nome** nas tabelas de lâminas de 2024 (`coluna_11` e `coluna_12`) são artefatos do cabeçalho do CSV da fonte.
+- **Os formulários das depositárias têm leiautes diferentes na fonte.** O conversor os leva a um esquema só, mas as até três colunas de preço (`valor`, `valor_2`, `valor_3`) podem ter significados diferentes por empresa e ano (por exemplo, preço com e sem imposto); `membro` identifica a empresa e `valor_texto` guarda as células que não são número (`25 % valor serviços`, `na`). Para comparar preços é preciso conferir o que cada coluna de preço significa em cada formulário.
 - **Valores monetários em texto** (`R$ 901,00`, `R$ 72,21`), às vezes vazios para o serviço sem preço, e em dólares (`VALOR (USD)`) em uma tabela.
 - **Anos que faltam na tabela acima.** A consolidação de 2020 e a de 2022 existem no catálogo, mas não foram lidas; o lake desta documentação não as tem.
 - **Dados identificáveis.** Depositárias, empresas e poços; não há dados de pessoas físicas.

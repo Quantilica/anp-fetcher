@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 7
+    colunas: 8
   dados_pessoais:
   - coluna: Operador
     categoria: nome de empresas (pessoas jurídicas) operadoras
@@ -33,8 +33,8 @@ dataset:
     mudanca: '`Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido'
   - desde: 2023-12
     mudanca: o cabeçalho de `Etapa Prorrogada` passa a ter um espaço no fim (`Etapa Prorrogada `), e o lake guarda as duas grafias como colunas separadas; a amostra não tem os meses entre 2023-03 e 2023-12
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Prorrogação de prazos da fase de exploração — Resolução ANP nº 815/2020
@@ -61,12 +61,12 @@ Fotografia mensal dos contratos de exploração e produção de petróleo e gás
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 7 |
+| Colunas | 8 |
 | Unidades de medida | — |
 | Dados pessoais | `Operador` (nome de empresas (pessoas jurídicas) operadoras) |
 | Eras | 2023-02: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada`, `PAD` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados); 2026-07: `Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido; 2023-12: o cabeçalho de `Etapa Prorrogada` passa a ter um espaço no fim (`Etapa Prorrogada `), e o lake guarda as duas grafias como colunas separadas; a amostra não tem os meses entre 2023-03 e 2023-12 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

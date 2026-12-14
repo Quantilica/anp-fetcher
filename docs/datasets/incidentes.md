@@ -39,8 +39,8 @@ dataset:
     mudanca: série contínua de 2013-07 a 2026-05 na coleta de 2026-11-15, em um único layout de cinco arquivos
   - desde: '2025'
     mudanca: em novembro de 2025 a ANP passou a divulgar a operadora e a instalação logo após a notificação (Decisão de Diretoria nº 319/2025), e não só após a investigação; o fetcher guarda apenas a versão corrente, e a diferença não é visível nas colunas
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Incidentes de segurança operacional em exploração e produção de petróleo e gás (SISO-Incidentes)
@@ -71,8 +71,8 @@ A ANP recebe a Comunicação Inicial dos incidentes das atividades de exploraç�
 | Unidades de medida | `Latitude`: graus decimais (texto, ponto decimal); `Longitude`: graus decimais (texto, ponto decimal); `Volume`: unidade não informada pela fonte (texto, vírgula decimal); `Numero_de_feridos_graves`: pessoas (inteiro em texto); `Numero_Fatalidades`: pessoas (inteiro em texto) |
 | Dados pessoais | `Empresa` (razão social e CNPJ de empresa (pessoa jurídica) que comunicou o incidente); `CNPJ` (razão social e CNPJ de empresa (pessoa jurídica) que comunicou o incidente); `Breve_Descricao_Incidente` (texto livre que às vezes cita o nome de pessoa física (por exemplo, empregado ou comandante, precedido de `Sr.`), apesar de a ANP dizer que divulga os dados sem informações pessoais) |
 | Eras | 2013: série contínua de 2013-07 a 2026-05 na coleta de 2026-11-15, em um único layout de cinco arquivos; 2025: em novembro de 2025 a ANP passou a divulgar a operadora e a instalação logo após a notificação (Decisão de Diretoria nº 319/2025), e não só após a investigação; o fetcher guarda apenas a versão corrente, e a diferença não é visível nas colunas |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

@@ -31,8 +31,8 @@ dataset:
   eras:
   - desde: '2008'
     mudanca: primeiro `ANO` de registro da amostra; o arquivo é um retrato dos registros ativos em 2026, não um histórico (todas as linhas têm `SITUACAO` `ATIVO`)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Registro de óleos e graxas lubrificantes autorizados pela ANP
@@ -63,8 +63,8 @@ Relação dos registros de óleos e graxas lubrificantes concedidos pela ANP seg
 | Unidades de medida | — |
 | Dados pessoais | `DETENTOR` (razão social de pessoa jurídica); `PRODUTOR` (razão social de pessoa jurídica); `CNPJ_DETENTOR` (CNPJ de pessoa jurídica) |
 | Eras | 2008: primeiro `ANO` de registro da amostra; o arquivo é um retrato dos registros ativos em 2026, não um histórico (todas as linhas têm `SITUACAO` `ATIVO`) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

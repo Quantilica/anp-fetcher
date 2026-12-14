@@ -64,8 +64,8 @@ dataset:
   eras:
   - desde: '2026'
     mudanca: formato único observado nos arquivos de 15/11/2026; os metadados em PDF (de 2021) descrevem colunas diferentes das dos arquivos atuais, sobretudo nos inutilizadores (veja Cuidados de uso)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Distribuidores de combustíveis líquidos: autorizações, contratos de cessão de espaço e inutilizadores de GLP
@@ -96,8 +96,8 @@ Conjunto da ANP sobre distribuidores de combustíveis líquidos, reunindo três 
 | Unidades de medida | `VOLUME (m³)`: m³; `Gasolina A`: m³; `Gasolina A - Premium`: m³; `Gasolina C`: m³; `B100`: m³; `EAC`: m³; `EHC`: m³; `Óleo Diesel A S500`: m³; `Óleo Diesel A S10`: m³; `Óleo Diesel B S500`: m³; `Óleo Diesel B S10`: m³; `Diesel C S10`: m³; `Óleo Diesel Mar`: m³; `OC - 1A`: m³; `OC - 1B`: m³; `GAV`: m³; `QAV`: m³; `Querosene Iluminante`: m³ |
 | Dados pessoais | `RAZÃO SOCIAL DA CEDENTE` (razão social de pessoa jurídica); `RAZÃO SOCIAL DA CESSIONÁRIA` (razão social de pessoa jurídica); `Nome Reduzido` (razão social de pessoa jurídica); `Razão Social` (razão social de pessoa jurídica); `CNPJ DA CEDENTE` (CNPJ de pessoa jurídica); `CNPJ DA CESSIONÁRIA` (CNPJ de pessoa jurídica); `CNPJ` (CNPJ de pessoa jurídica); `Endereço da Matriz` (endereço da empresa); `Bairro` (endereço da empresa); `CEP` (endereço da empresa) |
 | Eras | 2026: formato único observado nos arquivos de 15/11/2026; os metadados em PDF (de 2021) descrevem colunas diferentes das dos arquivos atuais, sobretudo nos inutilizadores (veja Cuidados de uso) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

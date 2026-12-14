@@ -35,8 +35,8 @@ dataset:
     mudanca: '12 colunas: entra `REGIME CONTRATUAL`; a amostra não tem os meses entre 2023-12 e 2024-10'
   - desde: 2026-07
     mudanca: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # PADs concluídos na fase de exploração
@@ -67,8 +67,8 @@ Fotografia mensal acumulada dos planos de avaliação de descobertas (PADs) conc
 | Unidades de medida | — |
 | Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras) |
 | Eras | 2023-02: 9 colunas, com `CAMPO/ÁREA DE DESENVOLVIMENTO` (sem espaço depois da barra); datas como `aaaa-mm-dd hh:mm:ss` em 2023-02; `DECLAROU COMERCIALIDADE` com `Nao` sem acento; 2023-12: 11 colunas: entram `BACIAS AGRUPADAS` e `AMBIENTE`; a coluna passa a se chamar `ÁREA DE DESENVOLVIMENTO`; `Não` com acento; a amostra não tem os meses entre 2023-03 e 2023-12; 2024-10: 12 colunas: entra `REGIME CONTRATUAL`; a amostra não tem os meses entre 2023-12 e 2024-10; 2026-07: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

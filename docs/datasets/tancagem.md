@@ -40,8 +40,8 @@ dataset:
     mudanca: primeiros arquivos (junho de 2022 em diante) com nomes como `tancagem_terminais_dados_abertos_<mês>_2022.csv`; o de outubro de 2022 é um `.xlsx`; as colunas da amostra de dezembro de 2022 são as mesmas 12 dos arquivos de 2026
   - desde: '2024'
     mudanca: arquivos que cobrem vários meses passam a ser publicados (`marco-julho` e `setembro-outubro` de 2024, `maio-junho`, `julho-agosto` e `setembro-a-novembro` de 2025, `maio-a-setembro` de 2026); em cada caso o catálogo marca o último mês do intervalo
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Tancagem do abastecimento nacional de combustíveis (unidade a unidade)
@@ -72,8 +72,8 @@ Dados abertos que alimentam o painel de tancagem autorizada a operar da ANP: a c
 | Unidades de medida | `TancagemM3`: m³ (capacidade operacional) |
 | Dados pessoais | `NomeEmpresarial` (razão social de pessoa jurídica); `Cnpj` (CNPJ de pessoa jurídica) |
 | Eras | 2022: primeiros arquivos (junho de 2022 em diante) com nomes como `tancagem_terminais_dados_abertos_<mês>_2022.csv`; o de outubro de 2022 é um `.xlsx`; as colunas da amostra de dezembro de 2022 são as mesmas 12 dos arquivos de 2026; 2024: arquivos que cobrem vários meses passam a ser publicados (`marco-julho` e `setembro-outubro` de 2024, `maio-junho`, `julho-agosto` e `setembro-a-novembro` de 2025, `maio-a-setembro` de 2026); em cada caso o catálogo marca o último mês do intervalo |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -103,11 +103,11 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 ## Variáveis
 
 As descrições vêm do documento de metadados da ANP (versão de 12/06/2026, 12 colunas). O nome do campo de volume nos metadados é `Tancagem (m³)`; no arquivo e no lake é `TancagemM3`.
-Todas as colunas são texto, inclusive `Data` (formato `AAAA-MM-DD`), `CodInstalacao` e `TancagemM3`.
+As colunas são texto, exceto `Data` (data) e `TancagemM3` (decimal), que o conversor lê como tipos desde a versão 2.14.0; `CodInstalacao` segue em texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
 |---|---|---|---|---|---|---|
-| `Data` | `Data` | texto | Data de disponibilização dos dados abertos na página da ANP, no formato `AAAA-MM-DD`; todas as linhas de um arquivo têm a mesma data (veja Cuidados de uso) | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
+| `Data` | `Data` | date32[day] | Data de disponibilização dos dados abertos na página da ANP, no formato `AAAA-MM-DD`; todas as linhas de um arquivo têm a mesma data (veja Cuidados de uso) | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
 | `NomeEmpresarial` | `NomeEmpresarial` | texto | Nome empresarial (razão social) da pessoa jurídica autorizada pela ANP a operar a instalação com tancagem | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
 | `Uf` | `Uf` | texto | Sigla da unidade da federação onde está estabelecida a instalação autorizada a operar | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
 | `Municipio` | `Municipio` | texto | Nome do município onde está estabelecida a instalação autorizada a operar | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
@@ -118,19 +118,19 @@ Todas as colunas são texto, inclusive `Data` (formato `AAAA-MM-DD`), `CodInstal
 | `Tag` | `Tag` | texto | Rótulo, numérico ou alfanumérico, que identifica cada unidade dentro da instalação e é cadastrado no SIMP; a grafia varia (`TQ 01`, `01`, `TQ01`) | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
 | `TipoDaUnidade` | `TipoDaUnidade` | texto | Tipo da unidade de armazenagem: recipiente com capacidade líquida superior a 230 L, projetado conforme normas técnicas, de instalação fixa e não usado em processamento industrial | TANQUE = tanque; VASO DE PRESSÃO = vaso de pressão; ESFERA = esfera | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
 | `GrupoDeProdutos` | `GrupoDeProdutos` | texto | Grupo de produtos armazenados na unidade: petróleo, seus derivados e biocombustíveis e outros líquidos regulados pela ANP compatíveis no transporte dutoviário | DERIVADOS E BIOCOMBUSTÍVEIS = derivados e biocombustíveis; GLP = gás liquefeito de petróleo; PETRÓLEO = petróleo; OUTROS = outros | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
-| `TancagemM3` | `Tancagem (m³)` | texto | Volume total que pode ser armazenado na unidade, cadastrado como capacidade operacional na ANP, em metros cúbicos (m³), arredondado para o inteiro mais próximo, sem separador de milhares. Nos metadados da ANP a coluna se chama `Tancagem (m³)` | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
+| `TancagemM3` | `Tancagem (m³)` | decimal | Volume total que pode ser armazenado na unidade, cadastrado como capacidade operacional na ANP, em metros cúbicos (m³), arredondado para o inteiro mais próximo, sem separador de milhares. Nos metadados da ANP a coluna se chama `Tancagem (m³)` | — | todo | `tancagem-01`, `tancagem-02`, `tancagem-08` e mais 2 |
 
 ## No lake
 
 - Dataset `anp/tancagem`, particionado por `ano` e `mes`; um Parquet por arquivo da fonte, no padrão `ano=<AAAA>/mes=<MM>/tancagem_<AAAA>-<MM>.parquet`, em que `mes` é o último mês do arquivo do catálogo (nos arquivos que cobrem vários meses).
-- Todas as 12 colunas do CSV ficam como texto; a linha em branco que fecha alguns arquivos vira uma linha com todas as colunas nulas.
+- 10 das 12 colunas do CSV ficam como texto; `Data` vira data e `TancagemM3` vira decimal. A linha em branco que fecha alguns arquivos vira uma linha com todas as colunas nulas.
 
 ## Cuidados de uso
 
 - **Retratos acumulados, não fluxos.** Não some `TancagemM3` entre arquivos: cada arquivo já é o total da tancagem naquela data. Para uma série, some dentro de cada `Data` e compare os totais.
 - **`Data` não é o mês do nome do arquivo.** É a data de disponibilização: o arquivo catalogado como 2023-10 tem `Data` 2023-12-04, o de 2024-12 tem 2025-01-06 e o de 2026-01 tem 2026-01-31. Use `Data` (e não a partição `mes`) para datar o retrato.
 - **Linhas quebradas em janeiro de 2026.** No arquivo de janeiro de 2026, 52 linhas vêm inteiras entre aspas na fonte (o registro todo, com aspas duplas internas) e o leitor as guarda em uma só coluna: a coluna `Data` contém o registro inteiro (`2026-01-31,"USINA CENTRAL MATA SUL, ...",PE,...`) e as demais colunas ficam nulas. Filtre `length("Data") > 10` para achá-las; elas representam unidades de armazenagem reais que ficam fora de qualquer agregação por empresa, UF ou segmento.
-- **Linha nula no fim de alguns arquivos.** Cinco dos seis arquivos da amostra têm uma linha com todas as colunas nulas (a linha em branco final); filtre `NomeEmpresarial IS NOT NULL` e `length("Data") = 10`.
+- **Linha nula no fim de alguns arquivos.** Cinco dos seis arquivos da amostra têm uma linha com todas as colunas nulas (a linha em branco final); filtre `NomeEmpresarial IS NOT NULL` e `Data IS NOT NULL`.
 - **`Tag` é texto livre.** A grafia varia entre instalações (`01`, `TQ 01`, `TQ01`, `Nº 07`); não foi verificado se a de uma mesma unidade muda entre retratos, então normalize antes de seguir uma unidade no tempo.
 - **Capacidade operacional, não nominal.** `TancagemM3` é a capacidade operacional cadastrada na ANP; o dataset `armazenagem-terminais` traz capacidade nominal por terminal, com definição diferente.
 - **Dados pessoais.** Só há razão social e CNPJ de pessoas jurídicas (empresas autorizadas a operar instalações); em empresas individuais a razão social pode trazer o nome do titular.
@@ -144,7 +144,7 @@ import duckdb
 
 duckdb.sql("""
     SELECT Segmento, count(*) AS unidades,
-           sum(try_cast(TancagemM3 AS BIGINT)) AS capacidade_m3
+           sum(TancagemM3) AS capacidade_m3
     FROM read_parquet('lake/anp/tancagem/**/*.parquet', hive_partitioning = true, union_by_name = true)
     WHERE "Data" = '2026-02-27'
     GROUP BY Segmento

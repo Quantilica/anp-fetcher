@@ -37,8 +37,8 @@ dataset:
     mudanca: 'arquivo de 1998 a 2018 (`fisc-1998-2018`): sem o procedimento `Boletim de Fiscalização`; `Segmento Fiscalizado` vazio em 32.777 linhas (8%)'
   - desde: '2019'
     mudanca: 'arquivo de 2019 em diante (`fisc-2019`): entra o procedimento `Boletim de Fiscalização` (59.989 linhas) e o segmento `Agente Não Regulado` (3.720 linhas); os segmentos distintos passam de 21 para 36; `Segmento Fiscalizado` quase sempre preenchido (243.905 de 244.247)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Ações de fiscalização do abastecimento
@@ -69,8 +69,8 @@ Dados brutos do painel dinâmico da fiscalização do abastecimento da Superinte
 | Unidades de medida | `Número do Documento`: identificador (sem unidade) |
 | Dados pessoais | `CNPJ/CPF` (CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do agente fiscalizado); `Agente Econômico` (razão social de empresa fiscalizada); `Bairro` (endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)); `ENDEREÇO` (endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)) |
 | Eras | 1998: arquivo de 1998 a 2018 (`fisc-1998-2018`): sem o procedimento `Boletim de Fiscalização`; `Segmento Fiscalizado` vazio em 32.777 linhas (8%); 2019: arquivo de 2019 em diante (`fisc-2019`): entra o procedimento `Boletim de Fiscalização` (59.989 linhas) e o segmento `Agente Não Regulado` (3.720 linhas); os segmentos distintos passam de 21 para 36; `Segmento Fiscalizado` quase sempre preenchido (243.905 de 244.247) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

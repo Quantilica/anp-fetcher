@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 11
+    colunas: 12
   unidades_de_medida:
     ANO_REFERENCIA_BAR - Ano: ano civil (AAAA)
     VOIP (bbl): barris (bbl)
@@ -29,6 +29,7 @@ dataset:
     Petróleo Acumulado (bbl): barris (bbl)
     Gás Natural Acumulado (m³): m³
     Fração Recuperada de Petróleo: fração de 0 a 1 (adimensional)
+    ano_dado: ano civil (AAAA)
   dados_pessoais: nenhum
   eras:
   - desde: '2020'
@@ -37,8 +38,8 @@ dataset:
     mudanca: volta a 10 colunas, sem `Classificação`, com a coluna de ano `ANO_REFERENCIA_BAR - Ano` e `Estado` em sigla; aba `Export`
   - desde: '2022'
     mudanca: 10 colunas com `Ano` (que o lake não guarda); sem `Classificação`; abas `BAR_excel_2022_campo` (2022) e `Export` (2023 a 2025)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Reservas nacionais de petróleo e gás natural — tabela de dados do BAR por campo
@@ -65,12 +66,12 @@ A ANP controla as reservas brasileiras por meio do Boletim Anual de Recursos e R
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 11 |
-| Unidades de medida | `ANO_REFERENCIA_BAR - Ano`: ano civil (AAAA); `VOIP (bbl)`: barris (bbl); `VGIP (m³)`: m³; `Petróleo Acumulado (bbl)`: barris (bbl); `Gás Natural Acumulado (m³)`: m³; `Fração Recuperada de Petróleo`: fração de 0 a 1 (adimensional) |
+| Colunas | 12 |
+| Unidades de medida | `ANO_REFERENCIA_BAR - Ano`: ano civil (AAAA); `VOIP (bbl)`: barris (bbl); `VGIP (m³)`: m³; `Petróleo Acumulado (bbl)`: barris (bbl); `Gás Natural Acumulado (m³)`: m³; `Fração Recuperada de Petróleo`: fração de 0 a 1 (adimensional); `ano_dado`: ano civil (AAAA) |
 | Dados pessoais | nenhum |
 | Eras | 2020: 10 colunas, com `Classificação` (`Marginal`) e `Estado` por extenso; aba `Tabela de dados`; 2021: volta a 10 colunas, sem `Classificação`, com a coluna de ano `ANO_REFERENCIA_BAR - Ano` e `Estado` em sigla; aba `Export`; 2022: 10 colunas com `Ano` (que o lake não guarda); sem `Classificação`; abas `BAR_excel_2022_campo` (2022) e `Export` (2023 a 2025) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -117,6 +118,7 @@ A coluna *Período* mostra em quais anos cada coluna existe.
 | `Situação` | `Situação` | texto | Classificação do campo em `Maduro` ou `Não Maduro` (nomenclatura da fonte; o critério não é informado na página da ANP lida); 279 a 347 campos maduros por ano. | — | todo |
 | `Classificação` | `Classificação` | texto | `Marginal` em 29 linhas de 2020; vazia nas demais e ausente nos arquivos de 2021 a 2025; descrição deduzida do valor, pois a fonte não a explica. | — | 2020 |
 | `ANO_REFERENCIA_BAR - Ano` | `ANO_REFERENCIA_BAR - Ano` | inteiro | Ano de referência do Boletim Anual de Reservas (BAR), igual a 2021 em todas as linhas; só no arquivo de 2021 (nos de 2022 a 2025, a planilha tem a coluna `Ano`, que o lake não guarda: o ano está na partição `ano`). | — | 2021 |
+| `ano_dado` | `ano_dado` | inteiro | Coluna `Ano` do CSV (o ano que a fonte escreve em cada linha, em texto). O nome só difere da partição `ano` na caixa, e o escritor do lake a renomeia para `ano_dado` para que a leitura Hive não a confunda com a partição. | — | — |
 
 ## No lake
 

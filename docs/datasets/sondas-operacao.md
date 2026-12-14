@@ -30,8 +30,8 @@ dataset:
   eras:
   - desde: '2013'
     mudanca: um arquivo por ano (`sondas_em_operacao_por_periodo_<ano>.csv`) de 2013 a 2025, sempre com as mesmas 4 colunas (nos 6 anos da amostra)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Sondas em operação por período
@@ -62,8 +62,8 @@ Para cada ano, a lista das sondas que operaram em poços no Brasil, com a sigla 
 | Unidades de medida | — |
 | Dados pessoais | `Operador_da_sonda` (nome de empresa que usou a sonda (pessoa jurídica)) |
 | Eras | 2013: um arquivo por ano (`sondas_em_operacao_por_periodo_<ano>.csv`) de 2013 a 2025, sempre com as mesmas 4 colunas (nos 6 anos da amostra) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

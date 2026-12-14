@@ -20,7 +20,7 @@ dataset:
     estado: convertido
     particoes: []
     chave: []
-    colunas: 17
+    colunas: 23
   unidades_de_medida:
     Valor da Multa Aplicada: R$ (reais)
     Valor Total Pago (*) (**): R$ (reais)
@@ -50,8 +50,8 @@ dataset:
     mudanca: volta o nome `Vencimento`; os valores perdem o `R$` (`369000,00`); entra uma coluna sem nome com `SIM` em parte das linhas
   - desde: '2025'
     mudanca: '`Vencimento` passa a `Vencimento GRM`; a coluna sem nome desaparece'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Multas aplicadas com vencimento a partir de 2016
@@ -78,12 +78,12 @@ Relação das multas aplicadas administrativamente pela ANP, decorrentes de autu
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
-| Colunas | 17 |
+| Colunas | 23 |
 | Unidades de medida | `Valor da Multa Aplicada`: R$ (reais); `Valor Total Pago (*) (**)`: R$ (reais); ` Valor  da Multa Aplicada `: R$ (reais); ` Valor Total Pago (*) (**)  `: R$ (reais); `Valor  da Multa Aplicada`: R$ (reais); `Valor Total Pago (*) (**) `: R$ (reais); `Valor da Multa`: R$ (reais); `Valor Total Pago`: R$ (reais); ` Valor da Multa `: R$ (reais); ` Valor Total Pago `: R$ (reais) |
 | Dados pessoais | `CNPJ/CPF` (CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do autuado); `Razão Social` (razão social de empresa e nome de pessoa física autuada) |
 | Eras | 2016: 10 colunas, com `Auto de Infração`, `Data Transito Julgado` e valores sem `R$` (`33000,00`); o arquivo 2016-2019 reúne quatro anos de vencimento; 2020: valores com `R$` e pontos de milhar (`R$ 5.000,00`); os nomes das colunas de valor ganham espaços no início e no fim; 2022: `Número do DUF` substitui `Auto de Infração`; `Valor da Multa Aplicada` passa a `Valor da Multa` e `Valor Total Pago (*) (**)` a `Valor Total Pago`; 2023: 9 colunas: sai `Data Transito Julgado`; `Vencimento` passa a `Vencimento da Multa`; valores `R$ -` para pagamento zero; 2024: volta o nome `Vencimento`; os valores perdem o `R$` (`369000,00`); entra uma coluna sem nome com `SIM` em parte das linhas; 2025: `Vencimento` passa a `Vencimento GRM`; a coluna sem nome desaparece |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

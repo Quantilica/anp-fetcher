@@ -32,8 +32,8 @@ dataset:
     mudanca: séries de petróleo, LGN e gás natural, em m³ (petróleo e LGN) e mil m³ (gás), desde janeiro de 1997
   - desde: '2000'
     mudanca: séries de queima e perda, consumo próprio e gás disponível, em mil m³, desde janeiro de 2000
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Produção de petróleo e gás natural por estado e localização
@@ -64,8 +64,8 @@ Seis séries mensais da ANP, por unidade da federação e, exceto para o LGN, po
 | Unidades de medida | `PRODUÇÃO`: m³ (petróleo, LGN) ou mil m³ (gás natural); `QUEIMADO`: mil m³; `CONSUMO`: mil m³; `DISPONÍVEL`: mil m³ |
 | Dados pessoais | nenhum |
 | Eras | 1997: séries de petróleo, LGN e gás natural, em m³ (petróleo e LGN) e mil m³ (gás), desde janeiro de 1997; 2000: séries de queima e perda, consumo próprio e gás disponível, em mil m³, desde janeiro de 2000 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

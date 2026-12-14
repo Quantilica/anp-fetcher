@@ -42,8 +42,8 @@ dataset:
     mudanca: '22 colunas: entram `BACIAS AGRUPADAS` e `REGIME CONTRATUAL` e a ordem passa a `AMBIENTE`, `BACIAS AGRUPADAS`, `BACIA`; a amostra não tem os meses entre 2023-05 e 2024-02, então o mês exato da mudança não foi conferido'
   - desde: 2024-12
     mudanca: '`REGIME CONTRATUAL` passa a trazer também `OP4_BE` e `OPartilha` (valores de rodada/ciclo da oferta permanente no lugar do regime) em parte dos blocos'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Blocos sob contrato na fase de exploração
@@ -74,8 +74,8 @@ Fotografia mensal dos blocos exploratórios que estão sob contrato de exploraç
 | Unidades de medida | `ÁREA (MIL km²)`: mil km²; `UTs COMPROMISSADAS`: unidades de trabalho (UT); `QTD POÇOS PERFURADOS`: poços (contagem) |
 | Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras e contratadas); `CONTRATADOS` (nome de empresas (pessoas jurídicas) operadoras e contratadas) |
 | Eras | 2023-04: 20 colunas: sem `BACIAS AGRUPADAS` nem `REGIME CONTRATUAL`, e `BACIA` vem antes de `AMBIENTE`; 2024-02: 22 colunas: entram `BACIAS AGRUPADAS` e `REGIME CONTRATUAL` e a ordem passa a `AMBIENTE`, `BACIAS AGRUPADAS`, `BACIA`; a amostra não tem os meses entre 2023-05 e 2024-02, então o mês exato da mudança não foi conferido; 2024-12: `REGIME CONTRATUAL` passa a trazer também `OP4_BE` e `OPartilha` (valores de rodada/ciclo da oferta permanente no lugar do regime) em parte dos blocos |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

@@ -7,6 +7,15 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Alterado
+
+- `LakeConverter.datasets()` devolve os 134 datasets que o conversor grava no lake (62 grupos do catálogo, cada um com o próprio nome, e 72 variantes: layouts mais grossos como `-anual`, `-historico` e `-semestral`, o `-presal`, as rotas de `royalties` e as tabelas dos ZIPs de `amostras-rochas-fluidos` e `movimentacao-derivados`), no lugar dos 63 grupos do catálogo. O grupo `royalties` sai da lista, porque só grava pelas rotas (`royalties_uniao` etc.), e o `pmqc-anual`, que o conversor nunca grava (o ZIP anual do `pmqc` vira os meses do dataset `pmqc`), segue só como id aceito pelo roteamento. Quem planeja a conversão pela lista (`convert --dataset <id>` por dataset) passa a ter uma tarefa por dataset fino. Os grupos do catálogo ficam em `LakeConverter.groups()`, que `convert()` e `inventory()` percorrem.
+- `convert(datasets=[...])` aceita todo id declarado em `datasets()`, mesmo quando nenhum arquivo bruto o rende naquele momento; só o que o conversor não conhece é "dataset desconhecido".
+
+### Documentação
+
+- Uma página e um esquema de referência por dataset do lake (134), no lugar de uma página por grupo; as páginas dos datasets de um grupo compartilham os textos de origem, conteúdo e cuidados de uso. Os esquemas passam a sair do lake construído pelo conversor 2.14.0 (rodapés dos Parquet), e os nomes de coluna com espaço nas pontas constam exatamente como estão no lake. O dicionário de cada página foi conferido contra esse esquema, o que atualizou as colunas que mudaram desde a 2.10.0 (colchetes que saem dos nomes, coluna `unidade` dos painéis, esquema fixo das depositárias, `pdi-prh` com cabeçalho e tipos numéricos, `ano_dado`, tipos de `tancagem`) e acrescentou as colunas dos arquivos de 2019 e 2023 de `ppg` e `producao-poco-abertos`.
+
 ## [2.15.2] - 2026-12-15
 
 ### Corrigido

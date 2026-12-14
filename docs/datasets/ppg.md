@@ -9,7 +9,7 @@ dataset:
   licenca: Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15).
   periodicidade: mensal para as séries nacionais (atualizadas até 29/10/2026 na coleta); anual (ZIP por ano) para poços; as planilhas por campo cobrem 2009 a 2016 e não são mais atualizadas
   cobertura:
-    inicio: '2000'
+    inicio: '2005'
     fim: em-curso
   unidade: 'depende da tabela: um mês de um bloco de série nacional por ano (colunas `ANO <aaaa>`, em `ppg-historico`); um poço em um mês (`ppg` e `ppg-presal`); um campo em um mês (`ppg`, planilhas de campo)'
   granularidade:
@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 61
+    colunas: 100
   unidades_de_medida:
     Óleo (bbl/dia): bbl/dia
     Condensado (bbl/dia): bbl/dia
@@ -40,34 +40,6 @@ dataset:
     OLEO_M3: m³ (período não informado)
     CONDENSADO_M3: m³ (período não informado)
     AGUA_M3: m³ (período não informado)
-    VARIAÇÃO DO ACUMULADO NO ANO (%): '%'
-    ANO 2000: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2001: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2002: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2003: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2004: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2005: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2006: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2007: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2008: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2009: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2010: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2011: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2012: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2013: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2014: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2015: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2016: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2017: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2018: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2019: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2020: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2021: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2022: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2023: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2024: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2025: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2026: m³, barris ou mil m³ (conforme `tabela`)
     GAS_ASSOCIADO_M3: unidade não informada pela fonte
     GAS_N_ASSOCIADO_M3: unidade não informada pela fonte
     NOM_BACIA: —
@@ -84,8 +56,8 @@ dataset:
     mudanca: 'produção por campo: planilha de 2009 com `Estado`, `Bacia`, `Campo`, `Operador`, `Número do Contrato`, `Período`, petróleo em bbl/dia e gás total em Mm³/dia'
   - desde: '2016'
     mudanca: 'produção por campo: cabeçalho em caixa alta e volumes em m³ (`NOM_BACIA`, `NOM_CAMPO`, `PERIODO`, `OLEO_M3`, ...)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Produção de petróleo e gás natural — séries nacionais, por poço e por campo
@@ -105,19 +77,19 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 | Página oficial | https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-estatisticos/dados-estatisticos |
 | Licença | Não informada especificamente para este conjunto nos metadados da ANP; o rodapé do portal da ANP declara que todo o conteúdo do site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | mensal para as séries nacionais (atualizadas até 29/10/2026 na coleta); anual (ZIP por ano) para poços; as planilhas por campo cobrem 2009 a 2016 e não são mais atualizadas |
-| Cobertura | 2000 a em-curso |
+| Cobertura | 2005 a em-curso |
 | Unidade (uma linha) | depende da tabela: um mês de um bloco de série nacional por ano (colunas `ANO <aaaa>`, em `ppg-historico`); um poço em um mês (`ppg` e `ppg-presal`); um campo em um mês (`ppg`, planilhas de campo) |
 | Granularidade | espacial: Brasil (total nacional, nas séries; os filtros por estado e localização da planilha ficam em `(Tudo)`); poço, com campo, bacia e estado (por poço); campo, bacia e estado (por campo); temporal: mês: coluna `Mês` e uma coluna por ano (séries nacionais); `Período` AAAA/MM (por poço e por campo, 2009) |
 | Formato bruto | XLSX (as séries nacionais, com extensão `.xls`, e as planilhas por campo, `.xls` em 2009 e `.xlsx` em 2016) e ZIP anual de XLSX por ambiente (por poço) |
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 61 |
-| Unidades de medida | `Óleo (bbl/dia)`: bbl/dia; `Condensado (bbl/dia)`: bbl/dia; `Petróleo (bbl/dia)`: bbl/dia; `Água (bbl/dia)`: bbl/dia; `Gás Natural (Mm³/dia) Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Não Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Gás Total`: mil m³/dia; `Volume Gás Royalties (Mm³/dia)`: mil m³/dia; `Total Gás Natural (Mm³/dia)`: mil m³/dia; `Tempo de Produção (hs por mês)`: horas por mês; `Grau API`: °API; `PCS GP (kJ/m³)`: kJ/m³; `Densidade GLP Gás`: kg/m³; `Densidade GLP Líquido`: kg/m³; `OLEO_M3`: m³ (período não informado); `CONDENSADO_M3`: m³ (período não informado); `AGUA_M3`: m³ (período não informado); `VARIAÇÃO DO ACUMULADO NO ANO (%)`: %; `ANO 2000`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2001`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2002`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2003`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2004`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2005`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2006`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2007`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2008`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2009`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2010`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2011`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2012`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2013`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2014`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2015`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2016`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2017`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2018`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2019`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2020`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2021`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2022`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2023`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2024`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2025`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2026`: m³, barris ou mil m³ (conforme `tabela`); `GAS_ASSOCIADO_M3`: unidade não informada pela fonte; `GAS_N_ASSOCIADO_M3`: unidade não informada pela fonte; `NOM_BACIA`: —; `NOM_CAMPO`: — |
+| Colunas | 100 |
+| Unidades de medida | `Óleo (bbl/dia)`: bbl/dia; `Condensado (bbl/dia)`: bbl/dia; `Petróleo (bbl/dia)`: bbl/dia; `Água (bbl/dia)`: bbl/dia; `Gás Natural (Mm³/dia) Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Não Associado`: mil m³/dia; `Gás Natural (Mm³/dia) Gás Total`: mil m³/dia; `Volume Gás Royalties (Mm³/dia)`: mil m³/dia; `Total Gás Natural (Mm³/dia)`: mil m³/dia; `Tempo de Produção (hs por mês)`: horas por mês; `Grau API`: °API; `PCS GP (kJ/m³)`: kJ/m³; `Densidade GLP Gás`: kg/m³; `Densidade GLP Líquido`: kg/m³; `OLEO_M3`: m³ (período não informado); `CONDENSADO_M3`: m³ (período não informado); `AGUA_M3`: m³ (período não informado); `GAS_ASSOCIADO_M3`: unidade não informada pela fonte; `GAS_N_ASSOCIADO_M3`: unidade não informada pela fonte; `NOM_BACIA`: —; `NOM_CAMPO`: — |
 | Dados pessoais | `Operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2000: séries nacionais: uma coluna por ano de 2000 a 2026 e variação do acumulado do ano; cada planilha empilha vários blocos (petróleo e LGN; no gás, produção, reinjeção, queima e perda, consumo próprio e disponível); 2005: produção por poço em ZIP anual de XLSX (2005 a 2023): o de 2009 tem mar e terra; o de 2017 acrescenta pré-sal; `Instalação Destino` vazia em terra em 2009; 2009: produção por campo: planilha de 2009 com `Estado`, `Bacia`, `Campo`, `Operador`, `Número do Contrato`, `Período`, petróleo em bbl/dia e gás total em Mm³/dia; 2016: produção por campo: cabeçalho em caixa alta e volumes em m³ (`NOM_BACIA`, `NOM_CAMPO`, `PERIODO`, `OLEO_M3`, ...) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -145,72 +117,112 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 As descrições das colunas por poço vêm do metadado "Dados de Produção por Poço (2005-2017)" da ANP; as das planilhas nacionais, das notas da própria planilha; as de campo, dos valores observados e dos nomes das colunas (a ANP não publica metadado para elas), quando indicado "deduzida" ou "não informada". As três famílias compartilham colunas só em parte: veja a coluna *Arquivos*.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Estado` | `Estado` | texto | Estado da federação onde foi perfurado o poço (nome por extenso; o metadado fala em sigla). | — | todo | `ppg`, `ppg-presal` |
-| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar onde foi perfurado o poço. | — | todo | `ppg`, `ppg-presal` |
-| `Campo` | `Campo` | texto | Nome do campo de produção onde foi perfurado o poço. | — | todo | `ppg`, `ppg-presal` |
-| `Operador` | `Operador` | texto | Nome fantasia do operador (concessionário). | — | todo | `ppg`, `ppg-presal` |
-| `Número do Contrato` | `Número do Contrato` | texto | Número do contrato de concessão celebrado com a ANP. | — | todo | `ppg`, `ppg-presal` |
-| `Período` | `Período` | texto | Período (ano e mês, AAAA/MM). | — | todo | `ppg`, `ppg-presal` |
-| `Petróleo (bbl/dia)` | `Petróleo (bbl/dia)` | texto | Volume de petróleo (óleo mais condensado), em barris por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Total Gás Natural (Mm³/dia)` | `Total Gás Natural (Mm³/dia)` | texto | Volume total de gás natural do campo, em milhares de m³ por dia. | — | 2009 | `ppg` |
-| `Nome Poço ANP` | `Nome Poço ANP` | texto | Nome do poço segundo a Resolução ANP nº 699/2017. | — | todo | `ppg`, `ppg-presal` |
-| `Nome Poço Operador` | `Nome Poço Operador` | texto | Nome do poço no cadastro próprio do operador. | — | todo | `ppg`, `ppg-presal` |
-| `Óleo (bbl/dia)` | `Óleo (bbl/dia)` | texto | Volume de óleo, em barris por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Condensado (bbl/dia)` | `Condensado (bbl/dia)` | texto | Volume de condensado, em barris por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Gás Natural (Mm³/dia) Associado` | `Gás Natural (Mm³/dia) Associado` | texto | Volume de gás natural associado, em milhares de m³ por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Gás Natural (Mm³/dia) Não Associado` | `Gás Natural (Mm³/dia) Não Associado` | texto | Volume de gás natural não associado, em milhares de m³ por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Gás Natural (Mm³/dia) Gás Total` | `Gás Natural (Mm³/dia) Gás Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Volume Gás Royalties (Mm³/dia)` | `Volume Gás Royalties (Mm³/dia)` | texto | Volume de gás sobre o qual incidem royalties, em milhares de m³ por dia (no metadado da ANP o nome atual é `(m³/mês)` e a descrição diz `Mm³/dia`). | — | todo | `ppg`, `ppg-presal` |
-| `Água (bbl/dia)` | `Água (bbl/dia)` | texto | Volume de água produzida, em barris por dia. | — | todo | `ppg`, `ppg-presal` |
-| `Instalação Destino` | `Instalação Destino` | texto | Nome da instalação destinatária dos volumes produzidos no poço. | — | todo | `ppg`, `ppg-presal` |
-| `Tipo Instalação` | `Tipo Instalação` | texto | Tipo da instalação destinatária (`UEP` ou `INSTALACAO EMB/DESEMB` na amostra de 2023). | — | todo | `ppg`, `ppg-presal` |
-| `Tempo de Produção (hs por mês)` | `Tempo de Produção (hs por mês)` | texto | Número de horas que o poço produziu no mês. | — | todo | `ppg`, `ppg-presal` |
-| `ambiente` | `ambiente` | texto | Ambiente do arquivo de origem dentro do ZIP: `mar`, `terra` ou `presal` (coluna acrescentada pelo conversor, a partir do nome do membro do ZIP). O pré-sal é um subconjunto de mar. | — | todo | `ppg`, `ppg-presal` |
-| `NOM_BACIA` | `NOM_BACIA` | texto | Nome da bacia sedimentar do campo. | — | 2016 | `ppg` |
-| `NOM_CAMPO` | `NOM_CAMPO` | texto | Nome do campo. | — | 2016 | `ppg` |
-| `PERIODO` | `PERIODO` | texto | Período (ano e mês, AAAA/MM). | — | 2016 | `ppg` |
-| `OLEO_M3` | `OLEO_M3` | texto | Volume de óleo do campo no período, em m³ (o cabeçalho diz `M3`; o arquivo não informa se é por mês ou por dia). | — | 2016 | `ppg` |
-| `CONDENSADO_M3` | `CONDENSADO_M3` | texto | Volume de condensado do campo no período, em m³. | — | 2016 | `ppg` |
-| `GAS_ASSOCIADO_M3` | `GAS_ASSOCIADO_M3` | texto | Volume de gás natural associado do campo no período; o cabeçalho diz `M3`, mas a unidade não é informada pela fonte (milhares de m³ nas séries irmãs). | — | 2016 | `ppg` |
-| `GAS_N_ASSOCIADO_M3` | `GAS_N_ASSOCIADO_M3` | texto | Volume de gás natural não associado do campo no período; unidade como em `GAS_ASSOCIADO_M3`. | — | 2016 | `ppg` |
-| `AGUA_M3` | `AGUA_M3` | texto | Volume de água produzida do campo no período, em m³. | — | 2016 | `ppg` |
-| `planilha` | `planilha` | texto | Nome da planilha de origem, sem extensão: `producao-petroleo-m3`, `producao-petroleo-b` ou `producao-gas-natural-m3` (coluna acrescentada pelo conversor). | — | — | `ppg-historico` |
-| `tabela` | `tabela` | texto | Título do bloco de dados dentro da planilha, com a unidade (por exemplo, `Produção nacional de LGN por Unidade da Federação (m³)`); a unidade dos valores de `ANO <aaaa>` é a do título (coluna do conversor). | — | — | `ppg-historico` |
-| `tabela_fonte` | `tabela_fonte` | texto | Título completo do bloco no cabeçalho da planilha, com o período, como `... - 2000-2026 (m³)` (coluna do conversor). | — | — | `ppg-historico` |
-| `Mês` | `Mês` | texto | Mês por extenso (`Janeiro` a `Dezembro`) ou `Total do Ano`; a linha de total convive com as de mês na mesma coluna. | — | — | `ppg-historico` |
-| `ANO 2000` | `ANO 2000` | decimal | Volume nacional do mês no ano 2000, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2001` | `ANO 2001` | decimal | Volume nacional do mês no ano 2001, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2002` | `ANO 2002` | decimal | Volume nacional do mês no ano 2002, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2003` | `ANO 2003` | decimal | Volume nacional do mês no ano 2003, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2004` | `ANO 2004` | decimal | Volume nacional do mês no ano 2004, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2005` | `ANO 2005` | decimal | Volume nacional do mês no ano 2005, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2006` | `ANO 2006` | decimal | Volume nacional do mês no ano 2006, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2007` | `ANO 2007` | decimal | Volume nacional do mês no ano 2007, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2008` | `ANO 2008` | decimal | Volume nacional do mês no ano 2008, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2009` | `ANO 2009` | decimal | Volume nacional do mês no ano 2009, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2010` | `ANO 2010` | decimal | Volume nacional do mês no ano 2010, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2011` | `ANO 2011` | decimal | Volume nacional do mês no ano 2011, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2012` | `ANO 2012` | decimal | Volume nacional do mês no ano 2012, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2013` | `ANO 2013` | decimal | Volume nacional do mês no ano 2013, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2014` | `ANO 2014` | decimal | Volume nacional do mês no ano 2014, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2015` | `ANO 2015` | decimal | Volume nacional do mês no ano 2015, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2016` | `ANO 2016` | decimal | Volume nacional do mês no ano 2016, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2017` | `ANO 2017` | decimal | Volume nacional do mês no ano 2017, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2018` | `ANO 2018` | decimal | Volume nacional do mês no ano 2018, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2019` | `ANO 2019` | decimal | Volume nacional do mês no ano 2019, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2020` | `ANO 2020` | decimal | Volume nacional do mês no ano 2020, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2021` | `ANO 2021` | decimal | Volume nacional do mês no ano 2021, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2022` | `ANO 2022` | decimal | Volume nacional do mês no ano 2022, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2023` | `ANO 2023` | decimal | Volume nacional do mês no ano 2023, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2024` | `ANO 2024` | decimal | Volume nacional do mês no ano 2024, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2025` | `ANO 2025` | decimal | Volume nacional do mês no ano 2025, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `ANO 2026` | `ANO 2026` | decimal | Volume nacional do mês no ano 2026, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — | `ppg-historico` |
-| `VARIAÇÃO DO ACUMULADO NO ANO (%)` | `VARIAÇÃO DO ACUMULADO NO ANO (%)` | decimal | Variação percentual do somatório de janeiro até o mês no ano corrente (2026) em relação ao mesmo período do ano anterior (nota 1 da planilha); vazia nas linhas de total. | — | — | `ppg-historico` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `Estado` | `Estado` | texto | Estado da federação onde foi perfurado o poço (nome por extenso; o metadado fala em sigla). | — | todo |
+| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar onde foi perfurado o poço. | — | todo |
+| `Nome Poço ANP` | `Nome Poço ANP` | texto | Nome do poço segundo a Resolução ANP nº 699/2017. | — | todo |
+| `Nome Poço Operador` | `Nome Poço Operador` | texto | Nome do poço no cadastro próprio do operador. | — | todo |
+| `Campo` | `Campo` | texto | Nome do campo de produção onde foi perfurado o poço. | — | todo |
+| `Operador` | `Operador` | texto | Nome fantasia do operador (concessionário). | — | todo |
+| `Número do Contrato` | `Número do Contrato` | texto | Número do contrato de concessão celebrado com a ANP. | — | todo |
+| `Período` | `Período` | texto | Período (ano e mês, AAAA/MM). | — | todo |
+| `Óleo (bbl/dia)` | `Óleo (bbl/dia)` | texto | Volume de óleo, em barris por dia. | — | todo |
+| `Condensado (bbl/dia)` | `Condensado (bbl/dia)` | texto | Volume de condensado, em barris por dia. | — | todo |
+| `Petróleo (bbl/dia)` | `Petróleo (bbl/dia)` | texto | Volume de petróleo (óleo mais condensado), em barris por dia. | — | todo |
+| `Gás Natural (Mm³/dia) Associado` | `Gás Natural (Mm³/dia) Associado` | texto | Volume de gás natural associado, em milhares de m³ por dia. | — | todo |
+| `Gás Natural (Mm³/dia) Não Associado` | `Gás Natural (Mm³/dia) Não Associado` | texto | Volume de gás natural não associado, em milhares de m³ por dia. | — | todo |
+| `Gás Natural (Mm³/dia) Gás Total` | `Gás Natural (Mm³/dia) Gás Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. | — | todo |
+| `Volume Gás Royalties (Mm³/dia)` | `Volume Gás Royalties (Mm³/dia)` | texto | Volume de gás sobre o qual incidem royalties, em milhares de m³ por dia (no metadado da ANP o nome atual é `(m³/mês)` e a descrição diz `Mm³/dia`). | — | todo |
+| `Água (bbl/dia)` | `Água (bbl/dia)` | texto | Volume de água produzida, em barris por dia. | — | todo |
+| `Instalação Destino` | `Instalação Destino` | texto | Nome da instalação destinatária dos volumes produzidos no poço. | — | todo |
+| `Tipo Instalação` | `Tipo Instalação` | texto | Tipo da instalação destinatária (`UEP` ou `INSTALACAO EMB/DESEMB` na amostra de 2023). | — | todo |
+| `Tempo de Produção (hs por mês)` | `Tempo de Produção (hs por mês)` | texto | Número de horas que o poço produziu no mês. | — | todo |
+| `ambiente` | `ambiente` | texto | Ambiente do arquivo de origem dentro do ZIP: `mar`, `terra` ou `presal` (coluna acrescentada pelo conversor, a partir do nome do membro do ZIP). O pré-sal é um subconjunto de mar. | — | todo |
+| `Total Gás Natural (Mm³/dia)` | `Total Gás Natural (Mm³/dia)` | texto | Volume total de gás natural do campo, em milhares de m³ por dia. | — | 2009 |
+| `NOM_BACIA` | `NOM_BACIA` | texto | Nome da bacia sedimentar do campo. | — | 2016 |
+| `NOM_CAMPO` | `NOM_CAMPO` | texto | Nome do campo. | — | 2016 |
+| `PERIODO` | `PERIODO` | texto | Período (ano e mês, AAAA/MM). | — | 2016 |
+| `OLEO_M3` | `OLEO_M3` | texto | Volume de óleo do campo no período, em m³ (o cabeçalho diz `M3`; o arquivo não informa se é por mês ou por dia). | — | 2016 |
+| `CONDENSADO_M3` | `CONDENSADO_M3` | texto | Volume de condensado do campo no período, em m³. | — | 2016 |
+| `GAS_ASSOCIADO_M3` | `GAS_ASSOCIADO_M3` | texto | Volume de gás natural associado do campo no período; o cabeçalho diz `M3`, mas a unidade não é informada pela fonte (milhares de m³ nas séries irmãs). | — | 2016 |
+| `GAS_N_ASSOCIADO_M3` | `GAS_N_ASSOCIADO_M3` | texto | Volume de gás natural não associado do campo no período; unidade como em `GAS_ASSOCIADO_M3`. | — | 2016 |
+| `AGUA_M3` | `AGUA_M3` | texto | Volume de água produzida do campo no período, em m³. | — | 2016 |
+| `Período da Carga` | `Período da Carga` | texto | Período (AAAA/MM) da carga cujas características do petróleo e do gás acompanham a linha; o metadado não descreve a coluna. | — | 2018 a 2023 |
+| `Corrente` | `Corrente` | texto | Denominação de um tipo de hidrocarboneto com características físico-químicas próprias, formado pela mistura de hidrocarbonetos de diferentes campos. | — | 2018 a 2023 |
+| `Grau API` | `Grau API` | texto | Grau API do óleo produzido. | — | 2018 a 2023 |
+| `Fração de Destilados Leves Corte` | `Fração de Destilados Leves Corte` | texto | Temperatura de corte da fração de destilados leves (texto, como `< 290ºC`). | — | 2018 a 2023 |
+| `Fração de Destilados Leves Volume` | `Fração de Destilados Leves Volume` | texto | Percentual de destilados leves (texto com `%` e ponto decimal, como `34.8%`). | — | 2018 a 2023 |
+| `Fração de Destilados Médios Corte` | `Fração de Destilados Médios Corte` | texto | Temperaturas de corte da fração de destilados médios (texto, como `290ºC a 380ºC`). | — | 2018 a 2023 |
+| `Fração de Destilados Médios Volume` | `Fração de Destilados Médios Volume` | texto | Percentual de destilados médios (texto com `%` e ponto decimal). | — | 2018 a 2023 |
+| `Fração de Destilados Pesados Corte` | `Fração de Destilados Pesados Corte` | texto | Temperatura de corte da fração de destilados pesados (texto, como `> 380ºC`). | — | 2018 a 2023 |
+| `Fração de Destilados Pesados Volume` | `Fração de Destilados Pesados Volume` | texto | Percentual de destilados pesados (texto com `%` e ponto decimal). | — | 2018 a 2023 |
+| `% em Volumes Metano` | `% em Volumes Metano` | texto | Percentual em volume de metano no gás. | — | 2018 a 2023 |
+| `% em Volumes Etano` | `% em Volumes Etano` | texto | Percentual em volume de etano no gás. | — | 2018 a 2023 |
+| `% em Volumes Propano` | `% em Volumes Propano` | texto | Percentual em volume de propano no gás. | — | 2018 a 2023 |
+| `% em Volumes Iso-Butano` | `% em Volumes Iso-Butano` | texto | Percentual em volume de iso-butano no gás. | — | 2018 a 2023 |
+| `% em Volumes Butano` | `% em Volumes Butano` | texto | Percentual em volume de butano no gás. | — | 2018 a 2023 |
+| `% em Volumes Iso-Pentano` | `% em Volumes Iso-Pentano` | texto | Percentual em volume de iso-pentano no gás. | — | 2018 a 2023 |
+| `% em Volumes n-Pentano` | `% em Volumes n-Pentano` | texto | Percentual em volume de n-pentano no gás. | — | 2018 a 2023 |
+| `% em Volumes Hexanos` | `% em Volumes Hexanos` | texto | Percentual em volume de hexanos no gás. | — | 2018 a 2023 |
+| `% em Volumes Heptanos` | `% em Volumes Heptanos` | texto | Percentual em volume de heptanos no gás. | — | 2018 a 2023 |
+| `% em Volumes Octanos` | `% em Volumes Octanos` | texto | Percentual em volume de octanos no gás. | — | 2018 a 2023 |
+| `% em Volumes Nonanos` | `% em Volumes Nonanos` | texto | Percentual em volume de nonanos no gás. | — | 2018 a 2023 |
+| `% em Volumes Decanos` | `% em Volumes Decanos` | texto | Percentual em volume de decanos no gás. | — | 2018 a 2023 |
+| `% em Volumes Undecanos` | `% em Volumes Undecanos` | texto | Percentual em volume de undecanos no gás. | — | 2018 a 2023 |
+| `% em Volumes Oxigênio` | `% em Volumes Oxigênio` | texto | Percentual em volume de oxigênio no gás. | — | 2018 a 2023 |
+| `% em Volumes Nitrogênio` | `% em Volumes Nitrogênio` | texto | Percentual em volume de nitrogênio no gás. | — | 2018 a 2023 |
+| `% em Volumes Gás Carbônico` | `% em Volumes Gás Carbônico` | texto | Percentual em volume de gás carbônico no gás. | — | 2018 a 2023 |
+| `Densidade GLP Gás` | `Densidade GLP Gás` | texto | Densidade do GLP em forma gasosa, em kg/m³. | — | 2018 a 2023 |
+| `Densidade GLP Líquido` | `Densidade GLP Líquido` | texto | Densidade do GLP em forma líquida, em kg/m³. | — | 2018 a 2023 |
+| `PCS GP (kJ/m³)` | `PCS GP (kJ/m³)` | texto | Poder calorífico superior do gás de pirólise (descrição do metadado), em kJ/m³. | — | 2018 a 2023 |
+| `coluna_48` | `coluna_48` | texto | Coluna sem nome no cabeçalho dos arquivos de 2019 (o conversor a chamou `coluna_48`); significado não informado. | — | 2019 |
+| `coluna_49` | `coluna_49` | texto | Coluna sem nome no cabeçalho dos arquivos de 2019 (o conversor a chamou `coluna_49`); significado não informado. | — | 2019 |
+| `ANP` | `ANP` | texto | Coluna auxiliar dos arquivos mensais de 2019, sem descrição na fonte; o conteúdo não foi conferido (descrição deduzida do nome). | — | 2019 |
+| `Site_Mar_Nov_Campo` | `Site_Mar_Nov_Campo` | texto | Coluna auxiliar dos arquivos mensais de 2019, sem descrição na fonte; o conteúdo não foi conferido (descrição deduzida do nome). | — | 2019 |
+| `Operadora` | `Operadora` | texto | Operadora que contratou a EAD para o levantamento exclusivo (vazia nos demais) | — | 2019 |
+| `Associado` | `Associado` | texto | Volume de gás natural associado, em milhares de m³ por dia. Nome abreviado nos arquivos mensais de 2019 (nos demais, `Gás Natural (Mm³/dia) Associado`). | — | 2019 |
+| `Não Associado` | `Não Associado` | texto | Volume de gás natural não associado, em milhares de m³ por dia. Nome abreviado nos arquivos mensais de 2019 (nos demais, `Gás Natural (Mm³/dia) Não Associado`). | — | 2019 |
+| `Gás Total` | `Gás Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. Nome abreviado nos arquivos mensais de 2019 (nos demais, `Gás Natural (Mm³/dia) Gás Total`). | — | 2019 |
+| `FrDestLEvC` | `FrDestLEvC` | texto | Temperatura de corte da fração de destilados leves (texto, como `< 290ºC`). Nome abreviado nos arquivos mensais de 2019 (nos demais, `Fração de Destilados Leves Corte`). | — | 2019 |
+| `FrDestLEvV` | `FrDestLEvV` | texto | Percentual de destilados leves (texto com `%` e ponto decimal, como `34.8%`). Nome abreviado nos arquivos mensais de 2019 (nos demais, `Fração de Destilados Leves Volume`). | — | 2019 |
+| `FrDestMedC` | `FrDestMedC` | texto | Temperaturas de corte da fração de destilados médios (texto, como `290ºC a 380ºC`). Nome abreviado nos arquivos mensais de 2019 (nos demais, `Fração de Destilados Médios Corte`). | — | 2019 |
+| `FrDestMedV` | `FrDestMedV` | texto | Percentual de destilados médios (texto com `%` e ponto decimal). Nome abreviado nos arquivos mensais de 2019 (nos demais, `Fração de Destilados Médios Volume`). | — | 2019 |
+| `FrDestPesC` | `FrDestPesC` | texto | Temperatura de corte da fração de destilados pesados (texto, como `> 380ºC`). Nome abreviado nos arquivos mensais de 2019 (nos demais, `Fração de Destilados Pesados Corte`). | — | 2019 |
+| `FrDestPesV` | `FrDestPesV` | texto | Percentual de destilados pesados (texto com `%` e ponto decimal). Nome abreviado nos arquivos mensais de 2019 (nos demais, `Fração de Destilados Pesados Volume`). | — | 2019 |
+| `Metano` | `Metano` | texto | Percentual em volume de metano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Metano`). | — | 2019 |
+| `Etano` | `Etano` | texto | Percentual em volume de etano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Etano`). | — | 2019 |
+| `Propano` | `Propano` | texto | Percentual em volume de propano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Propano`). | — | 2019 |
+| `Iso-Butano` | `Iso-Butano` | texto | Percentual em volume de iso-butano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Iso-Butano`). | — | 2019 |
+| `Butano` | `Butano` | texto | Percentual em volume de butano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Butano`). | — | 2019 |
+| `Iso-Pentano` | `Iso-Pentano` | texto | Percentual em volume de iso-pentano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Iso-Pentano`). | — | 2019 |
+| `n-Pentano` | `n-Pentano` | texto | Percentual em volume de n-pentano no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes n-Pentano`). | — | 2019 |
+| `Hexanos` | `Hexanos` | texto | Percentual em volume de hexanos no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Hexanos`). | — | 2019 |
+| `Heptanos` | `Heptanos` | texto | Percentual em volume de heptanos no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Heptanos`). | — | 2019 |
+| `Octanos` | `Octanos` | texto | Percentual em volume de octanos no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Octanos`). | — | 2019 |
+| `Nonanos` | `Nonanos` | texto | Percentual em volume de nonanos no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Nonanos`). | — | 2019 |
+| `Decanos` | `Decanos` | texto | Percentual em volume de decanos no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Decanos`). | — | 2019 |
+| `Undecanos` | `Undecanos` | texto | Percentual em volume de undecanos no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Undecanos`). | — | 2019 |
+| `Oxigênio` | `Oxigênio` | texto | Percentual em volume de oxigênio no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Oxigênio`). | — | 2019 |
+| `Nitrogênio` | `Nitrogênio` | texto | Percentual em volume de nitrogênio no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Nitrogênio`). | — | 2019 |
+| `Gás Carbônico` | `Gás Carbônico` | texto | Percentual em volume de gás carbônico no gás. Nome abreviado nos arquivos mensais de 2019 (nos demais, `% em Volumes Gás Carbônico`). | — | 2019 |
+| `PCS GP` | `PCS GP` | texto | Poder calorífico superior do gás de pirólise (descrição do metadado), em kJ/m³. Nome abreviado nos arquivos mensais de 2019 (nos demais, `PCS GP (kJ/m³)`). | — | 2019 |
+| `Data de atualização` | `Data de atualização` | texto | Data de atualização do conjunto de dados de produção mensal por poço (DD/MM/AAAA). | — | 2020 a 2023 |
+| `Gás Natural (Mm³/dia) Assoc` | `Gás Natural (Mm³/dia) Assoc` | texto | Volume de gás natural associado, em milhares de m³ por dia. Nome da grafia de 2023 (nos demais anos, `Gás Natural (Mm³/dia) Associado`). | — | 2023 |
+| `Gás Natural (Mm³/dia) N Assoc` | `Gás Natural (Mm³/dia) N Assoc` | texto | Volume de gás natural não associado, em milhares de m³ por dia. Nome da grafia de 2023 (nos demais anos, `Gás Natural (Mm³/dia) Não Associado`). | — | 2023 |
+| `Gás Natural (Mm³/dia) Total` | `Gás Natural (Mm³/dia) Total` | texto | Volume de gás natural total (associado mais não associado), em milhares de m³ por dia. Nome da grafia de 2023 (nos demais anos, `Gás Natural (Mm³/dia) Gás Total`). | — | 2023 |
+| `Volume Gás Royalties (m³/mês)` | `Volume Gás Royalties (m³/mês)` | texto | Volume de gás sobre o qual incidem royalties, em milhares de m³ por dia (no metadado da ANP o nome atual é `(m³/mês)` e a descrição diz `Mm³/dia`). Nome da grafia de 2023 (nos demais anos, `Volume Gás Royalties (Mm³/dia)`). | — | 2023 |
+| `Fração de Destilados\|Lev\|Cort` | `Fração de Destilados\|Lev\|Cort` | texto | Temperatura de corte da fração de destilados leves (texto, como `< 290ºC`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Leves Corte`). | — | 2023 |
+| `Fração de Destilados\|Lev\|Vol` | `Fração de Destilados\|Lev\|Vol` | texto | Percentual de destilados leves (texto com `%` e ponto decimal, como `34.8%`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Leves Volume`). | — | 2023 |
+| `Fração de Destilados\|Méd\|Corte` | `Fração de Destilados\|Méd\|Corte` | texto | Temperaturas de corte da fração de destilados médios (texto, como `290ºC a 380ºC`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Médios Corte`). | — | 2023 |
+| `Fração de Destilados\|Méd\|Vol` | `Fração de Destilados\|Méd\|Vol` | texto | Percentual de destilados médios (texto com `%` e ponto decimal). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Médios Volume`). | — | 2023 |
+| `Fração de Destilados\|Pes\|Corte` | `Fração de Destilados\|Pes\|Corte` | texto | Temperatura de corte da fração de destilados pesados (texto, como `> 380ºC`). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Pesados Corte`). | — | 2023 |
+| `Fração de Destilados\|Pes\|Vol` | `Fração de Destilados\|Pes\|Vol` | texto | Percentual de destilados pesados (texto com `%` e ponto decimal). Nome da grafia de 2023 (nos demais anos, `Fração de Destilados Pesados Volume`). | — | 2023 |
+| `PCS GP(kJ/m³)` | `PCS GP(kJ/m³)` | texto | Poder calorífico superior do gás de pirólise (descrição do metadado), em kJ/m³. Nome da grafia de 2023 (nos demais anos, `PCS GP (kJ/m³)`). | — | 2023 |
 
 ## No lake
 
+- **Este dataset.** `anp/ppg` é uma das 3 tabelas do lake do grupo `ppg`; cada uma tem página e esquema próprios: `ppg-historico`, `ppg-presal`. O lake tem 150 arquivo(s) Parquet neste dataset, com 100 colunas.
 - Datasets `anp/ppg` (`ano=<ano>/producao-poco_<ano>__<ano>_producao_<ambiente>.parquet` e `ano=<ano>/producao-campo_<ano>.parquet`), `anp/ppg-presal` (`ano=<ano>/producao-poco_<ano>__<ano>_producao_presal.parquet`) e `anp/ppg-historico` (sem partição: `producao-petroleo-m3.parquet`, `producao-petroleo-b.parquet` e `producao-gas-natural-m3.parquet`).
 - Os valores são texto nas tabelas por poço e por campo e `decimal` nas séries nacionais (`ANO <aaaa>` e a variação). A coluna `ambiente` (`mar`, `terra`, `presal`) é acrescentada pelo conversor a partir do nome do XLSX dentro do ZIP.
 

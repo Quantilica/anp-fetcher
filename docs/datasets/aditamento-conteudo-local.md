@@ -28,8 +28,8 @@ dataset:
   eras:
   - desde: '2018'
     mudanca: arquivo único e estático, sem mudança de layout; os metadados mais recentes são de 06/03/2026 e o fetcher guarda só a versão corrente
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Aditamento de conteúdo local — solicitações da Resolução ANP 726/2018
@@ -60,8 +60,8 @@ A Resolução ANP nº 726/2018 permitiu que as empresas que atuam em exploraçã
 | Unidades de medida | — |
 | Dados pessoais | `Operador do Contrato` (razão social de empresa operadora (pessoa jurídica)) |
 | Eras | 2018: arquivo único e estático, sem mudança de layout; os metadados mais recentes são de 06/03/2026 e o fetcher guarda só a versão corrente |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

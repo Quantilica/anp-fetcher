@@ -50,8 +50,8 @@ dataset:
     mudanca: a previsão de investimento por bacia e por atividade foi divulgada em um único arquivo, depois desdobrado em três (a página da ANP não informa a data da mudança); esse arquivo antigo não está no catálogo do fetcher
   - desde: '2026'
     mudanca: os quatro arquivos atuais e seus metadados foram criados em junho de 2026, com a previsão 2025-2029 coletada em 2026-11-15
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Previsão de atividade, investimento e produção (PAT/PAP), por bacia
@@ -82,8 +82,8 @@ Quatro arquivos da fase de desenvolvimento e produção da ANP com as previsões
 | Unidades de medida | `ANO`: ano civil (AAAA); `INVESTIMENTO R$`: R$ (reais; texto, ponto de milhar e vírgula decimal); `INVESTIMENTO US$`: US$ (dólares; texto, ponto de milhar e vírgula decimal); `QUANTIDADE ATIVIDADE`: depende de `UNIDADE DA ATIVIDADE`: unidade, km ou km² (texto, vírgula decimal); `PERCENTUAL INJEÇÃO TOTAL`: % (texto, vírgula decimal); `PERCENTUAL INJEÇÃO SEM CO2`: % (texto, vírgula decimal); `VOLUME PETRÓLEO`: m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO PETRÓLEO`: m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME GÁS`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO GÁS`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME GÁS SEM CO2`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO GÁS SEM CO2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME PETRÓLEO EQUIVALENTE`: m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO PETRÓLEO EQUIVALENTE`: m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME INJEÇÃO ÁGUA`: m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO INJEÇÃO ÁGUA`: m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME INJEÇÃO GÁS`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO INJEÇÃO GÁS`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME INJEÇÃO GÁS SEM CO2`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO INJEÇAÕ GÁS SEM CO2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME QUEIMA`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO QUEIMA`: mil m³ por dia (texto, ponto de milhar e vírgula decimal) |
 | Dados pessoais | nenhum |
 | Eras | 2024: a previsão de investimento por bacia e por atividade foi divulgada em um único arquivo, depois desdobrado em três (a página da ANP não informa a data da mudança); esse arquivo antigo não está no catálogo do fetcher; 2026: os quatro arquivos atuais e seus metadados foram criados em junho de 2026, com a previsão 2025-2029 coletada em 2026-11-15 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

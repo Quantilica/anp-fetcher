@@ -38,8 +38,8 @@ dataset:
     mudanca: centrais petroquímicas e xisto desde 2001; outros produtores desde 2003
   - desde: '2021'
     mudanca: segundo os metadados, até 2020 a fonte eram as próprias empresas (Manguinhos, Petrobras, Riograndense, Univen e Dax Oil; só a Petrobras no gás combustível e no xisto) e, a partir de 2021, a ANP conforme a Resolução ANP nº 729/2018
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Processamento de petróleo e produção de derivados (dados abertos)
@@ -70,8 +70,8 @@ Seis arquivos CSV da ANP sobre o refino no Brasil: o petróleo processado por re
 | Unidades de medida | `PRODUÇÃO`: m³ (mil m³ no arquivo de gás combustível); `PROCESSADO`: m³ |
 | Dados pessoais | `REFINARIA` (nome de refinaria ou empresa (pessoa jurídica)); `PRODUTOR` (nome de unidade produtora (pessoa jurídica)) |
 | Eras | 1990: processamento de petróleo e derivados por refinaria desde janeiro de 1990; 2000: gás combustível desde janeiro de 2000; nos arquivos de processamento e de derivados, a refinaria da Bahia aparece como `RLAM` até 1999 e como `REFMAT` de 2000 em diante, e a do Rio Grande do Norte como `RPCC` até 1999 e `3R POTIGUAR` de 2000 em diante; 2001: centrais petroquímicas e xisto desde 2001; outros produtores desde 2003; 2021: segundo os metadados, até 2020 a fonte eram as próprias empresas (Manguinhos, Petrobras, Riograndense, Univen e Dax Oil; só a Petrobras no gás combustível e no xisto) e, a partir de 2021, a ANP conforme a Resolução ANP nº 729/2018 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

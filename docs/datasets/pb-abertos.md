@@ -33,8 +33,8 @@ dataset:
     mudanca: etanol anidro e hidratado por UF desde janeiro de 2012
   - desde: '2024'
     mudanca: biodiesel só por grande região (sem UF nem produtor), de janeiro de 2024 em diante, no arquivo `producao-biodiesel-m3-2024-2026.csv`; nele o mês vem por extenso (`Janeiro`) e não abreviado (`JAN`)
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Produção de biocombustíveis (dados abertos): biodiesel e etanol
@@ -65,8 +65,8 @@ Três arquivos CSV da ANP com a produção de biocombustíveis em m³: biodiesel
 | Unidades de medida | `PRODUÇÃO`: m³ |
 | Dados pessoais | `PRODUTOR` (nome de produtor de biodiesel (pessoa jurídica)) |
 | Eras | 2005: biodiesel por UF e produtor de janeiro de 2005 a dezembro de 2023 (arquivo `producao-biodiesel-m3-2005-2023.csv`); 2012: etanol anidro e hidratado por UF desde janeiro de 2012; 2024: biodiesel só por grande região (sem UF nem produtor), de janeiro de 2024 em diante, no arquivo `producao-biodiesel-m3-2024-2026.csv`; nele o mês vem por extenso (`Janeiro`) e não abreviado (`JAN`) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

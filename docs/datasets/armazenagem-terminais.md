@@ -36,8 +36,8 @@ dataset:
   eras:
   - desde: '2026'
     mudanca: formato único observado no arquivo de 15/11/2026, com 8 colunas e 141 terminais (não foi possível conferir versões antigas do arquivo); a página indica a versão dos metadados de 12/06/2026
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Capacidade de armazenagem de terminais (petróleo, combustíveis líquidos e GLP)
@@ -68,8 +68,8 @@ Relação dos terminais autorizados a operar pela ANP (exceto terminais de GNL),
 | Unidades de medida | `Numero_de_tanques`: tanques (unidades); `Capacidade_nominal_petroleo`: m³; `Capacidade_nominal_derivados_biocombustiveis`: m³; `Capacidade_nominal_GLP`: m³ |
 | Dados pessoais | `Operador` (nome de pessoa jurídica (empresa operadora do terminal)) |
 | Eras | 2026: formato único observado no arquivo de 15/11/2026, com 8 colunas e 141 terminais (não foi possível conferir versões antigas do arquivo); a página indica a versão dos metadados de 12/06/2026 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 

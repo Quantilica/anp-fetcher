@@ -23,7 +23,7 @@ dataset:
     - planilha
     - tabela
     - Mês
-    colunas: 27
+    colunas: 28
   unidades_de_medida:
     ANO 2005: conforme `tabela`
     ANO 2006: conforme `tabela`
@@ -56,8 +56,8 @@ dataset:
     mudanca: etanol anidro e hidratado desde janeiro de 2012; as colunas `ANO 2005` a `ANO 2011` não existem nas planilhas de etanol
   - desde: '2022'
     mudanca: 'nota do metadado e da planilha: com a comercialização direta de biodiesel entre produtores e distribuidores (fim dos leilões da ANP), a ANP deixou de divulgar a produção por produtor e UF e passou a divulgar até o nível de região; no lake, as tabelas por produtor têm dados só até dezembro de 2023, e a por grandes regiões segue até setembro de 2026 (o metadado em PDF fala em janeiro de 2022 e a planilha em janeiro de 2023 como início)'
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # Produção de biocombustíveis — planilhas dos dados estatísticos (biodiesel e etanol)
@@ -84,12 +84,12 @@ Quatro planilhas Excel da ANP com a produção de biodiesel puro (B100) e de eta
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | `planilha`, `tabela`, `Mês` |
-| Colunas | 27 |
+| Colunas | 28 |
 | Unidades de medida | `ANO 2005`: conforme `tabela`; `ANO 2006`: conforme `tabela`; `ANO 2007`: conforme `tabela`; `ANO 2008`: conforme `tabela`; `ANO 2009`: conforme `tabela`; `ANO 2010`: conforme `tabela`; `ANO 2011`: conforme `tabela`; `ANO 2012`: conforme `tabela`; `ANO 2013`: conforme `tabela`; `ANO 2014`: conforme `tabela`; `ANO 2015`: conforme `tabela`; `ANO 2016`: conforme `tabela`; `ANO 2017`: conforme `tabela`; `ANO 2018`: conforme `tabela`; `ANO 2019`: conforme `tabela`; `ANO 2020`: conforme `tabela`; `ANO 2021`: conforme `tabela`; `ANO 2022`: conforme `tabela`; `ANO 2023`: conforme `tabela`; `ANO 2024`: conforme `tabela`; `ANO 2025`: conforme `tabela`; `ANO 2026`: conforme `tabela`; `VARIAÇÃO DO ACUMULADO NO ANO (%)`: % |
 | Dados pessoais | nenhum |
 | Eras | 2005: biodiesel B100 desde 2005 (primeiros volumes pequenos: 736 m³ no ano, segundo o CSV equivalente); 2012: etanol anidro e hidratado desde janeiro de 2012; as colunas `ANO 2005` a `ANO 2011` não existem nas planilhas de etanol; 2022: nota do metadado e da planilha: com a comercialização direta de biodiesel entre produtores e distribuidores (fim dos leilões da ANP), a ANP deixou de divulgar a produção por produtor e UF e passou a divulgar até o nível de região; no lake, as tabelas por produtor têm dados só até dezembro de 2023, e a por grandes regiões segue até setembro de 2026 (o metadado em PDF fala em janeiro de 2022 e a planilha em janeiro de 2023 como início) |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -123,6 +123,7 @@ Sem dicionário de dados à parte, as descrições vêm do índice e das notas d
 | `planilha` | `PLANILHA` | texto | Nome do arquivo de origem, sem extensão (por exemplo `ie-m3` ou `ie-b`), acrescentado pelo conversor | — | — | `producao-biodiesel-b`, `producao-biodiesel-m3`, `producao-etanol-b` e mais 1 |
 | `tabela` | `TABELA` | texto | Título da tabela dentro da planilha, sem o período e com a unidade entre parênteses (`m³`, `b`, `bep`, `10³ m³`, `US$ FOB`); nome normalizado pelo conversor a partir de `tabela_fonte` | — | — | `producao-biodiesel-b`, `producao-biodiesel-m3`, `producao-etanol-b` e mais 1 |
 | `tabela_fonte` | `TABELA_FONTE` | texto | Título da tabela como está no índice da planilha, com o período da série e a unidade (por exemplo, `Importação de petróleo - 2000-2026 (m³)`) | — | — | `producao-biodiesel-b`, `producao-biodiesel-m3`, `producao-etanol-b` e mais 1 |
+| `unidade` | `unidade` | texto | Unidade de medida dos valores do bloco, tirada do título da tabela na planilha (por exemplo `m³`, `barris` ou `mil m³`); vazia quando o título não a traz. Coluna criada pelo conversor. | — | — | — |
 | `Mês` | `MÊS` | texto | Mês da linha, por extenso (`Janeiro` a `Dezembro`), mais as linhas de resumo `Total do Ano` e, nas tabelas de preço médio, `Média do Ano` | — | — | `producao-biodiesel-b`, `producao-biodiesel-m3`, `producao-etanol-b` e mais 1 |
 | `ANO 2005` | `ANO 2005` | decimal | Valor da tabela no ano 2005, para o mês da linha; a unidade está em `tabela` (m³ ou barris); vazio quando o mês ainda não tem dado | — | — | `producao-biodiesel-b`, `producao-biodiesel-m3` |
 | `ANO 2006` | `ANO 2006` | decimal | Valor da tabela no ano 2006, para o mês da linha; a unidade está em `tabela` (m³ ou barris); vazio quando o mês ainda não tem dado | — | — | `producao-biodiesel-b`, `producao-biodiesel-m3` |

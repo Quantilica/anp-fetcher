@@ -40,8 +40,8 @@ dataset:
     mudanca: '12 colunas: entra `REGIME CONTRATUAL`'
   - desde: 2026-07
     mudanca: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM
-  revisado_em: '2026-11-15'
-  versao_fetcher: 2.10.0
+  revisado_em: '2026-12-14'
+  versao_fetcher: 2.15.1
 ---
 
 # PADs em andamento na fase de exploração
@@ -72,8 +72,8 @@ Fotografia mensal dos planos de avaliação de descobertas (PADs) em andamento. 
 | Unidades de medida | — |
 | Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras e contratadas); `CONTRATADOS` (nome de empresas (pessoas jurídicas) operadoras e contratadas) |
 | Eras | 2023-02: 8 colunas: `CÓDIGO DO PAD`, `BLOCO`, `BACIA`, `OPERADOR`, `RODADA`, `SITUAÇÃO`, `INÍCIO EFETIVO`, `TÉRMINO PREVISTO`; o arquivo de 2023-02 traz as datas como `aaaa-mm-dd hh:mm:ss`; 2024-01: 11 colunas: entram `BACIAS AGRUPADAS`, `AMBIENTE` e `CONTRATADOS`; a amostra não tem os meses entre 2023-03 e 2024-01; 2024-11: 12 colunas: entra `REGIME CONTRATUAL`; 2026-07: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 2.10.0 |
+| Revisado em | 2026-12-14 |
+| Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
 
@@ -112,9 +112,9 @@ As descrições vêm dos metadados da ANP (documento «PADs em andamento na fase
 | `SITUAÇÃO` | `SITUAÇÃO` | texto | Situação do PAD no mês do arquivo (por exemplo, Ativo, Suspenso, Postergação da Declaração de Comercialidade); a descrição do dicionário da ANP para esta coluna está trocada com a de TÉRMINO PREVISTO | — | todo |
 | `INÍCIO EFETIVO` | `INÍCIO EFETIVO` | texto | Data do início efetivo do PAD | — | todo |
 | `TÉRMINO PREVISTO` | `TÉRMINO PREVISTO` | texto | Data prevista para o término do PAD (a descrição do dicionário da ANP para esta coluna, «Data do término efetivo do PAD», está trocada com a de SITUAÇÃO) | — | todo |
-| `BACIAS AGRUPADAS` | `BACIAS AGRUPADAS` | texto | Agrupamento das bacias sedimentares: Margem Equatorial, Margem Leste, Maduras (terrestres) e Nova Fronteira (terrestres); o dicionário da ANP lista as bacias de cada grupo | — | 2024-01 a 2026-07 |
 | `AMBIENTE` | `AMBIENTE` | texto | Localização do bloco por ambiente: terra ou mar (a caixa do texto varia entre os arquivos: TERRA, Terra, MAR, Mar) | — | 2024-01 a 2026-07 |
 | `CONTRATADOS` | `CONTRATADOS` | texto | Empresas contratadas e sua participação percentual no contrato; o operador vem marcado com asterisco (observado nos valores) | — | 2024-01 a 2026-07 |
+| `BACIAS AGRUPADAS` | `BACIAS AGRUPADAS` | texto | Agrupamento das bacias sedimentares: Margem Equatorial, Margem Leste, Maduras (terrestres) e Nova Fronteira (terrestres); o dicionário da ANP lista as bacias de cada grupo | — | 2024-01 a 2026-07 |
 | `REGIME CONTRATUAL` | `REGIME CONTRATUAL` | texto | Modalidade do regime contratual da área: Concessão ou Partilha | — | 2024-11 a 2026-07 |
 
 ## No lake
