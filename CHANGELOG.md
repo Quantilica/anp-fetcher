@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- `pdi-unidades-pesquisa`: o servidor passou a entregar `dados-abertos-unidades-pesquisa-area-tema-subtema.xlsx` como CSV em texto (ISO-8859-1, separado por ponto e vírgula, 4.765 linhas), e a validação do download, que segue a extensão do nome salvo, o recusava como ZIP inválido; a coleta diária saía parcial (exit 3) e, sem outro arquivo novo, com falha (exit 1). A entrada agora salva o arquivo como `pdi-unidades-pesquisa@AAAAMMDD.csv` (a URL de origem não muda); o leitor e o conversor do lake leem o conteúdo como CSV, e o CSV tem preferência sobre as planilhas `.xlsx` que a pasta já guarda.
+
 ## [2.15.1] - 2026-12-09
 
 ### Alterado

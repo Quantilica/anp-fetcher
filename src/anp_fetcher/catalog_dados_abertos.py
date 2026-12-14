@@ -2410,8 +2410,12 @@ _pdi_entries: list[DatasetEntry] = [
         _SOURCE,
         "pdi-unidades-pesquisa",
         "Credenciamento de unidades de pesquisa — áreas, temas e subtemas",
+        # Desde dezembro de 2026 o servidor entrega este ".xlsx" como CSV em texto
+        # (ISO-8859-1, separado por ponto e vírgula). A validação do download segue a
+        # extensão do nome salvo, então a entrada grava como ".csv" (ZIP inválido, todo
+        # dia, enquanto o nome era ".xlsx").
         f"{_PDI}/dados-abertos-unidades-pesquisa-area-tema-subtema.xlsx",
-        "xlsx",
+        "csv",
     ),
     _static(
         "pdi",

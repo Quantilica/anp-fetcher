@@ -15,7 +15,7 @@ dataset:
   granularidade:
     espacial: campo (obrigação), empresa e instituição executora (projetos); UF da unidade de pesquisa (credenciamentos); sem município
     temporal: ano da obrigação (1998 a 2025), data de início e de término dos projetos (1992 a 2026) e ano do credenciamento (de 2013); sem partição no lake
-  formato_bruto: quatro CSV (obrigação em UTF-8 com BOM, separado por vírgula; os outros três em ISO-8859-1, separados por ponto e vírgula) e uma planilha XLSX (unidades de pesquisa)
+  formato_bruto: quatro CSV (obrigação em UTF-8 com BOM, separado por vírgula; os outros três em ISO-8859-1, separados por ponto e vírgula) e, até dezembro de 2026, uma planilha XLSX (unidades de pesquisa; desde então o servidor entrega o mesmo endereço `.xlsx` como CSV em ISO-8859-1, separado por ponto e vírgula)
   lake:
     estado: convertido
     particoes: []
@@ -87,7 +87,7 @@ A Lei nº 9.478/1997 deu à ANP a atribuição de estimular a pesquisa e a adoç
 | Cobertura | 1992-09 a 2026-07 |
 | Unidade (uma linha) | depende do arquivo: uma obrigação de um campo e grupo econômico em um ano (`pdi-obrigacao`); um aporte de empresa, em linha de uma tabela larga (`pdi-prh`); um projeto (`pdi-projetos-rt-3-2015`, `pdi-projetos-rt-5-2005`); uma área, tema e subtema de um credenciamento (`pdi-unidades-pesquisa`) |
 | Granularidade | espacial: campo (obrigação), empresa e instituição executora (projetos); UF da unidade de pesquisa (credenciamentos); sem município; temporal: ano da obrigação (1998 a 2025), data de início e de término dos projetos (1992 a 2026) e ano do credenciamento (de 2013); sem partição no lake |
-| Formato bruto | quatro CSV (obrigação em UTF-8 com BOM, separado por vírgula; os outros três em ISO-8859-1, separados por ponto e vírgula) e uma planilha XLSX (unidades de pesquisa) |
+| Formato bruto | quatro CSV (obrigação em UTF-8 com BOM, separado por vírgula; os outros três em ISO-8859-1, separados por ponto e vírgula) e, até dezembro de 2026, uma planilha XLSX (unidades de pesquisa; desde então o servidor entrega o mesmo endereço `.xlsx` como CSV em ISO-8859-1, separado por ponto e vírgula) |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
@@ -100,7 +100,7 @@ A Lei nº 9.478/1997 deu à ANP a atribuição de estimular a pesquisa e a adoç
 
 ## Origem e coleta
 
-- Cinco arquivos na página de dados abertos de PD&I da ANP, em `https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-pdi/`: `obrigacaopdi.csv` (32.981 bytes), `investimentos-prh.csv` (1.958), `projetos-rt-3-2015.csv` (4.026.880), `projetos-rt-5-2005.csv` (1.338.674) e `dados-abertos-unidades-pesquisa-area-tema-subtema.xlsx` (137.149; uma aba `Dados_Abertos_Unidades_Pesquisa`). Tamanhos conferidos na coleta de 2026-11-15.
+- Cinco arquivos na página de dados abertos de PD&I da ANP, em `https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-pdi/`: `obrigacaopdi.csv` (32.981 bytes), `investimentos-prh.csv` (1.958), `projetos-rt-3-2015.csv` (4.026.880), `projetos-rt-5-2005.csv` (1.338.674) e `dados-abertos-unidades-pesquisa-area-tema-subtema.xlsx` (137.149; uma aba `Dados_Abertos_Unidades_Pesquisa`). Em 2026-12-14 esse endereço devolvia um CSV de 616.926 bytes (4.765 linhas, ISO-8859-1, `;`), com as mesmas cinco colunas; o fetcher o grava como `.csv`. Tamanhos conferidos na coleta de 2026-11-15.
 - Fonte do dado, segundo os metadados em PDF: ANP/STM (Superintendência de Tecnologia e Meio Ambiente). Obrigação: a SPG informa à STM a receita bruta de produção para calcular a obrigação por campo e empresa; periodicidade anual; "até 2025" (atualizado em 02/03/2026). PRH-ANP: aportes registrados no SEI (RANP nº 918/23), semestral, atualizado em 16/06/2026; contato prh@anp.gov.br. Projetos RT 3/2015: I-Engine (https://engine.anp.gov.br), planos de trabalho (PTR) conforme a Resolução ANP nº 918/2023, trimestral, projetos iniciados até 30/06/2026; contato autorizacaopreviaped@anp.gov.br. Projetos RT 5/2005: tabelas da STM, sem atualização (atualizado em 09/03/2026). Unidades de pesquisa: SIPED (https://siped.anp.gov.br/), Resolução ANP nº 917/2023, trimestral; contato credenciamentoped@anp.gov.br.
 - A página lista também "Unidades de Pesquisa Credenciadas (PD&I)", com colunas de sigla, instituição, unidade e coordenador, e seu metadado (`metadado-unidades-pesquisa.pdf`), mas o arquivo de dados dessa lista não está no catálogo do fetcher (o link `unidades-pesquisa-credenciadas` respondeu 403 na coleta de 2026-11-15, e a ficha não foi verificada); o catálogo tem só a planilha de áreas, temas e subtemas.
 - O servidor não informa a data de modificação dos arquivos; o sufixo `@AAAAMMDD` do bruto é a data da coleta (2026-11-15).
