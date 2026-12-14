@@ -423,12 +423,12 @@ class DatasetNaoDeclaradoError(LakeError):
     """Um arquivo levaria a um dataset que o conversor não declara."""
 
 
-#: Ids que o conversor pode gravar além dos datasets de ``datasets()`` (um por
-#: grupo do catálogo). É a lista fixa de tudo o que o roteamento consegue produzir
-#: com o catálogo de hoje; um arquivo que levaria a outro id vira erro em
-#: :func:`route_group`, nunca um dataset novo em silêncio. Acrescentar um id aqui
-#: exige a página dele em ``docs/datasets``:
-#: por ora estes ids são gravados mas não declarados por ``datasets()``.
+#: Ids que o conversor pode gravar além do id de cada grupo do catálogo. É a lista
+#: fixa de tudo o que o roteamento consegue produzir com o catálogo de hoje; um
+#: arquivo que levaria a outro id vira erro em :func:`route_group`, nunca um dataset
+#: novo em silêncio. Junto com os grupos, são os ids de :func:`known_outputs`; os
+#: que o conversor de fato grava formam ``datasets()``. Acrescentar um id aqui
+#: exige a página e o esquema dele em ``docs/datasets``.
 VARIANTES_DECLARADAS: frozenset[str] = frozenset(
     {
         # rotas do grupo ``royalties`` (``DATASET_ROUTES``)
@@ -513,9 +513,20 @@ VARIANTES_DECLARADAS: frozenset[str] = frozenset(
 )
 
 
+#: Grupos do catálogo que não viram dataset com o próprio id: todos os arquivos vão
+#: para as rotas de :data:`DATASET_ROUTES` (``royalties`` grava ``royalties_uniao``,
+#: ``royalties_estado``...), e nenhum Parquet usa o id do grupo.
+GRUPOS_SO_ROTAS: frozenset[str] = frozenset(DATASET_ROUTES)
+
+#: Ids que o roteamento aceita mas o conversor nunca grava: o ZIP anual do ``pmqc``
+#: vira os meses do dataset ``pmqc`` (``dataset_for_granularity`` o chamaria de
+#: ``pmqc-anual``, e a conversão o descarta).
+NUNCA_GRAVADOS: frozenset[str] = frozenset({"pmqc-anual"})
+
+
 def known_outputs() -> frozenset[str]:
-    """Todo id que o conversor pode gravar: os de ``datasets()`` e as variantes."""
-    return frozenset(LakeConverter().datasets()) | VARIANTES_DECLARADAS
+    """Todo id que o roteamento aceita: os grupos do catálogo e as variantes."""
+    return frozenset(LakeConverter().groups()) | VARIANTES_DECLARADAS
 
 
 #: Sufixo do dataset de cada layout que não é o mais fino do grupo. Layout fora da
@@ -1630,9 +1641,20 @@ class LakeConverter:
 
     source_id = SOURCE_ID
 
-    def datasets(self) -> list[str]:
-        """Dataset ids this converter writes to the lake."""
+    def groups(self) -> list[str]:
+        """Catalog groups the converter reads (one raw folder each)."""
         return sorted(k for k in ALL_GROUP_KEYS if k in _GROUP_DIRS)
+
+    def datasets(self) -> list[str]:
+        """Dataset ids this converter writes to the lake: one per Parquet folder.
+
+        Os grupos do catálogo, menos os que só gravam por rota, mais as variantes
+        que o roteamento grava (layout mais grosso, ``-presal``, tabelas de ZIP).
+        """
+        return sorted(
+            (set(self.groups()) - GRUPOS_SO_ROTAS)
+            | (VARIANTES_DECLARADAS - NUNCA_GRAVADOS)
+        )
 
     def convert(
         self,
@@ -1679,7 +1701,7 @@ class LakeConverter:
             if result.errors:
                 return result
         else:
-            target_groups = self.datasets()
+            target_groups = self.groups()
 
         # Roteia antes de converter: o id de uma tabela só existe se um arquivo o rende.
         routes: dict[str, list[Routed]] = {}
@@ -1692,7 +1714,10 @@ class LakeConverter:
                     group, src_group_dir, None if force else lake_dir
                 )[0]
         if target_datasets:
+            # Um id declarado (``datasets()``) existe mesmo sem arquivo bruto que o
+            # renda agora; só o que o conversor não conhece é desconhecido.
             known = {item.dataset_id for items in routes.values() for item in items}
+            known |= known_outputs()
             for d in sorted(target_datasets):
                 aliased = LAKE_DATASET_ALIASES.get(d, d)
                 if (
@@ -1906,7 +1931,7 @@ class LakeConverter:
 
         planned: list[Planned] = []
         covered: set[Path] = set()
-        for group in self.datasets():
+        for group in self.groups():
             src_group_dir = input_dir / _GROUP_DIRS[group]
             if not src_group_dir.is_dir():
                 continue

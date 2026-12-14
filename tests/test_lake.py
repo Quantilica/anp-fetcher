@@ -50,7 +50,19 @@ def test_converter_datasets() -> None:
     datasets = converter.datasets()
     assert "shpc-glp" in datasets
     assert "shpc-gasolina-etanol" in datasets
-    assert "royalties" in datasets
+    # ``royalties`` só grava pelas rotas; o dataset fino é que existe no lake
+    assert "royalties" not in datasets
+    assert {
+        "royalties_uniao",
+        "preco_referencia_gn",
+        "producao-terra-anual",
+        "ppg-presal",
+        "movimentacao-derivados-lubrificante-anexo-j",
+        "amostras-rochas-fluidos-depositarias",
+    } <= set(datasets)
+    assert "pmqc-anual" not in datasets  # o ZIP anual do pmqc vira meses de ``pmqc``
+    assert datasets == sorted(set(datasets))
+    assert len(datasets) == 134
 
 
 def test_convert_end_to_end(tmp_path: Path) -> None:

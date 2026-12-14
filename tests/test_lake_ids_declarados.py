@@ -16,6 +16,8 @@ from anp_fetcher.lake import (  # noqa: E402
     _COARSER_SUFFIX,
     _MDPG_TABLES,
     DATASET_ROUTES,
+    GRUPOS_SO_ROTAS,
+    NUNCA_GRAVADOS,
     SOURCE_ID,
     VARIANTES_DECLARADAS,
     catalog_layouts,
@@ -41,8 +43,8 @@ def _zip(path: Path, members: dict[str, str | bytes]) -> Path:
 
 def _possiveis() -> set[str]:
     """Os ids que o roteamento consegue produzir (catálogo e tabelas de ZIP)."""
-    ids = set(converter.datasets())
-    for group in converter.datasets():
+    ids = set(converter.groups())
+    for group in converter.groups():
         layouts = catalog_layouts(group)
         finest = finest_layout([list(k) for k in layouts])
         if group in DATASET_ROUTES:
@@ -76,9 +78,33 @@ def _possiveis() -> set[str]:
 
 def test_a_lista_fixa_e_exatamente_o_que_o_roteamento_pode_gravar() -> None:
     assert known_outputs() == _possiveis()
-    assert known_outputs() == set(converter.datasets()) | VARIANTES_DECLARADAS
-    assert not VARIANTES_DECLARADAS & set(converter.datasets())
+    assert known_outputs() == set(converter.groups()) | VARIANTES_DECLARADAS
+    assert not VARIANTES_DECLARADAS & set(converter.groups())
     assert len(VARIANTES_DECLARADAS) == 73  # 72 de 09/12 no lake + pmqc-anual
+
+
+def test_datasets_sao_os_ids_que_o_conversor_grava() -> None:
+    gravados = (set(converter.groups()) - GRUPOS_SO_ROTAS) | (
+        VARIANTES_DECLARADAS - NUNCA_GRAVADOS
+    )
+    assert set(converter.datasets()) == gravados
+    assert GRUPOS_SO_ROTAS == {"royalties"}
+    assert NUNCA_GRAVADOS == {"pmqc-anual"}
+    # 62 grupos com Parquet no id + 72 variantes; ``royalties`` e ``pmqc-anual`` não
+    assert len(converter.datasets()) == 134
+    assert len(converter.groups()) == 63
+
+
+def test_todo_dataset_declarado_e_aceito_na_selecao(tmp_path: Path) -> None:
+    """``convert(datasets=[id])`` não chama de desconhecido um id declarado, mesmo
+    sem arquivo bruto que o renda no momento."""
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for dataset in converter.datasets():
+        res = converter.convert(raw, tmp_path / "lake", datasets=[dataset])
+        assert res.errors == [], dataset
+    res = converter.convert(raw, tmp_path / "lake", datasets=["nao-existe"])
+    assert res.errors == ["dataset desconhecido: nao-existe"]
 
 
 def test_anexos_de_lubrificante_sao_a_a_j_item_a_item() -> None:
@@ -89,7 +115,7 @@ def test_anexos_de_lubrificante_sao_a_a_j_item_a_item() -> None:
 
 
 def test_nenhum_grupo_do_catalogo_perde_o_nome_para_um_layout_novo() -> None:
-    for group in converter.datasets():
+    for group in converter.groups():
         finest = finest_layout([list(k) for k in catalog_layouts(group)])
         assert dataset_for_granularity(group, finest, finest) == group
 
