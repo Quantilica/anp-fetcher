@@ -120,6 +120,19 @@ def test_nomes_que_so_diferem_nas_pontas_ganham_sufixo_no_mesmo_arquivo(
     assert read_csv(src, {}).columns == ["Vencimento", "Vencimento_2", "Valor"]
 
 
+def test_tabulacao_no_meio_do_nome_vira_um_espaco(tmp_path: Path) -> None:
+    src = tmp_path / "x.csv"
+    src.write_text(
+        "Valor\tda Multa;Valor \t da Multa Paga;Valor\t\tTotal\n1;2;3\n",
+        encoding="utf-8",
+    )
+    assert read_csv(src, {}).columns == [
+        "Valor da Multa",
+        "Valor da Multa Paga",
+        "Valor Total",
+    ]
+
+
 def test_nomes_que_so_diferem_no_espaco_do_meio_ganham_sufixo_no_mesmo_arquivo(
     tmp_path: Path,
 ) -> None:
