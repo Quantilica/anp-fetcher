@@ -22,9 +22,9 @@ dataset:
     chave: []
     colunas: 30
   unidades_de_medida:
-    ' Bonus Mínimo ': R$ (reais)
-    ' Bônus ': R$ (reais)
-    ' PEM (R$) ': R$ (reais)
+    Bonus Mínimo: R$ (reais)
+    Bônus: R$ (reais)
+    PEM (R$): R$ (reais)
     PEM (UT): unidades de trabalho (UT)
     Conteúlo Local  - Exploração: '%'
     Conteúdo Local Médio -  Desenvolvimento: '%'
@@ -42,7 +42,7 @@ dataset:
   - coluna: Empresa/Consórcio(*operador)
     categoria: nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos
   eras: []
-  revisado_em: '2026-12-14'
+  revisado_em: '2026-12-15'
   versao_fetcher: 2.15.1
 ---
 
@@ -71,10 +71,10 @@ As rodadas de licitação são os leilões em que a União concede o direito de 
 | Partições | — |
 | Chave | — |
 | Colunas | 30 |
-| Unidades de medida | ` Bonus Mínimo `: R$ (reais); ` Bônus `: R$ (reais); ` PEM (R$) `: R$ (reais); `PEM (UT)`: unidades de trabalho (UT); `Conteúlo Local  - Exploração`: %; `Conteúdo Local Médio -  Desenvolvimento`: %; `Pontos`: pontos; `Prazo (dias) ²`: dias |
+| Unidades de medida | `Bonus Mínimo`: R$ (reais); `Bônus`: R$ (reais); `PEM (R$)`: R$ (reais); `PEM (UT)`: unidades de trabalho (UT); `Conteúlo Local  - Exploração`: %; `Conteúdo Local Médio -  Desenvolvimento`: %; `Pontos`: pontos; `Prazo (dias) ²`: dias |
 | Dados pessoais | `Antes da cessão` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Cedente` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Cessionária` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Após efetivação da cessão` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos); `Empresa/Consórcio(*operador)` (nomes de empresas (pessoas jurídicas) que ofertaram, ganharam ou cederam participação em contratos) |
 | Eras | nenhuma |
-| Revisado em | 2026-12-14 |
+| Revisado em | 2026-12-15 |
 | Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
@@ -116,7 +116,7 @@ As descrições vêm dos metadados da ANP para as três tabelas (documentos «Bl
 | `Setor` | `Setor` | texto | Código do setor ofertado (por exemplo, `SC-AR4`) | — | — | `rlpgn-blocos`, `rlpgn-vencedoras` |
 | `Bloco` | `Bloco` | texto | Código do bloco ofertado (blocos) ou do bloco que recebeu ofertas na sessão pública (vencedoras) | — | — | `rlpgn-blocos`, `rlpgn-vencedoras` |
 | `Habilitação Mínima` | `Habilitação Mínima` | texto | Habilitação mínima exigida da empresa para ofertar pelo bloco: operadora A (águas ultraprofundas, profundas, rasas e áreas terrestres), B (águas rasas e áreas terrestres) ou C (áreas terrestres) | — | — | `rlpgn-blocos` |
-| ` Bonus Mínimo ` | ` Bonus Mínimo ` | texto | Valor, em reais, do bônus de assinatura mínimo aceito como oferta, escrito com pontos de milhar e vírgula decimal (por exemplo, ` 3.936.000,00 ` com espaços); nas 92 linhas da 17ª Rodada vem com o prefixo `R$ `; nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | — | `rlpgn-blocos` |
+| `Bonus Mínimo` | `Bonus Mínimo` | texto | Valor, em reais, do bônus de assinatura mínimo aceito como oferta, escrito com pontos de milhar e vírgula decimal (por exemplo, ` 3.936.000,00 ` com espaços); nas 92 linhas da 17ª Rodada vem com o prefixo `R$ `; o cabeçalho da fonte tem espaços no início e no fim do nome | — | — | `rlpgn-blocos` |
 | `Localização` | `Localização` | texto | Localização do bloco: `TERRA`, `ÁGUA RASA (0 a 100 m)`, `ÁGUA RASA (100 a 400 m)` ou `ÁGUA PROFUNDA OU ULTRAPROFUNDA` | — | — | `rlpgn-blocos` |
 | `Bloco arrematado` | `Bloco arrematado` | texto | Indica se o bloco foi arrematado: `Sim` ou `Não` | — | — | `rlpgn-blocos` |
 | `Tipo de solicitação ¹` | `Tipo de solicitação ¹` | texto | Tipo do pedido de cessão: 1 transferência, total ou parcial, de direitos e obrigações; 2 fusão, cisão ou incorporação que muda a concessionária ou contratada; 3 mudança de operadora; 4 isenção ou substituição de garantia de performance; 5 divisão da área de concessão; combinações como `1 e 3` são possíveis | — | — | `rlpgn-cessao` |
@@ -135,23 +135,23 @@ As descrições vêm dos metadados da ANP para as três tabelas (documentos «Bl
 | `Assinatura do Termo Aditivo` | `Assinatura do Termo Aditivo` | texto | Data da assinatura do termo aditivo ao contrato; preenchida só em parte das linhas; descrição deduzida do nome e dos valores observados; não consta do dicionário da ANP | — | — | `rlpgn-cessao` |
 | `Prazo (dias) ²` | `Prazo (dias) ²` | texto | Prazo, em dias, entre a entrega da documentação completa e a aprovação, ou outro prazo do trâmite; descrição deduzida do nome (a nota ² do arquivo não está no dicionário da ANP); preenchida só em parte das linhas | — | — | `rlpgn-cessao` |
 | `Empresa/Consórcio(*operador)` | `Empresa/Consórcio(*operador)` | texto | Empresa ou consórcio vencedor, com a participação percentual de cada integrante; o operador vem marcado com asterisco (por exemplo, `OGX (100%)*`) | — | — | `rlpgn-vencedoras` |
-| ` Bônus ` | ` Bônus ` | texto | Valor, em reais, do bônus de assinatura da oferta vencedora (pontos de milhar e vírgula decimal); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | — | `rlpgn-vencedoras` |
+| `Bônus` | `Bônus` | texto | Valor, em reais, do bônus de assinatura da oferta vencedora (pontos de milhar e vírgula decimal); o cabeçalho da fonte tem espaços no início e no fim do nome | — | — | `rlpgn-vencedoras` |
 | `Conteúlo Local  - Exploração` | `Conteúlo Local  - Exploração` | texto | Percentual de conteúdo local ofertado para a fase de exploração (por exemplo, `60%`); `Definido no edital` em 76 das 498 linhas; o nome da coluna tem um erro de grafia e dois espaços na fonte | — | — | `rlpgn-vencedoras` |
 | `Conteúdo Local Médio -  Desenvolvimento` | `Conteúdo Local Médio -  Desenvolvimento` | texto | Percentual médio de conteúdo local ofertado para a etapa de desenvolvimento da produção (por exemplo, `70%`) | — | — | `rlpgn-vencedoras` |
 | `PEM (UT)` | `PEM (UT)` | texto | Programa exploratório mínimo ofertado, em unidades de trabalho (UT), com ponto de milhar (por exemplo, `4.088`) | — | — | `rlpgn-vencedoras` |
-| ` PEM (R$) ` | ` PEM (R$) ` | texto | Programa exploratório mínimo ofertado, em reais (pontos de milhar e vírgula decimal); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | — | `rlpgn-vencedoras` |
+| `PEM (R$)` | `PEM (R$)` | texto | Programa exploratório mínimo ofertado, em reais (pontos de milhar e vírgula decimal); o cabeçalho da fonte tem espaços no início e no fim do nome | — | — | `rlpgn-vencedoras` |
 | `Pontos` | `Pontos` | texto | Pontos obtidos pela licitante no certame (vírgula decimal, quatro casas) | — | — | `rlpgn-vencedoras` |
 
 ## No lake
 
 - Dataset `anp/rodadas`, sem partições; um Parquet por tabela: `rlpgn-blocos.parquet`, `rlpgn-vencedoras.parquet` e `rlpgn-cessao.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (acentos, espaços, notas ¹ ²); os nomes ` Bonus Mínimo `, ` Bônus ` e ` PEM (R$) ` têm espaços no início e no fim.
+- Todas as colunas são texto e mantêm o cabeçalho da fonte (acentos, espaços, notas ¹ ²); o cabeçalho da fonte traz ` Bonus Mínimo `, ` Bônus ` e ` PEM (R$) ` com espaços no início e no fim, e o conversor os tira (`Bonus Mínimo`, `Bônus`, `PEM (R$)`).
 - As 147 linhas vazias do final do arquivo de cessões são mantidas pelo conversor (ver Cuidados).
 
 ## Cuidados de uso
 
 - **Valores numéricos em texto.** Bônus e PEM (R$) vêm como `237.241.063,00` (pontos de milhar, vírgula decimal), PEM (UT) como `4.088`, e os percentuais de conteúdo local como `60%`. Troque os separadores antes de converter. O bônus mínimo dos blocos tem o prefixo `R$ ` nas 92 linhas da 17ª Rodada, e o conteúdo local exploratório traz o texto `Definido no edital` em 76 das 498 ofertas vencedoras.
-- **Nomes de coluna com espaços.** ` Bonus Mínimo `, ` Bônus ` e ` PEM (R$) ` têm espaços no início e no fim, e a coluna `Conteúlo Local  - Exploração` tem erro de grafia e dois espaços; cite exatamente ao consultar, ou renomeie.
+- **Nome de coluna com espaço em dobro.** Os espaços das pontas saem na conversão, mas a coluna `Conteúlo Local  - Exploração` tem erro de grafia e dois espaços no meio; cite exatamente ao consultar, ou renomeie.
 - **Linhas vazias em `rlpgn-cessao`.** 147 das 1.294 linhas não têm nenhum campo preenchido; descarte as de `Processo de cessão` nulo.
 - **`Cedente` e `Cessionária` vazios** nas 12 linhas de tipo 5 (divisão da área de concessão), que não têm cedente nem cessionária (1.135 de 1.147 preenchidos).
 - **Composição do contrato em texto de várias linhas.** `Antes da cessão` e `Após efetivação da cessão` juntam os participantes com quebra de linha dentro do campo (por exemplo, `(*) Petróleo Brasileiro S/A 40%` e na linha seguinte o outro participante); separe antes de analisar. Os nomes de empresas variam de grafia entre linhas (`Petróleo Brasileiro S/A` nas composições e `Petróleo Brasileiro S.A. - Petrobras` em `Cedente`).

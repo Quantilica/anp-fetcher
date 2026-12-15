@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 9
+    colunas: 8
   unidades_de_medida:
     data: data (número de série do Excel, primeiro dia do mês; texto)
     preco: R$/m³ (texto, vírgula decimal)
@@ -37,12 +37,12 @@ dataset:
   - desde: '2019'
     mudanca: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim
   - desde: '2021'
-    mudanca: o preço do petróleo troca a coluna `preco` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o arquivo de 2020 tem espaços no fim do nome de `campo`
+    mudanca: o preço do petróleo troca a coluna `preco` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `campo`, que o conversor tira
   - desde: '2022'
     mudanca: 'os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025'
   - desde: '2024'
     mudanca: os preços de referência (gás e petróleo) trocam `contrato` por `código do campo`; o do petróleo ganha `coluna_7` com notas de rodapé
-  revisado_em: '2026-12-14'
+  revisado_em: '2026-12-15'
   versao_fetcher: 2.15.1
 ---
 
@@ -70,11 +70,11 @@ As participações governamentais são compensações financeiras devidas pelas 
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 9 |
+| Colunas | 8 |
 | Unidades de medida | `data`: data (número de série do Excel, primeiro dia do mês; texto); `preco`: R$/m³ (texto, vírgula decimal); `preço`: R$/m³ (texto, vírgula decimal) |
 | Dados pessoais | nenhum |
-| Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o arquivo de 2020 tem espaços no fim do nome de `campo`; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `contrato` por `código do campo`; o do petróleo ganha `coluna_7` com notas de rodapé |
-| Revisado em | 2026-12-14 |
+| Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `campo`, que o conversor tira; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `contrato` por `código do campo`; o do petróleo ganha `coluna_7` com notas de rodapé |
+| Revisado em | 2026-12-15 |
 | Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
@@ -131,10 +131,9 @@ Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos roya
 |---|---|---|---|---|---|
 | `data` | `data` | texto | Mês de referência do preço, como número de série de data do Excel (primeiro dia do mês, de 2010-01 a 2025-12 no gás e de 2018-01 a 2025-12 no petróleo); o metadado diz "mês da publicação do preço"; em `preco_referencia_*`. O arquivo de gás de 2016 traz `43344` (2018-09-01) onde se esperaria `42614` (2016-09-01). | — | 2010 a 2025 |
 | `contrato` | `contrato` | texto | Número do contrato de concessão do campo (texto, em formatos variados: `48000003552/97-11`, `48610.003901/2000`, `Área Não Contratada`, `Autorização ANP 102/2000` e `#N/D` no petróleo); só de 2010 a 2023 (nos arquivos de 2024 e 2025 foi substituído por `código do campo`); em `preco_referencia_*`. | — | 2010 a 2023 |
-| `campo` | `campo` | texto | Nome do campo produtor. Em `participacoes_especiais` (recorte `campo`), o campo pagador de participação especial (48 campos, como `tupi`, `lula`, `roncador`); em `preco_referencia_gn` e `preco_referencia_petroleo`, o nome do campo produtor, com grafia que muda entre os anos: minúsculas sem acento até 2018 (`abalone`), com acento em parte das linhas de 2019, e com iniciais maiúsculas e acento em parte das linhas de 2020 e em todas as de 2021 em diante (`Abalone`). No arquivo de 2020 do preço do petróleo o nome desta coluna tem espaços no fim, que o lake mantém e esta documentação remove. | — | 2010 a 2025 |
+| `campo` | `campo` | texto | Nome do campo produtor. Em `participacoes_especiais` (recorte `campo`), o campo pagador de participação especial (48 campos, como `tupi`, `lula`, `roncador`); em `preco_referencia_gn` e `preco_referencia_petroleo`, o nome do campo produtor, com grafia que muda entre os anos: minúsculas sem acento até 2018 (`abalone`), com acento em parte das linhas de 2019, e com iniciais maiúsculas e acento em parte das linhas de 2020 e em todas as de 2021 em diante (`Abalone`). No arquivo de 2020 do preço do petróleo o cabeçalho tem espaços no fim do nome desta coluna; o conversor os tira, e o lake guarda `campo` em todos os arquivos. | — | 2010 a 2025 |
 | `corrente` | `corrente` | texto | Nome da corrente de petróleo à qual o preço se refere (`ostra`, `lagoa do paulo norte`, `rgn mistura`, 281 valores); em muitas linhas vem `-1` ou `-2` no lugar do nome (531 de 4.836 linhas em 2018 e 1.630 de 4.550 em 2025), indicador da nota de rodapé sobre a forma de fixação do preço (notas em `coluna_7` de 2024 e 2025: `-1`, preços estabelecidos conforme os arts. 5º e 8º da Resolução ANP nº 874/2022; `-2`, art. 12 da mesma resolução); só em `preco_referencia_petroleo`. | — | 2018 a 2025 |
 | `preco` | `preco` | texto | Preço de referência, em reais por metro cúbico (R$/m³), texto com vírgula decimal: no gás natural (PRGN, 0 a 5,31 no lake) e no petróleo (PRP) nos arquivos de 2018 a 2020 (o PRP vai de centenas a milhares de R$/m³; `#REF!` em 1 linha de 2018); em `preco_referencia_*`. | — | 2010 a 2025 |
-| `campo  ` | `campo  ` | texto | Nome do campo produtor. Em `participacoes_especiais` (recorte `campo`), o campo pagador de participação especial (48 campos, como `tupi`, `lula`, `roncador`); em `preco_referencia_gn` e `preco_referencia_petroleo`, o nome do campo produtor, com grafia que muda entre os anos: minúsculas sem acento até 2018 (`abalone`), com acento em parte das linhas de 2019, e com iniciais maiúsculas e acento em parte das linhas de 2020 e em todas as de 2021 em diante (`Abalone`). No arquivo de 2020 do preço do petróleo o nome desta coluna tem espaços no fim, que o lake mantém e esta documentação remove. Grafia da tabela de 2020, com dois espaços no fim do nome. | — | 2020 |
 | `preço` | `preço` | texto | Preço de referência do petróleo (PRP), em R$/m³, texto com vírgula decimal; é `preco` com acento nos arquivos de 2021 a 2025 (o de 2021 tem 13 linhas `#N/D`); só em `preco_referencia_petroleo`. | — | 2021 a 2025 |
 | `código do campo` | `código do campo` | texto | Código do campo produtor (número em texto, como `823`; `SIX` em 4 linhas do petróleo), que substitui o número do contrato nos arquivos de 2024 e 2025; em `preco_referencia_*`. | — | 2024 a 2025 |
 | `coluna_7` | `coluna_7` | texto | Coluna sem nome do arquivo de 2024 e 2025 do preço do petróleo, que traz só as notas de rodapé nas 2 primeiras linhas (`-1: preços estabelecidos nos termos dos arts. 5° e 8° da Resolução ANP n° 874/2022.` e `-2: preço estabelecido nos termos do art. 12 da Resolução ANP n° 874/2022.`); só em `preco_referencia_petroleo`. | — | 2024 a 2025 |

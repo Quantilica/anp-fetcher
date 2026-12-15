@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 8
+    colunas: 7
   dados_pessoais:
   - coluna: Operador
     categoria: nome de empresas (pessoas jurídicas) operadoras
@@ -32,8 +32,8 @@ dataset:
   - desde: 2026-07
     mudanca: '`Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido'
   - desde: 2023-12
-    mudanca: o cabeçalho de `Etapa Prorrogada` passa a ter um espaço no fim (`Etapa Prorrogada `), e o lake guarda as duas grafias como colunas separadas; a amostra não tem os meses entre 2023-03 e 2023-12
-  revisado_em: '2026-12-14'
+    mudanca: o cabeçalho de `Etapa Prorrogada` passa a ter um espaço no fim (`Etapa Prorrogada `), que o conversor tira, e o lake guarda uma coluna só; a amostra não tem os meses entre 2023-03 e 2023-12
+  revisado_em: '2026-12-15'
   versao_fetcher: 2.15.1
 ---
 
@@ -61,11 +61,11 @@ Fotografia mensal dos contratos de exploração e produção de petróleo e gás
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 8 |
+| Colunas | 7 |
 | Unidades de medida | — |
 | Dados pessoais | `Operador` (nome de empresas (pessoas jurídicas) operadoras) |
-| Eras | 2023-02: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada`, `PAD` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados); 2026-07: `Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido; 2023-12: o cabeçalho de `Etapa Prorrogada` passa a ter um espaço no fim (`Etapa Prorrogada `), e o lake guarda as duas grafias como colunas separadas; a amostra não tem os meses entre 2023-03 e 2023-12 |
-| Revisado em | 2026-12-14 |
+| Eras | 2023-02: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada`, `PAD` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados); 2026-07: `Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido; 2023-12: o cabeçalho de `Etapa Prorrogada` passa a ter um espaço no fim (`Etapa Prorrogada `), que o conversor tira, e o lake guarda uma coluna só; a amostra não tem os meses entre 2023-03 e 2023-12 |
+| Revisado em | 2026-12-15 |
 | Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
@@ -102,13 +102,12 @@ As descrições vêm dos metadados da ANP para a Resolução nº 815/2020 (docum
 | `Etapa Prorrogada` | `Etapa Prorrogada` | texto | Etapa do período exploratório que foi prorrogada: período único, 1º e 2º PE, 2º PE ou PAD (a grafia varia: `Período único` e `Período Único`) | — | 2023-02 a 2023-03 |
 | `PAD` | `PAD` | texto | Nome do plano de avaliação de descobertas (PAD) a que a prorrogação se refere, quando houve PAD; texto livre | — | todo |
 | `Efetivação da Prorrogação` | `Efetivação da Prorrogação` | texto | Data de efetivação da prorrogação (dd/mm/aaaa); nome da coluna até pelo menos o arquivo de 2025 da amostra, depois chamada `Data de Adesão à Resolução` | — | 2023-02 a 2025-09 |
-| `Etapa Prorrogada ` | `Etapa Prorrogada ` | texto | Etapa do período exploratório que foi prorrogada: período único, 1º e 2º PE, 2º PE ou PAD (a grafia varia: `Período único` e `Período Único`) (o nome da coluna tem espaços no início ou no fim) | — | 2023-12 a 2026-07 |
 | `Data de Adesão à Resolução` | `Data de Adesão à Resolução` | texto | Data em que o contrato aderiu à resolução, isto é, em que a prorrogação foi efetivada (dd/mm/aaaa) | — | 2026-07 |
 
 ## No lake
 
 - Dataset `anp/prorrogacoes-815`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `prorrogacoes-815_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços). Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços entre as palavras), sem os espaços do início e do fim. Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
 
 ## Cuidados de uso
@@ -117,7 +116,7 @@ As descrições vêm dos metadados da ANP para a Resolução nº 815/2020 (docum
 - **Linhas de rodapé e linhas vazias viram dados.** Os arquivos do painel trazem, depois dos dados, uma linha em branco e uma linha de texto com os filtros do painel (por exemplo, «Nenhum filtro aplicado» ou «Filtros aplicados: ...»), que o conversor grava como duas linhas quase totalmente nulas, uma delas com o texto na primeira coluna. Na amostra, os rodapés estão nos arquivos de 2023-02, 2023-03, 2023-12, 2024-11 e 2025-09 e não estão no de 2026-07. Descarte as linhas em que a coluna de identificação seja nula ou comece por «Filtro»/«Nenhum filtro».
 - **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). Normalize antes de converter para data.
 - **Colunas entram e saem com o tempo** (ver as eras); ao empilhar meses use `union_by_name` e espere nulos nas colunas novas.
-- **`Etapa Prorrogada` em duas colunas.** Em arquivos de 2023-12 em diante o cabeçalho tem um espaço final, e o conversor não o remove; ao empilhar meses, junte `Etapa Prorrogada` e `Etapa Prorrogada ` com `coalesce`.
+- **`Etapa Prorrogada` é uma coluna só.** Em arquivos de 2023-12 em diante o cabeçalho da fonte tem um espaço final; o conversor o tira, e ao empilhar meses a coluna já tem o mesmo nome em todos.
 
 ## Exemplos
 

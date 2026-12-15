@@ -1,11 +1,11 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-trr-vendas-distribuidor-uf-atual",
-  "gerado_em": "2026-12-14T22:00:13+00:00",
+  "gerado_em": "2026-12-15T12:03:03+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": " Ano",
+      "nome": "Ano",
       "tipos": [
         "large_string"
       ]

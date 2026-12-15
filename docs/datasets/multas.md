@@ -20,18 +20,13 @@ dataset:
     estado: convertido
     particoes: []
     chave: []
-    colunas: 23
+    colunas: 17
   unidades_de_medida:
     Valor da Multa Aplicada: R$ (reais)
     Valor Total Pago (*) (**): R$ (reais)
-    ' Valor  da Multa Aplicada ': R$ (reais)
-    ' Valor Total Pago (*) (**)  ': R$ (reais)
     Valor  da Multa Aplicada: R$ (reais)
-    'Valor Total Pago (*) (**) ': R$ (reais)
     Valor da Multa: R$ (reais)
     Valor Total Pago: R$ (reais)
-    ' Valor da Multa ': R$ (reais)
-    ' Valor Total Pago ': R$ (reais)
   dados_pessoais:
   - coluna: CNPJ/CPF
     categoria: CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do autuado
@@ -41,7 +36,7 @@ dataset:
   - desde: '2016'
     mudanca: 10 colunas, com `Auto de Infração`, `Data Transito Julgado` e valores sem `R$` (`33000,00`); o arquivo 2016-2019 reúne quatro anos de vencimento
   - desde: '2020'
-    mudanca: valores com `R$` e pontos de milhar (`R$ 5.000,00`); os nomes das colunas de valor ganham espaços no início e no fim
+    mudanca: valores com `R$` e pontos de milhar (`R$ 5.000,00`); os nomes das colunas de valor ganham espaços no início e no fim no cabeçalho da fonte (o conversor os tira)
   - desde: '2022'
     mudanca: '`Número do DUF` substitui `Auto de Infração`; `Valor da Multa Aplicada` passa a `Valor da Multa` e `Valor Total Pago (*) (**)` a `Valor Total Pago`'
   - desde: '2023'
@@ -50,7 +45,7 @@ dataset:
     mudanca: volta o nome `Vencimento`; os valores perdem o `R$` (`369000,00`); entra uma coluna sem nome com `SIM` em parte das linhas
   - desde: '2025'
     mudanca: '`Vencimento` passa a `Vencimento GRM`; a coluna sem nome desaparece'
-  revisado_em: '2026-12-14'
+  revisado_em: '2026-12-15'
   versao_fetcher: 2.15.1
 ---
 
@@ -78,11 +73,11 @@ Relação das multas aplicadas administrativamente pela ANP, decorrentes de autu
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
-| Colunas | 23 |
-| Unidades de medida | `Valor da Multa Aplicada`: R$ (reais); `Valor Total Pago (*) (**)`: R$ (reais); ` Valor  da Multa Aplicada `: R$ (reais); ` Valor Total Pago (*) (**)  `: R$ (reais); `Valor  da Multa Aplicada`: R$ (reais); `Valor Total Pago (*) (**) `: R$ (reais); `Valor da Multa`: R$ (reais); `Valor Total Pago`: R$ (reais); ` Valor da Multa `: R$ (reais); ` Valor Total Pago `: R$ (reais) |
+| Colunas | 17 |
+| Unidades de medida | `Valor da Multa Aplicada`: R$ (reais); `Valor Total Pago (*) (**)`: R$ (reais); `Valor  da Multa Aplicada`: R$ (reais); `Valor da Multa`: R$ (reais); `Valor Total Pago`: R$ (reais) |
 | Dados pessoais | `CNPJ/CPF` (CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do autuado); `Razão Social` (razão social de empresa e nome de pessoa física autuada) |
-| Eras | 2016: 10 colunas, com `Auto de Infração`, `Data Transito Julgado` e valores sem `R$` (`33000,00`); o arquivo 2016-2019 reúne quatro anos de vencimento; 2020: valores com `R$` e pontos de milhar (`R$ 5.000,00`); os nomes das colunas de valor ganham espaços no início e no fim; 2022: `Número do DUF` substitui `Auto de Infração`; `Valor da Multa Aplicada` passa a `Valor da Multa` e `Valor Total Pago (*) (**)` a `Valor Total Pago`; 2023: 9 colunas: sai `Data Transito Julgado`; `Vencimento` passa a `Vencimento da Multa`; valores `R$ -` para pagamento zero; 2024: volta o nome `Vencimento`; os valores perdem o `R$` (`369000,00`); entra uma coluna sem nome com `SIM` em parte das linhas; 2025: `Vencimento` passa a `Vencimento GRM`; a coluna sem nome desaparece |
-| Revisado em | 2026-12-14 |
+| Eras | 2016: 10 colunas, com `Auto de Infração`, `Data Transito Julgado` e valores sem `R$` (`33000,00`); o arquivo 2016-2019 reúne quatro anos de vencimento; 2020: valores com `R$` e pontos de milhar (`R$ 5.000,00`); os nomes das colunas de valor ganham espaços no início e no fim no cabeçalho da fonte (o conversor os tira); 2022: `Número do DUF` substitui `Auto de Infração`; `Valor da Multa Aplicada` passa a `Valor da Multa` e `Valor Total Pago (*) (**)` a `Valor Total Pago`; 2023: 9 colunas: sai `Data Transito Julgado`; `Vencimento` passa a `Vencimento da Multa`; valores `R$ -` para pagamento zero; 2024: volta o nome `Vencimento`; os valores perdem o `R$` (`369000,00`); entra uma coluna sem nome com `SIM` em parte das linhas; 2025: `Vencimento` passa a `Vencimento GRM`; a coluna sem nome desaparece |
+| Revisado em | 2026-12-15 |
 | Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
@@ -99,8 +94,8 @@ Os sete arquivos do catálogo, todos no lake:
 
 | Arquivo | Linhas | Colunas | Vencimentos | Observação |
 |---|---|---|---|---|
-| `multas-2016-2019` | 16.440 | 10 | 2016 a 2019 | formato de valor `33000,00`; a coluna de vencimento tem espaço no fim do nome |
-| `multas-2020` | 2.026 | 10 | 2020 | valores como `R$ 5.000,00`; nomes de coluna de valor com espaços no início e no fim |
+| `multas-2016-2019` | 16.440 | 10 | 2016 a 2019 | formato de valor `33000,00`; o cabeçalho da fonte tem espaço no fim do nome da coluna de vencimento |
+| `multas-2020` | 2.026 | 10 | 2020 | valores como `R$ 5.000,00`; cabeçalho da fonte com espaços no início e no fim nos nomes das colunas de valor |
 | `multas-2021` | 4.976 | 10 | 2021 | a URL termina em `.xlsx`, mas o arquivo é um CSV em texto (gravado como `.csv`) |
 | `multas-2022` | 2.996 | 10 | 2022 | `Número do DUF` no lugar de `Auto de Infração`; `Valor da Multa` e `Valor Total Pago` |
 | `multas-2023` | 3.074 | 9 | 2023 | sem `Data Transito Julgado`; `Vencimento da Multa`; valores `R$ -` quando nada foi pago |
@@ -119,7 +114,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a ficha geral: título, descrição, licença, periodicidade). As descrições abaixo são deduzidas do nome das colunas e dos valores observados, e dizem isso quando a dedução é incerta. Os nomes mudam entre os arquivos (ver as eras): o lake mantém uma coluna para cada grafia, e a coluna *Arquivos* diz em quais arquivos ela aparece. O lake guarda tudo como texto.
+Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a ficha geral: título, descrição, licença, periodicidade). As descrições abaixo são deduzidas do nome das colunas e dos valores observados, e dizem isso quando a dedução é incerta. Os nomes mudam entre os arquivos (ver as eras): o lake mantém uma coluna para cada grafia, e a coluna *Arquivos* diz em quais arquivos ela aparece. O conversor tira os espaços do início e do fim dos nomes, de modo que a grafia com espaço e a sem espaço de uma safra a outra são a mesma coluna (`Vencimento`, `Valor Total Pago (*) (**)`, `Valor da Multa`, `Valor Total Pago`). O lake guarda tudo como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
 |---|---|---|---|---|---|---|
@@ -130,27 +125,21 @@ Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a
 | `CNPJ/CPF` | `CNPJ/CPF` | texto | CNPJ (14 dígitos) ou CPF (11 dígitos) do autuado, só dígitos; o CPF identifica pessoa física | — | — | `multas-2016-2019`, `multas-2020`, `multas-2021` e mais 4 |
 | `Razão Social` | `Razão Social` | texto | Razão social do autuado, ou nome da pessoa física quando o documento é CPF | — | — | `multas-2016-2019`, `multas-2020`, `multas-2021` e mais 4 |
 | `Data Transito Julgado` | `Data Transito Julgado` | texto | Data do trânsito em julgado da decisão administrativa (dd/mm/aaaa); vazia enquanto não houve; presente só nos arquivos de 2016 a 2022; descrição deduzida do nome | — | — | `multas-2016-2019`, `multas-2020`, `multas-2021` e mais 1 |
-| `Vencimento ` | `Vencimento ` | texto | Data de vencimento da multa (dd/mm/aaaa); no arquivo de 2016-2019 abrange vencimentos de 2016 a 2019, e nos demais, o ano do arquivo (o nome da coluna tem espaços no início ou no fim) | — | — | `multas-2016-2019` |
+| `Vencimento` | `Vencimento` | texto | Data de vencimento da multa (dd/mm/aaaa); no arquivo de 2016-2019 abrange vencimentos de 2016 a 2019, e nos demais, o ano do arquivo | — | — | `multas-2016-2019`, `multas-2020`, `multas-2021` e mais 2 |
 | `Valor da Multa Aplicada` | `Valor da Multa Aplicada` | texto | Valor da multa aplicada, em reais (arquivos de 2016 a 2021); o formato varia: `33000,00` (2016-2019) e `R$ 5.000,00` (2020 e 2021) | — | — | `multas-2016-2019` |
-| `Valor Total Pago (*) (**)` | `Valor Total Pago (*) (**)` | texto | Valor total pago da multa, em reais; as marcas (*) e (**) remetem a notas que o CSV não traz; pode ser maior que a multa (juros e correção) ou `R$ -` quando nada foi pago (arquivo de 2023) | — | — | `multas-2016-2019` |
-| `Vencimento` | `Vencimento` | texto | Data de vencimento da multa (dd/mm/aaaa); no arquivo de 2016-2019 abrange vencimentos de 2016 a 2019, e nos demais, o ano do arquivo | — | — | `multas-2020`, `multas-2021`, `multas-2022` e mais 1 |
-| ` Valor  da Multa Aplicada ` | ` Valor  da Multa Aplicada ` | texto | Valor da multa aplicada, em reais (arquivos de 2016 a 2021); o formato varia: `33000,00` (2016-2019) e `R$ 5.000,00` (2020 e 2021) (o nome da coluna tem espaços no início ou no fim) | — | — | `multas-2020` |
-| ` Valor Total Pago (*) (**)  ` | ` Valor Total Pago (*) (**)  ` | texto | Valor total pago da multa, em reais; as marcas (*) e (**) remetem a notas que o CSV não traz; pode ser maior que a multa (juros e correção) ou `R$ -` quando nada foi pago (arquivo de 2023) (o nome da coluna tem espaços no início ou no fim) | — | — | `multas-2020` |
-| `Valor  da Multa Aplicada` | `Valor  da Multa Aplicada` | texto | Valor da multa aplicada, em reais (arquivos de 2016 a 2021); o formato varia: `33000,00` (2016-2019) e `R$ 5.000,00` (2020 e 2021) | — | — | `multas-2021` |
-| `Valor Total Pago (*) (**) ` | `Valor Total Pago (*) (**) ` | texto | Valor total pago da multa, em reais; as marcas (*) e (**) remetem a notas que o CSV não traz; pode ser maior que a multa (juros e correção) ou `R$ -` quando nada foi pago (arquivo de 2023) (o nome da coluna tem espaços no início ou no fim) | — | — | `multas-2021` |
+| `Valor Total Pago (*) (**)` | `Valor Total Pago (*) (**)` | texto | Valor total pago da multa, em reais; as marcas (*) e (**) remetem a notas que o CSV não traz; pode ser maior que a multa (juros e correção) ou `R$ -` quando nada foi pago (arquivo de 2023) | — | — | `multas-2016-2019`, `multas-2020`, `multas-2021` |
+| `Valor  da Multa Aplicada` | `Valor  da Multa Aplicada` | texto | Valor da multa aplicada, em reais (arquivos de 2016 a 2021); o formato varia: `33000,00` (2016-2019) e `R$ 5.000,00` (2020 e 2021) | — | — | `multas-2020`, `multas-2021` |
 | `Número do DUF` | `Número do DUF` | texto | Número do DUF (sigla não expandida na fonte), que substitui `Auto de Infração` a partir do arquivo de 2022; pode trazer mais de um número (`578900 e 587648`, `608863/608661`) ou código de outro formato (`CA.1027/2022`); descrição deduzida do nome e dos valores observados | — | — | `multas-2022`, `multas-2023`, `multas-2024` e mais 1 |
-| `Valor da Multa` | `Valor da Multa` | texto | Valor da multa aplicada, em reais (arquivos de 2022 em diante); o formato varia: `R$ 5.000,00` (2022 e 2023) e `369000,00` (2024 e 2025) | — | — | `multas-2022`, `multas-2024`, `multas-2025` |
-| `Valor Total Pago` | `Valor Total Pago` | texto | Valor total pago da multa, em reais, nos arquivos de 2022 em diante; pode ser maior que a multa aplicada (juros e correção); o formato segue o da coluna de valor da multa | — | — | `multas-2022`, `multas-2024`, `multas-2025` |
+| `Valor da Multa` | `Valor da Multa` | texto | Valor da multa aplicada, em reais (arquivos de 2022 em diante); o formato varia: `R$ 5.000,00` (2022 e 2023) e `369000,00` (2024 e 2025) | — | — | `multas-2022`, `multas-2023`, `multas-2024` e mais 1 |
+| `Valor Total Pago` | `Valor Total Pago` | texto | Valor total pago da multa, em reais, nos arquivos de 2022 em diante; pode ser maior que a multa aplicada (juros e correção); o formato segue o da coluna de valor da multa | — | — | `multas-2022`, `multas-2023`, `multas-2024` e mais 1 |
 | `Vencimento da Multa` | `Vencimento da Multa` | texto | Data de vencimento da multa (dd/mm/aaaa), nome da coluna no arquivo de 2023 | — | — | `multas-2023` |
-| ` Valor da Multa ` | ` Valor da Multa ` | texto | Valor da multa aplicada, em reais (arquivos de 2022 em diante); o formato varia: `R$ 5.000,00` (2022 e 2023) e `369000,00` (2024 e 2025) (o nome da coluna tem espaços no início ou no fim) | — | — | `multas-2023` |
-| ` Valor Total Pago ` | ` Valor Total Pago ` | texto | Valor total pago da multa, em reais, nos arquivos de 2022 em diante; pode ser maior que a multa aplicada (juros e correção); o formato segue o da coluna de valor da multa (o nome da coluna tem espaços no início ou no fim) | — | — | `multas-2023` |
 | `coluna_10` | `coluna_10` | texto | Coluna sem nome no cabeçalho do arquivo de 2024 (o conversor a chamou `coluna_10`): traz `SIM` em 34 das 3.004 linhas (todas com `Processo Pago` nas duas primeiras conferidas); significado não informado pela fonte | — | — | `multas-2024` |
 | `Vencimento GRM` | `Vencimento GRM` | texto | Data de vencimento da multa (dd/mm/aaaa) segundo a GRM (sigla não expandida na fonte), nome da coluna no arquivo de 2025; descrição deduzida do nome | — | — | `multas-2025` |
 
 ## No lake
 
 - Dataset `anp/multas`, sem partições; um Parquet por arquivo, `multas-2016-2019.parquet`, `multas-2020.parquet` e assim por diante até `multas-2025.parquet`. Todas as colunas são texto.
-- Os cabeçalhos mantêm os espaços do original: `Vencimento ` (2016-2019), ` Valor  da Multa Aplicada ` e ` Valor Total Pago (*) (**)  ` (2020), `Valor  da Multa Aplicada` e `Valor Total Pago (*) (**) ` (2021), ` Valor da Multa ` e ` Valor Total Pago ` (2023).
+- Os espaços no início e no fim dos nomes de coluna saem na conversão: o cabeçalho de 2016-2019 traz `Vencimento ` (com espaço), o de 2020 traz ` Valor  da Multa Aplicada ` e ` Valor Total Pago (*) (**)  `, o de 2021 traz `Valor Total Pago (*) (**) ` e o de 2023 traz ` Valor da Multa ` e ` Valor Total Pago `, e todos viram o mesmo nome sem espaço nas pontas. Os espaços repetidos no meio do nome ficam (`Valor  da Multa Aplicada`, com dois espaços, em 2020 e 2021).
 - A coluna sem nome do arquivo de 2024 é gravada como `coluna_10`.
 
 ## Cuidados de uso
@@ -159,7 +148,7 @@ Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a
 - **Colunas diferentes entre anos.** Para empilhar os arquivos, mapeie `Auto de Infração`/`Número do DUF`, `Vencimento`/`Vencimento da Multa`/`Vencimento GRM`, `Valor da Multa Aplicada`/`Valor da Multa` e `Valor Total Pago (*) (**)`/`Valor Total Pago`. A coluna `Data Transito Julgado` existe só de 2016 a 2022.
 - **Valores monetários em texto, com três formatos:** `33000,00`, `R$ 5.000,00` e `R$ -` (pagamento zero). Remova `R$` e pontos, troque a vírgula e trate `-` como zero antes de somar.
 - **Valor pago pode superar a multa** (juros e correção): não calcule «percentual pago» sem ver a nota (*) (**) do arquivo original, que o CSV não traz.
-- **Nomes de coluna com espaços** no início, no fim ou em dobro (` Valor  da Multa Aplicada `); cite exatamente ou renomeie.
+- **Nomes de coluna com espaço em dobro.** Os espaços das pontas saem na conversão, mas o espaço repetido no meio fica: `Valor  da Multa Aplicada` (dois espaços, arquivos de 2020 e 2021) e `Valor da Multa Aplicada` (2016-2019) são colunas diferentes; cite o nome exatamente ou renomeie.
 - **`CNPJ/CPF` mistura pessoa jurídica e pessoa física** (CPF, 11 dígitos, 150 linhas em 2016-2019). Os CPFs e os nomes das pessoas físicas autuadas são dado pessoal; trate-os conforme a LGPD ao publicar.
 - **Status com grafias diferentes** (`Dívida Ativa / Execução Fiscal` e `Encaminhado para Dívida Ativa/Execução Fiscal`; `Parcelamento em andamento` e `em Andamento`); normalize antes de agrupar.
 - **A multa aplicada não prova a infração:** a ANP publica as multas, com status, mas o autuado pode recorrer.

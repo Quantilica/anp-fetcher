@@ -25,9 +25,9 @@ dataset:
     - ano
     - mes
     - Nº PROCESSO
-    colunas: 11
+    colunas: 9
   unidades_de_medida:
-    ' MULTA APLICADA   ': R$ (reais)
+    MULTA APLICADA: R$ (reais)
   dados_pessoais:
   - coluna: EMPRESA
     categoria: razão social de empresa autuada (pessoa jurídica)
@@ -35,10 +35,10 @@ dataset:
     categoria: CNPJ de pessoa jurídica (o campo admite CPF)
   eras:
   - desde: 2023-02
-    mudanca: '9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, ` MULTA APLICADA   ` e ` RECURSO ` (as duas últimas com espaços no cabeçalho); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07'
+    mudanca: '9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, `MULTA APLICADA` e `RECURSO` (as duas últimas com espaços no início e no fim do cabeçalho da fonte, que o conversor tira); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07'
   - desde: 2026-07
     mudanca: '`Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos'
-  revisado_em: '2026-12-14'
+  revisado_em: '2026-12-15'
   versao_fetcher: 2.15.1
 ---
 
@@ -66,11 +66,11 @@ Fotografia mensal dos processos administrativos sancionadores relativos à explo
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | `ano`, `mes`, `Nº PROCESSO` |
-| Colunas | 11 |
-| Unidades de medida | ` MULTA APLICADA   `: R$ (reais) |
+| Colunas | 9 |
+| Unidades de medida | `MULTA APLICADA`: R$ (reais) |
 | Dados pessoais | `EMPRESA` (razão social de empresa autuada (pessoa jurídica)); `CNPJ/CPF` (CNPJ de pessoa jurídica (o campo admite CPF)) |
-| Eras | 2023-02: 9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, ` MULTA APLICADA   ` e ` RECURSO ` (as duas últimas com espaços no cabeçalho); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07; 2026-07: `Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos |
-| Revisado em | 2026-12-14 |
+| Eras | 2023-02: 9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, `MULTA APLICADA` e `RECURSO` (as duas últimas com espaços no início e no fim do cabeçalho da fonte, que o conversor tira); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07; 2026-07: `Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos |
+| Revisado em | 2026-12-15 |
 | Versão do fetcher | 2.15.1 |
 
 ## Origem e coleta
@@ -108,23 +108,21 @@ As descrições vêm dos metadados da ANP (documento «Processos sancionadores d
 | `DATA DO AUTO` | `DATA DO AUTO` | texto | Data do auto de infração que inicia o processo administrativo sancionador (dd/mm/aaaa) | — | todo |
 | `MOTIVO` | `MOTIVO` | texto | Fundamentação da autuação: o descumprimento que originou o auto de infração (texto livre) | — | todo |
 | `SITUAÇÃO PROCESSUAL` | `SITUAÇÃO PROCESSUAL` | texto | Situação do andamento do processo administrativo no mês do arquivo (texto livre, por exemplo, «Encaminhado para registro no Cadin.») | — | todo |
-| ` MULTA APLICADA   ` | ` MULTA APLICADA   ` | texto | Valor da multa aplicada como resultado do processo, em reais, escrito como `R$ 65.000,00` (vazio enquanto não há multa); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | todo |
-| ` RECURSO ` | ` RECURSO ` | texto | Indica se houve recurso (`SIM`, `NÃO.`) ou descreve a decisão sobre o recurso (texto livre, por exemplo, «Indeferimento do Recurso»); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim) | — | todo |
-| `MULTA APLICADA  ` | `MULTA APLICADA  ` | texto | Valor da multa aplicada como resultado do processo, em reais, escrito como `R$ 65.000,00` (vazio enquanto não há multa); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim). Grafia da planilha de abril e maio de 2023, sem o espaço no início. | — | 2023-04 a 2023-05 |
-| `RECURSO` | `RECURSO` | texto | Indica se houve recurso (`SIM`, `NÃO.`) ou descreve a decisão sobre o recurso (texto livre, por exemplo, «Indeferimento do Recurso»); nome da coluna com espaços no início e no fim (o nome da coluna tem espaços no início ou no fim). Grafia da planilha de abril e maio de 2023, sem espaços nas pontas. | — | 2023-04 a 2023-05 |
+| `MULTA APLICADA` | `MULTA APLICADA` | texto | Valor da multa aplicada como resultado do processo, em reais, escrito como `R$ 65.000,00` (vazio enquanto não há multa); o cabeçalho da fonte tem espaços no início e no fim do nome | — | todo |
+| `RECURSO` | `RECURSO` | texto | Indica se houve recurso (`SIM`, `NÃO.`) ou descreve a decisão sobre o recurso (texto livre, por exemplo, «Indeferimento do Recurso»); o cabeçalho da fonte tem espaços no início e no fim do nome (menos na planilha de abril e maio de 2023). O lake guarda o nome sem espaços nas pontas em todos os arquivos. | — | 2023-04 a 2023-05 |
 
 ## No lake
 
 - Dataset `anp/processos-sancionadores`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `processos-sancionadores_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços). Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços entre as palavras), sem os espaços do início e do fim. Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
-- As colunas ` MULTA APLICADA   ` e ` RECURSO ` mantêm os espaços do cabeçalho original, no início e no fim do nome.
+- As colunas `MULTA APLICADA` e `RECURSO` têm espaços no início e no fim do nome no cabeçalho original; o conversor os tira, e as planilhas de 2023-04 e 2023-05 (sem espaços) e as demais usam o mesmo nome.
 
 ## Cuidados de uso
 
 - **Cada arquivo é uma fotografia, e o conjunto não acumula.** Um processo concluído some do arquivo seguinte. Para a situação atual use só a partição mais recente; para o histórico de um processo, procure o `Nº PROCESSO` nos vários meses.
 - **Linhas em branco viram dados.** O conversor mantém as linhas vazias do fim do CSV (91 de 118 em 2023-02). Descarte as linhas com `Nº PROCESSO` nulo.
-- **Nomes de coluna com espaços.** ` MULTA APLICADA   ` e ` RECURSO ` têm espaços no início e no fim; ao consultar, cite o nome entre aspas duplas com os espaços exatos, ou renomeie.
+- **Espaços nos valores.** Os espaços das pontas dos nomes de coluna saem na conversão; o texto das células não é aparado (`EMPRESA` pode vir com espaço no início).
 - **Valor da multa em texto.** `R$ 65.000,00`: tire o prefixo, os pontos e troque a vírgula antes de converter. A coluna é vazia para processos sem multa aplicada.
 - **A situação processual não é definitiva.** A fonte avisa que os autuados têm direito ao contraditório e à ampla defesa; só o julgamento definitivo comprova a infração. Não trate uma linha como infração confirmada.
 - **`Nº DF` com dois formatos** (pontos e espaços); normalize antes de ligar a outras tabelas, como a de multas.
