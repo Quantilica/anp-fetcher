@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-15
+
 ### Adicionado
 
 - `LakeConverter.build_units()` e `LakeConverter.build_unit_of(dataset_id)`, ganchos do `lake build` que o `quantilica-analytics` 0.21.0 lê: o build planeja **uma tarefa por grupo do catálogo** (63, como antes de `datasets()` listar os datasets finos), e `--datasets <id fino>` (`ppg-presal`, `royalties_uniao`, `movimentacao-derivados-trr-vendas-trr-atual`...) planeja a tarefa do grupo que o grava. As variantes e as rotas são gravadas pela tarefa do grupo, que também poda os órfãos dele (inclusive os de `royalties_*`, que `datasets()` não lista), e a variante deixa de ser convertida duas vezes. O piso do extra `analysis` sobe a `quantilica-analytics>=0.21.0`; com um analytics anterior o build planejaria uma tarefa por id de `datasets()` (134), cada variante refazendo o trabalho do grupo.
