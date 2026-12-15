@@ -102,6 +102,19 @@ class _QualityLakeWriter(LakeWriter):
         return meta
 
 
+def _novo_writer(
+    dataset_dir: Path, descriptor: DatasetDescriptor, *, force: bool = False
+) -> _QualityLakeWriter:
+    """Escritor do dataset, com a revisão do conversor dele (se houver)."""
+    return _QualityLakeWriter(
+        dataset_dir,
+        descriptor,
+        force=force,
+        converter_revision=REVISAO_DO_CONVERSOR.get(descriptor.dataset_id),
+        if_converter_older=True,
+    )
+
+
 _YM = re.compile(r"^(?P<ano>\d{4})-(?P<mes>\d{2})$")
 _YS = re.compile(r"^(?P<ano>\d{4})-S(?P<semestre>[12])$")
 _Y = re.compile(r"^(?P<ano>\d{4})$")
@@ -422,6 +435,33 @@ DATASET_ROUTES: dict[str, dict[str, str]] = {
 class DatasetNaoDeclaradoError(LakeError):
     """Um arquivo levaria a um dataset que o conversor não declara."""
 
+
+#: Revisão do que o conversor grava, por dataset: sobe quando a mudança não toca o
+#: bruto, só o nome ou o valor das colunas. O ``LakeWriter`` grava a revisão em cada
+#: Parquet e, com ``if_converter_older`` (sempre ligado em :func:`_novo_writer`),
+#: reconverte sozinho no ``convert`` seguinte o que foi gravado com revisão menor
+#: (ausente vale 0), sem ``--force``. Dataset fora do mapa não declara revisão e
+#: nada muda para ele. A revisão vale para o dataset inteiro: todas as partições e
+#: todos os arquivos dele são regravados, tenham ou não o que mudou.
+#:
+#: 1: os espaços das pontas saem dos nomes de coluna (``" Ano"`` vira ``"Ano"``;
+#: ``reader._clean_columns``). Os 11 datasets abaixo são os que tinham colunas assim.
+REVISAO_DO_CONVERSOR: dict[str, int] = {
+    dataset: 1
+    for dataset in (
+        "fiscalizacao-conteudo-local",
+        "movimentacao-derivados-aviacao-vendas-uf-atual",
+        "movimentacao-derivados-lubrificante-anexo-b",
+        "movimentacao-derivados-solvente-vendas-distribuidor-uf-atual",
+        "movimentacao-derivados-trr-vendas-distribuidor-uf-atual",
+        "multas",
+        "pdi",
+        "preco_referencia_petroleo",
+        "processos-sancionadores",
+        "prorrogacoes-815",
+        "rodadas",
+    )
+}
 
 #: Ids que o conversor pode gravar além do id de cada grupo do catálogo. É a lista
 #: fixa de tudo o que o roteamento consegue produzir com o catálogo de hoje; um
@@ -1796,7 +1836,7 @@ class LakeConverter:
                 produced[item.path].add(_item_key(item) or file_key(item.path))
                 writer_key = f"{dataset_id}:" + ",".join(part_keys)
                 if writer_key not in writers:
-                    writers[writer_key] = _QualityLakeWriter(
+                    writers[writer_key] = _novo_writer(
                         lake_dir / SOURCE_ID / dataset_id,
                         DatasetDescriptor(
                             source_id=SOURCE_ID,

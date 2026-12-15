@@ -93,11 +93,21 @@ def test_nome_com_quebra_de_linha_entre_aspas(tmp_path: Path) -> None:
     assert df.columns == ["a", "PCS GP (kJ/m³)", "b"]
 
 
-def test_nomes_validos_nao_sao_alterados(tmp_path: Path) -> None:
-    # só nome inválido é corrigido: espaços das pontas e repetidos ficam como estão
+def test_espacos_das_pontas_saem_e_os_do_meio_ficam(tmp_path: Path) -> None:
+    # multas, rodadas, pdi: " Ano", "Vencimento " em safras e não em outras
     src = tmp_path / "x.csv"
     src.write_text("Valor  de Venda; Data da Coleta \n1;2\n", encoding="utf-8")
-    assert read_csv(src, {}).columns == ["Valor  de Venda", " Data da Coleta "]
+    assert read_csv(src, {}).columns == ["Valor  de Venda", "Data da Coleta"]
+
+
+def test_nomes_que_so_diferem_nas_pontas_ganham_sufixo_no_mesmo_arquivo(
+    tmp_path: Path,
+) -> None:
+    # sem outro arquivo na conta, a segunda coluna de mesmo nome ganha ``_2``; em
+    # arquivos diferentes o nome cortado é o mesmo e o dataset as junta pelo nome
+    src = tmp_path / "x.csv"
+    src.write_text("Vencimento; Vencimento ;Valor\n1;2;3\n", encoding="utf-8")
+    assert read_csv(src, {}).columns == ["Vencimento", "Vencimento_2", "Valor"]
 
 
 def test_nome_longo_e_cortado_e_repetidos_ganham_sufixo(tmp_path: Path) -> None:
