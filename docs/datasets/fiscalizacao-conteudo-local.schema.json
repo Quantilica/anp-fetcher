@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "fiscalizacao-conteudo-local",
-  "gerado_em": "2026-12-15T12:03:03+00:00",
+  "gerado_em": "2026-12-15T13:52:00+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "nome": "Data de Recolhimento  da Multa",
+      "nome": "Data de Recolhimento da Multa",
       "tipos": [
         "large_string"
       ]
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "nome": "Realizado CL -  Total na Etapa de Desenvolvimento",
+      "nome": "Realizado CL - Total na Etapa de Desenvolvimento",
       "tipos": [
         "large_string"
       ]
@@ -521,121 +521,121 @@
       ]
     },
     {
-      "nome": "Realizado  CL - I.2.4 Equipamentos de Poço",
+      "nome": "Realizado CL - I.2.4 Equipamentos de Poço",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.2.5 Brocas",
+      "nome": "Realizado CL - I.2.5 Brocas",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.3.1 Sistema Elétrico",
+      "nome": "Realizado CL - I.3.1 Sistema Elétrico",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.3.2 Sistema de Automação",
+      "nome": "Realizado CL - I.3.2 Sistema de Automação",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.3.3 Sistema de Telecomunicações",
+      "nome": "Realizado CL - I.3.3 Sistema de Telecomunicações",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.3.4 Sistema de Medição Fiscal",
+      "nome": "Realizado CL - I.3.4 Sistema de Medição Fiscal",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.3.5 Instrumentação de Campo",
+      "nome": "Realizado CL - I.3.5 Instrumentação de Campo",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.4 Apoio Logístico",
+      "nome": "Realizado CL - I.4 Apoio Logístico",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - I.5 Árvore de Natal",
+      "nome": "Realizado CL - I.5 Árvore de Natal",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - II.10 Gerenciamento, Construção e Montagem",
+      "nome": "Realizado CL - II.10 Gerenciamento, Construção e Montagem",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - II.2 Manifolds",
+      "nome": "Realizado CL - II.2 Manifolds",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - II.5 Dutos de Escoamento",
+      "nome": "Realizado CL - II.5 Dutos de Escoamento",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - II.6 Sistema de Bombeio",
+      "nome": "Realizado CL - II.6 Sistema de Bombeio",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - II.8 Engenharia Básica",
+      "nome": "Realizado CL - II.8 Engenharia Básica",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - II.9 Engenharia de Detalhamento",
+      "nome": "Realizado CL - II.9 Engenharia de Detalhamento",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.1 Engenharia Básica",
+      "nome": "Realizado CL - III.11.1 Engenharia Básica",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.2 Engenharia de Detalhamento",
+      "nome": "Realizado CL - III.11.2 Engenharia de Detalhamento",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.3 Gerenciamento de Serviço",
+      "nome": "Realizado CL - III.11.3 Gerenciamento de Serviço",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.1 Vasos de Pressão",
+      "nome": "Realizado CL - III.11.4.1 Vasos de Pressão",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.10 Compressores Alternativos",
+      "nome": "Realizado CL - III.11.4.10 Compressores Alternativos",
       "tipos": [
         "large_string"
       ]
@@ -647,115 +647,109 @@
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.12 Válvulas até 24''",
+      "nome": "Realizado CL - III.11.4.12 Válvulas até 24''",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.13 Filtros",
+      "nome": "Realizado CL - III.11.4.13 Filtros",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.14 Queimadores",
+      "nome": "Realizado CL - III.11.4.14 Queimadores",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.15 Proteção Catódica",
+      "nome": "Realizado CL - III.11.4.15 Proteção Catódica",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - IIL.11.4.16 Sistema Elétrico",
+      "nome": "Realizado CL - IIL.11.4.16 Sistema Elétrico",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - IIL.11.4.17 Sistema de Automação",
+      "nome": "Realizado CL - IIL.11.4.17 Sistema de Automação",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.18 Sistema de Telecomunicação",
+      "nome": "Realizado CL - III.11.4.18 Sistema de Telecomunicação",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL -III.11.4.19 Sistema de Medição Fiscal",
+      "nome": "Realizado CL -III.11.4.19 Sistema de Medição Fiscal",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.2 Fornos",
+      "nome": "Realizado CL - III.11.4.2 Fornos",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.20 Instrumentação de Campo",
+      "nome": "Realizado CL - III.11.4.20 Instrumentação de Campo",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.3 Tanques",
+      "nome": "Realizado CL - III.11.4.3 Tanques",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.4 Torres de Processo",
+      "nome": "Realizado CL - III.11.4.4 Torres de Processo",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.5 Torres de Resfriamento",
+      "nome": "Realizado CL - III.11.4.5 Torres de Resfriamento",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.6 Trocadores de Calor",
+      "nome": "Realizado CL - III.11.4.6 Trocadores de Calor",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.7 Bombas",
+      "nome": "Realizado CL - III.11.4.7 Bombas",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.8 Turbinas a vapor",
+      "nome": "Realizado CL - III.11.4.8 Turbinas a vapor",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.4.9 Compressores Parafusos",
+      "nome": "Realizado CL - III.11.4.9 Compressores Parafusos",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Realizado  CL - III.11.5 Construção e Montagem",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Realizado  CL - Total na Etapa de Desenvolvimento",
+      "nome": "Realizado CL - III.11.5 Construção e Montagem",
       "tipos": [
         "large_string"
       ]
@@ -791,13 +785,13 @@
       ]
     },
     {
-      "nome": "Compromisso CL -  Aquisição de Dados de Geologia e Geofísica",
+      "nome": "Compromisso CL - Aquisição de Dados de Geologia e Geofísica",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Compromisso CL -  Interpretação e Processamento",
+      "nome": "Compromisso CL - Interpretação e Processamento",
       "tipos": [
         "large_string"
       ]
@@ -815,13 +809,13 @@
       ]
     },
     {
-      "nome": "CL Realizado -  Aquisição de Dados de Geologia e Geofísica",
+      "nome": "CL Realizado - Aquisição de Dados de Geologia e Geofísica",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "CL Realizado -  Interpretação e Processamento",
+      "nome": "CL Realizado - Interpretação e Processamento",
       "tipos": [
         "large_string"
       ]

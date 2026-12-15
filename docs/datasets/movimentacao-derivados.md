@@ -220,7 +220,7 @@ Volume vendido em setembro de 2026 por produto na tabela de vendas no mercado br
 import duckdb
 
 duckdb.sql("""
-    SELECT Produto, sum("Qtd  Produto Líquido"::BIGINT) AS litros
+    SELECT Produto, sum("Qtd Produto Líquido"::BIGINT) AS litros
     FROM read_parquet('lake/anp/movimentacao-derivados-logistica-vendas-mercado/*.parquet')
     WHERE "Período" = '2026/09'
     GROUP BY Produto

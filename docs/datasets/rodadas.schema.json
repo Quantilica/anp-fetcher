@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "rodadas",
-  "gerado_em": "2026-12-15T12:03:03+00:00",
+  "gerado_em": "2026-12-15T13:52:00+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -155,13 +155,13 @@
       ]
     },
     {
-      "nome": "Conteúlo Local  - Exploração",
+      "nome": "Conteúlo Local - Exploração",
       "tipos": [
         "large_string"
       ]
     },
     {
-      "nome": "Conteúdo Local Médio -  Desenvolvimento",
+      "nome": "Conteúdo Local Médio - Desenvolvimento",
       "tipos": [
         "large_string"
       ]

@@ -7,6 +7,20 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Alterado
+
+- **Mudança de contrato:** o conversor reduz a um só os espaços repetidos no meio do nome de coluna (`Valor  da Multa Aplicada` vira `Valor da Multa Aplicada`), além de tirar os das pontas, como já fazia. Mudam 6 datasets:
+  - `multas`: `Valor  da Multa Aplicada` (dois espaços, nos arquivos de 2020 e 2021) passa a `Valor da Multa Aplicada`, a mesma coluna dos arquivos de 2016 a 2019; as colunas passam de 17 a 16.
+  - `fiscalizacao-conteudo-local`: 39 colunas `Realizado  CL - <item>` (de `I.2.4 Equipamentos de Poço` a `Total na Etapa de Desenvolvimento`) passam a `Realizado CL - <item>`; `Compromisso CL -  Aquisição de Dados de Geologia e Geofísica`, `Compromisso CL -  Interpretação e Processamento`, `CL Realizado -  Aquisição de Dados de Geologia e Geofísica`, `CL Realizado -  Interpretação e Processamento` e `Data de Recolhimento  da Multa` passam ao nome com um espaço só. As duas grafias do total (`Realizado  CL - Total na Etapa de Desenvolvimento` e `Realizado CL -  Total na Etapa de Desenvolvimento`) viram a coluna `Realizado CL - Total na Etapa de Desenvolvimento`; as colunas passam de 172 a 171.
+  - `rodadas`: `Conteúlo Local  - Exploração` passa a `Conteúlo Local - Exploração` e `Conteúdo Local Médio -  Desenvolvimento` a `Conteúdo Local Médio - Desenvolvimento`.
+  - `movimentacao-derivados-logistica-abastecimento-nacional`, `movimentacao-derivados-logistica-vendas-congeneres` e `movimentacao-derivados-logistica-vendas-mercado`: `Qtd  Produto Líquido` passa a `Qtd Produto Líquido`.
+
+  Quem cita essas colunas (consultas, `rename`, esquemas salvos) passa a citar o nome com um espaço só. Nenhum arquivo conhecido tem dois nomes que colidam depois da redução; se houvesse, o segundo ganharia o sufixo `_2` (a regra dos nomes repetidos). **Reconversão:** os 6 datasets declaram a revisão 2 do conversor (os 3 de `movimentacao-derivados-logistica-*` passam a declarar revisão; os outros 3 subiram da 1), e o `convert` sem `--force` regrava todos os arquivos deles, venham de um lake sem revisão ou da revisão 1, e nenhum outro dataset: os 8 datasets que só tinham espaço nas pontas ficam na revisão 1 e não são regravados.
+
+### Documentação
+
+- Esquemas e dicionários dos 6 datasets acima regerados de uma conversão das amostras com os nomes sem espaço repetido.
+
 ## [2.16.0] - 2026-12-15
 
 ### Adicionado
