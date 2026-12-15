@@ -445,22 +445,31 @@ class DatasetNaoDeclaradoError(LakeError):
 #: todos os arquivos dele são regravados, tenham ou não o que mudou.
 #:
 #: 1: os espaços das pontas saem dos nomes de coluna (``" Ano"`` vira ``"Ano"``;
-#: ``reader._clean_columns``). Os 11 datasets abaixo são os que tinham colunas assim.
+#: ``reader._clean_columns``). 2: os espaços repetidos no meio do nome viram um só
+#: (``"Valor  da Multa"`` vira ``"Valor da Multa"``). Cada dataset declara a última
+#: revisão que o afetou; um lake gravado com a 1 (ou sem revisão) é regravado inteiro
+#: nos datasets da 2, e os da 1 que não têm espaço repetido ficam como estão.
+_COM_ESPACOS_NAS_PONTAS: tuple[str, ...] = (
+    "movimentacao-derivados-aviacao-vendas-uf-atual",
+    "movimentacao-derivados-lubrificante-anexo-b",
+    "movimentacao-derivados-solvente-vendas-distribuidor-uf-atual",
+    "movimentacao-derivados-trr-vendas-distribuidor-uf-atual",
+    "pdi",
+    "preco_referencia_petroleo",
+    "processos-sancionadores",
+    "prorrogacoes-815",
+)
+_COM_ESPACOS_NO_MEIO: tuple[str, ...] = (
+    "fiscalizacao-conteudo-local",
+    "movimentacao-derivados-logistica-abastecimento-nacional",
+    "movimentacao-derivados-logistica-vendas-congeneres",
+    "movimentacao-derivados-logistica-vendas-mercado",
+    "multas",
+    "rodadas",
+)
 REVISAO_DO_CONVERSOR: dict[str, int] = {
-    dataset: 1
-    for dataset in (
-        "fiscalizacao-conteudo-local",
-        "movimentacao-derivados-aviacao-vendas-uf-atual",
-        "movimentacao-derivados-lubrificante-anexo-b",
-        "movimentacao-derivados-solvente-vendas-distribuidor-uf-atual",
-        "movimentacao-derivados-trr-vendas-distribuidor-uf-atual",
-        "multas",
-        "pdi",
-        "preco_referencia_petroleo",
-        "processos-sancionadores",
-        "prorrogacoes-815",
-        "rodadas",
-    )
+    **dict.fromkeys(_COM_ESPACOS_NAS_PONTAS, 1),
+    **dict.fromkeys(_COM_ESPACOS_NO_MEIO, 2),
 }
 
 #: Ids que o conversor pode gravar além do id de cada grupo do catálogo. É a lista

@@ -932,27 +932,32 @@ def _valid_name(name: str) -> bool:
     )
 
 
+#: Dois ou mais espaços (ou outro branco) seguidos no meio de um nome de coluna.
+_SPACE_RUN = re.compile(r"\s{2,}")
+
+
 def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
-    """Corrige os nomes de coluna inválidos e tira os espaços das pontas.
+    """Corrige os nomes de coluna inválidos e padroniza os espaços do nome.
 
     - Espaços e tabulações no começo e no fim do nome saem (``" Ano"`` vira
-      ``"Ano"``): a fonte os deixa em colunas de umas safras e não de outras, e a
-      mesma coluna não pode ter dois nomes no lake.
+      ``"Ano"``) e os repetidos no meio viram um só (``"Valor  da Multa"`` vira
+      ``"Valor da Multa"``): a fonte os deixa em colunas de umas safras e não de
+      outras, e a mesma coluna não pode ter dois nomes no lake.
     - Controle e quebra de linha (``"PCS GP\\n(kJ/m³)"``) viram um espaço.
     - Nome vazio (delimitador sobrando no fim do cabeçalho, célula mesclada): a
       coluna é descartada quando não tem nenhum valor; com valores, ganha o
       nome estável ``coluna_<posição>`` (posição 1-based no arquivo).
     - Nome com mais de 128 caracteres é cortado; repetido ganha ``_2``, ``_3``. Isso
-      vale também para o que o corte das pontas torna igual (``"Vencimento "`` ao
-      lado de ``"Vencimento"`` no mesmo arquivo): a primeira coluna fica com o nome
-      e a seguinte ganha ``_2``. Em arquivos diferentes não há o que fundir: cada
-      Parquet leva o nome já cortado, e a leitura do dataset junta pelo nome as
-      safras que escreviam a mesma coluna com e sem espaço.
+      vale também para o que a padronização dos espaços torna igual (``"Vencimento "``
+      ao lado de ``"Vencimento"``, ou ``"Valor  da Multa"`` ao lado de
+      ``"Valor da Multa"``, no mesmo arquivo): a primeira coluna fica com o nome e a
+      seguinte ganha ``_2``. Em arquivos diferentes não há o que fundir: cada
+      Parquet leva o nome já padronizado, e a leitura do dataset junta pelo nome as
+      safras que escreviam a mesma coluna com espaços diferentes.
     - Colchetes em volta do nome inteiro (``[SIGLA DA INSTALAÇÃO]``) saem; colchete
       no meio do nome (``Vazão [m³]``) fica.
 
-    Espaços repetidos no meio do nome (``"Valor  da Multa"``) e nomes como
-    ``__UNNAMED__N`` não mudam.
+    Nomes como ``__UNNAMED__N`` não mudam.
     """
     keep: list[str] = []
     final: list[str] = []
@@ -975,6 +980,7 @@ def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
         wrapped = _BRACKETED.fullmatch(name)
         if wrapped:
             name = wrapped.group(1).strip()
+        name = _SPACE_RUN.sub(" ", name)
         candidate, n = name, 1
         while candidate in seen:
             n += 1
