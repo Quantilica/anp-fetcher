@@ -139,7 +139,7 @@ Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos roya
 
 ## No lake
 
-- **Este dataset.** `anp/participacoes_especiais` é uma variante do grupo `royalties` (página [`royalties`](royalties.md)), que reúne 6 tabelas no lake: `preco_referencia_gn`, `preco_referencia_petroleo`, `royalties_estado`, `royalties_municipio`, `royalties_uniao`. O lake tem 4 arquivo(s) Parquet neste dataset, com 8 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
+- **Este dataset.** `anp/participacoes_especiais` é uma variante do grupo `royalties` (grupo `royalties`), que reúne 6 tabelas no lake: `preco_referencia_gn`, `preco_referencia_petroleo`, `royalties_estado`, `royalties_municipio`, `royalties_uniao`. O lake tem 4 arquivo(s) Parquet neste dataset, com 8 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
 - Dataset `anp/royalties`, composto por seis datasets finos no lake: `royalties_uniao`, `royalties_estado`, `royalties_municipio`, `preco_referencia_gn` e `preco_referencia_petroleo`, particionados por `ano` (ano do arquivo, que é o ano do caixa nos royalties e o do `data` nos preços), e `participacoes_especiais`, sem partição, com os quatro recortes no mesmo Parquet.
 - Todas as colunas são texto. O conversor mantém os nomes do cabeçalho (minúsculas, com espaços em nomes como `fundo especial` e `código do campo`), descarta colunas vazias em parte dos arquivos e cria `coluna_N` para colunas sem nome com algum valor; as linhas em branco do fim dos CSV de royalties viram linhas todas nulas.
 - A coluna `recorte` de `participacoes_especiais` não existe na fonte: o conversor a cria a partir do nome do arquivo.
