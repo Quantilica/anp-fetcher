@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.17.1] - 2026-12-16
+
+### Corrigido
+
+- Documentação: o grupo `royalties` não tem página própria; removidos 6 links quebrados para `royalties.md` nas páginas de dataset, que quebravam o build estrito do site.
+
 ## [2.17.0] - 2026-12-15
 
 ### Alterado
