@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-15
+
 ### Alterado
 
 - **Mudança de contrato:** o conversor reduz a um só os espaços repetidos no meio do nome de coluna (`Valor  da Multa Aplicada` vira `Valor da Multa Aplicada`), além de tirar os das pontas, como já fazia. Mudam 6 datasets:
