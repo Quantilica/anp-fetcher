@@ -1,0 +1,116 @@
+# Contrato de colunas do dataset anp/pml.
+
+[dataset]
+id = "pml"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_amostra"
+nome_na_fonte = ["AMOSTRA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da amostra de lubrificante analisada."
+
+[[coluna]]
+nome = "nome_detentor"
+nome_na_fonte = ["DETENTOR"]
+tipo = "string"
+descricao = "Detentor do registro do lubrificante."
+
+[[coluna]]
+nome = "cnpj_detentor"
+nome_na_fonte = ["CNPJ_DETENTOR"]
+tipo = "string"
+descricao = "CNPJ do detentor, como a fonte publica (com máscara)."
+
+[[coluna]]
+nome = "nome_marca_comercial"
+nome_na_fonte = ["MARCA_COMERCIAL"]
+tipo = "string"
+descricao = "Marca comercial do lubrificante."
+
+[[coluna]]
+nome = "grau_sae"
+nome_na_fonte = ["GRAU_SAE"]
+tipo = "string"
+descricao = "Grau de viscosidade SAE (15W40, 5W30...)."
+
+[[coluna]]
+nome = "numero_registro"
+nome_na_fonte = ["REGISTRO"]
+tipo = "string"
+descricao = "Número do registro do lubrificante na ANP."
+
+[[coluna]]
+nome = "nivel_desempenho"
+nome_na_fonte = ["NÍVEL_DESEMPENHO"]
+tipo = "string"
+descricao = "Nível de desempenho do lubrificante (SL, SN, CI-4...)."
+
+[[coluna]]
+nome = "lote"
+nome_na_fonte = ["LOTE"]
+tipo = "string"
+descricao = "Lote da amostra; NÃO IDENTIFICADO quando a fonte não traz."
+
+[[coluna]]
+nome = "descricao_data_fabricacao"
+nome_na_fonte = ["DATA_FABRICAÇÃO"]
+tipo = "string"
+descricao = "Data de fabricação do lote, em texto (dd/mm/aa, com ano de dois dígitos, ou NÃO IDENTIFICADO), como a fonte publica."
+
+[[coluna]]
+nome = "resultado_final"
+nome_na_fonte = ["RESULTADO_FINAL"]
+tipo = "string"
+descricao = "Resultado final da avaliação da amostra (conforme ou não conforme)."
+
+[[coluna]]
+nome = "resultado_registro"
+nome_na_fonte = ["RESULTADO_REGISTRO"]
+tipo = "string"
+descricao = "Resultado da avaliação do registro (conforme ou não conforme)."
+
+[[coluna]]
+nome = "resultado_qualidade"
+nome_na_fonte = ["RESULTADO_QUALIDADE"]
+tipo = "string"
+descricao = "Resultado da avaliação da qualidade (conforme, não conforme ou sem avaliação)."
+
+[[coluna]]
+nome = "resumo"
+nome_na_fonte = ["RESUMO"]
+tipo = "string"
+descricao = "Resumo do resultado, como a fonte publica."
+
+[[coluna]]
+nome = "descricao_municipio"
+nome_na_fonte = ["MUNICÍPIO"]
+tipo = "string"
+descricao = "Município de coleta da amostra, em texto livre (município, estado e país em parte das linhas)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Nome da unidade da federação de coleta, como a fonte publica."
+
+[[coluna]]
+nome = "nome_boletim"
+nome_na_fonte = ["BOLETIM"]
+tipo = "string"
+descricao = "Boletim do Programa de Monitoramento da Qualidade dos Lubrificantes (PML) em que a amostra saiu (1º, 2º, 3º)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["OBSERVAÇÃO"]
+tipo = "string"
+descricao = "Observação sobre a avaliação da amostra."

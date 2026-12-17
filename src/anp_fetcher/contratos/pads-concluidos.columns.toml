@@ -1,0 +1,89 @@
+# Contrato de colunas do dataset anp/pads-concluidos.
+
+[dataset]
+id = "pads-concluidos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_pad"
+nome_na_fonte = ["CÓDIGO DO PAD"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Programa de Avaliação de Descoberta (PAD)."
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["BLOCO"]
+tipo = "string"
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["RODADA"]
+tipo = "string"
+descricao = "Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica."
+
+[[coluna]]
+nome = "data_hora_inicio_efetivo"
+nome_na_fonte = ["INÍCIO EFETIVO"]
+tipo = "timestamp"
+formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
+descricao = "Instante de início efetivo do PAD; a fonte só informa a data (a hora é sempre meia-noite)."
+
+[[coluna]]
+nome = "data_hora_termino_efetivo"
+nome_na_fonte = ["TÉRMINO EFETIVO"]
+tipo = "timestamp"
+formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
+descricao = "Instante de término efetivo do PAD; a fonte só informa a data (a hora é sempre meia-noite)."
+
+[[coluna]]
+nome = "declarou_comercialidade"
+nome_na_fonte = ["DECLAROU COMERCIALIDADE"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não", "Nao"]
+descricao = "Se o PAD terminou com declaração de comercialidade."
+
+[[coluna]]
+nome = "nome_campo_area_desenvolvimento"
+nome_na_fonte = ["CAMPO/ÁREA DE DESENVOLVIMENTO"]
+tipo = "string"
+descricao = "Nome do campo ou da área de desenvolvimento."
+
+[[coluna]]
+nome = "nome_bacias_agrupadas"
+nome_na_fonte = ["BACIAS AGRUPADAS"]
+tipo = "string"
+descricao = "Grupo de bacias do bloco (maduras, nova fronteira, margem leste...)."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["AMBIENTE"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "nome_area_desenvolvimento"
+nome_na_fonte = ["ÁREA DE DESENVOLVIMENTO"]
+tipo = "string"
+descricao = "Nome da área de desenvolvimento, como a fonte publica."
+
+[[coluna]]
+nome = "regime_contratual"
+nome_na_fonte = ["REGIME CONTRATUAL"]
+tipo = "string"
+descricao = "Regime contratual: concessão, partilha ou ambos."

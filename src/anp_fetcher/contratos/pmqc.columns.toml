@@ -1,0 +1,128 @@
+# Contrato de colunas do dataset anp/pmqc.
+
+[dataset]
+id = "pmqc"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "data_coleta"
+nome_na_fonte = ["DataColeta"]
+tipo = "date"
+formato = ["ymd_zero", "dmy_zero"]
+descricao = "Data da coleta da amostra no posto."
+
+[[coluna]]
+nome = "codigo_amostra"
+nome_na_fonte = ["IdNumeric"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Identificador numérico da amostra."
+
+[[coluna]]
+nome = "nome_grupo_produto"
+nome_na_fonte = ["GrupoProduto"]
+tipo = "string"
+descricao = "Grupo do produto (gasolina, óleo diesel, etanol)."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["Produto"]
+tipo = "string"
+descricao = "Produto, como a fonte publica."
+
+[[coluna]]
+nome = "razao_social_posto"
+nome_na_fonte = ["RazaoSocialPosto"]
+tipo = "string"
+descricao = "Razão social do posto onde a amostra foi coletada."
+
+[[coluna]]
+nome = "cnpj_posto"
+nome_na_fonte = ["CnpjPosto"]
+tipo = "string"
+descricao = "CNPJ do posto, como a fonte publica (com máscara)."
+
+[[coluna]]
+nome = "nome_distribuidora"
+nome_na_fonte = ["Distribuidora"]
+tipo = "string"
+descricao = "Distribuidora (bandeira) do posto, ou BANDEIRA BRANCA."
+
+[[coluna]]
+nome = "endereco"
+nome_na_fonte = ["Endereço"]
+tipo = "string"
+descricao = "Endereço, como a fonte publica."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["Complemento"]
+tipo = "string"
+descricao = "Complemento do endereço, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bairro"
+nome_na_fonte = ["Bairro"]
+tipo = "string"
+descricao = "Bairro do endereço, como a fonte publica."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Município"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "latitude"
+nome_na_fonte = ["Latitude"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Latitude do posto, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "longitude"
+nome_na_fonte = ["Longitude"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Longitude do posto, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["Uf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "nome_regiao_politica"
+nome_na_fonte = ["RegiaoPolitica"]
+tipo = "string"
+descricao = "Região política do posto (Norte, Nordeste, Sudeste, Sul, Centro-Oeste)."
+
+[[coluna]]
+nome = "nome_ensaio"
+nome_na_fonte = ["Ensaio"]
+tipo = "string"
+descricao = "Ensaio de qualidade realizado (destilação, aspecto, teor de biodiesel...)."
+
+[[coluna]]
+nome = "resultado_ensaio"
+nome_na_fonte = ["Resultado"]
+tipo = "string"
+descricao = "Resultado do ensaio, como a fonte publica: número (com ponto decimal) ou texto (límpido e isento de impurezas, cor...); fica texto porque a mesma coluna mistura os dois."
+
+[[coluna]]
+nome = "unidade_ensaio"
+nome_na_fonte = ["UnidadeEnsaio"]
+tipo = "string"
+descricao = "Unidade do resultado do ensaio."
+
+[[coluna]]
+nome = "conforme"
+nome_na_fonte = ["Conforme"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não", "Nao"]
+descricao = "Se o resultado do ensaio está conforme a especificação."

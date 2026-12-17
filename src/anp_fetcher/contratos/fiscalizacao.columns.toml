@@ -1,0 +1,73 @@
+# Contrato de colunas do dataset anp/fiscalizacao.
+
+[dataset]
+id = "fiscalizacao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Município"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bairro"
+nome_na_fonte = ["Bairro"]
+tipo = "string"
+descricao = "Bairro do endereço, como a fonte publica."
+
+[[coluna]]
+nome = "endereco"
+nome_na_fonte = ["ENDEREÇO"]
+tipo = "string"
+descricao = "Endereço, como a fonte publica."
+
+[[coluna]]
+nome = "cnpj_cpf"
+nome_na_fonte = ["CNPJ/CPF"]
+tipo = "string"
+descricao = "CNPJ ou CPF do agente econômico fiscalizado, como a fonte publica (a fonte traz também códigos de identificação internos, como M2300705000000)."
+
+[[coluna]]
+nome = "nome_agente_economico"
+nome_na_fonte = ["Agente Econômico"]
+tipo = "string"
+descricao = "Nome do agente econômico fiscalizado."
+
+[[coluna]]
+nome = "segmento_fiscalizado"
+nome_na_fonte = ["Segmento Fiscalizado"]
+tipo = "string"
+descricao = "Segmento da atividade fiscalizada (revenda de combustíveis, revenda de GLP, distribuição...)."
+
+[[coluna]]
+nome = "data_documento_fiscalizacao"
+nome_na_fonte = ["DATA DO DF"]
+tipo = "date"
+formato = ["ymd", "dmy"]
+descricao = "Data do documento de fiscalização (DF)."
+
+[[coluna]]
+nome = "numero_documento"
+nome_na_fonte = ["Número do Documento"]
+tipo = "string"
+descricao = "Número do documento de fiscalização; a fonte usa valores negativos como marcador em parte das linhas."
+
+[[coluna]]
+nome = "procedimento_fiscalizacao"
+nome_na_fonte = ["Procedimento de Fiscalização"]
+tipo = "string"
+descricao = "Procedimento de fiscalização adotado (auto de infração, notificação, termo de coleta de amostra...)."
+
+[[coluna]]
+nome = "resultado"
+nome_na_fonte = ["Resultado"]
+tipo = "string"
+descricao = "Resultado da fiscalização, como a fonte publica."

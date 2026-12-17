@@ -1,0 +1,153 @@
+# Contrato de colunas do dataset anp/blocos-contrato.
+
+[dataset]
+id = "blocos-contrato"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["BLOCO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome (código) do bloco exploratório."
+
+[[coluna]]
+nome = "numero_contrato"
+nome_na_fonte = ["CONTRATO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número do contrato de exploração, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "descricao_contratados"
+nome_na_fonte = ["CONTRATADOS"]
+tipo = "string"
+descricao = "Empresas contratadas e suas participações (o operador vem marcado com asterisco), como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["AMBIENTE"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "area"
+nome_na_fonte = ["ÁREA (MIL km²)"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Área do bloco; os arquivos de 2023 em diante usam ponto decimal e os anteriores, vírgula."
+unidade = "mil km²"
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["RODADA"]
+tipo = "string"
+descricao = "Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica."
+
+[[coluna]]
+nome = "nome_periodo_exploratorio"
+nome_na_fonte = ["PERÍODO"]
+tipo = "string"
+descricao = "Período exploratório em que o bloco está (1º PE, 2º PE, suspenso, prorrogado por PAD...)."
+
+[[coluna]]
+nome = "possui_pad"
+nome_na_fonte = ["PRESENÇA PAD"]
+tipo = "bool"
+verdadeiro = ["HÁ/HOUVE PAD"]
+falso = ["NÃO HÁ/HOUVE PAD"]
+descricao = "Se há ou houve Programa de Avaliação de Descoberta (PAD) no bloco."
+
+[[coluna]]
+nome = "data_assinatura_contrato"
+nome_na_fonte = ["DATA ASSINATURA CONTRATO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de assinatura do contrato."
+
+[[coluna]]
+nome = "data_inicio_suspensao"
+nome_na_fonte = ["DATA INÍCIO SUSPENSÃO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de início da suspensão do prazo do contrato."
+
+[[coluna]]
+nome = "data_vencimento_1o_periodo_exploratorio"
+nome_na_fonte = ["1º PE VENCIMENTO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de vencimento do 1º período exploratório."
+
+[[coluna]]
+nome = "data_vencimento_2o_periodo_exploratorio"
+nome_na_fonte = ["2º PE VENCIMENTO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de vencimento do 2º período exploratório."
+
+[[coluna]]
+nome = "data_vencimento_3o_periodo_exploratorio"
+nome_na_fonte = ["3º PE VENCIMENTO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de vencimento do 3º período exploratório."
+
+[[coluna]]
+nome = "data_vencimento_ultimo_pad"
+nome_na_fonte = ["ÚLTIMO PAD VENCIMENTO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de vencimento do último Programa de Avaliação de Descoberta."
+
+[[coluna]]
+nome = "data_vencimento_fase_exploratoria"
+nome_na_fonte = ["FASE EXPLORATÓRIA VENCIMENTO"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de vencimento da fase exploratória."
+
+[[coluna]]
+nome = "quantidade_uts_compromissadas"
+nome_na_fonte = ["UTs COMPROMISSADAS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Unidades de trabalho (UT) compromissadas no programa exploratório mínimo."
+unidade = "UT"
+
+[[coluna]]
+nome = "quantidade_pocos_perfurados"
+nome_na_fonte = ["QTD POÇOS PERFURADOS"]
+tipo = "int32"
+descricao = "Quantidade de poços perfurados no bloco."
+
+[[coluna]]
+nome = "nomes_pocos_perfurados"
+nome_na_fonte = ["POÇOS PERFURADOS"]
+tipo = "string"
+descricao = "Nomes dos poços perfurados, separados por vírgula, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacias_agrupadas"
+nome_na_fonte = ["BACIAS AGRUPADAS"]
+tipo = "string"
+descricao = "Grupo de bacias a que o bloco pertence (maduras, nova fronteira, margem leste...)."
+
+[[coluna]]
+nome = "regime_contratual"
+nome_na_fonte = ["REGIME CONTRATUAL"]
+tipo = "string"
+descricao = "Regime contratual: concessão, partilha, cessão onerosa."

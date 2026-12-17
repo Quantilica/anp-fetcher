@@ -1,0 +1,61 @@
+# Contrato de colunas do dataset anp/armazenagem-terminais.
+
+[dataset]
+id = "armazenagem-terminais"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_terminal"
+nome_na_fonte = ["Tipo"]
+tipo = "string"
+descricao = "Tipo do terminal: terrestre, marítimo ou fluvial."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Municipio"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["Operador"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "quantidade_tanques"
+nome_na_fonte = ["Numero_de_tanques"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Número de tanques do terminal; a fonte grava o número com uma casa decimal (4.0)."
+
+[[coluna]]
+nome = "capacidade_nominal_petroleo"
+nome_na_fonte = ["Capacidade_nominal_petroleo"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Capacidade nominal de armazenagem de petróleo do terminal."
+unidade = "m³"
+
+[[coluna]]
+nome = "capacidade_nominal_derivados_biocombustiveis"
+nome_na_fonte = ["Capacidade_nominal_derivados_biocombustiveis"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Capacidade nominal de armazenagem de derivados e biocombustíveis do terminal."
+unidade = "m³"
+
+[[coluna]]
+nome = "capacidade_nominal_glp"
+nome_na_fonte = ["Capacidade_nominal_GLP"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Capacidade nominal de armazenagem de GLP do terminal."
+unidade = "m³"

@@ -1,0 +1,124 @@
+# Contrato de colunas do dataset anp/vdpb-abertos.
+
+[dataset]
+id = "vdpb-abertos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["Mês/Ano"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês de referência (primeiro dia do mês); a fonte grava MM/AAAA."
+
+[[coluna]]
+nome = "nome_regiao_origem"
+nome_na_fonte = ["Região Origem"]
+tipo = "string"
+descricao = "Grande região de origem da venda, como a fonte publica."
+
+[[coluna]]
+nome = "nome_regiao_destino"
+nome_na_fonte = ["Região Destino"]
+tipo = "string"
+descricao = "Grande região de destino da venda, como a fonte publica."
+
+[[coluna]]
+nome = "vendas_biodiesel"
+nome_na_fonte = ["Vendas de Biodiesel"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vendas de biodiesel da região de origem à de destino, em m³."
+unidade = "m³"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["MÊS"]
+tipo = "int32"
+descricao = "Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número."
+
+[[coluna]]
+nome = "nome_grande_regiao"
+nome_na_fonte = ["GRANDE REGIÃO", "REGIÃO"]
+tipo = "string"
+descricao = "Grande região do país, como a fonte publica (REGIÃO NORDESTE...)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UNIDADE DA FEDERAÇÃO", "ESTADO"]
+tipo = "string"
+descricao = "Nome da unidade da federação, como a fonte publica."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["PRODUTO"]
+tipo = "string"
+descricao = "Produto, como a fonte publica."
+
+[[coluna]]
+nome = "vendas"
+nome_na_fonte = ["VENDAS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vendas do combustível no mês, em m³ (pode ser negativa, por ajuste)."
+unidade = "m³"
+
+[[coluna]]
+nome = "nome_combustivel"
+nome_na_fonte = ["COMBUSTÍVEL"]
+tipo = "string"
+descricao = "Combustível vendido."
+
+[[coluna]]
+nome = "nome_vasilhame"
+nome_na_fonte = ["VASILHAME"]
+tipo = "string"
+descricao = "Vasilhame do GLP (P13, outros)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CÓDIGO IBGE"]
+tipo = "string"
+descricao = "Código IBGE do município (7 dígitos)."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["MUNICÍPIO"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "vendas_glp_p13"
+nome_na_fonte = ["P13"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vendas de GLP em botijão P13 no mês, em kg."
+unidade = "kg"
+
+[[coluna]]
+nome = "vendas_glp_outros"
+nome_na_fonte = ["OUTROS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vendas de GLP em outros vasilhames no mês, em kg."
+unidade = "kg"
+
+[[coluna]]
+nome = "nome_segmento"
+nome_na_fonte = ["SEGMENTO"]
+tipo = "string"
+descricao = "Segmento de mercado do comprador (consumidor final, posto revendedor, TRR...)."

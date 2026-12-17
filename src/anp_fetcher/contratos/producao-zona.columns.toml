@@ -1,0 +1,200 @@
+# Contrato de colunas do dataset anp/producao-zona.
+
+[dataset]
+id = "producao-zona"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_zona"
+nome_na_fonte = ["Zona"]
+tipo = "string"
+descricao = "Nome da zona produtora."
+
+[[coluna]]
+nome = "pre_sal"
+nome_na_fonte = ["Pré-sal"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Se a zona é do pré-sal."
+
+[[coluna]]
+nome = "nome_periodo_geologico"
+nome_na_fonte = ["Período"]
+tipo = "string"
+descricao = "Período geológico da zona (cretáceo, jurássico...)."
+
+[[coluna]]
+nome = "nome_epoca_geologica"
+nome_na_fonte = ["Época"]
+tipo = "string"
+descricao = "Época geológica da zona."
+
+[[coluna]]
+nome = "nome_idade_geologica"
+nome_na_fonte = ["Idade"]
+tipo = "string"
+descricao = "Idade geológica da zona."
+
+[[coluna]]
+nome = "nome_grupo_litoestratigrafico"
+nome_na_fonte = ["Grupo"]
+tipo = "string"
+descricao = "Grupo litoestratigráfico da zona."
+
+[[coluna]]
+nome = "nome_formacao"
+nome_na_fonte = ["Formação"]
+tipo = "string"
+descricao = "Formação da zona."
+
+[[coluna]]
+nome = "nome_membro"
+nome_na_fonte = ["Membro"]
+tipo = "string"
+descricao = "Membro da zona."
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nome poço ANP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "data_referencia"
+nome_na_fonte = ["Data"]
+tipo = "date"
+formato = ["dmy", "mmaaaa"]
+descricao = "Data de referência da produção (dia, ou mês quando a fonte só informa MM/AAAA)."
+
+[[coluna]]
+nome = "vazao_oleo"
+nome_na_fonte = ["Óleo (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de óleo da zona no poço."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "vazao_condensado"
+nome_na_fonte = ["Condensado (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de condensado da zona no poço."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "vazao_petroleo"
+nome_na_fonte = ["Petróleo (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de petróleo (óleo mais condensado) da zona no poço."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "vazao_gas_associado"
+nome_na_fonte = ["Gás associado (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de gás associado da zona no poço."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "vazao_gas_nao_associado"
+nome_na_fonte = ["Gás não associado (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de gás não associado da zona no poço."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "vazao_gas_total"
+nome_na_fonte = ["Gás total (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão total de gás da zona no poço."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "vazao_agua"
+nome_na_fonte = ["Água (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de água produzida da zona no poço."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "vazao_injecao_agua_descarte"
+nome_na_fonte = ["Água injetada para descarte (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de água injetada para descarte."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "vazao_injecao_agua_recuperacao_secundaria"
+nome_na_fonte = ["Água injetada para rec. secundária (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de água injetada para recuperação secundária."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "vazao_injecao_vapor"
+nome_na_fonte = ["Vapor injetado (t/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de vapor injetado."
+unidade = "t/d"
+
+[[coluna]]
+nome = "vazao_injecao_gas"
+nome_na_fonte = ["Gás injetado (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de gás injetado."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "vazao_injecao_gas_carbonico"
+nome_na_fonte = ["CO2 injetado (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de CO2 injetado."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "vazao_injecao_nitrogenio"
+nome_na_fonte = ["N2 injetado (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de nitrogênio injetado."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "vazao_injecao_outros_fluidos"
+nome_na_fonte = ["Outros fluidos injetados (m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de outros fluidos injetados."
+unidade = "m³/d"

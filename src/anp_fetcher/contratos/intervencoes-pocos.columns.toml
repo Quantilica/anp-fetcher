@@ -1,0 +1,82 @@
+# Contrato de colunas do dataset anp/intervencoes-pocos.
+
+[dataset]
+id = "intervencoes-pocos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nome_poço_anp"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP."
+
+[[coluna]]
+nome = "nome_poco_operador"
+nome_na_fonte = ["Nome_poço_operador"]
+tipo = "string"
+descricao = "Nome do poço no operador."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador_atual"
+nome_na_fonte = ["Operador_atual"]
+tipo = "string"
+descricao = "Operador atual do poço."
+
+[[coluna]]
+nome = "nome_operador_epoca"
+nome_na_fonte = ["Operador_epoca"]
+tipo = "string"
+descricao = "Operador do poço na época da intervenção."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "nome_sonda"
+nome_na_fonte = ["Sonda"]
+tipo = "string"
+descricao = "Sonda usada na intervenção (ou poço sem sonda)."
+
+[[coluna]]
+nome = "objetivo"
+nome_na_fonte = ["Objetivo"]
+tipo = "string"
+descricao = "Objetivo da intervenção (perfuração, completação, restauração...)."
+
+[[coluna]]
+nome = "data_inicio"
+nome_na_fonte = ["Data_início"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de início da intervenção."
+
+[[coluna]]
+nome = "data_termino"
+nome_na_fonte = ["Data_término"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de término da intervenção."
+
+[[coluna]]
+nome = "quantidade_dias_intervencao"
+nome_na_fonte = ["Dias_em_intervenção"]
+tipo = "int32"
+descricao = "Duração da intervenção."
+unidade = "dias"

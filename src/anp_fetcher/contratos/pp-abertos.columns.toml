@@ -1,0 +1,71 @@
+# Contrato de colunas do dataset anp/pp-abertos.
+
+[dataset]
+id = "pp-abertos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["MÊS"]
+tipo = "int32"
+descricao = "Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UNIDADE DA FEDERAÇÃO"]
+tipo = "string"
+descricao = "Nome da unidade da federação, como a fonte publica."
+
+[[coluna]]
+nome = "nome_refinaria"
+nome_na_fonte = ["REFINARIA"]
+tipo = "string"
+descricao = "Nome (sigla) da refinaria."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["PRODUTO"]
+tipo = "string"
+descricao = "Produto, como a fonte publica."
+
+[[coluna]]
+nome = "producao"
+nome_na_fonte = ["PRODUÇÃO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Produção do derivado no mês, em m³."
+unidade = "m³"
+
+[[coluna]]
+nome = "nome_produtor"
+nome_na_fonte = ["PRODUTOR"]
+tipo = "string"
+descricao = "Nome (sigla) do produtor petroquímico ou de derivados."
+
+[[coluna]]
+nome = "nome_central_petroquimica"
+nome_na_fonte = ["CENTRAL PETROQUÍMICA"]
+tipo = "string"
+descricao = "Nome da central petroquímica."
+
+[[coluna]]
+nome = "nome_materia_prima"
+nome_na_fonte = ["MATÉRIA PRIMA"]
+tipo = "string"
+descricao = "Matéria-prima processada (petróleo nacional, petróleo importado, outras cargas)."
+
+[[coluna]]
+nome = "volume_processado"
+nome_na_fonte = ["PROCESSADO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de matéria-prima processado no mês, em m³."
+unidade = "m³"

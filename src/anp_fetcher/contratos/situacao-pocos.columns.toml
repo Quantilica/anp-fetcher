@@ -1,0 +1,165 @@
+# Contrato de colunas do dataset anp/situacao-pocos.
+
+[dataset]
+id = "situacao-pocos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nome_poço_anp"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador_atual"
+nome_na_fonte = ["Operador_atual"]
+tipo = "string"
+descricao = "Operador atual do poço."
+
+[[coluna]]
+nome = "data_inicio_perfuracao"
+nome_na_fonte = ["Data_início_perfuração"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de início da perfuração."
+
+[[coluna]]
+nome = "data_termino_perfuracao"
+nome_na_fonte = ["Data_término_perfuração"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de término da perfuração."
+
+[[coluna]]
+nome = "data_conclusao_poco"
+nome_na_fonte = ["Data_conclusão_poço"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de conclusão do poço."
+
+[[coluna]]
+nome = "competencia_inicio_operacao"
+nome_na_fonte = ["Data_início_operação_(mês/ano)"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês de início da operação do poço (primeiro dia do mês)."
+
+[[coluna]]
+nome = "competencia_ultima_operacao"
+nome_na_fonte = ["Data_última_operação_(mês/ano)"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês da última operação do poço (primeiro dia do mês)."
+
+[[coluna]]
+nome = "competencia_inicio_producao"
+nome_na_fonte = ["Data_início_produção_(mês/ano)"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês de início da produção do poço (primeiro dia do mês)."
+
+[[coluna]]
+nome = "competencia_ultima_producao"
+nome_na_fonte = ["Data_última_produçaõ_(mês/ano)"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês da última produção do poço (primeiro dia do mês); o cabeçalho da fonte tem erro de grafia (produçaõ)."
+
+[[coluna]]
+nome = "competencia_inicio_injecao"
+nome_na_fonte = ["Data_início_injeção_(mês/ano)"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês de início da injeção no poço (primeiro dia do mês)."
+
+[[coluna]]
+nome = "competencia_ultima_injecao"
+nome_na_fonte = ["Data_última_injeção_(mês/ano)"]
+tipo = "date"
+formato = "mmaaaa"
+descricao = "Mês da última injeção no poço (primeiro dia do mês)."
+
+[[coluna]]
+nome = "em_operacao"
+nome_na_fonte = ["Em_operação_(produção_ou_injeção)"]
+tipo = "bool"
+verdadeiro = ["SIM", "Sim"]
+falso = ["NÃO", "Não", "NAO"]
+descricao = "Se o poço está em operação (produzindo ou injetando)."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "latitude_base"
+nome_na_fonte = ["Latitude_da_base"]
+tipo = "string"
+descricao = "Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica."
+
+[[coluna]]
+nome = "longitude_base"
+nome_na_fonte = ["Longitude_da_base"]
+tipo = "string"
+descricao = "Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["Estado"]
+tipo = "string"
+descricao = "Nome da unidade da federação, como a fonte publica."
+
+[[coluna]]
+nome = "data_referencia_situacao"
+nome_na_fonte = ["Data_de_referência_situação"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de referência da situação do poço."
+
+[[coluna]]
+nome = "data_atualizacao_situacao"
+nome_na_fonte = ["Data_atualização_da_situação"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de atualização da situação do poço."
+
+[[coluna]]
+nome = "situacao_poco"
+nome_na_fonte = ["Situação_do_poço"]
+tipo = "string"
+descricao = "Situação do poço (produzindo, fechado, abandonado temporariamente...)."
+
+[[coluna]]
+nome = "metodo_elevacao"
+nome_na_fonte = ["Método_de_elevação"]
+tipo = "string"
+descricao = "Método de elevação do poço (surgente, bombeio mecânico...)."
+
+[[coluna]]
+nome = "tipo_ultima_intervencao"
+nome_na_fonte = ["Última_intervenção"]
+tipo = "string"
+descricao = "Tipo da última intervenção no poço (restauração, completação...)."
+
+[[coluna]]
+nome = "data_ultima_intervencao"
+nome_na_fonte = ["Data_última_intervenção"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data da última intervenção no poço."

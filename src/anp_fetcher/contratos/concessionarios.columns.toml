@@ -1,0 +1,80 @@
+# Contrato de colunas do dataset anp/concessionarios.
+
+[dataset]
+id = "concessionarios"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_fantasia"
+nome_na_fonte = ["Nome Fantasia"]
+tipo = "string"
+descricao = "Nome fantasia do concessionário, como a fonte publica (em linhas antigas traz o nome do bloco)."
+
+[[coluna]]
+nome = "razao_social"
+nome_na_fonte = ["Razão Social"]
+tipo = "string"
+descricao = "Razão social da empresa, como a fonte publica."
+
+[[coluna]]
+nome = "nome_grupo_economico"
+nome_na_fonte = ["Grupo"]
+tipo = "string"
+descricao = "Grupo econômico do concessionário."
+
+[[coluna]]
+nome = "nome_pais"
+nome_na_fonte = ["País"]
+tipo = "string"
+descricao = "País da sede do concessionário, como a fonte publica."
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["BID"]
+tipo = "string"
+descricao = "Rodada de licitações (BID) em que o contrato foi assinado, como a fonte publica."
+
+[[coluna]]
+nome = "numero_contrato"
+nome_na_fonte = ["Número Contrato"]
+tipo = "string"
+descricao = "Número do contrato, como a fonte publica."
+
+[[coluna]]
+nome = "fase_contrato"
+nome_na_fonte = ["Fase"]
+tipo = "string"
+descricao = "Fase do contrato: exploração, avaliação ou produção."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+descricao = "CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida)."
+
+[[coluna]]
+nome = "nome_participante"
+nome_na_fonte = ["Nome"]
+tipo = "string"
+descricao = "Nome do participante do consórcio; o operador vem marcado com o prefixo (Operador)."
+
+[[coluna]]
+nome = "percentual_participacao"
+nome_na_fonte = ["% Participação"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Participação do concessionário no contrato."
+unidade = "%"
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."

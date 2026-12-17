@@ -1,0 +1,60 @@
+# Contrato de colunas do dataset anp/atividades-investimentos.
+
+[dataset]
+id = "atividades-investimentos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "nome_atividade"
+nome_na_fonte = ["Atividade"]
+tipo = "string"
+descricao = "Atividade realizada, como a fonte publica."
+
+[[coluna]]
+nome = "quantidade_realizada"
+nome_na_fonte = ["Quantidade realizada"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Quantidade realizada da atividade, na unidade de unidade_atividade."
+
+[[coluna]]
+nome = "unidade_atividade"
+nome_na_fonte = ["Unidade da Atividade"]
+tipo = "string"
+descricao = "Unidade em que se mede a quantidade da atividade (unidade, quilômetro, quilômetro quadrado)."
+
+[[coluna]]
+nome = "valor_investimento_reais"
+nome_na_fonte = ["Investimento R$"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Investimento realizado na atividade."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_investimento_dolares"
+nome_na_fonte = ["Investimento US$"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Investimento realizado na atividade."
+unidade = "US$"

@@ -1,0 +1,82 @@
+# Contrato de colunas do dataset anp/tancagem.
+
+[dataset]
+id = "tancagem"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "data_referencia"
+nome_na_fonte = ["Data"]
+tipo = "date"
+formato = ["ymd_zero", "dmy_zero"]
+descricao = "Data de referência da declaração de tancagem."
+
+[[coluna]]
+nome = "razao_social"
+nome_na_fonte = ["NomeEmpresarial"]
+tipo = "string"
+descricao = "Razão social da empresa dona da instalação."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["Uf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação da instalação."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Municipio"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["Cnpj"]
+tipo = "string"
+descricao = "CNPJ da empresa, como a fonte publica (14 dígitos)."
+
+[[coluna]]
+nome = "codigo_instalacao"
+nome_na_fonte = ["CodInstalacao"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da instalação na ANP."
+
+[[coluna]]
+nome = "nome_segmento"
+nome_na_fonte = ["Segmento"]
+tipo = "string"
+descricao = "Segmento da instalação (base de combustíveis, terminal, base de TRR...)."
+
+[[coluna]]
+nome = "descricao_detalhe_instalacao"
+nome_na_fonte = ["DetalheInstalacao"]
+tipo = "string"
+descricao = "Detalhe da instalação (exclusiva, planta de produção, marítimo...)."
+
+[[coluna]]
+nome = "tag_unidade"
+nome_na_fonte = ["Tag"]
+tipo = "string"
+descricao = "Identificação (tag) da unidade de tancagem, como a fonte publica."
+
+[[coluna]]
+nome = "tipo_unidade"
+nome_na_fonte = ["TipoDaUnidade"]
+tipo = "string"
+descricao = "Tipo da unidade (tanque, vaso de pressão, esfera)."
+
+[[coluna]]
+nome = "nome_grupo_produtos"
+nome_na_fonte = ["GrupoDeProdutos"]
+tipo = "string"
+descricao = "Grupo de produtos armazenados (derivados e biocombustíveis, GLP, outros)."
+
+[[coluna]]
+nome = "capacidade_tancagem"
+nome_na_fonte = ["TancagemM3"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Capacidade de tancagem da unidade."
+unidade = "m³"

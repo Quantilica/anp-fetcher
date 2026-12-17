@@ -1,0 +1,329 @@
+# Contrato de colunas do dataset anp/distribuidores.
+
+[dataset]
+id = "distribuidores"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_contrato"
+nome_na_fonte = ["TIPO DE CONTRATO"]
+tipo = "string"
+descricao = "Tipo do contrato de cessão de espaço ou de carregamento."
+
+[[coluna]]
+nome = "razao_social_cedente"
+nome_na_fonte = ["RAZÃO SOCIAL DA CEDENTE"]
+tipo = "string"
+descricao = "Razão social da empresa cedente do espaço."
+
+[[coluna]]
+nome = "cnpj_cedente"
+nome_na_fonte = ["CNPJ DA CEDENTE"]
+tipo = "string"
+descricao = "CNPJ da cedente, como a fonte publica, com máscara."
+
+[[coluna]]
+nome = "numero_autorizacao_operacao_cedente"
+nome_na_fonte = ["N° AO DA CEDENTE"]
+tipo = "string"
+descricao = "Número da autorização de operação (AO) da cedente, no formato número/ano."
+
+[[coluna]]
+nome = "nome_municipio_cedente"
+nome_na_fonte = ["MUNICÍPIO DA CEDENTE"]
+tipo = "string"
+descricao = "Município da cedente."
+
+[[coluna]]
+nome = "sigla_uf_cedente"
+nome_na_fonte = ["UF DA CEDENTE"]
+tipo = "string"
+descricao = "Sigla da unidade da federação da cedente."
+
+[[coluna]]
+nome = "razao_social_cessionaria"
+nome_na_fonte = ["RAZÃO SOCIAL DA CESSIONÁRIA"]
+tipo = "string"
+descricao = "Razão social da empresa cessionária do espaço."
+
+[[coluna]]
+nome = "cnpj_cessionaria"
+nome_na_fonte = ["CNPJ DA CESSIONÁRIA"]
+tipo = "string"
+descricao = "CNPJ da cessionária, como a fonte publica, com máscara."
+
+[[coluna]]
+nome = "numero_autorizacao_exercicio_cessionaria"
+nome_na_fonte = ["N° DA AEA CESSIONÁRIA"]
+tipo = "string"
+descricao = "Número da autorização de exercício de atividade (AEA) da cessionária, no formato número/ano."
+
+[[coluna]]
+nome = "descricao_ato_homologacao_inicio_contrato"
+nome_na_fonte = ["INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)"]
+tipo = "string"
+descricao = "Ato de homologação que marca o início do contrato (ofício e data), como a fonte publica."
+
+[[coluna]]
+nome = "numero_processo"
+nome_na_fonte = ["PROCESSO"]
+tipo = "string"
+descricao = "Número do processo administrativo, como a fonte publica."
+
+[[coluna]]
+nome = "data_termino_contrato"
+nome_na_fonte = ["TÉRMINO CONTRATO"]
+tipo = "date"
+formato = "dmy"
+max_invalid_frac = 0.01
+descricao = "Data de término do contrato; a fonte traz datas impossíveis (31/11/2027) em poucas linhas, que ficam nulas."
+
+[[coluna]]
+nome = "volume_contratado"
+nome_na_fonte = ["VOLUME (m³)"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume total contratado."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_gasolina_a"
+nome_na_fonte = ["Gasolina A"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de gasolina A."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_gasolina_a_premium"
+nome_na_fonte = ["Gasolina A - Premium"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de gasolina A premium."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_gasolina_c"
+nome_na_fonte = ["Gasolina C"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de gasolina C."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_b100"
+nome_na_fonte = ["B100"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de biodiesel (B100)."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_eac"
+nome_na_fonte = ["EAC"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de etanol anidro combustível (EAC)."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_ehc"
+nome_na_fonte = ["EHC"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de etanol hidratado combustível (EHC)."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_diesel_a_s500"
+nome_na_fonte = ["Óleo Diesel A S500"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo diesel A S500."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_diesel_a_s10"
+nome_na_fonte = ["Óleo Diesel A S10"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo diesel A S10."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_diesel_b_s500"
+nome_na_fonte = ["Óleo Diesel B S500"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo diesel B S500."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_diesel_b_s10"
+nome_na_fonte = ["Óleo Diesel B S10"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo diesel B S10."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_diesel_c_s10"
+nome_na_fonte = ["Diesel C S10"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo diesel C S10."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_diesel_mar"
+nome_na_fonte = ["Óleo Diesel Mar"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo diesel marítimo."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_combustivel_1a"
+nome_na_fonte = ["OC - 1A"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo combustível 1A."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_oleo_combustivel_1b"
+nome_na_fonte = ["OC - 1B"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de óleo combustível 1B."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_gav"
+nome_na_fonte = ["GAV"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de gasolina de aviação (GAV)."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_qav"
+nome_na_fonte = ["QAV"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de querosene de aviação (QAV)."
+unidade = "m³"
+
+[[coluna]]
+nome = "volume_querosene_iluminante"
+nome_na_fonte = ["Querosene Iluminante"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume contratado de querosene iluminante."
+unidade = "m³"
+
+[[coluna]]
+nome = "codigo_agente"
+nome_na_fonte = ["Código Agente"]
+tipo = "string"
+descricao = "Código do agente (distribuidor) na ANP."
+
+[[coluna]]
+nome = "codigo_agente_isimp"
+nome_na_fonte = ["Código Agente i-SIMP"]
+tipo = "string"
+descricao = "Código do agente no sistema i-SIMP da ANP."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+descricao = "CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida)."
+
+[[coluna]]
+nome = "nome_reduzido"
+nome_na_fonte = ["Nome Reduzido"]
+tipo = "string"
+descricao = "Nome reduzido (curto) do distribuidor."
+
+[[coluna]]
+nome = "razao_social"
+nome_na_fonte = ["Razão Social"]
+tipo = "string"
+descricao = "Razão social da empresa, como a fonte publica."
+
+[[coluna]]
+nome = "endereco_matriz"
+nome_na_fonte = ["Endereço da Matriz"]
+tipo = "string"
+descricao = "Endereço da matriz do distribuidor, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bairro"
+nome_na_fonte = ["Bairro"]
+tipo = "string"
+descricao = "Bairro do endereço, como a fonte publica."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Municipio"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+descricao = "CEP, como a fonte publica."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Situação"]
+tipo = "string"
+descricao = "Situação da autorização do distribuidor (autorizada, cancelada, revogada...)."
+
+[[coluna]]
+nome = "data_inicio_situacao"
+nome_na_fonte = ["Início da Situação"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de início da situação atual da autorização."
+
+[[coluna]]
+nome = "data_publicacao"
+nome_na_fonte = ["Data Publicação"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de publicação do ato de autorização."
+
+[[coluna]]
+nome = "tipo_ato"
+nome_na_fonte = ["Tipo de Ato"]
+tipo = "string"
+descricao = "Tipo do ato (autorização, despacho)."
+
+[[coluna]]
+nome = "tipo_autorizacao"
+nome_na_fonte = ["Tipo de Autorização"]
+tipo = "string"
+descricao = "Tipo da autorização (autorização de exercício de atividade, autorização de operação...)."
+
+[[coluna]]
+nome = "numero_autorizacao"
+nome_na_fonte = ["Número da Autorização"]
+tipo = "string"
+descricao = "Número da autorização, como a fonte publica (pode trazer o ofício)."
+
+[[coluna]]
+nome = "data_fim"
+nome_na_fonte = ["Data Fim"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de fim da autorização; vazia em todas as linhas do lake."

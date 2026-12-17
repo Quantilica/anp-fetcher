@@ -1,0 +1,73 @@
+# Contrato de colunas do dataset anp/aditamento-conteudo-local.
+
+[dataset]
+id = "aditamento-conteudo-local"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_ordem"
+nome_na_fonte = ["Ordem"]
+tipo = "int32"
+descricao = "Número de ordem da solicitação na planilha da ANP."
+
+[[coluna]]
+nome = "descricao_solicitacao"
+nome_na_fonte = ["Solicitação"]
+tipo = "string"
+descricao = "Identificação da solicitação de aditamento (carta ou documento do operador), como a fonte publica."
+
+[[coluna]]
+nome = "data_protocolo"
+nome_na_fonte = ["Data do Protocolo"]
+tipo = "date"
+formato = ["dmy", "serial_excel"]
+descricao = "Data em que a solicitação foi protocolada na ANP; em parte das linhas a fonte grava o número de série do Excel."
+
+[[coluna]]
+nome = "numero_contrato"
+nome_na_fonte = ["Contrato"]
+tipo = "string"
+descricao = "Número do processo do contrato de concessão, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["Operador do Contrato"]
+tipo = "string"
+descricao = "Nome da empresa operadora do contrato."
+
+[[coluna]]
+nome = "nome_bloco_campo"
+nome_na_fonte = ["Nome do Bloco / Campo"]
+tipo = "string"
+descricao = "Nome do bloco ou do campo do contrato."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Ambiente do bloco ou do campo: Terra ou Mar."
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["Rodada"]
+tipo = "string"
+descricao = "Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Status"]
+tipo = "string"
+descricao = "Situação da solicitação (assinado, publicado, analisado), como a fonte publica."
+
+[[coluna]]
+nome = "descricao_extrato_dou"
+nome_na_fonte = ["Link Extrato DOU"]
+tipo = "string"
+descricao = "Texto da coluna Link Extrato DOU: resultado do aditamento (bloco alcançado ou não pelo termo), sem o link."

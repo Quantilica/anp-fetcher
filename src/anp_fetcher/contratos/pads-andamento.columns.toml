@@ -1,0 +1,81 @@
+# Contrato de colunas do dataset anp/pads-andamento.
+
+[dataset]
+id = "pads-andamento"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_pad"
+nome_na_fonte = ["CÓDIGO DO PAD"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Programa de Avaliação de Descoberta (PAD)."
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["BLOCO"]
+tipo = "string"
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["RODADA"]
+tipo = "string"
+descricao = "Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SITUAÇÃO"]
+tipo = "string"
+descricao = "Situação do PAD (ativo, suspenso, postergação de declaração...)."
+
+[[coluna]]
+nome = "data_hora_inicio_efetivo"
+nome_na_fonte = ["INÍCIO EFETIVO"]
+tipo = "timestamp"
+formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
+descricao = "Instante de início efetivo do PAD; a fonte só informa a data (a hora é sempre meia-noite)."
+
+[[coluna]]
+nome = "data_hora_termino_previsto"
+nome_na_fonte = ["TÉRMINO PREVISTO"]
+tipo = "timestamp"
+formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
+descricao = "Instante previsto de término do PAD; a fonte só informa a data (a hora é sempre meia-noite)."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["AMBIENTE"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "descricao_contratados"
+nome_na_fonte = ["CONTRATADOS"]
+tipo = "string"
+descricao = "Empresas contratadas e suas participações (o operador vem marcado com asterisco)."
+
+[[coluna]]
+nome = "nome_bacias_agrupadas"
+nome_na_fonte = ["BACIAS AGRUPADAS"]
+tipo = "string"
+descricao = "Grupo de bacias do bloco (maduras, nova fronteira, margem leste...)."
+
+[[coluna]]
+nome = "regime_contratual"
+nome_na_fonte = ["REGIME CONTRATUAL"]
+tipo = "string"
+descricao = "Regime contratual: concessão, partilha ou ambos."

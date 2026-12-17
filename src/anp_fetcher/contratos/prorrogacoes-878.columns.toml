@@ -1,0 +1,45 @@
+# Contrato de colunas do dataset anp/prorrogacoes-878.
+
+[dataset]
+id = "prorrogacoes-878"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["Bloco"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "nome_contrato"
+nome_na_fonte = ["Contrato"]
+tipo = "string"
+descricao = "Nome do contrato (identificação curta), como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["Operador"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "nome_etapa_prorrogada"
+nome_na_fonte = ["Etapa Prorrogada"]
+tipo = "string"
+descricao = "Etapa do contrato prorrogada (1º período exploratório, PAD, período único...)."
+
+[[coluna]]
+nome = "data_efetivacao_prorrogacao"
+nome_na_fonte = ["Efetivação da Prorrogação"]
+tipo = "date"
+formato = ["dmy_zero", "ymd_zero"]
+descricao = "Data de efetivação da prorrogação."
+
+[[coluna]]
+nome = "data_adesao_resolucao"
+nome_na_fonte = ["Data de Adesão à Resolução"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de adesão do contrato à resolução que prorroga os prazos."

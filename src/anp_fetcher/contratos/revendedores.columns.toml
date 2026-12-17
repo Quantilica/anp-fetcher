@@ -1,0 +1,87 @@
+# Contrato de colunas do dataset anp/revendedores.
+
+[dataset]
+id = "revendedores"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_isimp"
+nome_na_fonte = ["CODIGOISIMP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do agente no sistema i-SIMP da ANP."
+
+[[coluna]]
+nome = "numero_autorizacao"
+nome_na_fonte = ["AUTORIZACAO"]
+tipo = "string"
+descricao = "Número da autorização de exercício da atividade, como a fonte publica."
+
+[[coluna]]
+nome = "data_publicacao"
+nome_na_fonte = ["DATAPUBLICACAO"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de publicação da autorização."
+
+[[coluna]]
+nome = "razao_social"
+nome_na_fonte = ["RAZAOSOCIAL"]
+tipo = "string"
+descricao = "Razão social da empresa, como a fonte publica."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+descricao = "CNPJ da revenda, como a fonte publica (sem máscara nesta fonte)."
+
+[[coluna]]
+nome = "endereco"
+nome_na_fonte = ["ENDERECO"]
+tipo = "string"
+descricao = "Endereço, como a fonte publica."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["COMPLEMENTO"]
+tipo = "string"
+descricao = "Complemento do endereço, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bairro"
+nome_na_fonte = ["BAIRRO"]
+tipo = "string"
+descricao = "Bairro do endereço, como a fonte publica."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+descricao = "CEP, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["MUNICIPIO"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bandeira"
+nome_na_fonte = ["BANDEIRA"]
+tipo = "string"
+descricao = "Bandeira (distribuidora) do posto, ou BANDEIRA BRANCA."
+
+[[coluna]]
+nome = "data_vinculacao"
+nome_na_fonte = ["DATAVINCULACAO"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de vinculação da revenda à distribuidora ou à bandeira."

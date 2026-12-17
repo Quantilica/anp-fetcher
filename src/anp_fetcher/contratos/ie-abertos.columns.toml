@@ -1,0 +1,63 @@
+# Contrato de colunas do dataset anp/ie-abertos.
+
+[dataset]
+id = "ie-abertos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["MÊS"]
+tipo = "int32"
+descricao = "Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["PRODUTO"]
+tipo = "string"
+descricao = "Produto, como a fonte publica."
+
+[[coluna]]
+nome = "operacao_comercial"
+nome_na_fonte = ["OPERAÇÃO COMERCIAL"]
+tipo = "string"
+descricao = "Operação comercial: importação ou exportação."
+
+[[coluna]]
+nome = "volume_importado_exportado"
+nome_na_fonte = ["IMPORTADO / EXPORTADO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume importado ou exportado do produto, com sinal quando a fonte o dá (saldo); unidade conforme o produto na fonte."
+unidade = "m³"
+
+[[coluna]]
+nome = "valor_dispendio_receita"
+nome_na_fonte = ["DISPÊNDIO / RECEITA"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Dispêndio (importação) ou receita (exportação) com o produto, com sinal quando a fonte o dá (saldo)."
+unidade = "US$"
+
+[[coluna]]
+nome = "volume_importado"
+nome_na_fonte = ["IMPORTADO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume importado do produto, conforme a unidade da fonte."
+unidade = "m³"
+
+[[coluna]]
+nome = "valor_dispendio"
+nome_na_fonte = ["DISPÊNDIO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Dispêndio com a importação do produto."
+unidade = "US$"

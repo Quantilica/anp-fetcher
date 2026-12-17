@@ -1,0 +1,54 @@
+# Contrato de colunas do dataset anp/comercializacao-gn.
+
+[dataset]
+id = "comercializacao-gn"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["Mês"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Mês de referência do registro (1 a 12)."
+
+[[coluna]]
+nome = "preco_medio"
+nome_na_fonte = ["Preço em Reais por MMBtu"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Preço médio da comercialização de gás natural."
+unidade = "R$/MMBtu"
+
+[[coluna]]
+nome = "volume_medio_diario"
+nome_na_fonte = ["Volume em mil metros cúbicos/dia"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume médio diário comercializado."
+unidade = "mil m³/dia"
+
+[[coluna]]
+nome = "tipo_mercado"
+nome_na_fonte = ["TipoMercado"]
+tipo = "string"
+descricao = "Tipo de mercado: térmico ou não térmico."
+
+[[coluna]]
+nome = "nome_regiao_agregada"
+nome_na_fonte = ["RegiãoAgregada"]
+tipo = "string"
+descricao = "Região agregada (Norte-Nordeste, Sudeste, Sul-Centro-Oeste), como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia_agregada"
+nome_na_fonte = ["BaciaAgregada"]
+tipo = "string"
+descricao = "Bacia ou grupo de bacias de origem do gás (Campos, Santos, demais bacias), como a fonte publica."

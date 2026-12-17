@@ -1,0 +1,175 @@
+# Contrato de colunas do dataset anp/incidentes.
+
+[dataset]
+id = "incidentes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_incidente"
+nome_na_fonte = ["Numero"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número do incidente na ANP, no formato AAMM/NNNNNN."
+
+[[coluna]]
+nome = "classificacao_incidente"
+nome_na_fonte = ["Classificacao_do_incidente"]
+tipo = "string"
+descricao = "Classificação do incidente quanto ao dano (à saúde, ao meio ambiente, à instalação...)."
+
+[[coluna]]
+nome = "tipo_ferimento_fatalidade"
+nome_na_fonte = ["Tipo_de_Ferimento_barra_Fatalidade"]
+tipo = "string"
+descricao = "Tipo de ferimento ou de fatalidade do incidente com vítimas."
+
+[[coluna]]
+nome = "nome_empresa"
+nome_na_fonte = ["Empresa"]
+tipo = "string"
+descricao = "Empresa que comunicou o incidente."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+descricao = "CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida)."
+
+[[coluna]]
+nome = "data_criacao"
+nome_na_fonte = ["Data_de_criacao"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de criação do registro do incidente."
+
+[[coluna]]
+nome = "autoridades_comunicadas"
+nome_na_fonte = ["Autoridades_comunicadas"]
+tipo = "string"
+descricao = "Autoridades comunicadas do incidente, como a fonte publica."
+
+[[coluna]]
+nome = "nome_instalacao"
+nome_na_fonte = ["Instalacao"]
+tipo = "string"
+descricao = "Nome da instalação, como a fonte publica."
+
+[[coluna]]
+nome = "data_primeira_observacao"
+nome_na_fonte = ["Data_da_primeira_observacao"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data da primeira observação do incidente."
+
+[[coluna]]
+nome = "hora_primeira_observacao"
+nome_na_fonte = ["Hora_da_primeira_observacao"]
+tipo = "time"
+formato = "hms_ou_hm"
+descricao = "Hora da primeira observação do incidente."
+
+[[coluna]]
+nome = "latitude"
+nome_na_fonte = ["Latitude"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Latitude do incidente, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "longitude"
+nome_na_fonte = ["Longitude"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Longitude do incidente, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "descricao_localizacao"
+nome_na_fonte = ["Endereco"]
+tipo = "string"
+descricao = "Localização do incidente em texto (bacia, campo, instalação), como a fonte publica."
+
+[[coluna]]
+nome = "situacao_descarga"
+nome_na_fonte = ["Situacao_atual_descarga"]
+tipo = "string"
+descricao = "Situação atual da comunicação de descarga (fechada, aprovada, retificada...)."
+
+[[coluna]]
+nome = "data_estimada_incidente"
+nome_na_fonte = ["Data_estimada_do_incidente"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data estimada do incidente."
+
+[[coluna]]
+nome = "hora_incidente"
+nome_na_fonte = ["Hora_do_incidente"]
+tipo = "time"
+formato = "hms_ou_hm"
+descricao = "Hora estimada do incidente."
+
+[[coluna]]
+nome = "quantidade_feridos_graves"
+nome_na_fonte = ["Numero_de_feridos_graves"]
+tipo = "int32"
+descricao = "Número de feridos graves no incidente."
+
+[[coluna]]
+nome = "quantidade_fatalidades"
+nome_na_fonte = ["Numero_Fatalidades"]
+tipo = "int32"
+descricao = "Número de fatalidades no incidente."
+
+[[coluna]]
+nome = "descricao_incidente"
+nome_na_fonte = ["Breve_Descricao_Incidente"]
+tipo = "string"
+descricao = "Breve descrição do incidente, como a fonte publica."
+
+[[coluna]]
+nome = "codigo_incidente"
+nome_na_fonte = ["Codigo"]
+tipo = "string"
+descricao = "Código interno do incidente."
+
+[[coluna]]
+nome = "numero_imo"
+nome_na_fonte = ["Numero_IMO"]
+tipo = "string"
+descricao = "Número IMO da embarcação envolvida (0 quando não se aplica)."
+
+[[coluna]]
+nome = "nome_substancias"
+nome_na_fonte = ["Substancias"]
+tipo = "string"
+descricao = "Substâncias envolvidas (óleo, fluido hidráulico, água produzida...)."
+
+[[coluna]]
+nome = "volume"
+nome_na_fonte = ["Volume"]
+tipo = "float64"
+separador_decimal = ","
+max_invalid_frac = 0.01
+descricao = "Volume da substância liberada, na unidade da fonte (m³); poucos valores vêm com vírgula no fim (1428,), que não são número e ficam nulos."
+unidade = "m³"
+
+[[coluna]]
+nome = "tipo_incidente"
+nome_na_fonte = ["Tipo_de_incidente"]
+tipo = "string"
+descricao = "Tipo do incidente (SSO: segurança operacional e saúde, e outros), como a fonte publica."
+
+[[coluna]]
+nome = "classificacao_gravidade"
+nome_na_fonte = ["DSC_GRAVIDADE_TIPO"]
+tipo = "string"
+descricao = "Gravidade do tipo de incidente (leve, moderado, grave)."
+
+[[coluna]]
+nome = "classificacao_quase_acidente_acidente"
+nome_na_fonte = ["DSC_QUASE_ACIDENTE_ACIDENTE"]
+tipo = "string"
+descricao = "Se o incidente foi quase acidente ou acidente."

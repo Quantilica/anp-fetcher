@@ -1,0 +1,96 @@
+# Contrato de colunas do dataset anp/plataformas-operacao.
+
+[dataset]
+id = "plataformas-operacao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "sigla_instalacao"
+nome_na_fonte = ["SIGLA DA INSTALAÇÃO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da instalação (plataforma)."
+
+[[coluna]]
+nome = "nome_instalacao"
+nome_na_fonte = ["NOME DA INSTALAÇÃO"]
+tipo = "string"
+descricao = "Nome da instalação (plataforma)."
+
+[[coluna]]
+nome = "nome_campos"
+nome_na_fonte = ["CAMPOS"]
+tipo = "string"
+descricao = "Campos atendidos pela instalação, separados por barra."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "classificacao"
+nome_na_fonte = ["CLASSIFICAÇÃO"]
+tipo = "string"
+descricao = "Tipo da unidade (FPSO, plataforma fixa, semissubmersível...)."
+
+[[coluna]]
+nome = "lamina_dagua"
+nome_na_fonte = ["LÂMINA D'ÁGUA (m)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Lâmina d'água no local da instalação."
+unidade = "m"
+
+[[coluna]]
+nome = "sistema_escoamento"
+nome_na_fonte = ["SISTEMA DE ESCOAMENTO"]
+tipo = "string"
+descricao = "Sistema de escoamento da produção (navio aliviador, duto ou ambos)."
+
+[[coluna]]
+nome = "ano_inicio_operacao"
+nome_na_fonte = ["ANO DE INÍCIO DE OPERAÇÃO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de início de operação da instalação."
+
+[[coluna]]
+nome = "latitude"
+nome_na_fonte = ["LATITUDE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Latitude da instalação, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "longitude"
+nome_na_fonte = ["LONGITUDE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Longitude da instalação, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "capacidade_producao_petroleo"
+nome_na_fonte = ["CAPACIDADE DE PRODUÇÃO DE PETRÓLEO (bbl/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Capacidade de produção de petróleo da instalação."
+unidade = "bbl/d"
+
+[[coluna]]
+nome = "capacidade_producao_gas_natural"
+nome_na_fonte = ["CAPACIDADE DE PRODUÇÃO DE GÁS NATURAL (Mil m³/d)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Capacidade de produção de gás natural da instalação."
+unidade = "mil m³/d"

@@ -1,0 +1,110 @@
+# Contrato de colunas do dataset anp/movimentacao-gn.
+
+[dataset]
+id = "movimentacao-gn"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_instalacao_transporte"
+nome_na_fonte = ["Código da Instalação de Transporte"]
+tipo = "string"
+descricao = "Código da instalação de transporte (sistema de gasodutos)."
+
+[[coluna]]
+nome = "nome_instalacao_transporte"
+nome_na_fonte = ["Nome da Instalação de Transporte"]
+tipo = "string"
+descricao = "Nome da instalação de transporte (GASBOL, GASJAP...)."
+
+[[coluna]]
+nome = "nome_instalacao_gasoduto"
+nome_na_fonte = ["Nome da Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Nome do ponto (entrega ou recebimento) do gasoduto."
+
+[[coluna]]
+nome = "codigo_instalacao_gasoduto"
+nome_na_fonte = ["Código da Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Código do ponto do gasoduto."
+
+[[coluna]]
+nome = "tipo_instalacao_gasoduto"
+nome_na_fonte = ["Tipo da instalação de Gasoduto"]
+tipo = "string"
+descricao = "Tipo do ponto: entrega ou recebimento."
+
+[[coluna]]
+nome = "nome_municipio_instalacao_gasoduto"
+nome_na_fonte = ["Nome do Município da Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Município do ponto do gasoduto."
+
+[[coluna]]
+nome = "sigla_uf_instalacao_gasoduto"
+nome_na_fonte = ["Nome da UF da Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Sigla da UF do ponto do gasoduto."
+
+[[coluna]]
+nome = "nome_operador_instalacao_gasoduto"
+nome_na_fonte = ["Nome do Operador da instalação de Gasoduto"]
+tipo = "string"
+descricao = "Operador (transportador) do ponto do gasoduto."
+
+[[coluna]]
+nome = "codigo_operador_instalacao_gasoduto"
+nome_na_fonte = ["Código do Operador da Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Código do operador do ponto do gasoduto."
+
+[[coluna]]
+nome = "nome_carregador"
+nome_na_fonte = ["Nome do Carregador que usa a Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Nome do carregador que usa o ponto do gasoduto."
+
+[[coluna]]
+nome = "codigo_carregador"
+nome_na_fonte = ["Código do Carregador que usa a Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Código do carregador que usa o ponto do gasoduto."
+
+[[coluna]]
+nome = "nome_contrato"
+nome_na_fonte = ["Nome do Contrato da Instalação de Gasoduto"]
+tipo = "string"
+descricao = "Nome do contrato de transporte."
+
+[[coluna]]
+nome = "variavel"
+nome_na_fonte = ["variavel"]
+tipo = "string"
+descricao = "Variável medida (volume-solicitado, volume-programado, volume-realizado, pressão média, alocação...), em forma de id; vem do cabeçalho de cada coluna de dia."
+
+[[coluna]]
+nome = "unidade"
+nome_na_fonte = ["unidade"]
+tipo = "string"
+descricao = "Unidade da variável (mil m³, kgf/cm², %)."
+
+[[coluna]]
+nome = "nome_variavel_fonte"
+nome_na_fonte = ["variavel_fonte"]
+tipo = "string"
+descricao = "Nome da variável como a fonte a escreve, com a unidade."
+
+[[coluna]]
+nome = "data"
+nome_na_fonte = ["data"]
+tipo = "date"
+formato = "ymd"
+descricao = "Dia a que se refere o valor."
+
+[[coluna]]
+nome = "valor"
+nome_na_fonte = ["valor"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor da variável no dia, na unidade da coluna unidade."

@@ -43,7 +43,7 @@ try:
         LakeWriter,
         origin_matches,
     )
-    from quantilica.analytics.schema import DataContract
+    from quantilica.analytics.schema import DataContract, fold_name
     from quantilica.core.lake import (
         SCHEMA_VERSION,
         DatasetDescriptor,
@@ -1692,6 +1692,83 @@ def _cabecalho_da_era(group: str, frame: pl.DataFrame) -> pl.DataFrame:
     return frame
 
 
+_MESES = {
+    mes: str(n)
+    for n, nomes in enumerate(
+        (
+            ("JAN", "JANEIRO"),
+            ("FEV", "FEVEREIRO"),
+            ("MAR", "MARÇO", "MARCO"),
+            ("ABR", "ABRIL"),
+            ("MAI", "MAIO"),
+            ("JUN", "JUNHO"),
+            ("JUL", "JULHO"),
+            ("AGO", "AGOSTO"),
+            ("SET", "SETEMBRO"),
+            ("OUT", "OUTUBRO"),
+            ("NOV", "NOVEMBRO"),
+            ("DEZ", "DEZEMBRO"),
+        ),
+        start=1,
+    )
+    for mes in nomes
+}
+
+
+def _mes_em_numero(frame: pl.DataFrame, contract: DataContract) -> pl.DataFrame:
+    """Troca o mês por extenso (``JUL``, ``Julho``) pelo número, na coluna ``mes``.
+
+    Os arquivos de dados abertos estatísticos escrevem o mês pelo nome; o glossário do
+    lake quer ``mes`` inteiro de 1 a 12, e o motor não lê nome de mês nessa coluna. Só a
+    coluna que o contrato nomeia ``mes`` é tocada; texto que não é nome de mês fica como
+    veio (o motor o recusa se não for número).
+    """
+    alvo = {
+        fold_name(nome)
+        for f in contract.fields
+        if f.name == "mes"
+        for nome in f.source_names
+    }
+    colunas = [
+        c
+        for c, dtype in frame.schema.items()
+        if dtype == pl.Utf8 and fold_name(c) in alvo
+    ]
+    if not colunas:
+        return frame
+    return frame.with_columns(
+        [pl.col(c).str.to_uppercase().replace(_MESES).alias(c) for c in colunas]
+    )
+
+
+_PREFIXO_MOEDA = r"^\s*R\$\s*"
+
+
+def _sem_prefixo_moeda(frame: pl.DataFrame, contract: DataContract) -> pl.DataFrame:
+    """Tira o prefixo ``R$`` do texto das colunas que o contrato declara numéricas.
+
+    A fonte escreve ``R$ 5.000,00`` (e ``R$ -``) em parte dos arquivos e ``5000,00`` nos
+    outros; o motor lê número, não moeda. O prefixo só diz a moeda, que o contrato já
+    registra em ``unidade``.
+    """
+    numericos = {
+        fold_name(nome)
+        for f in contract.fields
+        if f.tipo == "float64" or (f.tipo or "").startswith("decimal")
+        for nome in f.source_names
+    }
+    colunas = [
+        c
+        for c, dtype in frame.schema.items()
+        if dtype == pl.Utf8 and fold_name(c) in numericos
+    ]
+    if not colunas:
+        return frame
+    return frame.with_columns(
+        [pl.col(c).str.replace(_PREFIXO_MOEDA, "") for c in colunas]
+    )
+
+
 def _headerless_spec(
     spec: dict[str, Any],
     item: Routed,
@@ -1987,7 +2064,13 @@ class LakeConverter:
         result.warnings.extend(f"{raw_file.name}: {note}" for note in notes)
         frames = list(data.items()) if isinstance(data, dict) else [(None, data)]
         for sheet, frame in frames:
-            norm = _texto_aparado(_cabecalho_da_era(group, frame))
+            contract = contrato(item.dataset_id)
+            norm = _mes_em_numero(
+                _sem_prefixo_moeda(
+                    _texto_aparado(_cabecalho_da_era(group, frame)), contract
+                ),
+                contract,
+            )
             if item.dataset_id == "participacoes_especiais":
                 # quatro recortes (uniao/estado/municipio/campo) com
                 # colunas diferentes no mesmo dataset: a coluna os separa.
@@ -2020,7 +2103,7 @@ class LakeConverter:
                 raw_file,
                 partitions=item.partition_values,
                 file_key_name=file_key_override,
-                contract=contrato(item.dataset_id),
+                contract=contract,
                 converter=_converter_tag(),
             )
             if written.status == "skipped":

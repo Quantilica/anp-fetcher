@@ -1,0 +1,65 @@
+# Contrato de colunas do dataset anp/processos-sancionadores.
+
+[dataset]
+id = "processos-sancionadores"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_empresa"
+nome_na_fonte = ["EMPRESA"]
+tipo = "string"
+descricao = "Empresa autuada."
+
+[[coluna]]
+nome = "cnpj_cpf"
+nome_na_fonte = ["CNPJ/CPF"]
+tipo = "string"
+descricao = "CNPJ ou CPF da empresa autuada, como a fonte publica (com máscara)."
+
+[[coluna]]
+nome = "numero_processo"
+nome_na_fonte = ["Nº PROCESSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número do processo sancionador."
+
+[[coluna]]
+nome = "numero_df"
+nome_na_fonte = ["Nº DF"]
+tipo = "string"
+descricao = "Número do documento de fiscalização (DF) que originou o auto."
+
+[[coluna]]
+nome = "data_auto"
+nome_na_fonte = ["DATA DO AUTO"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data do auto de infração."
+
+[[coluna]]
+nome = "motivo"
+nome_na_fonte = ["MOTIVO"]
+tipo = "string"
+descricao = "Motivo da autuação, como a fonte publica."
+
+[[coluna]]
+nome = "situacao_processual"
+nome_na_fonte = ["SITUAÇÃO PROCESSUAL"]
+tipo = "string"
+descricao = "Situação do processo (aguardando intimação, encaminhado para registro...)."
+
+[[coluna]]
+nome = "valor_multa_aplicada"
+nome_na_fonte = ["MULTA APLICADA"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor da multa aplicada; a fonte escreve R$ 140.000,00 e o conversor tira o prefixo."
+unidade = "R$"
+
+[[coluna]]
+nome = "recurso"
+nome_na_fonte = ["RECURSO"]
+tipo = "string"
+descricao = "Se houve recurso (SIM ou NÃO), como a fonte publica (a grafia varia: NÃO e NÃO.)."

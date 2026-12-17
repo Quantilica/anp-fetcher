@@ -1,0 +1,127 @@
+# Contrato de colunas do dataset anp/pocos-exploratorios.
+
+[dataset]
+id = "pocos-exploratorios"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["POÇO ANP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP."
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["BLOCO"]
+tipo = "string"
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["ESTADO"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do poço."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["AMBIENTE"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "data_hora_inicio_perfuracao"
+nome_na_fonte = ["INÍCIO DA PERFURAÇÃO"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "ymd_opt_hms", "dmy_hms"]
+descricao = "Instante de início da perfuração; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite)."
+
+[[coluna]]
+nome = "data_hora_conclusao_poco"
+nome_na_fonte = ["CONCLUSÃO DO POÇO"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "ymd_opt_hms", "dmy_hms"]
+descricao = "Instante de conclusão do poço; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite)."
+
+[[coluna]]
+nome = "houve_notificacao_descoberta"
+nome_na_fonte = ["NOTIFICAÇÃO DE DESCOBERTA ?", "Notificação de Descoberta"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não", "Nao"]
+descricao = "Se o poço teve notificação de descoberta."
+
+[[coluna]]
+nome = "data_hora_notificacao_descoberta"
+nome_na_fonte = ["DATA DA NOTIFICAÇÃO DE DESCOBERTA"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "ymd_opt_hms", "dmy_hms"]
+descricao = "Instante da notificação de descoberta; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ano_dado"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "quantidade_pocos_exploratorios"
+nome_na_fonte = ["Quantidade de Poços Exploratórios"]
+tipo = "int32"
+descricao = "Quantidade de poços exploratórios do ano, no arquivo agregado."
+
+[[coluna]]
+nome = "nome_bacias_agrupadas"
+nome_na_fonte = ["BACIAS AGRUPADAS"]
+tipo = "string"
+descricao = "Grupo de bacias (maduras, nova fronteira, margem leste...)."
+
+[[coluna]]
+nome = "profundidade_final"
+nome_na_fonte = ["PROFUNDIDADE FINAL (m)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Profundidade final do poço."
+unidade = "m"
+
+[[coluna]]
+nome = "data_primeira_notificacao_descoberta"
+nome_na_fonte = ["DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data da primeira notificação de descoberta do poço."
+
+[[coluna]]
+nome = "fluido_notificacao_descoberta"
+nome_na_fonte = ["FLUIDO NOTIFICAÇÃO DESCOBERTA"]
+tipo = "string"
+descricao = "Fluido da notificação de descoberta (petróleo, gás ou ambos)."
+
+[[coluna]]
+nome = "atingiu_pre_sal"
+nome_na_fonte = ["ATINGIU PRÉ-SAL?"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não", "Nao"]
+descricao = "Se o poço atingiu o pré-sal."
+
+[[coluna]]
+nome = "data_primeira_descoberta"
+nome_na_fonte = ["DATA 1ª DESCOBERTA"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data da primeira descoberta do poço."

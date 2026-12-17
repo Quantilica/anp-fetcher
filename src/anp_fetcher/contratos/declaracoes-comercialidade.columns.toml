@@ -1,0 +1,74 @@
+# Contrato de colunas do dataset anp/declaracoes-comercialidade.
+
+[dataset]
+id = "declaracoes-comercialidade"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_pad"
+nome_na_fonte = ["CÓDIGO DO PAD"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Programa de Avaliação de Descoberta (PAD)."
+
+[[coluna]]
+nome = "bloco"
+nome_na_fonte = ["BLOCO", "BLOCO(S)"]
+tipo = "string"
+descricao = "Bloco, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["RODADA"]
+tipo = "string"
+descricao = "Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica."
+
+[[coluna]]
+nome = "data_declaracao_comercialidade"
+nome_na_fonte = ["DATA DECLARAÇÃO COMERCIALIDADE"]
+tipo = "date"
+formato = ["ymd_zero", "dmy_zero"]
+descricao = "Data da declaração de comercialidade."
+
+[[coluna]]
+nome = "nome_campo_area_desenvolvimento"
+nome_na_fonte = ["CAMPO/ ÁREA DE DESENVOLVIMENTO"]
+tipo = "string"
+descricao = "Nome do campo ou da área de desenvolvimento declarada comercial."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["AMBIENTE"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "nome_area_desenvolvimento"
+nome_na_fonte = ["ÁREA DE DESENVOLVIMENTO"]
+tipo = "string"
+descricao = "Nome da área de desenvolvimento, como a fonte publica."
+
+[[coluna]]
+nome = "regime_contratual"
+nome_na_fonte = ["REGIME CONTRATUAL"]
+tipo = "string"
+descricao = "Regime contratual: concessão, partilha ou ambos."
+
+[[coluna]]
+nome = "nome_operador_declaracao"
+nome_na_fonte = ["OPERADOR_DC"]
+tipo = "string"
+descricao = "Operador na declaração de comercialidade, como a fonte publica."

@@ -1,0 +1,89 @@
+# Contrato de colunas do dataset anp/movimentacao-terminais.
+
+[dataset]
+id = "movimentacao-terminais"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["mes_de_referencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Mês de referência da movimentação (primeiro dia do mês)."
+
+[[coluna]]
+nome = "codigo_terminal"
+nome_na_fonte = ["codigo_anp_do_terminal"]
+tipo = "int64"
+chave_cruzamento = true
+descricao = "Código do terminal na ANP."
+
+[[coluna]]
+nome = "nome_terminal"
+nome_na_fonte = ["nome_do_terminal"]
+tipo = "string"
+descricao = "Nome do terminal."
+
+[[coluna]]
+nome = "nome_municipio_terminal"
+nome_na_fonte = ["municipio_do_terminal"]
+tipo = "string"
+descricao = "Município do terminal."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["uf"]
+tipo = "string"
+descricao = "Sigla da UF do terminal."
+
+[[coluna]]
+nome = "codigo_sentido_operacao"
+nome_na_fonte = ["sentido_da_operacao"]
+tipo = "int64"
+descricao = "Código do sentido da operação (1 = recepção; 2 = entrega)."
+
+[[coluna]]
+nome = "codigo_tipo_operacao"
+nome_na_fonte = ["tipo_da_operacao"]
+tipo = "int64"
+descricao = "Código do tipo da operação."
+
+[[coluna]]
+nome = "codigo_modo_transporte"
+nome_na_fonte = ["modo_de_transporte"]
+tipo = "int64"
+descricao = "Código do modo de transporte."
+
+[[coluna]]
+nome = "codigo_produto"
+nome_na_fonte = ["codigo_anp_do_produto"]
+tipo = "int64"
+chave_cruzamento = true
+descricao = "Código do produto na ANP."
+
+[[coluna]]
+nome = "descricao_produto"
+nome_na_fonte = ["descricao_do_produto"]
+tipo = "string"
+descricao = "Descrição do produto; em parte das linhas a fonte traz o texto com acentos corrompidos (Ã“LEO), que não é corrigido."
+
+[[coluna]]
+nome = "descricao_sentido_modal"
+nome_na_fonte = ["sentido_modal"]
+tipo = "string"
+descricao = "Sentido da operação e modal de transporte (recepção - aquaviário, entrega - rodoviário...)."
+
+[[coluna]]
+nome = "volume"
+nome_na_fonte = ["volume_m3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Volume movimentado no mês."
+unidade = "m³"
+
+[[coluna]]
+nome = "nome_instalacao"
+nome_na_fonte = ["nome_da_instalacao"]
+tipo = "string"
+descricao = "Nome da instalação do terminal."

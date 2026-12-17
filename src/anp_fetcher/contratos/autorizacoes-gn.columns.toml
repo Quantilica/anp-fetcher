@@ -1,0 +1,98 @@
+# Contrato de colunas do dataset anp/autorizacoes-gn.
+
+[dataset]
+id = "autorizacoes-gn"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_empresa"
+nome_na_fonte = ["Empresa"]
+tipo = "string"
+descricao = "Nome da empresa autorizada."
+
+[[coluna]]
+nome = "tipo_autorizacao"
+nome_na_fonte = ["TipoDaAutorizacao"]
+tipo = "string"
+descricao = "Tipo da autorização (construção, operação, renovação...)."
+
+[[coluna]]
+nome = "tipo_instalacao"
+nome_na_fonte = ["TipoDeInstalacao"]
+tipo = "string"
+descricao = "Tipo da instalação autorizada (gasoduto de transporte, ponto de entrega, estação de compressão...)."
+
+[[coluna]]
+nome = "nome_instalacao"
+nome_na_fonte = ["NomeDaInstalacao"]
+tipo = "string"
+descricao = "Nome da instalação autorizada."
+
+[[coluna]]
+nome = "nome_gasoduto"
+nome_na_fonte = ["Gasoduto"]
+tipo = "string"
+descricao = "Nome do gasoduto ou sistema a que a instalação pertence."
+
+[[coluna]]
+nome = "nome_trecho"
+nome_na_fonte = ["Trecho"]
+tipo = "string"
+descricao = "Trecho do gasoduto, como a fonte publica."
+
+[[coluna]]
+nome = "extensao"
+nome_na_fonte = ["Extensao"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Extensão da instalação."
+unidade = "km"
+
+[[coluna]]
+nome = "diametro"
+nome_na_fonte = ["Diametro"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Diâmetro do gasoduto, na unidade que a fonte usa (polegadas)."
+unidade = "pol"
+
+[[coluna]]
+nome = "capacidade"
+nome_na_fonte = ["Capacidade"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Capacidade de transporte da instalação, na unidade que a fonte usa (milhões de m³ por dia)."
+unidade = "milhões de m³/dia"
+
+[[coluna]]
+nome = "tipo_ato"
+nome_na_fonte = ["TipoDoAto"]
+tipo = "string"
+descricao = "Tipo do ato que concede a autorização (autorização, despacho)."
+
+[[coluna]]
+nome = "numero_ato"
+nome_na_fonte = ["NumeroDoAto"]
+tipo = "string"
+descricao = "Número do ato; a fonte grava o número como decimal (57.0), e o valor fica como veio."
+
+[[coluna]]
+nome = "data_outorga"
+nome_na_fonte = ["DataDaOutorga"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de outorga da autorização."
+
+[[coluna]]
+nome = "data_publicacao_dou"
+nome_na_fonte = ["DataDePublicacaoDOU"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de publicação do ato no Diário Oficial da União."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["Observacao"]
+tipo = "string"
+descricao = "Observação da planilha (por exemplo, a autorização que revoga esta)."

@@ -1,0 +1,51 @@
+# Contrato de colunas do dataset anp/pb-abertos.
+
+[dataset]
+id = "pb-abertos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["MÊS"]
+tipo = "int32"
+descricao = "Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número."
+
+[[coluna]]
+nome = "nome_grande_regiao"
+nome_na_fonte = ["GRANDE REGIÃO"]
+tipo = "string"
+descricao = "Grande região do país, como a fonte publica (REGIÃO NORDESTE...)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UNIDADE DA FEDERAÇÃO"]
+tipo = "string"
+descricao = "Nome da unidade da federação, como a fonte publica."
+
+[[coluna]]
+nome = "nome_produtor"
+nome_na_fonte = ["PRODUTOR"]
+tipo = "string"
+descricao = "Nome da usina ou do produtor de biocombustível."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["PRODUTO"]
+tipo = "string"
+descricao = "Produto, como a fonte publica."
+
+[[coluna]]
+nome = "producao"
+nome_na_fonte = ["PRODUÇÃO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Produção do biocombustível no mês, em m³."
+unidade = "m³"

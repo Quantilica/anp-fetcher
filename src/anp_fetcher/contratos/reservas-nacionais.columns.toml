@@ -1,0 +1,89 @@
+# Contrato de colunas do dataset anp/reservas-nacionais.
+
+[dataset]
+id = "reservas-nacionais"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_campo_area_desenvolvimento"
+nome_na_fonte = ["Campo/Área de desenvolvimento"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do campo ou da área de desenvolvimento."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["Estado"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "volume_original_oleo_in_place"
+nome_na_fonte = ["VOIP (bbl)"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume original de óleo in place (VOIP)."
+unidade = "bbl"
+
+[[coluna]]
+nome = "volume_original_gas_in_place"
+nome_na_fonte = ["VGIP (m³)"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Volume original de gás in place (VGIP)."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_acumulada_petroleo"
+nome_na_fonte = ["Petróleo Acumulado (bbl)"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Produção acumulada de petróleo."
+unidade = "bbl"
+
+[[coluna]]
+nome = "producao_acumulada_gas_natural"
+nome_na_fonte = ["Gás Natural Acumulado (m³)"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Produção acumulada de gás natural."
+unidade = "m³"
+
+[[coluna]]
+nome = "percentual_recuperado_petroleo"
+nome_na_fonte = ["Fração Recuperada de Petróleo"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Fração do petróleo originalmente in place já recuperada, em pontos percentuais, como a fonte publica."
+unidade = "%"
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Situação"]
+tipo = "string"
+descricao = "Situação do campo quanto à maturidade (maduro, não maduro)."
+
+[[coluna]]
+nome = "classificacao"
+nome_na_fonte = ["Classificação"]
+tipo = "string"
+descricao = "Classificação do campo (marginal)."
+
+[[coluna]]
+nome = "ano_referencia_bar"
+nome_na_fonte = ["ANO_REFERENCIA_BAR - Ano"]
+tipo = "int32"
+descricao = "Ano de referência do Boletim Anual de Recursos e Reservas (BAR)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ano_dado"]
+tipo = "int32"
+descricao = "Ano de referência do registro."

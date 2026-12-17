@@ -1,0 +1,210 @@
+# Contrato de colunas do dataset anp/previsao-pat-pap.
+
+[dataset]
+id = "previsao-pat-pap"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["AMBIENTE"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "nome_tipo_atividade"
+nome_na_fonte = ["TIPO ATIVIDADE"]
+tipo = "string"
+descricao = "Tipo da atividade prevista (perfuração, coleta sísmica, sem atividade...)."
+
+[[coluna]]
+nome = "quantidade_atividade"
+nome_na_fonte = ["QUANTIDADE ATIVIDADE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Quantidade prevista da atividade, na unidade de unidade_atividade."
+
+[[coluna]]
+nome = "unidade_atividade"
+nome_na_fonte = ["UNIDADE DA ATIVIDADE"]
+tipo = "string"
+descricao = "Unidade em que se mede a quantidade da atividade."
+
+[[coluna]]
+nome = "nome_atividade"
+nome_na_fonte = ["ATIVIDADE"]
+tipo = "string"
+descricao = "Atividade prevista, como a fonte publica."
+
+[[coluna]]
+nome = "valor_investimento_reais"
+nome_na_fonte = ["INVESTIMENTO R$"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Investimento previsto na atividade."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_investimento_dolares"
+nome_na_fonte = ["INVESTIMENTO US$"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Investimento previsto na atividade."
+unidade = "US$"
+
+[[coluna]]
+nome = "volume_petroleo"
+nome_na_fonte = ["VOLUME PETRÓLEO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de petróleo previsto no ano, na unidade da fonte (m³)."
+unidade = "m³"
+
+[[coluna]]
+nome = "vazao_petroleo"
+nome_na_fonte = ["VAZÃO PETRÓLEO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de petróleo prevista, na unidade da fonte (m³ por dia)."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "volume_gas"
+nome_na_fonte = ["VOLUME GÁS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás natural previsto no ano, na unidade da fonte (mil m³)."
+unidade = "mil m³"
+
+[[coluna]]
+nome = "vazao_gas"
+nome_na_fonte = ["VAZÃO GÁS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de gás natural prevista, na unidade da fonte (mil m³ por dia)."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "volume_gas_sem_co2"
+nome_na_fonte = ["VOLUME GÁS SEM CO2"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás natural previsto no ano, sem o CO2 (mil m³)."
+unidade = "mil m³"
+
+[[coluna]]
+nome = "vazao_gas_sem_co2"
+nome_na_fonte = ["VAZÃO GÁS SEM CO2"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de gás natural prevista, sem o CO2 (mil m³ por dia)."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "volume_petroleo_equivalente"
+nome_na_fonte = ["VOLUME PETRÓLEO EQUIVALENTE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de petróleo equivalente previsto no ano (m³ de óleo equivalente)."
+unidade = "m³"
+
+[[coluna]]
+nome = "vazao_petroleo_equivalente"
+nome_na_fonte = ["VAZÃO PETRÓLEO EQUIVALENTE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de petróleo equivalente prevista (m³ por dia)."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "volume_injecao_agua"
+nome_na_fonte = ["VOLUME INJEÇÃO ÁGUA"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de água injetada previsto no ano (m³)."
+unidade = "m³"
+
+[[coluna]]
+nome = "vazao_injecao_agua"
+nome_na_fonte = ["VAZÃO INJEÇÃO ÁGUA"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de injeção de água prevista (m³ por dia)."
+unidade = "m³/d"
+
+[[coluna]]
+nome = "volume_injecao_gas"
+nome_na_fonte = ["VOLUME INJEÇÃO GÁS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás injetado previsto no ano (mil m³)."
+unidade = "mil m³"
+
+[[coluna]]
+nome = "vazao_injecao_gas"
+nome_na_fonte = ["VAZÃO INJEÇÃO GÁS"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de injeção de gás prevista (mil m³ por dia)."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "percentual_injecao_total"
+nome_na_fonte = ["PERCENTUAL INJEÇÃO TOTAL"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Percentual do gás produzido que é reinjetado."
+unidade = "%"
+
+[[coluna]]
+nome = "volume_injecao_gas_sem_co2"
+nome_na_fonte = ["VOLUME INJEÇÃO GÁS SEM CO2"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás injetado previsto no ano, sem o CO2 (mil m³)."
+unidade = "mil m³"
+
+[[coluna]]
+nome = "vazao_injecao_gas_sem_co2"
+nome_na_fonte = ["VAZÃO INJEÇAÕ GÁS SEM CO2"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de injeção de gás prevista, sem o CO2 (mil m³ por dia); o cabeçalho da fonte tem erro de grafia (INJEÇAÕ)."
+unidade = "mil m³/d"
+
+[[coluna]]
+nome = "percentual_injecao_sem_co2"
+nome_na_fonte = ["PERCENTUAL INJEÇÃO SEM CO2"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Percentual do gás produzido, sem o CO2, que é reinjetado."
+unidade = "%"
+
+[[coluna]]
+nome = "volume_queima"
+nome_na_fonte = ["VOLUME QUEIMA"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás queimado previsto no ano (mil m³)."
+unidade = "mil m³"
+
+[[coluna]]
+nome = "vazao_queima"
+nome_na_fonte = ["VAZÃO QUEIMA"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Vazão de queima de gás prevista (mil m³ por dia)."
+unidade = "mil m³/d"

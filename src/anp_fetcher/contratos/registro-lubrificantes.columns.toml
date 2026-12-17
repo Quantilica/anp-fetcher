@@ -1,0 +1,127 @@
+# Contrato de colunas do dataset anp/registro-lubrificantes.
+
+[dataset]
+id = "registro-lubrificantes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_registro"
+nome_na_fonte = ["REG"]
+tipo = "string"
+descricao = "Número do registro do lubrificante na ANP."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SITUACAO"]
+tipo = "string"
+descricao = "Situação do registro (ativo)."
+
+[[coluna]]
+nome = "numero_processo"
+nome_na_fonte = ["PROCESSO"]
+tipo = "string"
+descricao = "Número do processo administrativo do registro."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "nome_marca_comercial"
+nome_na_fonte = ["MARCA_COMERCIAL"]
+tipo = "string"
+descricao = "Marca comercial do lubrificante."
+
+[[coluna]]
+nome = "nome_detentor"
+nome_na_fonte = ["DETENTOR"]
+tipo = "string"
+descricao = "Detentor do registro."
+
+[[coluna]]
+nome = "cnpj_detentor"
+nome_na_fonte = ["CNPJ_DETENTOR"]
+tipo = "string"
+descricao = "CNPJ do detentor, como a fonte publica (com máscara)."
+
+[[coluna]]
+nome = "tipo_empresa"
+nome_na_fonte = ["TIPO_EMPRESA"]
+tipo = "string"
+descricao = "Tipo da empresa detentora (produtor, importador, terceirizador)."
+
+[[coluna]]
+nome = "tipo_produto"
+nome_na_fonte = ["TIPO_PRODUTO"]
+tipo = "string"
+descricao = "Tipo do produto (óleo lubrificante, graxa lubrificante)."
+
+[[coluna]]
+nome = "finalidade"
+nome_na_fonte = ["FINALIDADE"]
+tipo = "string"
+descricao = "Finalidade do produto, com o inciso do art. 2º da resolução, como a fonte publica."
+
+[[coluna]]
+nome = "aplicacao"
+nome_na_fonte = ["APLICACAO"]
+tipo = "string"
+descricao = "Aplicação do produto (motores marítimos, transmissões...)."
+
+[[coluna]]
+nome = "nome_produtor"
+nome_na_fonte = ["PRODUTOR"]
+tipo = "string"
+descricao = "Produtor do lubrificante."
+
+[[coluna]]
+nome = "origem"
+nome_na_fonte = ["ORIGEM"]
+tipo = "string"
+descricao = "Origem do produto: nacional ou importado."
+
+[[coluna]]
+nome = "grau_sae"
+nome_na_fonte = ["SAE"]
+tipo = "string"
+descricao = "Grau de viscosidade SAE (N.A. quando não se aplica)."
+
+[[coluna]]
+nome = "grau_iso"
+nome_na_fonte = ["ISO"]
+tipo = "string"
+descricao = "Grau de viscosidade ISO (N.A. quando não se aplica)."
+
+[[coluna]]
+nome = "grau_nlgi"
+nome_na_fonte = ["NLGI"]
+tipo = "string"
+descricao = "Grau de consistência NLGI das graxas (N.A. quando não se aplica)."
+
+[[coluna]]
+nome = "nivel_desempenho"
+nome_na_fonte = ["ND"]
+tipo = "string"
+descricao = "Nível de desempenho (API, ACEA, outros), como a fonte publica."
+
+[[coluna]]
+nome = "composicao"
+nome_na_fonte = ["COMPOSICAO"]
+tipo = "string"
+descricao = "Composição: mineral, sintético ou semissintético."
+
+[[coluna]]
+nome = "acondicionamento"
+nome_na_fonte = ["ACONDICIONAMENTO"]
+tipo = "string"
+descricao = "Embalagens em que o produto é vendido, separadas por ponto e vírgula."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["OBS."]
+tipo = "string"
+descricao = "Observação do registro."

@@ -1,0 +1,44 @@
+# Contrato de colunas do dataset anp/vdpb.
+
+[dataset]
+id = "vdpb"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CÓDIGO IBGE"]
+tipo = "string"
+descricao = "Código IBGE do município (7 dígitos); a planilha traz também a linha Total Geral."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Município"]
+tipo = "string"
+descricao = "Nome do município, como a fonte publica."
+
+[[coluna]]
+nome = "vendas"
+nome_na_fonte = ["Vendas"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["TOTAL"]
+descricao = "Vendas do produto no município, na unidade de unidade; a linha de total traz o rótulo TOTAL, que fica nulo."
+
+[[coluna]]
+nome = "codigo_produto"
+nome_na_fonte = ["produto"]
+tipo = "string"
+descricao = "Identificador do produto (gasolina-c, etanol-hidratado, asfalto...), tirado do nome do arquivo."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["produto_fonte"]
+tipo = "string"
+descricao = "Nome do produto como a planilha o escreve no título."
+
+[[coluna]]
+nome = "unidade"
+nome_na_fonte = ["unidade"]
+tipo = "string"
+descricao = "Unidade das vendas na planilha (LITRO, QUILO...)."

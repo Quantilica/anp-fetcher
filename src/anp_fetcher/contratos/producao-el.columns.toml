@@ -1,0 +1,75 @@
+# Contrato de colunas do dataset anp/producao-el.
+
+[dataset]
+id = "producao-el"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["MÊS"]
+tipo = "int32"
+descricao = "Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número."
+
+[[coluna]]
+nome = "nome_grande_regiao"
+nome_na_fonte = ["GRANDE REGIÃO"]
+tipo = "string"
+descricao = "Grande região do país, como a fonte publica (REGIÃO NORDESTE...)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UNIDADE DA FEDERAÇÃO"]
+tipo = "string"
+descricao = "Nome da unidade da federação, como a fonte publica."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["PRODUTO"]
+tipo = "string"
+descricao = "Produto, como a fonte publica."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["LOCALIZAÇÃO"]
+tipo = "string"
+descricao = "Localização da produção: terra ou mar."
+
+[[coluna]]
+nome = "consumo"
+nome_na_fonte = ["CONSUMO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume consumido no mês (próprio, na unidade de produção)."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao"
+nome_na_fonte = ["PRODUÇÃO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Produção do mês (petróleo e LGN em m³; gás natural em mil m³)."
+unidade = "m³"
+
+[[coluna]]
+nome = "disponivel"
+nome_na_fonte = ["DISPONÍVEL"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume disponível do mês (produção menos consumo, queima e perdas)."
+unidade = "m³"
+
+[[coluna]]
+nome = "queimado"
+nome_na_fonte = ["QUEIMADO"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume queimado no mês."
+unidade = "m³"

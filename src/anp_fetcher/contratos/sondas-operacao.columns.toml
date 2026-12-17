@@ -1,0 +1,31 @@
+# Contrato de colunas do dataset anp/sondas-operacao.
+
+[dataset]
+id = "sondas-operacao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "sigla_sonda"
+nome_na_fonte = ["Sigla_da_sonda"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da sonda."
+
+[[coluna]]
+nome = "nome_sonda"
+nome_na_fonte = ["Nome_da_sonda"]
+tipo = "string"
+descricao = "Nome da sonda."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador_sonda"
+nome_na_fonte = ["Operador_da_sonda"]
+tipo = "string"
+descricao = "Empresa operadora da sonda."
