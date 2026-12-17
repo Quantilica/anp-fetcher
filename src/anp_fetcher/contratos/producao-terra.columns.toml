@@ -1,0 +1,160 @@
+# Contrato de colunas do dataset anp/producao-terra.
+
+[dataset]
+id = "producao-terra"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano", "ano_dado"]
+tipo = "int32"
+descricao = "Ano de referência da produção."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["Mês/Ano"]
+tipo = "date"
+formato = ["mmaaaa", "mmm-aaaa"]
+descricao = "Mês de referência da produção (primeiro dia do mês); a fonte grava MM/AAAA e, em parte dos arquivos recentes, mmm/AAAA (out/2025)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["Estado"]
+tipo = "string"
+descricao = "Nome da unidade da federação onde fica o poço, como a fonte publica (Bahia, Rio de Janeiro...)."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar do poço."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção do poço."
+
+[[coluna]]
+nome = "nome_poco"
+nome_na_fonte = ["Poço"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome (código) do poço na ANP, no padrão 7-ABC-12-UF."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente"]
+tipo = "string"
+descricao = "Ambiente do poço: Mar ou Terra."
+
+[[coluna]]
+nome = "nome_instalacao"
+nome_na_fonte = ["Instalação"]
+tipo = "string"
+descricao = "Nome da instalação a que o poço está ligado (plataforma, estação de coleta), ou Não Informado."
+
+[[coluna]]
+nome = "producao_oleo"
+nome_na_fonte = ["Produção de Óleo (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de óleo produzido no mês."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_condensado"
+nome_na_fonte = ["Produção de Condensado (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de condensado produzido no mês."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_gas_associado"
+nome_na_fonte = ["Produção de Gás Associado (Mm³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás natural associado produzido no mês."
+unidade = "Mm³"
+
+[[coluna]]
+nome = "producao_gas_nao_associado"
+nome_na_fonte = ["Produção de Gás Não Associado (Mm³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás natural não associado produzido no mês."
+unidade = "Mm³"
+
+[[coluna]]
+nome = "producao_agua"
+nome_na_fonte = ["Produção de Água (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de água produzida no mês."
+unidade = "m³"
+
+[[coluna]]
+nome = "injecao_gas"
+nome_na_fonte = ["Injeção de Gás (Mm³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás injetado no mês."
+unidade = "Mm³"
+
+[[coluna]]
+nome = "injecao_agua_recuperacao_secundaria"
+nome_na_fonte = ["Injeção de Água para Recuperação Secundária (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de água injetada no mês para recuperação secundária."
+unidade = "m³"
+
+[[coluna]]
+nome = "injecao_agua_descarte"
+nome_na_fonte = ["Injeção de Água para Descarte (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de água injetada no mês para descarte."
+unidade = "m³"
+
+[[coluna]]
+nome = "injecao_gas_carbonico"
+nome_na_fonte = ["Injeção de Gás Carbônico (Mm³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de gás carbônico injetado no mês."
+unidade = "Mm³"
+
+[[coluna]]
+nome = "injecao_nitrogenio"
+nome_na_fonte = ["Injeção de Nitrogênio (Mm³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de nitrogênio injetado no mês."
+unidade = "Mm³"
+
+[[coluna]]
+nome = "injecao_vapor_agua"
+nome_na_fonte = ["Injeção de Vapor de Água (t)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Massa de vapor de água injetada no mês."
+unidade = "t"
+
+[[coluna]]
+nome = "injecao_polimeros"
+nome_na_fonte = ["Injeção de Polímeros (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de polímeros injetado no mês."
+unidade = "m³"
+
+[[coluna]]
+nome = "injecao_outros_fluidos"
+nome_na_fonte = ["Injeção de Outros Fluidos (m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de outros fluidos injetado no mês."
+unidade = "m³"

@@ -1,0 +1,77 @@
+# Contrato de colunas do dataset anp/royalties_uniao.
+# Royalties repassados à União, por beneficiário (uma linha por mês).
+
+[dataset]
+id = "royalties_uniao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["competencia"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês de referência do pagamento (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "data_caixa"
+nome_na_fonte = ["caixa"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês em que o valor entrou no caixa (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "valor_estados"
+nome_na_fonte = ["estados"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties repassados aos estados no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_municipios"
+nome_na_fonte = ["municipios"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties repassados aos municípios no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_fundo_especial"
+nome_na_fonte = ["fundo especial"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties repassados ao Fundo Especial no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_comando_marinha"
+nome_na_fonte = ["comando da marinha"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties repassados ao Comando da Marinha no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_mct"
+nome_na_fonte = ["mct"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties repassados ao Ministério da Ciência e Tecnologia no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_fundo_social"
+nome_na_fonte = ["fundo social"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties repassados ao Fundo Social no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_educacao_saude"
+nome_na_fonte = ["educacao e saude"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Royalties destinados à educação e à saúde no mês."
+unidade = "R$"

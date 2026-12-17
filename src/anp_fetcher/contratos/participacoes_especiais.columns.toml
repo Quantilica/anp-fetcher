@@ -1,0 +1,61 @@
+# Contrato de colunas do dataset anp/participacoes_especiais.
+# Participações especiais pagas, em quatro recortes (uniao, estado, municipio, campo) que a coluna recorte separa.
+
+[dataset]
+id = "participacoes_especiais"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["competencia"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês de referência do pagamento (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "data_caixa"
+nome_na_fonte = ["caixa"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês em que o valor entrou no caixa (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["campo"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do campo de produção, em caixa baixa, como a fonte publica (recortes campo, estado e município; nulo no recorte união)."
+
+[[coluna]]
+nome = "valor"
+nome_na_fonte = ["valor"]
+tipo = "decimal(22,9)"
+separador_decimal = ","
+descricao = "Participação especial paga no mês, na unidade da fonte (R$); chega a nove casas decimais."
+unidade = "R$"
+
+[[coluna]]
+nome = "recorte"
+nome_na_fonte = ["recorte"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Recorte da participação especial: uniao, estado, municipio ou campo; vem do nome do arquivo (pe-uniao, pe-estado, pe-municipio, pe-campo)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["estado"]
+tipo = "string"
+descricao = "Nome do estado beneficiário, em caixa baixa (recortes estado e município)."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["municipio"]
+tipo = "string"
+descricao = "Nome do município beneficiário, em caixa baixa (recorte município)."
+
+[[coluna]]
+nome = "nome_conta"
+nome_na_fonte = ["conta"]
+tipo = "string"
+descricao = "Conta da União que recebe o repasse (fundo social, ministério de minas e energia ou do meio ambiente), no recorte união."

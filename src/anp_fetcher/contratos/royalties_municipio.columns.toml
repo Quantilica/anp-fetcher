@@ -1,0 +1,65 @@
+# Contrato de colunas do dataset anp/royalties_municipio.
+# Royalties repassados a cada município (uma linha por município e mês).
+
+[dataset]
+id = "royalties_municipio"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["competencia"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês de referência do pagamento (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "data_caixa"
+nome_na_fonte = ["caixa"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês em que o valor entrou no caixa (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["municipio"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do município beneficiário, em caixa baixa, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["estado"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação do município, em caixa baixa, como a fonte publica."
+
+[[coluna]]
+nome = "valor_royalties_minimos"
+nome_na_fonte = ["royalties minimos"]
+tipo = "decimal(22,8)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Royalties mínimos (até 5% da produção) repassados ao município no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_royalties_excedentes"
+nome_na_fonte = ["royalties excedentes"]
+tipo = "decimal(22,8)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Royalties excedentes (acima de 5% da produção) repassados ao município no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "coluna_sem_titulo_8"
+nome_na_fonte = ["coluna_8"]
+tipo = "string"
+descricao = "Coluna sem cabeçalho da planilha, preenchida em uma linha só (um valor com separador de milhar); a fonte não a documenta."
+
+[[coluna]]
+nome = "coluna_sem_titulo_9"
+nome_na_fonte = ["coluna_9"]
+tipo = "string"
+descricao = "Coluna sem cabeçalho da planilha, preenchida em uma linha só (#REF!, erro de fórmula); a fonte não a documenta."

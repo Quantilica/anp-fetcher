@@ -1,0 +1,56 @@
+# Contrato de colunas do dataset anp/preco_referencia_petroleo.
+# Preço de referência do petróleo, por campo e mês.
+
+[dataset]
+id = "preco_referencia_petroleo"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "data_referencia"
+nome_na_fonte = ["data"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês a que se refere o preço de referência (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "numero_contrato"
+nome_na_fonte = ["contrato"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número do contrato de concessão do campo, como a fonte publica."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["campo"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do campo de produção, em caixa baixa, como a fonte publica."
+
+[[coluna]]
+nome = "nome_corrente"
+nome_na_fonte = ["corrente"]
+tipo = "string"
+descricao = "Corrente (tipo) de petróleo, como a fonte publica; os códigos -1 e -2 remetem às notas da coluna observacao."
+
+[[coluna]]
+nome = "preco_referencia"
+nome_na_fonte = ["preco", "preço"]
+tipo = "float64"
+separador_decimal = ","
+max_invalid_frac = 0.001
+sentinelas = ["#REF!", "#N/D", "#N/A", "-"]
+descricao = "Preço de referência do petróleo do campo no mês; a fonte grava #REF! e #N/D (erros de planilha) em parte das linhas, que ficam nulos."
+unidade = "R$/m³"
+
+[[coluna]]
+nome = "codigo_campo"
+nome_na_fonte = ["código do campo"]
+tipo = "string"
+descricao = "Código do campo na ANP, como a fonte publica."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["coluna_7"]
+tipo = "string"
+descricao = "Nota de rodapé da planilha (preços estabelecidos nos termos das resoluções da ANP), preenchida em poucas linhas."

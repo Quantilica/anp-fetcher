@@ -1,0 +1,42 @@
+# Contrato de colunas do dataset anp/preco_referencia_gn.
+# Preço de referência do gás natural, por campo e mês.
+
+[dataset]
+id = "preco_referencia_gn"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "data_referencia"
+nome_na_fonte = ["data"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês a que se refere o preço de referência (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "numero_contrato"
+nome_na_fonte = ["contrato"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número do contrato de concessão do campo, como a fonte publica."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["campo"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do campo de produção, em caixa baixa, como a fonte publica."
+
+[[coluna]]
+nome = "preco_referencia"
+nome_na_fonte = ["preco"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Preço de referência do gás natural no campo no mês."
+unidade = "R$/m³"
+
+[[coluna]]
+nome = "codigo_campo"
+nome_na_fonte = ["código do campo"]
+tipo = "string"
+descricao = "Código do campo na ANP, como a fonte publica."

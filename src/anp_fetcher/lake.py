@@ -1671,6 +1671,27 @@ def _texto_aparado(frame: pl.DataFrame) -> pl.DataFrame:
     return frame.with_columns([pl.col(c).str.strip_chars() for c in texto])
 
 
+#: Grupos de produção por poço cujos arquivos de 2019 usam outros cabeçalhos para as
+#: mesmas colunas, e com uma troca de sentido: ``ANP`` é o nome do poço na ANP,
+#: ``Operador`` é o nome do poço no operador (nos demais arquivos é a empresa) e
+#: ``Operadora`` é a empresa. O casamento por nome do contrato não resolve
+#: (``Operador`` quer dizer duas coisas), então o cabeçalho é traduzido antes, só nos
+#: arquivos que têm ``Operadora``.
+_CABECALHO_POCO_2019 = {
+    "ANP": "Nome Poço ANP",
+    "Operador": "Nome Poço Operador",
+    "Operadora": "Operador",
+}
+_GRUPOS_POCO = ("ppg", "producao-poco-abertos")
+
+
+def _cabecalho_da_era(group: str, frame: pl.DataFrame) -> pl.DataFrame:
+    """Dá aos cabeçalhos de uma era da fonte o das demais (``_CABECALHO_POCO_2019``)."""
+    if group in _GRUPOS_POCO and {"Operadora", "ANP", "Operador"} <= set(frame.columns):
+        return frame.rename(_CABECALHO_POCO_2019)
+    return frame
+
+
 def _headerless_spec(
     spec: dict[str, Any],
     item: Routed,
@@ -1966,7 +1987,7 @@ class LakeConverter:
         result.warnings.extend(f"{raw_file.name}: {note}" for note in notes)
         frames = list(data.items()) if isinstance(data, dict) else [(None, data)]
         for sheet, frame in frames:
-            norm = _texto_aparado(frame)
+            norm = _texto_aparado(_cabecalho_da_era(group, frame))
             if item.dataset_id == "participacoes_especiais":
                 # quatro recortes (uniao/estado/municipio/campo) com
                 # colunas diferentes no mesmo dataset: a coluna os separa.

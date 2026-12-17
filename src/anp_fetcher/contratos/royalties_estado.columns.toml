@@ -1,0 +1,237 @@
+# Contrato de colunas do dataset anp/royalties_estado.
+# Royalties repassados aos estados, uma coluna por estado (uma linha por mês).
+
+[dataset]
+id = "royalties_estado"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["competencia"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês de referência do pagamento (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "data_caixa"
+nome_na_fonte = ["caixa"]
+tipo = "date"
+formato = "serial_excel"
+descricao = "Mês em que o valor entrou no caixa (primeiro dia do mês); a fonte grava a data como número de série do Excel."
+
+[[coluna]]
+nome = "valor_acre"
+nome_na_fonte = ["acre"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Acre, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_alagoas"
+nome_na_fonte = ["alagoas"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Alagoas, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_amazonas"
+nome_na_fonte = ["amazonas"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Amazonas, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_amapa"
+nome_na_fonte = ["amapa"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Amapa, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_bahia"
+nome_na_fonte = ["bahia"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Bahia, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_ceara"
+nome_na_fonte = ["ceara"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Ceara, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_espirito_santo"
+nome_na_fonte = ["espirito santo"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Espirito Santo, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_goias"
+nome_na_fonte = ["goias"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Goias, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_maranhao"
+nome_na_fonte = ["maranhao"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Maranhao, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_minas_gerais"
+nome_na_fonte = ["minas gerais"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Minas Gerais, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_mato_grosso_do_sul"
+nome_na_fonte = ["mato grosso do sul"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Mato Grosso Do Sul, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_mato_grosso"
+nome_na_fonte = ["mato grosso"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Mato Grosso, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_para"
+nome_na_fonte = ["para"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Para, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_paraiba"
+nome_na_fonte = ["paraiba"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Paraiba, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_pernambuco"
+nome_na_fonte = ["pernambuco"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Pernambuco, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_piaui"
+nome_na_fonte = ["piaui"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Piaui, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_parana"
+nome_na_fonte = ["parana"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Parana, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_rio_de_janeiro"
+nome_na_fonte = ["rio de janeiro"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Rio De Janeiro, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_rio_grande_do_norte"
+nome_na_fonte = ["rio grande do norte"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Rio Grande Do Norte, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_rondonia"
+nome_na_fonte = ["rondonia"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Rondonia, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_roraima"
+nome_na_fonte = ["roraima"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Roraima, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_rio_grande_do_sul"
+nome_na_fonte = ["rio grande do sul"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Rio Grande Do Sul, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_santa_catarina"
+nome_na_fonte = ["santa catarina"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Santa Catarina, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_sergipe"
+nome_na_fonte = ["sergipe"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Sergipe, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_sao_paulo"
+nome_na_fonte = ["sao paulo"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Sao Paulo, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_tocantins"
+nome_na_fonte = ["tocantins"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Tocantins, no mês."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_distrito_federal"
+nome_na_fonte = ["distrito federal"]
+tipo = "decimal(22,6)"
+separador_decimal = ","
+descricao = "Royalties repassados ao estado: Distrito Federal, no mês."
+unidade = "R$"
