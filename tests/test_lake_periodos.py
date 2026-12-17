@@ -333,8 +333,8 @@ def test_faixa_de_anos_vai_sem_particao_e_mantem_a_coluna_ano(tmp_path: Path) ->
         / SOURCE_ID
         / f"{FDP}-historico/producao-fdp-terra_1974.parquet"
     )
-    assert frame["Ano"].to_list() == ["1971", "1974"]
-    assert "ano" not in frame.columns
+    # sem partição por ano, a coluna do ano da fonte é dado (int32 pelo contrato)
+    assert frame["ano"].to_list() == [1971, 1974]
 
 
 def test_catalogo_faixa_de_anos_nunca_particiona_por_ano(tmp_path: Path) -> None:
@@ -457,7 +457,7 @@ def _parquets(lake: Path) -> list[str]:
 
 def _valores(lake: Path, dataset: str = "shpc-glp") -> list[str]:
     frame = scan_dataset(lake / SOURCE_ID / dataset).collect()
-    return sorted(frame["Valor de Venda"].to_list())
+    return sorted(float(v) for v in frame["valor_venda"].to_list())
 
 
 def test_duas_rodadas_legado_depois_atual_nao_deixam_dois_parquets(
@@ -476,7 +476,7 @@ def test_duas_rodadas_legado_depois_atual_nao_deixam_dois_parquets(
     segundo = converter.convert(raw, lake, datasets=["shpc-glp"])
     assert not segundo.errors
     assert _parquets(lake) == [alvo]
-    assert _valores(lake) == ["99,90"] or _valores(lake) == [99.9]
+    assert _valores(lake) == [99.9]
     assert check_dataset(lake / SOURCE_ID / "shpc-glp") == []
 
 
@@ -496,7 +496,7 @@ def test_duas_rodadas_quando_o_vencedor_vira(tmp_path: Path) -> None:
     result = converter.convert(raw, lake, datasets=["shpc-glp"])
     assert not result.errors
     assert _parquets(lake) == [alvo]
-    assert _valores(lake) in (["77,70"], [77.7])
+    assert _valores(lake) == [77.7]
 
 
 def test_o_mesmo_arquivo_cai_no_mesmo_dataset_com_qualquer_subconjunto(
@@ -737,12 +737,12 @@ def test_partes_de_arquivo_grande_nao_sao_orfas(
     """``<chave>-001.parquet`` (``max_part_bytes``) também é saída do roteamento."""
     import anp_fetcher.lake as lake_mod
 
-    inicial = lake_mod._QualityLakeWriter.__init__
+    inicial = lake_mod.LakeWriter.__init__
 
     def com_partes(self, *args: object, **kwargs: object) -> None:
         inicial(self, *args, max_part_bytes=2000, **kwargs)  # type: ignore[misc]
 
-    monkeypatch.setattr(lake_mod._QualityLakeWriter, "__init__", com_partes)
+    monkeypatch.setattr(lake_mod.LakeWriter, "__init__", com_partes)
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     corpo = "".join(f"SE;SP;SAO PAULO;GLP;{i},50\n" for i in range(3000))
     _touch(
@@ -775,7 +775,7 @@ def test_legado_sozinho_nao_sobrescreve_parquet_de_versao_mais_nova(
     result = converter.convert(raw, lake, datasets=["shpc-glp"])
     assert not result.errors, result.errors
     assert result.converted == 0 and result.skipped == 1
-    assert _valores(lake) in (["99,90"], [99.9])
+    assert _valores(lake) == [99.9]
 
 
 def test_dataset_por_cadencia_e_selecionavel(tmp_path: Path) -> None:

@@ -1091,6 +1091,22 @@ def _written_with_zip_members(part: Path) -> bool:
     return revision == _ROUTING_REVISION
 
 
+def _origem_em_dia(pasta: Path, dataset_id: str, key: str, digest: str) -> bool:
+    """Se ``pasta`` tem ``key`` do bruto de ``digest``, gravado com o contrato de agora.
+
+    Um Parquet tipado registra a versão e o SHA-256 do contrato; sem passá-los,
+    ``origin_matches`` o toma por desatualizado. Dataset sem contrato empacotado (um
+    resto de lake antigo) nunca está em dia.
+    """
+    try:
+        contract = contrato(dataset_id)
+    except FileNotFoundError:
+        return False
+    return origin_matches(
+        pasta, key, digest, contract_version=contract.version, contract=contract
+    )
+
+
 def _recorded_whole_zips(
     group: str, chosen: list[Path], lake_dir: Path | None
 ) -> set[Path]:
@@ -1134,14 +1150,14 @@ def _recorded_whole_zips(
             if d.is_dir():
                 partes = sorted(d.glob(f"{glob.escape(key)}*.parquet"))
                 if partes and all(_written_with_zip_members(p) for p in partes):
-                    pastas.append(d)
+                    pastas.append((d, name))
         if pastas:
             try:
                 digest = _digest(path)
             except OSError as exc:
                 logger.debug("%s: sha256 indisponível (%s); roteado abrindo", path, exc)
                 continue
-            if any(origin_matches(d, key, digest) for d in pastas):
+            if any(_origem_em_dia(d, name, key, digest) for d, name in pastas):
                 found.add(path)
     return found
 

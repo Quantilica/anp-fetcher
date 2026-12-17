@@ -57,11 +57,11 @@ formato = "dmy"
 descricao = "Data de vencimento da multa."
 
 [[coluna]]
-nome = "valor_multa"
-nome_na_fonte = ["Valor da Multa Aplicada", "Valor da Multa"]
+nome = "valor_multa_aplicada"
+nome_na_fonte = ["Valor da Multa Aplicada"]
 tipo = "decimal(20,2)"
 separador_decimal = ","
-descricao = "Valor da multa aplicada; a fonte escreve em parte dos arquivos com o prefixo R$."
+descricao = "Valor da multa aplicada, na coluna que a fonte chama de Valor da Multa Aplicada; em parte dos arquivos vem com o prefixo R$."
 unidade = "R$"
 
 [[coluna]]
@@ -78,6 +78,14 @@ nome = "numero_duf"
 nome_na_fonte = ["Número do DUF"]
 tipo = "string"
 descricao = "Número do documento único de arrecadação (DUF), como a fonte publica."
+
+[[coluna]]
+nome = "valor_multa"
+nome_na_fonte = ["Valor da Multa"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Valor da multa, na coluna que a fonte chama de Valor da Multa; em parte dos arquivos vem com o prefixo R$."
+unidade = "R$"
 
 [[coluna]]
 nome = "coluna_sem_titulo_10"

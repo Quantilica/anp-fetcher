@@ -89,6 +89,9 @@ url = "https://index.quantilica.com/simple/"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-p", "no:cacheprovider"]
+markers = [
+    "contrato_estrito: usa o contrato de colunas empacotado como ele é (colunas_extras = erro)",
+]
 
 [tool.ruff]
 line-length = 88

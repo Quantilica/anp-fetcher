@@ -28,7 +28,7 @@ GLP = "shpc-glp-mensal"
 PRORROGACOES = "prorrogacoes-815"
 MULTAS_CSV = (
     "Status Processo;Vencimento ; Valor da Multa ;{multa};Número\n"
-    "Pago;2022-01-10;R$ 5.000,00;R$ 7.000,00;{n}\n"
+    "Pago;10/01/2022;R$ 5.000,00;R$ 7.000,00;{n}\n"
 )
 PRORROGACOES_CSV = (
     "Bloco;Contrato;Operador;Etapa Prorrogada ;PAD;Efetivação da Prorrogação\n"
@@ -137,7 +137,9 @@ def test_lake_com_nomes_antigos_e_regravado_so_nos_datasets_da_revisao(
 ) -> None:
     lake = tmp_path / "lake"
     _lake_antigo(bruto, lake, monkeypatch)
-    assert {"Vencimento ", " Valor da Multa "} <= _colunas(lake, MULTAS)
+    # com o contrato de colunas, as pontas e os espaços repetidos do cabeçalho da
+    # fonte não chegam ao Parquet: o nome do lake é o do contrato
+    assert {"data_vencimento", "valor_multa"} <= _colunas(lake, MULTAS)
     assert _revisao(lake, MULTAS) == {None}
     glp_antes = _impressoes(lake, GLP)
 
@@ -147,7 +149,7 @@ def test_lake_com_nomes_antigos_e_regravado_so_nos_datasets_da_revisao(
     assert resultado.converted == 3  # os dois anos de multas e as prorrogações
     assert resultado.skipped == 1  # o GLP não declara revisão
     colunas = _colunas(lake, MULTAS)
-    assert {"Vencimento", "Valor da Multa"} <= colunas
+    assert {"data_vencimento", "valor_multa"} <= colunas
     assert not {c for c in colunas if c != c.strip()}
     assert _revisao(lake, MULTAS) == {"2"}
     assert _revisao(lake, PRORROGACOES) == {"1"}
@@ -164,10 +166,8 @@ def test_lake_da_revisao_1_regrava_so_os_datasets_com_espaco_no_meio(
 ) -> None:
     lake = tmp_path / "lake"
     _lake_da_revisao_anterior(bruto, lake, monkeypatch)
-    # a revisão anterior corta as pontas e deixa o meio: dois nomes para a mesma coluna
-    assert {"Valor  da Multa Aplicada", "Valor da Multa Aplicada"} <= _colunas(
-        lake, MULTAS
-    )
+    # o contrato casa os dois cabeçalhos (um ou dois espaços no meio) com a mesma coluna
+    assert "valor_multa_aplicada" in _colunas(lake, MULTAS)
     assert _revisao(lake, MULTAS) == {"1"}
     arquivos_multas = sorted((lake / "anp" / MULTAS).rglob("*.parquet"))
     assert len(arquivos_multas) == 2  # uma partição por ano
@@ -180,8 +180,7 @@ def test_lake_da_revisao_1_regrava_so_os_datasets_com_espaco_no_meio(
     assert resultado.converted == 2  # todas as partições de multas, e só elas
     assert resultado.skipped == 2  # prorrogações (revisão 1, sem espaço no meio) e GLP
     colunas = _colunas(lake, MULTAS)
-    assert "Valor da Multa Aplicada" in colunas
-    assert "Valor  da Multa Aplicada" not in colunas
+    assert "valor_multa_aplicada" in colunas
     assert not {c for c in colunas if re.search(r"\s{2,}", c)}
     assert _revisao(lake, MULTAS) == {"2"}
     assert _impressoes(lake, PRORROGACOES) == prorrogacoes_antes

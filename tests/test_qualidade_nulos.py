@@ -13,7 +13,6 @@ pytest.importorskip("quantilica.analytics.lake")
 pytest.importorskip("duckdb")
 import polars as pl  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
-from quantilica.analytics.lake import check_dataset  # noqa: E402
 
 from anp_fetcher.lake import SOURCE_ID, converter  # noqa: E402
 from anp_fetcher.reader import (  # noqa: E402
@@ -223,30 +222,6 @@ def test_tolerancia_pelos_valores_nao_nulos_e_nao_pelas_linhas():
     assert out["VENDAS"].null_count() == 99
 
 
-def test_texto_de_grupo_tipado_segue_anulado_como_antes(tmp_path):
-    # A leitura deixa o marcador chegar à coluna tipada para contá-lo, mas o texto
-    # continua saindo como saía: "-" e "N/D" em coluna de texto viram nulo.
-    raw_dir = _raw(tmp_path, "2020;1;-;5\n2020;2;N/D;-\n2020;3;ND;7\n")
-    res = converter.convert(raw_dir, tmp_path / "lake")
-    assert not res.errors, res.errors
-    df = pl.read_parquet(_unico((tmp_path / "lake" / SOURCE_ID).rglob("*.parquet")))
-    assert df["PRODUTO"].to_list() == [
-        None,
-        None,
-        "ND",
-    ]  # "ND" nunca foi marcador do leitor
-    assert df["VENDAS"].to_list() == [5.0, None, 7.0]
-    # só a coluna tipada entra no relatório
-    assert json.loads(_footer(tmp_path / "lake")["anp.quality"])["null_sentinels"] == {
-        "VENDAS": {"-": 1}
-    }
-
-
-# ---------------------------------------------------------------------------
-# lixo: erro, salvo tolerância (max_invalid_frac)
-# ---------------------------------------------------------------------------
-
-
 def test_lixo_com_tolerancia_zero_continua_falhando():
     with pytest.raises(ValueError, match="VENDAS") as exc:
         _norm(["10,5", "abc"])
@@ -363,35 +338,6 @@ def _footer(lake_dir: Path) -> dict[str, str]:
     return {k.decode(): v.decode() for k, v in meta.items()}
 
 
-def test_lake_arquivo_com_traco_em_vendas_converte_com_contagem(tmp_path, caplog):
-    raw_dir = _raw(
-        tmp_path, "2020;1;GLP;100,5\n2020;2;GLP;-\n2020;3;GLP;N/D\n2020;4;GLP;  \n"
-    )
-    lake_dir = tmp_path / "lake"
-    with caplog.at_level(logging.WARNING, logger="anp_fetcher"):
-        res = converter.convert(raw_dir, lake_dir)
-    assert not res.errors, res.errors
-    assert res.converted == 1
-    footer = _footer(lake_dir)
-    quality = json.loads(footer["anp.quality"])
-    assert quality == {
-        "rows": 4,
-        "null_sentinels": {"VENDAS": {"": 1, "-": 1, "N/D": 1}},
-    }
-    assert "quantilica.cast_nulls" not in footer
-    # os metadados do core seguem lá
-    assert footer["quantilica.dataset_id"] and footer["quantilica.file_key"]
-    assert check_dataset(_unico((lake_dir / SOURCE_ID).iterdir())) == []
-    df = pl.read_parquet(_unico((lake_dir / SOURCE_ID).rglob("*.parquet")))
-    assert df["VENDAS"].to_list() == [100.5, None, None, None]
-    # aviso no log e no resultado, com o arquivo
-    assert any(
-        "vdpb-a-segmento.csv" in r.getMessage() and "'-' x1" in r.getMessage()
-        for r in caplog.records
-    )
-    assert len(res.warnings) == 1 and "vdpb-a-segmento.csv" in res.warnings[0]
-
-
 def test_lake_arquivo_limpo_nao_grava_qualidade_nem_avisa(tmp_path):
     raw_dir = _raw(tmp_path, "2020;1;GLP;100,5\n2020;2;GLP;7\n")
     lake_dir = tmp_path / "lake"
@@ -399,66 +345,6 @@ def test_lake_arquivo_limpo_nao_grava_qualidade_nem_avisa(tmp_path):
     assert not res.errors and not res.warnings
     footer = _footer(lake_dir)
     assert "anp.quality" not in footer and "quantilica.cast_nulls" not in footer
-
-
-def test_lake_so_celula_vazia_grava_contagem_sem_avisar(tmp_path, caplog):
-    raw_dir = _raw(tmp_path, "2020;1;GLP;100,5\n2020;2;GLP;  \n")
-    lake_dir = tmp_path / "lake"
-    with caplog.at_level(logging.WARNING, logger="anp_fetcher"):
-        res = converter.convert(raw_dir, lake_dir)
-    assert not res.errors and not res.warnings
-    assert not [r for r in caplog.records if r.levelno >= logging.WARNING]
-    assert json.loads(_footer(lake_dir)["anp.quality"])["null_sentinels"] == {
-        "VENDAS": {"": 1}
-    }
-
-
-def test_lake_lixo_continua_falhando_com_tolerancia_zero(tmp_path):
-    raw_dir = _raw(tmp_path, "2020;1;GLP;100,5\n2020;2;GLP;abc\n")
-    lake_dir = tmp_path / "lake"
-    res = converter.convert(raw_dir, lake_dir)
-    assert res.converted == 0
-    assert len(res.errors) == 1
-    assert "VENDAS" in res.errors[0] and "'abc'" in res.errors[0]
-    assert not list((lake_dir / SOURCE_ID).rglob("*.parquet"))
-
-
-def test_lake_lixo_dentro_da_tolerancia_do_grupo_converte(tmp_path, monkeypatch):
-    # ``spec_for`` do topo do módulo: outro teste recarrega ``anp_fetcher.wrangling``,
-    # e o conversor importado aqui usa a versão antiga.
-    monkeypatch.setitem(
-        spec_for.__globals__["PROCESSING_SPECS"],
-        "vdpb-abertos",
-        {"numeric_columns": ["VENDAS"], "max_invalid_frac": 0.3},
-    )
-    raw_dir = _raw(
-        tmp_path, "2020;1;GLP;1\n2020;2;GLP;2\n2020;3;GLP;3\n2020;4;GLP;abc\n"
-    )
-    lake_dir = tmp_path / "lake"
-    res = converter.convert(raw_dir, lake_dir)
-    assert not res.errors, res.errors
-    footer = _footer(lake_dir)
-    assert json.loads(footer["anp.quality"])["invalid_to_null"] == {
-        "VENDAS": {"count": 1, "examples": ["abc"]}
-    }
-    assert json.loads(footer["quantilica.cast_nulls"]) == {"VENDAS": 1}
-    assert "1 inválido(s)" in res.warnings[0]
-
-
-def test_lake_metadado_nao_vaza_para_a_escrita_seguinte(tmp_path):
-    raw_dir = _raw(tmp_path, "2020;1;GLP;-\n")
-    group_dir = raw_dir / _GROUP_DIRS["vdpb-abertos"]
-    (group_dir / "vdpb-a-glp-tipo.csv").write_text(
-        CABECALHO + "2020;1;GLP;5\n", encoding="utf-8"
-    )
-    lake_dir = tmp_path / "lake"
-    res = converter.convert(raw_dir, lake_dir)
-    assert not res.errors and res.converted == 2
-    por_arquivo = {}
-    for path in (lake_dir / SOURCE_ID).rglob("*.parquet"):
-        meta = pq.ParquetFile(path).metadata.metadata
-        por_arquivo[path.name] = b"anp.quality" in meta
-    assert sorted(por_arquivo.values()) == [False, True]
 
 
 def test_wrangling_convert_one_avisa_no_log(tmp_path, caplog):

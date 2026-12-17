@@ -25,7 +25,7 @@ POCO_HEADER = "Estado;Bacia;Nome Poço;Período;Óleo (bbl/dia)"
 
 def _poco_csv(prefix: str, rows: int) -> str:
     lines = [POCO_HEADER]
-    lines += [f"BA;Recôncavo;{prefix}-{i}-BA;2005/01;{i},5" for i in range(rows)]
+    lines += [f"BA;Recôncavo;{prefix}-{i}-BA;2005/01;{i}" for i in range(rows)]
     return "\n".join(lines) + "\n"
 
 
@@ -217,22 +217,24 @@ def test_tabelas_diferentes_vao_para_datasets_proprios(tmp_path: Path) -> None:
     expected = {
         "movimentacao-derivados-asfalto-vendas-distribuidor-atual": (
             2,
-            ["Ano", "Mês", "Agente Regulado", "Quantidade"],
+            ["ano", "mes", "nome_agente_regulado", "quantidade"],
         ),
         "movimentacao-derivados-asfalto-vendas-distribuidor-uf-atual": (
             1,
-            ["Ano", "Mês", "UF de Origem", "UF de Destino", "Quantidade"],
+            ["ano", "mes", "sigla_uf_origem", "sigla_uf_destino", "quantidade"],
         ),
         "movimentacao-derivados-asfalto-vendas-distribuidor-historico": (
             1,
-            ["Ano", "Mês", "Agente Regulado", "UF Origem", "Quantidade"],
+            ["ano", "mes", "nome_agente_regulado", "sigla_uf_origem", "quantidade"],
         ),
     }
     for dataset_id, (rows, columns) in expected.items():
         assert check_dataset(base / dataset_id) == []
         df = scan_dataset(base / dataset_id).collect()
         assert df.height == rows
-        assert df.columns == columns
+        # as colunas do contrato vêm com o nome do lake; a "Quantidade" sintética, que o
+        # contrato não declara, fica como texto no fim (contrato leniente da suíte)
+        assert [c for c in df.columns if c in columns] == columns
 
     # o grupo e o id de uma tabela selecionam os mesmos arquivos
     only = converter.convert(
@@ -303,7 +305,11 @@ def test_depositarias_iguais_viram_um_dataset_por_ano_com_a_coluna_membro(
     df = scan_dataset(dataset).collect()
     assert df.height == 3
     assert set(df["ano"].to_list()) == {2017}
-    assert sorted(df["membro"].to_list()) == ["SHELL_2017", "TOTAL_2017", "TOTAL_2017."]
+    assert sorted(df["nome_membro"].to_list()) == [
+        "SHELL_2017",
+        "TOTAL_2017",
+        "TOTAL_2017.",
+    ]
 
 
 def test_json_com_extensao_zip_nao_derruba_nem_mascara_o_mes(
@@ -725,11 +731,16 @@ def test_cabecalho_real_no_csv_com_titulo_subcabecalho_e_linha_repetida(
     assert (
         df.height == 4
     )  # só as linhas de dado; título, subcabeçalho e repetições fora
-    assert df.columns[:4] == ["Estado", "Bacia", "Nome Poço ANP", "Nome Poço Operador"]
-    assert "Gás Natural (Mm³/dia) Gás Total" in df.columns
-    assert "Gás Natural (Mm³/dia) Não Associado" in df.columns
-    assert not any(c.startswith(("__UNNAMED__", "Data:", "ANP -")) for c in df.columns)
-    assert df["Estado"].to_list().count("Estado") == 0
+    assert df.columns[:4] == [
+        "nome_uf",
+        "nome_bacia",
+        "nome_poco_anp",
+        "nome_poco_operador",
+    ]
+    assert "vazao_gas_natural_total" in df.columns
+    assert "vazao_gas_natural_nao_associado" in df.columns
+    assert not any(c.startswith(("__unnamed__", "anp_agencia")) for c in df.columns)
+    assert df["nome_uf"].to_list().count("Estado") == 0
 
 
 def test_upgrade_remove_o_dataset_que_ficou_sem_dados(tmp_path: Path) -> None:
@@ -964,13 +975,13 @@ def test_membro_sem_cabecalho_ganha_os_nomes_do_irmao_sem_perder_linha(
         / "movimentacao-derivados-liquidos-vendas-historico"
     )
     todos = scan_dataset(historico).collect()
-    antigo = todos.filter(pl.col("Ano").is_in(["2007", "2008"]))
+    antigo = todos.filter(pl.col("ano").is_in([2007, 2008]))
     assert antigo.height == 3  # nenhuma linha virou nome de coluna
     assert todos.height == 5
-    assert "Código do Produto" in todos.columns
+    assert "codigo_produto" in todos.columns
     # o irmão tem "Descrição do Produto" a mais: vazia no membro antigo
-    assert antigo["Descrição do Produto"].null_count() == 3
-    assert sorted(antigo["Nome do Produto"].to_list()) == [
+    assert antigo["descricao_produto"].null_count() == 3
+    assert sorted(antigo["nome_produto"].to_list()) == [
         "Etanol Hidratado",
         "Etanol Hidratado",
         "Gasolina C",
@@ -1027,7 +1038,7 @@ def test_membro_sem_cabecalho_de_mesma_largura_usa_os_nomes_do_irmao(
     )
     todos = scan_dataset(historico).collect()
     assert todos.height == 3
-    assert todos.filter(pl.col("Ano") == "2007")["Agente Regulado"].to_list() == [
+    assert todos.filter(pl.col("ano") == 2007)["nome_agente_regulado"].to_list() == [
         "ABENGOA"
     ]
 

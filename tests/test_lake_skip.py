@@ -230,7 +230,11 @@ def _gravar_inteiro(raw: Path, lake: Path, tag: str) -> Path:
             partition_types=partition_types_for(["ano"]),
         ),
     ).write_polars(
-        pl.DataFrame({"x": [1]}), zpath, partitions={"ano": "2005"}, converter=tag
+        pl.DataFrame({"x": [1]}),
+        zpath,
+        partitions={"ano": "2005"},
+        contract=lake_mod.contrato(POCO_DS),
+        converter=tag,
     )
     return zpath
 

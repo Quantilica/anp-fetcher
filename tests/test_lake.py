@@ -91,7 +91,13 @@ def test_convert_end_to_end(tmp_path: Path) -> None:
     assert "mes" in df.columns
     assert df["ano"][0] == 2024
     assert df["mes"][0] == "05"
-    assert "Regiao" in df.columns
+    # o contrato dá nome descritivo e tipo; o que ele não declara (Regiao, Estado) vem
+    # como texto normalizado, por causa do contrato leniente da suíte
+    assert "nome_municipio" in df.columns
+    assert df["nome_produto"][0] == "GLP"
+    assert df["valor_venda"].dtype == pl.Decimal(12, 4)
+    assert float(df["valor_venda"][0]) == 105.5
+    assert df["regiao"][0] == "SE"
 
     # Second pass skips
     res2 = converter.convert(raw_dir, lake_dir)
@@ -212,8 +218,9 @@ def test_royalties_municipio_lake_conversion(tmp_path: Path) -> None:
     assert df.height == 1
     assert "ano" in df.columns
     assert df["ano"][0] == 2023
-    assert df["CODIGO_IBGE"].dtype == pl.String
-    assert df["CODIGO_IBGE"][0] == "3302403"
+    # O que o contrato não declara (colunas sintéticas) fica como texto, normalizado.
+    assert df["codigo_ibge"].dtype == pl.String
+    assert df["codigo_ibge"][0] == "3302403"
 
 
 def test_participacoes_especiais_lake_conversion(tmp_path: Path) -> None:

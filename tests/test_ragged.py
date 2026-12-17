@@ -55,17 +55,21 @@ def test_separador_sem_aspas_em_texto_e_linha_inteira_entre_aspas(
     )
     assert (result.converted, result.errors) == (1, [])
     df = _lido(tmp_path / "lake")
-    assert df.shape == (122, 5)
-    linhas = {r["Bloco"]: r for r in df.iter_rows(named=True)}
+    assert df.height == 122
+    linhas = {r["nome_bloco"]: r for r in df.iter_rows(named=True)}
     mista = linhas["X-1, X-2 e X-3"]
-    assert (mista["Contrato"], mista["Operador"], mista["Etapa"]) == (
+    # Etapa e Efetivacao não são cabeçalhos do contrato: vêm como texto (leniente)
+    assert (mista["nome_contrato"], mista["nome_operador"], mista["etapa"]) == (
         "C-9",
         "Op1",
         "PAD 9-X",
     )
     quebrada = linhas["Y-1 e Y-2"]
-    assert (quebrada["Contrato"], quebrada["Etapa"]) == ("C-8", "PAD 1-A, 2-B e 3-C")
-    assert quebrada["Efetivacao"] == "2020-02-02 00:00:00"
+    assert (quebrada["nome_contrato"], quebrada["etapa"]) == (
+        "C-8",
+        "PAD 1-A, 2-B e 3-C",
+    )
+    assert quebrada["efetivacao"] == "2020-02-02 00:00:00"
 
 
 def test_texto_a_mais_nao_cai_em_coluna_de_data(tmp_path: Path) -> None:

@@ -190,8 +190,8 @@ unidade = "m³"
 nome = "competencia_carga"
 nome_na_fonte = ["Período da Carga"]
 tipo = "date"
-formato = "aaaamm"
-descricao = "Mês da carga cuja caracterização (corrente, grau API, frações, composição) o arquivo traz; a fonte grava AAAA/MM."
+formato = ["aaaamm", "mmaaaa"]
+descricao = "Mês da carga cuja caracterização (corrente, grau API, frações, composição) o arquivo traz; a fonte grava AAAA/MM ou MM/AAAA."
 
 [[coluna]]
 nome = "nome_corrente"
@@ -381,18 +381,34 @@ unidade = "kg/m³"
 
 [[coluna]]
 nome = "densidade_glp_liquido"
-nome_na_fonte = ["Densidade GLP Líquido", "coluna_48"]
+nome_na_fonte = ["Densidade GLP Líquido"]
 tipo = "float64"
 separador_decimal = "."
-descricao = "Densidade do GLP em fase líquida; em um arquivo antigo a fonte deixa a coluna sem cabeçalho (coluna_48)."
+descricao = "Densidade do GLP em fase líquida."
 unidade = "kg/m³"
 
 [[coluna]]
 nome = "poder_calorifico_superior"
-nome_na_fonte = ["PCS GP (kJ/m³)", "coluna_49", "PCS GP", "PCS GP(kJ/m³)"]
+nome_na_fonte = ["PCS GP (kJ/m³)", "PCS GP", "PCS GP(kJ/m³)"]
 tipo = "float64"
 separador_decimal = "."
-descricao = "Poder calorífico superior (PCS) do gás; em um arquivo antigo a fonte deixa a coluna sem cabeçalho (coluna_49)."
+descricao = "Poder calorífico superior (PCS) do gás."
+unidade = "kJ/m³"
+
+[[coluna]]
+nome = "coluna_sem_titulo_48"
+nome_na_fonte = ["coluna_48"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Coluna sem cabeçalho de um arquivo de 2019, que repete valores de densidade do GLP líquido; a fonte não a documenta."
+unidade = "kg/m³"
+
+[[coluna]]
+nome = "coluna_sem_titulo_49"
+nome_na_fonte = ["coluna_49"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Coluna sem cabeçalho de um arquivo de 2019, que repete valores do poder calorífico superior; a fonte não a documenta."
 unidade = "kJ/m³"
 
 [[coluna]]

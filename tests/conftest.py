@@ -11,6 +11,8 @@ código de saída diferente de zero.
 
 from __future__ import annotations
 
+import dataclasses
+import functools
 import tempfile
 from collections.abc import Iterator
 from pathlib import Path
@@ -62,3 +64,30 @@ def sem_rede_na_descoberta_do_shpc(
     monkeypatch.setattr(discover, "_download_page", _sem_rede)
     yield
     discover.reset_cache()
+
+
+@pytest.fixture(autouse=True)
+def contrato_leniente(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Os testes de roteamento e de limpeza usam planilhas sintéticas de poucas colunas.
+
+    Com o contrato de colunas de verdade (``colunas_extras = "erro"``), uma coluna que o
+    contrato não declara derruba o arquivo, e esses testes não olham os tipos. Aqui o
+    contrato de cada dataset é o empacotado, mas deixa passar as colunas extras (como
+    texto). Os testes de tipos (``tests/test_lake_tipado.py``) usam o contrato estrito:
+    marque com ``@pytest.mark.contrato_estrito``.
+    """
+    if request.node.get_closest_marker("contrato_estrito"):
+        return
+    from anp_fetcher import lake
+
+    original = lake.contrato.__wrapped__
+
+    @functools.cache
+    def leniente(dataset_id: str):  # type: ignore[no-untyped-def]
+        return dataclasses.replace(
+            original(dataset_id), colunas_extras="manter_normalizada"
+        )
+
+    monkeypatch.setattr(lake, "contrato", leniente)
