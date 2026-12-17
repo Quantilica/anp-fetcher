@@ -1,0 +1,56 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-lubrificante-anexo-f.
+
+[dataset]
+id = "movimentacao-derivados-lubrificante-anexo-f"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+descricao = "Ano de referência da movimentação."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["Mês"]
+tipo = "int32"
+descricao = "Mês de referência da movimentação (1 a 12)."
+
+[[coluna]]
+nome = "sigla_regiao_coleta"
+nome_na_fonte = ["Região da coleta"]
+tipo = "string"
+descricao = "Sigla da região onde o óleo lubrificante usado foi coletado."
+
+[[coluna]]
+nome = "sigla_uf_coleta"
+nome_na_fonte = ["UF da coleta"]
+tipo = "string"
+descricao = "Sigla da unidade da federação onde o óleo lubrificante usado foi coletado."
+
+[[coluna]]
+nome = "codigo_municipio_anp"
+nome_na_fonte = ["Código do Município - ANP"]
+tipo = "string"
+descricao = "Código do município na ANP."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do Município - IBGE"]
+tipo = "string"
+descricao = "Código do município no IBGE (7 dígitos)."
+
+[[coluna]]
+nome = "nome_municipio_coleta"
+nome_na_fonte = ["Município da coleta"]
+tipo = "string"
+descricao = "Nome do município onde o óleo lubrificante usado foi coletado."
+
+[[coluna]]
+nome = "volume_coletado"
+nome_na_fonte = ["Volume coletado(L)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume de óleo lubrificante usado coletado, em L."
+unidade = "L"

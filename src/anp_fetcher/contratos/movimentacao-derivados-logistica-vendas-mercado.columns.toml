@@ -1,0 +1,39 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-logistica-vendas-mercado.
+
+[dataset]
+id = "movimentacao-derivados-logistica-vendas-mercado"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["Período"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Mês de referência da movimentação (primeiro dia do mês)."
+
+[[coluna]]
+nome = "sigla_uf_destino"
+nome_na_fonte = ["UF Destino"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do destinatário."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["Produto"]
+tipo = "string"
+descricao = "Nome do produto, como a fonte publica."
+
+[[coluna]]
+nome = "nome_vendedor"
+nome_na_fonte = ["Vendedor"]
+tipo = "string"
+descricao = "Nome do agente vendedor, como a fonte publica."
+
+[[coluna]]
+nome = "quantidade_produto_liquido"
+nome_na_fonte = ["Qtd Produto Líquido"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Quantidade de produto líquido movimentada, na unidade da fonte (m³)."
+unidade = "m³"

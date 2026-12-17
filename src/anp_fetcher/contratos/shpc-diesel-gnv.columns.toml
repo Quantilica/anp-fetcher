@@ -1,0 +1,110 @@
+# Contrato de colunas do dataset anp/shpc-diesel-gnv.
+
+[dataset]
+id = "shpc-diesel-gnv"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "sigla_regiao"
+nome_na_fonte = ["Regiao - Sigla"]
+tipo = "string"
+descricao = "Sigla da região do país em que fica a revenda pesquisada (CO, N, NE, S ou SE)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["Estado - Sigla"]
+tipo = "string"
+descricao = "Sigla da unidade da federação da revenda pesquisada."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Municipio"]
+tipo = "string"
+descricao = "Nome do município da revenda pesquisada, em caixa alta, como a fonte publica."
+
+[[coluna]]
+nome = "nome_revenda"
+nome_na_fonte = ["Revenda"]
+tipo = "string"
+descricao = "Razão social ou nome fantasia da revenda pesquisada, como a fonte publica."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ da Revenda"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da revenda pesquisada, como a fonte publica: com máscara (99.999.999/9999-99) na maior parte dos arquivos e só com os 14 dígitos em parte dos de 2025; a máscara não é removida."
+
+[[coluna]]
+nome = "nome_rua"
+nome_na_fonte = ["Nome da Rua"]
+tipo = "string"
+descricao = "Logradouro do endereço da revenda, como a fonte publica."
+
+[[coluna]]
+nome = "numero_rua"
+nome_na_fonte = ["Numero Rua"]
+tipo = "string"
+descricao = "Número do endereço da revenda (texto: admite S/N e complementos)."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["Complemento"]
+tipo = "string"
+descricao = "Complemento do endereço da revenda, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bairro"
+nome_na_fonte = ["Bairro"]
+tipo = "string"
+descricao = "Bairro do endereço da revenda, como a fonte publica."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["Cep"]
+tipo = "string"
+descricao = "CEP da revenda, como a fonte publica, com hífen (99999-999)."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["Produto"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Produto pesquisado (GASOLINA, GASOLINA ADITIVADA, ETANOL, DIESEL, DIESEL S10, GNV, GLP)."
+
+[[coluna]]
+nome = "data_coleta"
+nome_na_fonte = ["Data da Coleta"]
+tipo = "date"
+formato = "dmy"
+chave_cruzamento = true
+descricao = "Data em que o preço foi coletado na revenda."
+
+[[coluna]]
+nome = "valor_venda"
+nome_na_fonte = ["Valor de Venda"]
+tipo = "decimal(12,4)"
+separador_decimal = ","
+descricao = "Preço de venda ao consumidor final, na unidade de unidade_medida."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_compra"
+nome_na_fonte = ["Valor de Compra"]
+tipo = "decimal(12,5)"
+separador_decimal = ","
+descricao = "Preço de compra (distribuição) pago pela revenda, na unidade de unidade_medida; só consta de parte dos arquivos até 2020 e fica nulo nos demais."
+unidade = "R$"
+
+[[coluna]]
+nome = "unidade_medida"
+nome_na_fonte = ["Unidade de Medida"]
+tipo = "string"
+descricao = "Unidade a que se refere o preço (R$ / litro, R$ / m³, R$ / 13Kg), como a fonte publica; a grafia do GNV varia entre arquivos (R$ / m3 e R$ / m³)."
+
+[[coluna]]
+nome = "nome_bandeira"
+nome_na_fonte = ["Bandeira"]
+tipo = "string"
+descricao = "Bandeira (distribuidora de que a revenda é vinculada) ou BRANCA, como a fonte publica."

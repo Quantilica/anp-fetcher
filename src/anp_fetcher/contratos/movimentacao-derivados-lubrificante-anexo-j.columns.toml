@@ -1,0 +1,38 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-lubrificante-anexo-j.
+
+[dataset]
+id = "movimentacao-derivados-lubrificante-anexo-j"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+descricao = "Ano de referência da movimentação."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["Mês"]
+tipo = "int32"
+descricao = "Mês de referência da movimentação (1 a 12)."
+
+[[coluna]]
+nome = "nome_operacao"
+nome_na_fonte = ["Operação"]
+tipo = "string"
+descricao = "Operação da movimentação, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Sigla da região (CO, N, NE, S ou SE)."
+
+[[coluna]]
+nome = "volume"
+nome_na_fonte = ["Volume(mil m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume movimentado, em mil m³."
+unidade = "mil m³"

@@ -1,7 +1,8 @@
 """Convert raw ANP open data into the Hive-partitioned lake.
 
 Each raw file lands in
-``<lake>/anp/<group>/[ano=<ano>/][mes=<mes>/]<file_key>.parquet``.
+``<lake>/anp/<group>/[ano=<ano>/][mes=<mes>/]<file_key>.parquet``, typed by the column
+contract of its dataset (:func:`contrato`; ``quantilica.schema_version`` 2).
 Monthly datasets (e.g. Preços de Combustíveis) are partitioned by ``ano=/mes=``;
 semestral series by ``ano=/semestre=``; annual statistical reports by ``ano=``; and
 static datasets are stored unpartitioned. A dataset has one layout only: a group
@@ -27,6 +28,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from importlib import resources
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -41,7 +43,9 @@ try:
         LakeWriter,
         origin_matches,
     )
+    from quantilica.analytics.schema import DataContract
     from quantilica.core.lake import (
+        SCHEMA_VERSION,
         DatasetDescriptor,
         composite_file_key,
         dataset_lock,
@@ -59,20 +63,18 @@ except ImportError as exc:
 from anp_fetcher import __version__
 from anp_fetcher.catalog import ALL_GROUP_KEYS, GROUPS, resolve_group
 from anp_fetcher.reader import (
-    QualityReport,
     collect_notes,
     csv_lacks_header,
     decompress,
     extract_zip_member,
     headerless_columns,
-    normalize_dtypes,
     parse_filename,
     read_file,
     scratch_dir,
     zip_data_members,
 )
 from anp_fetcher.storage import _GROUP_DIRS
-from anp_fetcher.wrangling import _apply_contract, _log_quality, spec_for
+from anp_fetcher.wrangling import spec_for
 
 if TYPE_CHECKING:  # só tipagem: o core publicado antes do contrato não tem Planned
     from quantilica.core.lake import Planned
@@ -82,31 +84,50 @@ SOURCE_ID = "anp"
 logger = logging.getLogger(__name__)
 
 
-class _QualityLakeWriter(LakeWriter):
-    """``LakeWriter`` que grava a qualidade da conversão no rodapé do Parquet.
+CONTRACTS_PACKAGE = "anp_fetcher"
+CONTRACTS_DIR = "contratos"
+CONTRACT_SUFFIX = ".columns.toml"
 
-    O ``LakeWriter`` não aceita metadados extras por escrita: ``write_polars`` monta o
-    rodapé em ``_metadata``. Este escritor soma a ``quality_metadata`` (de
-    :meth:`QualityReport.to_metadata`) ao que o core grava, só durante a escrita que o
-    chamador marcou. Se o core renomear ``_metadata``, os testes de
-    ``tests/test_qualidade_nulos.py`` falham em vez de a qualidade sumir em silêncio.
+
+@functools.cache
+def contrato(dataset_id: str) -> DataContract:
+    """Contrato de colunas empacotado de ``dataset_id`` (em cache).
+
+    O contrato é ``contratos/<dataset_id>.columns.toml`` dentro do pacote, lido por
+    :mod:`importlib.resources` para valer também a partir de uma wheel.
+
+    Raises:
+        FileNotFoundError: O dataset não tem contrato empacotado.
+        ContratoInvalido: O contrato quebra as regras de um contrato tipado.
     """
+    resource = (
+        resources.files(CONTRACTS_PACKAGE)
+        / CONTRACTS_DIR
+        / f"{dataset_id}{CONTRACT_SUFFIX}"
+    )
+    if not resource.is_file():
+        raise FileNotFoundError(
+            f"sem contrato de colunas empacotado para {dataset_id!r}"
+        )
+    return DataContract.from_toml(resource.read_text(encoding="utf-8"))
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self.quality_metadata: dict[str, str] = {}
 
-    def _metadata(self, *args: Any, **kwargs: Any) -> dict[str, str]:
-        meta = super()._metadata(*args, **kwargs)
-        meta.update(self.quality_metadata)
-        return meta
+def _uma_linha(exc: BaseException, limite: int = 1500) -> str:
+    """A mensagem de erro em uma linha, sem perder a coluna e os exemplos do motor.
+
+    A mensagem do escritor lista as colunas nas linhas depois da primeira; ficar só
+    com a primeira esconderia qual coluna quebrou.
+    """
+    partes = [linha.strip() for linha in str(exc).splitlines() if linha.strip()]
+    texto = " ".join(partes) if partes else repr(exc)
+    return texto if len(texto) <= limite else texto[: limite - 1] + "…"
 
 
 def _novo_writer(
     dataset_dir: Path, descriptor: DatasetDescriptor, *, force: bool = False
-) -> _QualityLakeWriter:
+) -> LakeWriter:
     """Escritor do dataset, com a revisão do conversor dele (se houver)."""
-    return _QualityLakeWriter(
+    return LakeWriter(
         dataset_dir,
         descriptor,
         force=force,
@@ -1638,6 +1659,18 @@ def _materialize(item: Routed, tmp_dir: Path) -> Path:
     return raw_file
 
 
+def _texto_aparado(frame: pl.DataFrame) -> pl.DataFrame:
+    """O frame com os espaços das pontas tirados das colunas de texto.
+
+    É a única limpeza que o conversor faz: os tipos, as sentinelas e os formatos são do
+    contrato de colunas (:func:`contrato`).
+    """
+    texto = [c for c, dtype in frame.schema.items() if dtype == pl.Utf8]
+    if not texto:
+        return frame
+    return frame.with_columns([pl.col(c).str.strip_chars() for c in texto])
+
+
 def _headerless_spec(
     spec: dict[str, Any],
     item: Routed,
@@ -1805,7 +1838,7 @@ class LakeConverter:
             if result.errors:
                 return result
 
-        writers: dict[str, _QualityLakeWriter] = {}
+        writers: dict[str, LakeWriter] = {}
 
         for group, routed in routes.items():
             spec = spec_for(group)
@@ -1853,6 +1886,7 @@ class LakeConverter:
                             alias=dataset_id,
                             partition_keys=part_keys,
                             partition_types=partition_types_for(part_keys),
+                            schema_version=SCHEMA_VERSION,
                         ),
                         force=force,
                     )
@@ -1868,6 +1902,7 @@ class LakeConverter:
                             item.path,
                             partitions=item.partition_values,
                             file_key_name=_item_key(item),
+                            contract=contrato(dataset_id),
                         ):
                             result.skipped += 1  # sem extrair nem ler o membro
                             continue
@@ -1888,9 +1923,7 @@ class LakeConverter:
                                 writer, group, item_spec, item, source_path, result
                             )
                 except Exception as exc:
-                    message = str(exc).strip()
-                    first_line = message.splitlines()[0] if message else repr(exc)
-                    result.errors.append(f"{label}: {first_line}")
+                    result.errors.append(f"{label}: {_uma_linha(exc)}")
                     failed[item.path] += 1
 
             scope = {item.dataset_id for item in routed} | {group}
@@ -1919,7 +1952,7 @@ class LakeConverter:
 
     @staticmethod
     def _write_item(
-        writer: _QualityLakeWriter,
+        writer: LakeWriter,
         group: str,
         spec: dict[str, Any],
         item: Routed,
@@ -1933,12 +1966,7 @@ class LakeConverter:
         result.warnings.extend(f"{raw_file.name}: {note}" for note in notes)
         frames = list(data.items()) if isinstance(data, dict) else [(None, data)]
         for sheet, frame in frames:
-            quality = QualityReport()
-            norm = normalize_dtypes(frame, spec, report=quality)
-            if quality.has_loss:
-                _log_quality(raw_file.name, quality)
-                result.warnings.append(f"{raw_file.name}: {quality.summary()}")
-            norm = _apply_contract(group, norm, raw_file.name)
+            norm = _texto_aparado(frame)
             if item.dataset_id == "participacoes_especiais":
                 # quatro recortes (uniao/estado/municipio/campo) com
                 # colunas diferentes no mesmo dataset: a coluna os separa.
@@ -1966,17 +1994,14 @@ class LakeConverter:
             else:
                 file_key_override = item.canonical_key
 
-            writer.quality_metadata = quality.to_metadata()
-            try:
-                written = writer.write_polars(
-                    norm,
-                    raw_file,
-                    partitions=item.partition_values,
-                    file_key_name=file_key_override,
-                    converter=_converter_tag(),
-                )
-            finally:
-                writer.quality_metadata = {}
+            written = writer.write_polars(
+                norm,
+                raw_file,
+                partitions=item.partition_values,
+                file_key_name=file_key_override,
+                contract=contrato(item.dataset_id),
+                converter=_converter_tag(),
+            )
             if written.status == "skipped":
                 result.skipped += 1
             else:

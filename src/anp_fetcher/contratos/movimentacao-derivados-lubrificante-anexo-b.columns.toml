@@ -1,0 +1,74 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-lubrificante-anexo-b.
+
+[dataset]
+id = "movimentacao-derivados-lubrificante-anexo-b"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+descricao = "Ano de referência da movimentação."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["Mês"]
+tipo = "int32"
+descricao = "Mês de referência da movimentação (1 a 12)."
+
+[[coluna]]
+nome = "codigo_agente_regulado"
+nome_na_fonte = ["Código do Regulado - ANP"]
+tipo = "string"
+descricao = "Código do agente regulado na ANP."
+
+[[coluna]]
+nome = "nome_agente_regulado"
+nome_na_fonte = ["Agente Regulado"]
+tipo = "string"
+descricao = "Nome do agente regulado (distribuidor, produtor ou outro agente), como a fonte publica."
+
+[[coluna]]
+nome = "codigo_produto"
+nome_na_fonte = ["Código do Produto"]
+tipo = "string"
+descricao = "Código ANP do produto."
+
+[[coluna]]
+nome = "descricao_produto"
+nome_na_fonte = ["Descrição do Produto"]
+tipo = "string"
+descricao = "Descrição do produto, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_regiao_origem"
+nome_na_fonte = ["Região de Origem"]
+tipo = "string"
+descricao = "Sigla da região de origem do produto (CO, N, NE, S ou SE)."
+
+[[coluna]]
+nome = "sigla_uf_origem"
+nome_na_fonte = ["UF de Origem"]
+tipo = "string"
+descricao = "Sigla da unidade da federação de origem do produto."
+
+[[coluna]]
+nome = "sigla_regiao_destino"
+nome_na_fonte = ["Região do Destinatário"]
+tipo = "string"
+descricao = "Sigla da região do destinatário (CO, N, NE, S ou SE)."
+
+[[coluna]]
+nome = "sigla_uf_destino"
+nome_na_fonte = ["UF do Destinatário"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do destinatário."
+
+[[coluna]]
+nome = "volume"
+nome_na_fonte = ["Volume(L)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume movimentado, em L."
+unidade = "L"

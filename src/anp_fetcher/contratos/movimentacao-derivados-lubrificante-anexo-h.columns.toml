@@ -1,0 +1,44 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-lubrificante-anexo-h.
+
+[dataset]
+id = "movimentacao-derivados-lubrificante-anexo-h"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+descricao = "Ano de referência da movimentação."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["Mês"]
+tipo = "int32"
+descricao = "Mês de referência da movimentação (1 a 12)."
+
+[[coluna]]
+nome = "codigo_agente_regulado"
+nome_na_fonte = ["Código do Regulado - ANP"]
+tipo = "string"
+descricao = "Código do agente regulado na ANP."
+
+[[coluna]]
+nome = "nome_coletor"
+nome_na_fonte = ["Coletor"]
+tipo = "string"
+descricao = "Nome do coletor de óleo lubrificante usado, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf_certificado"
+nome_na_fonte = ["UF do certificado"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do certificado do coletor."
+
+[[coluna]]
+nome = "volume"
+nome_na_fonte = ["Volume(L)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Volume movimentado, em L."
+unidade = "L"

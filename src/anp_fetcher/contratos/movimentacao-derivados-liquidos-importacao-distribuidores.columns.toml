@@ -1,0 +1,74 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-liquidos-importacao-distribuidores.
+
+[dataset]
+id = "movimentacao-derivados-liquidos-importacao-distribuidores"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+descricao = "Ano de referência da movimentação."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["Mês"]
+tipo = "int32"
+descricao = "Mês de referência da movimentação (1 a 12)."
+
+[[coluna]]
+nome = "nome_distribuidor"
+nome_na_fonte = ["Distribuidor"]
+tipo = "string"
+descricao = "Nome do distribuidor, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Sigla da região (CO, N, NE, S ou SE)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_produto"
+nome_na_fonte = ["Código do Produto"]
+tipo = "string"
+descricao = "Código ANP do produto."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["Nome do Produto"]
+tipo = "string"
+descricao = "Nome do produto, como a fonte publica."
+
+[[coluna]]
+nome = "descricao_produto"
+nome_na_fonte = ["Descrição do Produto"]
+tipo = "string"
+descricao = "Descrição do produto, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_regiao_origem"
+nome_na_fonte = ["Região Origem"]
+tipo = "string"
+descricao = "Sigla da região de origem do produto (CO, N, NE, S ou SE)."
+
+[[coluna]]
+nome = "sigla_uf_origem"
+nome_na_fonte = ["UF Origem"]
+tipo = "string"
+descricao = "Sigla da unidade da federação de origem do produto."
+
+[[coluna]]
+nome = "quantidade_produto"
+nome_na_fonte = ["Quantidade de produto (mil m³)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Quantidade de produto movimentada, em mil m³; pode ser negativa (ajuste)."
+unidade = "mil m³"

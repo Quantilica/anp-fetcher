@@ -1,0 +1,63 @@
+# Contrato de colunas do dataset anp/movimentacao-derivados-logistica-abastecimento-nacional.
+
+[dataset]
+id = "movimentacao-derivados-logistica-abastecimento-nacional"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["Período"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Mês de referência da movimentação (primeiro dia do mês)."
+
+[[coluna]]
+nome = "sigla_uf_origem"
+nome_na_fonte = ["UF Origem"]
+tipo = "string"
+descricao = "Sigla da unidade da federação de origem do produto."
+
+[[coluna]]
+nome = "sigla_uf_destino"
+nome_na_fonte = ["UF Destino"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do destinatário."
+
+[[coluna]]
+nome = "nome_produto"
+nome_na_fonte = ["Produto"]
+tipo = "string"
+descricao = "Nome do produto, como a fonte publica."
+
+[[coluna]]
+nome = "nome_classificacao"
+nome_na_fonte = ["Classificação"]
+tipo = "string"
+descricao = "Classificação da movimentação (venda final, compra, produção, importação...)."
+
+[[coluna]]
+nome = "nome_subclassificacao"
+nome_na_fonte = ["Sub Classificação"]
+tipo = "string"
+descricao = "Subclassificação da movimentação."
+
+[[coluna]]
+nome = "nome_operacao"
+nome_na_fonte = ["Operação"]
+tipo = "string"
+descricao = "Operação da movimentação, como a fonte publica."
+
+[[coluna]]
+nome = "nome_modal"
+nome_na_fonte = ["Modal"]
+tipo = "string"
+descricao = "Modal de transporte usado na movimentação."
+
+[[coluna]]
+nome = "quantidade_produto_liquido"
+nome_na_fonte = ["Qtd Produto Líquido"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Quantidade de produto líquido movimentada, na unidade da fonte (m³)."
+unidade = "m³"
