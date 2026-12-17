@@ -1,0 +1,84 @@
+# Contrato de colunas do dataset anp/amostras-rochas-fluidos-fluidos.
+
+[dataset]
+id = "amostras-rochas-fluidos-fluidos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia sedimentar"]
+tipo = "string"
+descricao = "Bacia sedimentar do poço, como a fonte publica (com o ambiente em parte das linhas: CAMPOS MAR, RECÔNCAVO TERRA)."
+
+[[coluna]]
+nome = "codigo_api_poco"
+nome_na_fonte = ["Código do poço (API)"]
+tipo = "string"
+descricao = "Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada)."
+unidade = "API"
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nome do poço (ANP)"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS)."
+unidade = "ANP"
+
+[[coluna]]
+nome = "nome_tipo_fluido"
+nome_na_fonte = ["Tipo fluido", "Tipo de fluido"]
+tipo = "string"
+descricao = "Tipo do fluido da amostra (água, óleo, gás, lama), como a fonte publica; a grafia varia (OLEO, Óleo)."
+
+[[coluna]]
+nome = "descricao_profundidade_topo"
+nome_na_fonte = ["Profundidade topo (m)"]
+tipo = "string"
+descricao = "Profundidade do topo do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações)."
+unidade = "m"
+
+[[coluna]]
+nome = "descricao_profundidade_base"
+nome_na_fonte = ["Profundidade base (m)"]
+tipo = "string"
+descricao = "Profundidade da base do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações)."
+unidade = "m"
+
+[[coluna]]
+nome = "descricao_quantidade_amostras"
+nome_na_fonte = ["Quantidade de amostras", "Quantidade de amostra"]
+tipo = "string"
+descricao = "Quantidade de amostras, em texto (um número ou um volume como 20L), como a fonte publica."
+
+[[coluna]]
+nome = "descricao_volume"
+nome_na_fonte = ["Volume (L)"]
+tipo = "string"
+descricao = "Volume da amostra, em litros, em texto (1, 1L, 500 ml), como a fonte publica."
+unidade = "L"
+
+[[coluna]]
+nome = "descricao_data_conclusao_poco"
+nome_na_fonte = ["Data de conclusão do poço"]
+tipo = "string"
+descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D)."
+
+[[coluna]]
+nome = "nome_depositaria"
+nome_na_fonte = ["Depositária"]
+tipo = "string"
+descricao = "Empresa depositária das amostras, como a fonte publica."
+
+[[coluna]]
+nome = "descricao_municipio_estado"
+nome_na_fonte = ["Município/Estado"]
+tipo = "string"
+descricao = "Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica."
+
+[[coluna]]
+nome = "tipo_container"
+nome_na_fonte = ["Tipo de container"]
+tipo = "string"
+descricao = "Tipo de recipiente da amostra (frasco âmbar, isotubo...)."

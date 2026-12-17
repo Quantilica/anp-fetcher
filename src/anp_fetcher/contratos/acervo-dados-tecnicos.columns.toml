@@ -1,0 +1,739 @@
+# Contrato de colunas do dataset anp/acervo-dados-tecnicos.
+
+[dataset]
+id = "acervo-dados-tecnicos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_poco"
+nome_na_fonte = ["Poço", "POCO"]
+tipo = "string"
+descricao = "Nome do poço, como a fonte publica."
+
+[[coluna]]
+nome = "extensao_arquivo"
+nome_na_fonte = ["Extensão do Arquivo"]
+tipo = "string"
+descricao = "Extensão do arquivo do dado (xls, pdf, xlsx...)."
+
+[[coluna]]
+nome = "nome_fonte_dados"
+nome_na_fonte = ["Fonte dos Dados"]
+tipo = "string"
+descricao = "Sistema de onde o dado vem (SIGEP, Litoteca)."
+
+[[coluna]]
+nome = "tipo_geoquimica"
+nome_na_fonte = ["Tipo de Geoquímica"]
+tipo = "string"
+descricao = "Tipo de geoquímica (de rocha ou de fluido)."
+
+[[coluna]]
+nome = "profundidade_topo"
+nome_na_fonte = ["Topo (m)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Profundidade do topo do intervalo analisado."
+unidade = "m"
+
+[[coluna]]
+nome = "profundidade_base"
+nome_na_fonte = ["Base (m)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Profundidade da base do intervalo analisado."
+unidade = "m"
+
+[[coluna]]
+nome = "cromatografia_gasosa"
+nome_na_fonte = ["Cromatografia Gasosa"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de cromatografia gasosa no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "cromatografia_liquida"
+nome_na_fonte = ["Cromatografia Líquida"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de cromatografia líquida no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "relatorio"
+nome_na_fonte = ["Relatório"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de relatório no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "analise_de_oleo"
+nome_na_fonte = ["Análise de Óleo"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de análise de óleo no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "analise_de_gas"
+nome_na_fonte = ["Análise de Gás"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de análise de gás no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "analise_de_fluidos"
+nome_na_fonte = ["Análise de Fluidos"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de análise de fluidos no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "analise_de_agua"
+nome_na_fonte = ["Análise de Água"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de análise de água no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "biomarcadores"
+nome_na_fonte = ["Biomarcadores"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de biomarcadores no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "aromaticos"
+nome_na_fonte = ["Aromáticos"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de aromáticos no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "saturados"
+nome_na_fonte = ["Saturados"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de saturados no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "isotopos"
+nome_na_fonte = ["Isótopos"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de isótopos no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "espectrometria_de_massas"
+nome_na_fonte = ["Espectrometria de Massas"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de espectrometria de massas no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "diamantoides"
+nome_na_fonte = ["Diamantoides"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de diamantoides no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "carbono_organico_total"
+nome_na_fonte = ["Carbono Orgânico Total"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de carbono orgânico total no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "pirolise"
+nome_na_fonte = ["Pirólise"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de pirólise no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "inclusoes_fluidas"
+nome_na_fonte = ["Inclusões Fluidas"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de inclusões fluidas no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "sumario_de_oleo_cru"
+nome_na_fonte = ["Sumário de Óleo Cru"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de sumário de óleo cru no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "pvt"
+nome_na_fonte = ["PVT"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de pvt no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "re_os_de_asfaltenos"
+nome_na_fonte = ["Re/Os de Asfaltenos"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de re/os de asfaltenos no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "litogeoquimica"
+nome_na_fonte = ["Litogeoquímica"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de litogeoquímica no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "reflectancia_de_vitrinita"
+nome_na_fonte = ["Reflectância de Vitrinita"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de reflectância de vitrinita no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "viscosidade"
+nome_na_fonte = ["Viscosidade"]
+tipo = "string"
+descricao = "Marca X quando o poço tem o dado de viscosidade no acervo; vazio quando não tem (o X é uma legenda e fica como veio)."
+
+[[coluna]]
+nome = "codigo_cadastro"
+nome_na_fonte = ["CADASTRO"]
+tipo = "string"
+descricao = "Código de cadastro do poço na ANP."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["OPERADOR"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["ESTADO"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["BACIA", "Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["CAMPO", "Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "titularidade"
+nome_na_fonte = ["TITULARIDADE"]
+tipo = "string"
+descricao = "Titularidade do dado: público ou confidencial."
+
+[[coluna]]
+nome = "latitude"
+nome_na_fonte = ["LATITUDE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Latitude do poço, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "longitude"
+nome_na_fonte = ["LONGITUDE"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Longitude do poço, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "datum"
+nome_na_fonte = ["DATUM"]
+tipo = "string"
+descricao = "Datum das coordenadas (SIRGAS2000)."
+
+[[coluna]]
+nome = "direcao_poco"
+nome_na_fonte = ["DIRECAO"]
+tipo = "string"
+descricao = "Direção do poço (vertical, direcional, horizontal)."
+
+[[coluna]]
+nome = "nome_estudo"
+nome_na_fonte = ["NOME DO ESTUDO"]
+tipo = "string"
+descricao = "Nome do estudo geoquímico ou geológico."
+
+[[coluna]]
+nome = "tipo_estudo"
+nome_na_fonte = ["ESTUDO"]
+tipo = "string"
+descricao = "Tipo de estudo (geológico, geoquímico, misto)."
+
+[[coluna]]
+nome = "nome_empresa"
+nome_na_fonte = ["EMPRESA"]
+tipo = "string"
+descricao = "Empresa que fez o estudo."
+
+[[coluna]]
+nome = "natureza_aquisicao"
+nome_na_fonte = ["NATUREZA DA AQUISIÇÃO"]
+tipo = "string"
+descricao = "Natureza da aquisição do estudo (exclusivo, não exclusivo, fomento)."
+
+[[coluna]]
+nome = "descricao_conclusao_estudo"
+nome_na_fonte = ["DATA CONCLUSÃO"]
+tipo = "string"
+descricao = "Conclusão do estudo, em texto: em geral o ano (2005), em poucas linhas uma data completa, como a fonte publica."
+
+[[coluna]]
+nome = "nome_levantamento"
+nome_na_fonte = ["Nome", "NOME"]
+tipo = "string"
+descricao = "Nome do levantamento ou do poço, como a fonte publica."
+
+[[coluna]]
+nome = "natureza_atividade"
+nome_na_fonte = ["Natureza da atividade"]
+tipo = "string"
+descricao = "Natureza da atividade de aquisição (exclusivo, fomento, não exclusivo)."
+
+[[coluna]]
+nome = "data_inicio_aquisicao"
+nome_na_fonte = ["Início Aquisição"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Data de início da aquisição."
+
+[[coluna]]
+nome = "data_termino_aquisicao"
+nome_na_fonte = ["Término Aquisição"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Data de término da aquisição."
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["Ambiente", "TERRA_MAR"]
+tipo = "string"
+descricao = "Ambiente (mar ou terra), como a fonte publica."
+
+[[coluna]]
+nome = "confidencialidade"
+nome_na_fonte = ["Confidencialidade", "CONFIDENCIALIDADE", "CONF"]
+tipo = "string"
+descricao = "Situação de confidencialidade do dado (público, confidencial, público em uma data)."
+
+[[coluna]]
+nome = "possui_shape"
+nome_na_fonte = ["Shape"]
+tipo = "bool"
+verdadeiro = ["SIM"]
+falso = ["NÃO", "NAO"]
+descricao = "Se o levantamento tem arquivo shape."
+
+[[coluna]]
+nome = "nome_poco_operador"
+nome_na_fonte = ["POCO_OPERADOR"]
+tipo = "string"
+descricao = "Nome do poço no operador."
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["BLOCO", "Bloco"]
+tipo = "string"
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "sigla_campo"
+nome_na_fonte = ["SIG_CAMPO"]
+tipo = "string"
+descricao = "Sigla do campo (ou código numérico, em parte das linhas)."
+
+[[coluna]]
+nome = "poco_pos_anp"
+nome_na_fonte = ["POCO_POS_ANP"]
+tipo = "string"
+descricao = "Marca S nos poços perfurados depois da criação da ANP, como a fonte publica."
+
+[[coluna]]
+nome = "tipo"
+nome_na_fonte = ["TIPO", "Tipo"]
+tipo = "string"
+descricao = "Tipo do registro (poço, ou a natureza do levantamento sísmico), como a fonte publica."
+
+[[coluna]]
+nome = "categoria"
+nome_na_fonte = ["CATEGORIA", "Categoria"]
+tipo = "string"
+descricao = "Categoria do poço ou do levantamento (desenvolvimento, reprocessamento, levantamento geofísico...)."
+
+[[coluna]]
+nome = "reclassificacao"
+nome_na_fonte = ["RECLASSIFICACAO"]
+tipo = "string"
+descricao = "Reclassificação do poço (extensão para gás, seco com indícios...)."
+
+[[coluna]]
+nome = "situacao_poco"
+nome_na_fonte = ["SITUACAO"]
+tipo = "string"
+descricao = "Situação do poço (produzindo, abandonado permanentemente, fechado...)."
+
+[[coluna]]
+nome = "data_hora_inicio"
+nome_na_fonte = ["INICIO", "Inicio"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "dmy_hms"]
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Início da perfuração do poço; a fonte grava a data com a hora em parte das linhas."
+
+[[coluna]]
+nome = "data_hora_termino"
+nome_na_fonte = ["TERMINO"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "dmy_hms"]
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Término da perfuração do poço; a fonte grava a data com a hora em parte das linhas."
+
+[[coluna]]
+nome = "data_hora_conclusao"
+nome_na_fonte = ["CONCLUSAO"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "dmy_hms"]
+descricao = "Conclusão do poço; a fonte grava a data com a hora em parte das linhas."
+
+[[coluna]]
+nome = "latitude_base_graus_minutos_segundos"
+nome_na_fonte = ["LATITUDE_BASE_4C"]
+tipo = "string"
+descricao = "Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica."
+
+[[coluna]]
+nome = "longitude_base_graus_minutos_segundos"
+nome_na_fonte = ["LONGITUDE_BASE_4C"]
+tipo = "string"
+descricao = "Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica."
+
+[[coluna]]
+nome = "latitude_base"
+nome_na_fonte = ["LATITUDE_BASE_DD"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Latitude da base do poço, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "longitude_base"
+nome_na_fonte = ["LONGITUDE_BASE_DD"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Longitude da base do poço, em graus decimais."
+unidade = "graus"
+
+[[coluna]]
+nome = "datum_horizontal"
+nome_na_fonte = ["DATUM_HORIZONTAL"]
+tipo = "string"
+descricao = "Datum horizontal das coordenadas da base do poço."
+
+[[coluna]]
+nome = "tipo_coordenada_base"
+nome_na_fonte = ["TIPO_DE_COORDENADA_DE_BASE"]
+tipo = "string"
+descricao = "Tipo da coordenada da base do poço (definitiva)."
+
+[[coluna]]
+nome = "profundidade_vertical"
+nome_na_fonte = ["PROFUNDIDADE_VERTICAL_M"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Profundidade vertical final do poço."
+unidade = "m"
+
+[[coluna]]
+nome = "profundidade_sondador"
+nome_na_fonte = ["PROFUNDIDADE_SONDADOR_M"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Profundidade final do poço pelo sondador."
+unidade = "m"
+
+[[coluna]]
+nome = "profundidade_medida"
+nome_na_fonte = ["PROFUNDIDADE_MEDIDA_M"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Profundidade final medida do poço."
+unidade = "m"
+
+[[coluna]]
+nome = "referencia_profundidade"
+nome_na_fonte = ["REFERENCIA_DE_PROFUNDIDADE"]
+tipo = "string"
+descricao = "Referência das profundidades (MR: mesa rotativa)."
+
+[[coluna]]
+nome = "altura_mesa_rotativa"
+nome_na_fonte = ["MESA_ROTATIVA"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Altura da mesa rotativa."
+unidade = "m"
+
+[[coluna]]
+nome = "cota_altimetrica"
+nome_na_fonte = ["COTA_ALTIMETRICA_M"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Cota altimétrica do poço."
+unidade = "m"
+
+[[coluna]]
+nome = "lamina_dagua"
+nome_na_fonte = ["LAMINA_D_AGUA_M"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Lâmina d'água no local do poço."
+unidade = "m"
+
+[[coluna]]
+nome = "datum_vertical"
+nome_na_fonte = ["DATUM_VERTICAL"]
+tipo = "string"
+descricao = "Datum vertical das cotas (NM: nível do mar)."
+
+[[coluna]]
+nome = "unidade_estratigrafica"
+nome_na_fonte = ["UNIDADE_ESTRATIGRAFICA"]
+tipo = "string"
+descricao = "Unidade estratigráfica atingida pelo poço."
+
+[[coluna]]
+nome = "nome_grupo_geologico_final"
+nome_na_fonte = ["GEOLOGIA_GRUPO_FINAL"]
+tipo = "string"
+descricao = "Grupo geológico em que o poço terminou."
+
+[[coluna]]
+nome = "nome_formacao_geologica_final"
+nome_na_fonte = ["GEOLOGIA_FORMACAO_FINAL"]
+tipo = "string"
+descricao = "Formação geológica em que o poço terminou."
+
+[[coluna]]
+nome = "nome_membro_geologico_final"
+nome_na_fonte = ["GEOLOGIA_MEMBRO_FINAL"]
+tipo = "string"
+descricao = "Membro geológico em que o poço terminou."
+
+[[coluna]]
+nome = "cdpe"
+nome_na_fonte = ["CDPE"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado cdpe no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "agp"
+nome_na_fonte = ["AGP"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado agp no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "pc"
+nome_na_fonte = ["PC"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado pc no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "pag"
+nome_na_fonte = ["PAG"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado pag no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "perfis_convencionais"
+nome_na_fonte = ["PERFIS_CONVENCIONAIS"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado perfis convencionais no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "durante_perfuracao"
+nome_na_fonte = ["DURANTE_PERFURACAO"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado durante perfuracao no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "perfis_digitais"
+nome_na_fonte = ["PERFIS_DIGITAIS"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado perfis digitais no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "perfis_processados"
+nome_na_fonte = ["PERFIS_PROCESSADOS"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado perfis processados no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "perfis_especiais"
+nome_na_fonte = ["PERFIS_ESPECIAIS"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado perfis especiais no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "amostra_lateral"
+nome_na_fonte = ["AMOSTRA_LATERAL"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado amostra lateral no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "sismica"
+nome_na_fonte = ["SISMICA"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado sismica no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "tabela_tempo_profundidade"
+nome_na_fonte = ["TABELA_TEMPO_PROFUNDIDADE"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado tabela tempo profundidade no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "dados_direcionais"
+nome_na_fonte = ["DADOS_DIRECIONAIS"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado dados direcionais no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "teste_a_cabo"
+nome_na_fonte = ["TESTE_A_CABO"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado teste a cabo no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "teste_de_formacao"
+nome_na_fonte = ["TESTE_DE_FORMACAO"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado teste de formacao no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "canhoneio"
+nome_na_fonte = ["CANHONEIO"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado canhoneio no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "testemunho"
+nome_na_fonte = ["TESTEMUNHO"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado testemunho no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "geoquimica"
+nome_na_fonte = ["GEOQUIMICA"]
+tipo = "string"
+descricao = "Marca Existe quando o poço tem o dado geoquimica no acervo; vazio quando não tem (a legenda fica como veio)."
+
+[[coluna]]
+nome = "sigla_sonda"
+nome_na_fonte = ["SIG_SONDA"]
+tipo = "string"
+descricao = "Sigla da sonda que perfurou o poço."
+
+[[coluna]]
+nome = "nome_sonda"
+nome_na_fonte = ["NOM_SONDA"]
+tipo = "string"
+descricao = "Nome da sonda que perfurou o poço."
+
+[[coluna]]
+nome = "data_hora_atualizacao"
+nome_na_fonte = ["DHA_ATUALIZACAO"]
+tipo = "timestamp"
+formato = ["dmy_opt_hms", "dmy_hms"]
+descricao = "Data e hora da atualização do registro na fonte."
+
+[[coluna]]
+nome = "atingiu_pre_sal"
+nome_na_fonte = ["ATINGIU_PRESAL"]
+tipo = "string"
+descricao = "Se o poço atingiu o pré-sal: S, N ou I (indefinido), como a fonte publica."
+
+[[coluna]]
+nome = "numero_autorizacao"
+nome_na_fonte = ["Autorização"]
+tipo = "string"
+descricao = "Número (número/ano) da autorização do levantamento."
+
+[[coluna]]
+nome = "data_termino_real"
+nome_na_fonte = ["Término Real"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Data de término real do levantamento."
+
+[[coluna]]
+nome = "data_publico_em"
+nome_na_fonte = ["Público em", "PÚBLICO EM"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data a partir da qual o dado é público."
+
+[[coluna]]
+nome = "ato_normativo"
+nome_na_fonte = ["Ato Normativo"]
+tipo = "string"
+descricao = "Ato normativo que rege o sigilo do dado (normal, portaria, resolução)."
+
+[[coluna]]
+nome = "tecnologia"
+nome_na_fonte = ["Tecnologia"]
+tipo = "string"
+descricao = "Tecnologia de aquisição do levantamento (eletromagnético, gravimetria...)."
+
+[[coluna]]
+nome = "nome_empresa_aquisicao_dados"
+nome_na_fonte = ["E.A.D"]
+tipo = "string"
+descricao = "Empresa de aquisição de dados (E.A.D.) do levantamento."
+
+[[coluna]]
+nome = "nome_operadora"
+nome_na_fonte = ["Operadora"]
+tipo = "string"
+descricao = "Empresa operadora do levantamento."
+
+[[coluna]]
+nome = "tamanho"
+nome_na_fonte = ["TAMANHO (GB)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Tamanho dos dados do levantamento."
+unidade = "GB"
+
+[[coluna]]
+nome = "data_geracao"
+nome_na_fonte = ["DT_GERACAO"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Data de geração do registro."
+
+[[coluna]]
+nome = "descricao_volume"
+nome_na_fonte = ["VOLUME"]
+tipo = "string"
+descricao = "Volume do dado, em texto como a fonte publica (0 ou um número com vírgula)."
+
+[[coluna]]
+nome = "nome_projeto"
+nome_na_fonte = ["PROJETO"]
+tipo = "string"
+descricao = "Nome do projeto de aquisição sísmica."
+
+[[coluna]]
+nome = "tipo_processamento"
+nome_na_fonte = ["TIPO_PROCESSAMENTO", "TIPO_PROC"]
+tipo = "string"
+descricao = "Tipo de processamento sísmico (PSTM, PSDM, dados de campo)."
+
+[[coluna]]
+nome = "nome_levantamento_sismico"
+nome_na_fonte = ["LEVANTAMENTO", "LEVANT"]
+tipo = "string"
+descricao = "Nome do levantamento sísmico."
+
+[[coluna]]
+nome = "nome_programa_sismico"
+nome_na_fonte = ["PROGRAMA SÍSMICO"]
+tipo = "string"
+descricao = "Nome do programa sísmico."

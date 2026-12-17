@@ -1,0 +1,92 @@
+# Contrato de colunas do dataset anp/amostras-rochas-fluidos-depositarias.
+
+[dataset]
+id = "amostras-rochas-fluidos-depositarias"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_servico"
+nome_na_fonte = ["servico"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Serviço cobrado pela depositária (amostra de calha, confecção de lâmina...), como o formulário o escreve."
+
+[[coluna]]
+nome = "descricao_detalhes"
+nome_na_fonte = ["detalhes"]
+tipo = "string"
+descricao = "Detalhes do serviço, como o formulário os escreve."
+
+[[coluna]]
+nome = "unidade"
+nome_na_fonte = ["unidade"]
+tipo = "string"
+descricao = "Unidade de cobrança do serviço (unidade, amostra, caixa)."
+
+[[coluna]]
+nome = "valor"
+nome_na_fonte = ["valor"]
+tipo = "decimal(20,2)"
+separador_decimal = "."
+descricao = "Preço do serviço na moeda de codigo_moeda (primeira faixa de preço do formulário)."
+unidade = "R$"
+
+[[coluna]]
+nome = "descricao_valor"
+nome_na_fonte = ["valor_texto"]
+tipo = "string"
+descricao = "Texto que a depositária escreve no lugar do preço (Não se aplica...), na primeira faixa."
+
+[[coluna]]
+nome = "codigo_moeda"
+nome_na_fonte = ["moeda"]
+tipo = "string"
+descricao = "Moeda do preço (BRL ou USD), na primeira faixa."
+
+[[coluna]]
+nome = "valor_2"
+nome_na_fonte = ["valor_2"]
+tipo = "decimal(20,2)"
+separador_decimal = "."
+descricao = "Preço do serviço na moeda de codigo_moeda_2 (segunda faixa de preço do formulário)."
+unidade = "R$"
+
+[[coluna]]
+nome = "descricao_valor_2"
+nome_na_fonte = ["valor_2_texto"]
+tipo = "string"
+descricao = "Texto que a depositária escreve no lugar do preço, na segunda faixa (com ISS, R$ -...)."
+
+[[coluna]]
+nome = "codigo_moeda_2"
+nome_na_fonte = ["moeda_2"]
+tipo = "string"
+descricao = "Moeda do preço, na segunda faixa."
+
+[[coluna]]
+nome = "valor_3"
+nome_na_fonte = ["valor_3"]
+tipo = "decimal(20,2)"
+separador_decimal = "."
+descricao = "Preço do serviço na moeda de codigo_moeda_3 (terceira faixa de preço do formulário)."
+unidade = "R$"
+
+[[coluna]]
+nome = "descricao_valor_3"
+nome_na_fonte = ["valor_3_texto"]
+tipo = "string"
+descricao = "Texto que a depositária escreve no lugar do preço, na terceira faixa."
+
+[[coluna]]
+nome = "codigo_moeda_3"
+nome_na_fonte = ["moeda_3"]
+tipo = "string"
+descricao = "Moeda do preço, na terceira faixa."
+
+[[coluna]]
+nome = "nome_membro"
+nome_na_fonte = ["membro"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do arquivo (formulário) da depositária no ZIP, sem a extensão; identifica a empresa."

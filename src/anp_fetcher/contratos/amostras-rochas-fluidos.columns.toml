@@ -1,0 +1,123 @@
+# Contrato de colunas do dataset anp/amostras-rochas-fluidos.
+
+[dataset]
+id = "amostras-rochas-fluidos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_poco"
+nome_na_fonte = ["Poço"]
+tipo = "string"
+descricao = "Nome do poço, como a fonte publica (em formas variadas: 1-ALV-3D-BA, 1JD  0001  AM)."
+
+[[coluna]]
+nome = "quantidade_caixas"
+nome_na_fonte = ["Caixas"]
+tipo = "int32"
+descricao = "Quantidade de caixas de amostras do poço no depósito."
+
+[[coluna]]
+nome = "nome_depositaria"
+nome_na_fonte = ["Depositária"]
+tipo = "string"
+descricao = "Empresa depositária das amostras, como a fonte publica."
+
+[[coluna]]
+nome = "nome_deposito"
+nome_na_fonte = ["Depósito"]
+tipo = "string"
+descricao = "Nome do depósito onde as amostras ficam."
+
+[[coluna]]
+nome = "nome_cidade"
+nome_na_fonte = ["Cidade"]
+tipo = "string"
+descricao = "Cidade do depósito."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "descricao_municipio_estado"
+nome_na_fonte = ["Município/Estado do Depósito"]
+tipo = "string"
+descricao = "Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica."
+
+[[coluna]]
+nome = "codigo_poco_levantamento"
+nome_na_fonte = ["Poços e Levantamentos ↓"]
+tipo = "string"
+descricao = "Identificador do poço ou do levantamento, na grafia compacta (1ALV3DBA), como a fonte publica."
+
+[[coluna]]
+nome = "codigo_api_poco"
+nome_na_fonte = ["Código API do poço"]
+tipo = "string"
+descricao = "Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada)."
+
+[[coluna]]
+nome = "quantidade_caixas_calha"
+nome_na_fonte = ["Nº de caixas de amostras de calha"]
+tipo = "int32"
+descricao = "Quantidade de caixas de amostras de calha do poço."
+
+[[coluna]]
+nome = "quantidade_caixas_testemunhos"
+nome_na_fonte = ["Nº de caixas de testemunhos"]
+tipo = "int32"
+descricao = "Quantidade de caixas de testemunhos do poço."
+
+[[coluna]]
+nome = "quantidade_caixas_laterais"
+nome_na_fonte = ["Nº de caixas de amostras laterais"]
+tipo = "int32"
+descricao = "Quantidade de caixas de amostras laterais do poço."
+
+[[coluna]]
+nome = "observacoes"
+nome_na_fonte = ["Observações ↓", "Observações**"]
+tipo = "string"
+descricao = "Observações da planilha sobre o poço ou o levantamento."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia Sedimentar"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nome do Poço ANP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS)."
+
+[[coluna]]
+nome = "descricao_profundidade_amostra"
+nome_na_fonte = ["Profundidade da Amostra (m)"]
+tipo = "string"
+descricao = "Profundidade ou intervalo da amostra, em metros, em texto (2956,05 ou 1773/2133)."
+unidade = "m"
+
+[[coluna]]
+nome = "quantidade_laminas_delgadas"
+nome_na_fonte = ["Quantidade de Lâminas Delgadas"]
+tipo = "int32"
+descricao = "Quantidade de lâminas delgadas do poço."
+
+[[coluna]]
+nome = "quantidade_laminas_bioestratigraficas"
+nome_na_fonte = ["Quantidade de Lâminas Bioestratigráficas"]
+tipo = "int32"
+descricao = "Quantidade de lâminas bioestratigráficas do poço."
+
+[[coluna]]
+nome = "descricao_tamanho_laminas"
+nome_na_fonte = ["Tamanho das Lâminas* (LxAxP em milímetros)"]
+tipo = "string"
+descricao = "Tamanho das lâminas (largura x altura x profundidade, em milímetros), em texto livre."
+unidade = "mm"

@@ -1,0 +1,1023 @@
+# Contrato de colunas do dataset anp/fiscalizacao-conteudo-local.
+
+[dataset]
+id = "fiscalizacao-conteudo-local"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["Rodada"]
+tipo = "string"
+descricao = "Rodada de licitações do contrato, como a fonte publica (7ª Rodada)."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo"]
+tipo = "string"
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "numero_contrato_concessao"
+nome_na_fonte = ["Contrato de Concessão", "Contrato de Concessão:"]
+tipo = "string"
+descricao = "Número do processo do contrato de concessão, como a fonte publica."
+
+[[coluna]]
+nome = "data_declaracao_comercialidade"
+nome_na_fonte = ["Data da Declaração de Comercialidade:", "Data de Declaração de Comercialidade:", "Data da Declaração de Comercialidade", "Data da Declarção de Comercialidade"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["N/A"]
+descricao = "Data da declaração de comercialidade do campo."
+
+[[coluna]]
+nome = "data_termino_etapa_desenvolvimento"
+nome_na_fonte = ["Término da Etapa de Desenvolvimento:", "Término da Etapa de Desenvolvimento"]
+tipo = "date"
+formato = "dmy"
+max_invalid_frac = 0.1
+sentinelas = ["N/A"]
+descricao = "Data de término da etapa de desenvolvimento; um valor com ano de cinco dígitos (31/05/20219) fica nulo."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["Operador"]
+tipo = "string"
+descricao = "Nome da empresa operadora, como a fonte publica."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+descricao = "CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida)."
+
+[[coluna]]
+nome = "numero_processo_analise"
+nome_na_fonte = ["Número do Processo de Análise"]
+tipo = "string"
+descricao = "Número do processo de análise do conteúdo local."
+
+[[coluna]]
+nome = "data_abertura_processo_fiscalizacao"
+nome_na_fonte = ["Data Abertura do Processo de Fiscalização"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["N/A"]
+descricao = "Data de abertura do processo de fiscalização."
+
+[[coluna]]
+nome = "data_emissao_relatorio_fiscalizacao"
+nome_na_fonte = ["Data de Emissão do Relatório Fiscalização"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["N/A"]
+descricao = "Data de emissão do relatório de fiscalização."
+
+[[coluna]]
+nome = "situacao_processo"
+nome_na_fonte = ["Situação Atual do Processo"]
+tipo = "string"
+descricao = "Situação atual do processo de fiscalização."
+
+[[coluna]]
+nome = "valor_multa_auto_infracao"
+nome_na_fonte = ["Multa Aplicada Auto de Infração"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["N/A"]
+descricao = "Multa aplicada no auto de infração; N/A (sem multa) fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "numero_processo_auto_infracao"
+nome_na_fonte = ["Número do Processo de Auto de Infração"]
+tipo = "string"
+descricao = "Número do processo do auto de infração, ou N/A."
+
+[[coluna]]
+nome = "numero_auto_infracao"
+nome_na_fonte = ["Número do Auto de Infração"]
+tipo = "string"
+descricao = "Número do auto de infração, ou N/A."
+
+[[coluna]]
+nome = "data_emissao_auto_infracao"
+nome_na_fonte = ["Data de Emissão do Auto de Infração"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["N/A"]
+descricao = "Data de emissão do auto de infração; N/A fica nulo."
+
+[[coluna]]
+nome = "valor_multa_apos_julgamento"
+nome_na_fonte = ["Multa Aplicada após Decisão de Julgamento"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+max_invalid_frac = 0.05
+sentinelas = ["N/A"]
+descricao = "Multa aplicada após a decisão de julgamento; N/A fica nulo, e um valor malformado (157.117.68) também."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_multa_recolhida"
+nome_na_fonte = ["Multa Recolhida (R$)"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["N/A"]
+descricao = "Multa efetivamente recolhida; N/A fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "data_recolhimento_multa"
+nome_na_fonte = ["Data de Recolhimento da Multa"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["N/A"]
+descricao = "Data de recolhimento da multa; N/A fica nulo."
+
+[[coluna]]
+nome = "situacao_multa"
+nome_na_fonte = ["Situação da Multa"]
+tipo = "string"
+descricao = "Situação da multa (sem multa, paga com desconto legal...)."
+
+[[coluna]]
+nome = "compromisso_cl_construcao_de_pocos"
+nome_na_fonte = ["Compromisso CL - Construção de Poços"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Construção de Poços, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_sistema_de_coleta_e_escoamento_da_producao"
+nome_na_fonte = ["Compromisso CL - Sistema de Coleta e Escoamento da Produção"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Sistema de Coleta e Escoamento da Produção, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_uep_construcao_integracao_e_montagem"
+nome_na_fonte = ["Compromisso CL - UEP Construção, Integração e Montagem"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item UEP Construção, Integração e Montagem, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_uep_engenharia"
+nome_na_fonte = ["Compromisso CL - UEP Engenharia"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item UEP Engenharia, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_uep_maquinas_e_equipamentos"
+nome_na_fonte = ["Compromisso CL - UEP Máquinas e Equipamentos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item UEP Máquinas e Equipamentos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_construcao_de_pocos"
+nome_na_fonte = ["CL Realizado - Construção de Poços"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Construção de Poços, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_sistema_de_coleta_e_escoamento_da_producao"
+nome_na_fonte = ["CL Realizado - Sistema de Coleta e Escoamento da Produção"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Sistema de Coleta e Escoamento da Produção, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_uep_construcao_integracao_e_montagem"
+nome_na_fonte = ["CL Realizado - UEP Construção, Integração e Montagem"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item UEP Construção, Integração e Montagem, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_uep_engenharia"
+nome_na_fonte = ["CL Realizado - UEP Engenharia"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item UEP Engenharia, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_uep_maquinas_e_equipamentos"
+nome_na_fonte = ["CL Realizado - UEP Máquinas e Equipamentos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item UEP Máquinas e Equipamentos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_total_na_etapa_de_desenvolvimento"
+nome_na_fonte = ["Compromisso CL - Total na Etapa de Desenvolvimento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Total na Etapa de Desenvolvimento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_total_na_etapa_de_desenvolvimento"
+nome_na_fonte = ["Realizado CL - Total na Etapa de Desenvolvimento", "CL Realizado - Total na Etapa de Desenvolvimento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Total na Etapa de Desenvolvimento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_area_1"
+nome_na_fonte = ["Compromisso CL - Área 1"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Área 1, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_area_2"
+nome_na_fonte = ["Compromisso CL - Área 2"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Área 2, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_area_1"
+nome_na_fonte = ["CL Realizado - Área 1"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Área 1, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_area_2"
+nome_na_fonte = ["CL Realizado - Área 2"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Área 2, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_1_afretamento_de_sonda"
+nome_na_fonte = ["Compromisso CL - I.1 Afretamento de Sonda"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.1 Afretamento de Sonda, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_2_1_cabeca_de_poco"
+nome_na_fonte = ["Compromisso CL - I.2.1 Cabeça de Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.2.1 Cabeça de Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_2_2_revestimento"
+nome_na_fonte = ["Compromisso CL - I.2.2 Revestimento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.2.2 Revestimento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_2_3_coluna_de_producao"
+nome_na_fonte = ["Compromisso CL - I.2.3 Coluna de Produção"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.2.3 Coluna de Produção, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_2_4_equipamentos_de_poco"
+nome_na_fonte = ["Compromisso CL - I.2.4 Equipamentos de Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.2.4 Equipamentos de Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_2_5_brocas"
+nome_na_fonte = ["Compromisso CL - I.2.5 Brocas"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.2.5 Brocas, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_3_1_sistema_eletrico"
+nome_na_fonte = ["Compromisso CL - I.3.1 Sistema Elétrico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.3.1 Sistema Elétrico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_3_2_sistema_de_automacao"
+nome_na_fonte = ["Compromisso CL - I.3.2 Sistema de Automação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.3.2 Sistema de Automação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_3_3_sistema_de_telecomunicacoes"
+nome_na_fonte = ["Compromisso CL - I.3.3 Sistema de Telecomunicações"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.3.3 Sistema de Telecomunicações, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_3_4_sistema_de_medicao_fiscal"
+nome_na_fonte = ["Compromisso CL - I.3.4 Sistema de Medição Fiscal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.3.4 Sistema de Medição Fiscal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_3_5_instrumentacao_de_campo"
+nome_na_fonte = ["Compromisso CL - I.3.5 Instrumentação de Campo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.3.5 Instrumentação de Campo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_4_apoio_logistico"
+nome_na_fonte = ["Compromisso CL - I.4 Apoio Logístico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.4 Apoio Logístico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_i_5_arvore_de_natal"
+nome_na_fonte = ["Compromisso CL - I.5 Árvore de Natal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item I.5 Árvore de Natal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_ii_10_gerenciamento_construcao_e_montagem"
+nome_na_fonte = ["Compromisso CL - II.10 Gerenciamento, Construção e Montagem"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item II.10 Gerenciamento, Construção e Montagem, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_ii_2_manifolds"
+nome_na_fonte = ["Compromisso CL - II.2 Manifolds"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item II.2 Manifolds, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_ii_5_dutos_de_escoamento"
+nome_na_fonte = ["Compromisso CL - II.5 Dutos de Escoamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item II.5 Dutos de Escoamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_ii_6_sistema_de_bombeio"
+nome_na_fonte = ["Compromisso CL - II.6 Sistema de Bombeio"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item II.6 Sistema de Bombeio, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_ii_8_engenharia_basica"
+nome_na_fonte = ["Compromisso CL - II.8 Engenharia Básica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item II.8 Engenharia Básica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_ii_9_engenharia_de_detalhamento"
+nome_na_fonte = ["Compromisso CL - II.9 Engenharia de Detalhamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item II.9 Engenharia de Detalhamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_1_engenharia_basica"
+nome_na_fonte = ["Compromisso CL - III.11.1 Engenharia Básica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.1 Engenharia Básica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_2_engenharia_de_detalhamento"
+nome_na_fonte = ["Compromisso CL - III.11.2 Engenharia de Detalhamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.2 Engenharia de Detalhamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_3_gerenciamento_de_servico"
+nome_na_fonte = ["Compromisso CL - III.11.3 Gerenciamento de Serviço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.3 Gerenciamento de Serviço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_1_vasos_de_pressao"
+nome_na_fonte = ["Compromisso CL - III.11.4.1 Vasos de Pressão"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.1 Vasos de Pressão, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_10_compressores_alternativos"
+nome_na_fonte = ["Compromisso CL - III.11.4.10 Compressores Alternativos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.10 Compressores Alternativos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_11_motores_a_diesel"
+nome_na_fonte = ["Compromisso CL - III.11.4.11 Motores a Diesel (até 600 HP)"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.11 Motores a Diesel (até 600 HP), em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+unidade = "até 600 HP"
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_12_valvulas_ate_24"
+nome_na_fonte = ["Compromisso CL - III.11.4.12 Válvulas até 24''"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.12 Válvulas até 24'', em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_13_filtros"
+nome_na_fonte = ["Compromisso CL - III.11.4.13 Filtros"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.13 Filtros, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_14_queimadores"
+nome_na_fonte = ["Compromisso CL - III.11.4.14 Queimadores"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.14 Queimadores, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_15_protecao_catodica"
+nome_na_fonte = ["Compromisso CL - III.11.4.15 Proteção Catódica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.15 Proteção Catódica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iil_11_4_16_sistema_eletrico"
+nome_na_fonte = ["Compromisso CL - IIL.11.4.16 Sistema Elétrico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item IIL.11.4.16 Sistema Elétrico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iil_11_4_17_sistema_de_automacao"
+nome_na_fonte = ["Compromisso CL - IIL.11.4.17 Sistema de Automação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item IIL.11.4.17 Sistema de Automação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_18_sistema_de_telecomunicacao"
+nome_na_fonte = ["Compromisso CL - III.11.4.18 Sistema de Telecomunicação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.18 Sistema de Telecomunicação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_19_sistema_de_medicao_fiscal"
+nome_na_fonte = ["Compromisso CL -III.11.4.19 Sistema de Medição Fiscal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.19 Sistema de Medição Fiscal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_2_fornos"
+nome_na_fonte = ["Compromisso CL - III.11.4.2 Fornos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.2 Fornos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_20_instrumentacao_de_campo"
+nome_na_fonte = ["Compromisso CL - III.11.4.20 Instrumentação de Campo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.20 Instrumentação de Campo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_3_tanques"
+nome_na_fonte = ["Compromisso CL - III.11.4.3 Tanques"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.3 Tanques, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_4_torres_de_processo"
+nome_na_fonte = ["Compromisso CL - III.11.4.4 Torres de Processo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.4 Torres de Processo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_5_torres_de_resfriamento"
+nome_na_fonte = ["Compromisso CL - III.11.4.5 Torres de Resfriamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.5 Torres de Resfriamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_6_trocadores_de_calor"
+nome_na_fonte = ["Compromisso CL - III.11.4.6 Trocadores de Calor"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.6 Trocadores de Calor, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_7_bombas"
+nome_na_fonte = ["Compromisso CL - III.11.4.7 Bombas"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.7 Bombas, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_8_turbinas_a_vapor"
+nome_na_fonte = ["Compromisso CL - III.11.4.8 Turbinas a vapor"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.8 Turbinas a vapor, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_4_9_compressores_parafusos"
+nome_na_fonte = ["Compromisso CL - III.11.4.9 Compressores Parafusos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.4.9 Compressores Parafusos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_iii_11_5_construcao_e_montagem"
+nome_na_fonte = ["Compromisso CL - III.11.5 Construção e Montagem"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item III.11.5 Construção e Montagem, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_1_afretamento_de_sonda"
+nome_na_fonte = ["Realizado CL - I.1 Afretamento de Sonda"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.1 Afretamento de Sonda, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_2_1_cabeca_de_poco"
+nome_na_fonte = ["Realizado CL - I.2.1 Cabeça de Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.2.1 Cabeça de Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_2_2_revestimento"
+nome_na_fonte = ["Realizado CL - I.2.2 Revestimento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.2.2 Revestimento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_2_3_coluna_de_producao"
+nome_na_fonte = ["Realizado CL - I.2.3 Coluna de Produção"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.2.3 Coluna de Produção, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_2_4_equipamentos_de_poco"
+nome_na_fonte = ["Realizado CL - I.2.4 Equipamentos de Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.2.4 Equipamentos de Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_2_5_brocas"
+nome_na_fonte = ["Realizado CL - I.2.5 Brocas"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.2.5 Brocas, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_3_1_sistema_eletrico"
+nome_na_fonte = ["Realizado CL - I.3.1 Sistema Elétrico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.3.1 Sistema Elétrico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_3_2_sistema_de_automacao"
+nome_na_fonte = ["Realizado CL - I.3.2 Sistema de Automação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.3.2 Sistema de Automação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_3_3_sistema_de_telecomunicacoes"
+nome_na_fonte = ["Realizado CL - I.3.3 Sistema de Telecomunicações"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.3.3 Sistema de Telecomunicações, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_3_4_sistema_de_medicao_fiscal"
+nome_na_fonte = ["Realizado CL - I.3.4 Sistema de Medição Fiscal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.3.4 Sistema de Medição Fiscal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_3_5_instrumentacao_de_campo"
+nome_na_fonte = ["Realizado CL - I.3.5 Instrumentação de Campo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.3.5 Instrumentação de Campo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_4_apoio_logistico"
+nome_na_fonte = ["Realizado CL - I.4 Apoio Logístico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.4 Apoio Logístico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_i_5_arvore_de_natal"
+nome_na_fonte = ["Realizado CL - I.5 Árvore de Natal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item I.5 Árvore de Natal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_ii_10_gerenciamento_construcao_e_montagem"
+nome_na_fonte = ["Realizado CL - II.10 Gerenciamento, Construção e Montagem"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item II.10 Gerenciamento, Construção e Montagem, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_ii_2_manifolds"
+nome_na_fonte = ["Realizado CL - II.2 Manifolds"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item II.2 Manifolds, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_ii_5_dutos_de_escoamento"
+nome_na_fonte = ["Realizado CL - II.5 Dutos de Escoamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item II.5 Dutos de Escoamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_ii_6_sistema_de_bombeio"
+nome_na_fonte = ["Realizado CL - II.6 Sistema de Bombeio"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item II.6 Sistema de Bombeio, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_ii_8_engenharia_basica"
+nome_na_fonte = ["Realizado CL - II.8 Engenharia Básica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item II.8 Engenharia Básica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_ii_9_engenharia_de_detalhamento"
+nome_na_fonte = ["Realizado CL - II.9 Engenharia de Detalhamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item II.9 Engenharia de Detalhamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_1_engenharia_basica"
+nome_na_fonte = ["Realizado CL - III.11.1 Engenharia Básica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.1 Engenharia Básica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_2_engenharia_de_detalhamento"
+nome_na_fonte = ["Realizado CL - III.11.2 Engenharia de Detalhamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.2 Engenharia de Detalhamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_3_gerenciamento_de_servico"
+nome_na_fonte = ["Realizado CL - III.11.3 Gerenciamento de Serviço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.3 Gerenciamento de Serviço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_1_vasos_de_pressao"
+nome_na_fonte = ["Realizado CL - III.11.4.1 Vasos de Pressão"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.1 Vasos de Pressão, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_10_compressores_alternativos"
+nome_na_fonte = ["Realizado CL - III.11.4.10 Compressores Alternativos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.10 Compressores Alternativos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_11_motores_a_diesel"
+nome_na_fonte = ["Realizado CL - III.11.4.11 Motores a Diesel (até 600 HP)"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.11 Motores a Diesel (até 600 HP), em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+unidade = "até 600 HP"
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_12_valvulas_ate_24"
+nome_na_fonte = ["Realizado CL - III.11.4.12 Válvulas até 24''"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.12 Válvulas até 24'', em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_13_filtros"
+nome_na_fonte = ["Realizado CL - III.11.4.13 Filtros"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.13 Filtros, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_14_queimadores"
+nome_na_fonte = ["Realizado CL - III.11.4.14 Queimadores"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.14 Queimadores, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_15_protecao_catodica"
+nome_na_fonte = ["Realizado CL - III.11.4.15 Proteção Catódica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.15 Proteção Catódica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iil_11_4_16_sistema_eletrico"
+nome_na_fonte = ["Realizado CL - IIL.11.4.16 Sistema Elétrico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item IIL.11.4.16 Sistema Elétrico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iil_11_4_17_sistema_de_automacao"
+nome_na_fonte = ["Realizado CL - IIL.11.4.17 Sistema de Automação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item IIL.11.4.17 Sistema de Automação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_18_sistema_de_telecomunicacao"
+nome_na_fonte = ["Realizado CL - III.11.4.18 Sistema de Telecomunicação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.18 Sistema de Telecomunicação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_19_sistema_de_medicao_fiscal"
+nome_na_fonte = ["Realizado CL -III.11.4.19 Sistema de Medição Fiscal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.19 Sistema de Medição Fiscal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_2_fornos"
+nome_na_fonte = ["Realizado CL - III.11.4.2 Fornos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.2 Fornos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_20_instrumentacao_de_campo"
+nome_na_fonte = ["Realizado CL - III.11.4.20 Instrumentação de Campo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.20 Instrumentação de Campo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_3_tanques"
+nome_na_fonte = ["Realizado CL - III.11.4.3 Tanques"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.3 Tanques, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_4_torres_de_processo"
+nome_na_fonte = ["Realizado CL - III.11.4.4 Torres de Processo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.4 Torres de Processo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_5_torres_de_resfriamento"
+nome_na_fonte = ["Realizado CL - III.11.4.5 Torres de Resfriamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.5 Torres de Resfriamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_6_trocadores_de_calor"
+nome_na_fonte = ["Realizado CL - III.11.4.6 Trocadores de Calor"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.6 Trocadores de Calor, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_7_bombas"
+nome_na_fonte = ["Realizado CL - III.11.4.7 Bombas"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.7 Bombas, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_8_turbinas_a_vapor"
+nome_na_fonte = ["Realizado CL - III.11.4.8 Turbinas a vapor"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.8 Turbinas a vapor, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_4_9_compressores_parafusos"
+nome_na_fonte = ["Realizado CL - III.11.4.9 Compressores Parafusos"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.4.9 Compressores Parafusos, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_iii_11_5_construcao_e_montagem"
+nome_na_fonte = ["Realizado CL - III.11.5 Construção e Montagem"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item III.11.5 Construção e Montagem, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["Bloco"]
+tipo = "string"
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "data_assinatura_contrato"
+nome_na_fonte = ["Data de Assinatura do Contrato:"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de assinatura do contrato."
+
+[[coluna]]
+nome = "data_termino_fase_exploracao"
+nome_na_fonte = ["Término da Fase de Exploração:"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de término da fase de exploração."
+
+[[coluna]]
+nome = "compromisso_cl_aquisicao_de_dados_de_geologia_e_geofisica"
+nome_na_fonte = ["Compromisso CL - Aquisição de Dados de Geologia e Geofísica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Aquisição de Dados de Geologia e Geofísica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_interpretacao_e_processamento"
+nome_na_fonte = ["Compromisso CL - Interpretação e Processamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Interpretação e Processamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_perfuracao_completacao_avaliacao_de_pocos"
+nome_na_fonte = ["Compromisso CL - Perfuração + Completação + Avaliação de Poços"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Perfuração + Completação + Avaliação de Poços, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_total_na_fase_de_exploracao"
+nome_na_fonte = ["Compromisso CL - Total na Fase de Exploração"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Total na Fase de Exploração, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_aquisicao_de_dados_de_geologia_e_geofisica"
+nome_na_fonte = ["CL Realizado - Aquisição de Dados de Geologia e Geofísica"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Aquisição de Dados de Geologia e Geofísica, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_interpretacao_e_processamento"
+nome_na_fonte = ["CL Realizado - Interpretação e Processamento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Interpretação e Processamento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_perfuracao_completacao_avaliacao_de_pocos"
+nome_na_fonte = ["CL Realizado - Perfuração + Completação + Avaliação de Poços"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Perfuração + Completação + Avaliação de Poços, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_total_na_fase_de_exploracao"
+nome_na_fonte = ["CL Realizado - Total na Fase de Exploração"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Total na Fase de Exploração, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_aquisicao"
+nome_na_fonte = ["Compromisso CL - Aquisição"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Aquisição, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_processamento_e_interpretacao"
+nome_na_fonte = ["Compromisso CL - Processamento e Interpretação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Processamento e Interpretação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_afretamento_sonda_sonda_perfuracao"
+nome_na_fonte = ["Compromisso CL - Afretamento Sonda/Sonda Perfuração"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Afretamento Sonda/Sonda Perfuração, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_perfuracao_completacao"
+nome_na_fonte = ["Compromisso CL - Perfuração + Completação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Perfuração + Completação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_cabeca_de_poco"
+nome_na_fonte = ["Compromisso CL - Cabeça de Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Cabeça de Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_revestimento"
+nome_na_fonte = ["Compromisso CL - Revestimento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Revestimento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_coluna_de_producao"
+nome_na_fonte = ["Compromisso CL - Coluna de Produção"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Coluna de Produção, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_equipamentos_do_poco"
+nome_na_fonte = ["Compromisso CL - Equipamentos do Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Equipamentos do Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_brocas"
+nome_na_fonte = ["Compromisso CL - Brocas"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Brocas, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_sistemas_auxiliares"
+nome_na_fonte = ["Compromisso CL - Sistemas Auxiliares"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Sistemas Auxiliares, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_sistema_eletrico"
+nome_na_fonte = ["Compromisso CL - Sistema Elétrico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Sistema Elétrico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_sistema_de_automacao"
+nome_na_fonte = ["Compromisso CL - Sistema de Automação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Sistema de Automação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_sistema_de_telecomunicacoes"
+nome_na_fonte = ["Compromisso CL - Sistema de Telecomunicações"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Sistema de Telecomunicações, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_sistema_de_medicao_fiscal"
+nome_na_fonte = ["Compromisso CL - Sistema de Medição Fiscal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Sistema de Medição Fiscal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_instrumentacao_de_campo"
+nome_na_fonte = ["Compromisso CL - Instrumentação de Campo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Instrumentação de Campo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "compromisso_cl_apoio_logistico"
+nome_na_fonte = ["Compromisso CL - Apoio Logístico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local comprometido no item Apoio Logístico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_aquisicao"
+nome_na_fonte = ["CL Realizado - Aquisição"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Aquisição, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_processamento_e_interpretacao"
+nome_na_fonte = ["CL Realizado - Processamento e Interpretação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Processamento e Interpretação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_afretamento_sonda_sonda_perfuracao"
+nome_na_fonte = ["CL Realizado - Afretamento Sonda/Sonda Perfuração"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Afretamento Sonda/Sonda Perfuração, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_perfuracao_completacao"
+nome_na_fonte = ["CL Realizado - Perfuração + Completação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Perfuração + Completação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_cabeca_de_poco"
+nome_na_fonte = ["CL Realizado - Cabeça de Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Cabeça de Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_revestimento"
+nome_na_fonte = ["CL Realizado - Revestimento"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Revestimento, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_coluna_de_producao"
+nome_na_fonte = ["CL Realizado - Coluna de Produção"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Coluna de Produção, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_equipamentos_do_poco"
+nome_na_fonte = ["CL Realizado - Equipamentos do Poço"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Equipamentos do Poço, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_brocas"
+nome_na_fonte = ["CL Realizado - Brocas"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Brocas, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_sistemas_auxiliares"
+nome_na_fonte = ["CL Realizado - Sistemas Auxiliares"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Sistemas Auxiliares, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_sistema_eletrico"
+nome_na_fonte = ["CL Realizado - Sistema Elétrico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Sistema Elétrico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_sistema_de_automacao"
+nome_na_fonte = ["CL Realizado - Sistema de Automação"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Sistema de Automação, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_sistema_de_telecomunicacoes"
+nome_na_fonte = ["CL Realizado - Sistema de Telecomunicações"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Sistema de Telecomunicações, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_sistema_de_medicao_fiscal"
+nome_na_fonte = ["CL Realizado - Sistema de Medição Fiscal"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Sistema de Medição Fiscal, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_instrumentacao_de_campo"
+nome_na_fonte = ["CL Realizado - Instrumentação de Campo"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Instrumentação de Campo, em texto (50,00%) ou * quando não se aplica, como a fonte publica."
+
+[[coluna]]
+nome = "realizado_cl_apoio_logistico"
+nome_na_fonte = ["CL Realizado - Apoio Logístico"]
+tipo = "string"
+descricao = "Percentual de conteúdo local realizado no item Apoio Logístico, em texto (50,00%) ou * quando não se aplica, como a fonte publica."

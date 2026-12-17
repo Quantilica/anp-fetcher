@@ -1,0 +1,82 @@
+# Contrato de colunas do dataset anp/amostras-rochas-fluidos-laminas.
+
+[dataset]
+id = "amostras-rochas-fluidos-laminas"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Baciasedimentar", "Bacia sedimentar"]
+tipo = "string"
+descricao = "Bacia sedimentar do poço, como a fonte publica (com o ambiente em parte das linhas: CAMPOS MAR, RECÔNCAVO TERRA)."
+
+[[coluna]]
+nome = "codigo_api_poco"
+nome_na_fonte = ["Códigodopoço(API)", "Código do poço (API)"]
+tipo = "string"
+descricao = "Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada)."
+unidade = "API"
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nomedopoço(ANP)", "Nome do poço (ANP)"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS)."
+unidade = "ANP"
+
+[[coluna]]
+nome = "descricao_profundidade_lamina"
+nome_na_fonte = ["Profundidadedalâmina(m)", "Profundidade da lâmina (m)"]
+tipo = "string"
+descricao = "Profundidade ou intervalo da lâmina, em metros, em texto livre (5.464,00m, 1.290,00 - 1.320,00)."
+unidade = "m"
+
+[[coluna]]
+nome = "tipo_amostra_origem"
+nome_na_fonte = ["Tipodeamostradeorigem", "Tipo de amostra de origem"]
+tipo = "string"
+descricao = "Tipo da amostra de origem da lâmina (calha, testemunho, lateral), em siglas ou por extenso."
+
+[[coluna]]
+nome = "descricao_quantidade_laminas_delgadas"
+nome_na_fonte = ["Quantidadedelâminasdelgadas", "Quantidade de lâminas delgadas"]
+tipo = "string"
+descricao = "Quantidade de lâminas delgadas, em texto como a fonte publica (número, hífen ou Não Informado)."
+
+[[coluna]]
+nome = "descricao_quantidade_laminas_bioestratigraficas"
+nome_na_fonte = ["Quantidadedelâminasbioestratigráficas", "Quantidade de lâminas bioestratigráficas"]
+tipo = "string"
+descricao = "Quantidade de lâminas bioestratigráficas, em texto como a fonte publica (número, hífen ou Não Informado)."
+
+[[coluna]]
+nome = "descricao_data_conclusao_poco"
+nome_na_fonte = ["Datadeconclusãodopoço", "Data de conclusão do poço"]
+tipo = "string"
+descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D)."
+
+[[coluna]]
+nome = "nome_depositaria"
+nome_na_fonte = ["Depositária"]
+tipo = "string"
+descricao = "Empresa depositária das amostras, como a fonte publica."
+
+[[coluna]]
+nome = "descricao_municipio_estado"
+nome_na_fonte = ["Município/Estado"]
+tipo = "string"
+descricao = "Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica."
+
+[[coluna]]
+nome = "coluna_sem_titulo_11"
+nome_na_fonte = ["coluna_11"]
+tipo = "string"
+descricao = "Coluna sem cabeçalho da planilha, com nomes de poço (1-ALS-32-AL-AL); a fonte não a documenta."
+
+[[coluna]]
+nome = "coluna_sem_titulo_12"
+nome_na_fonte = ["coluna_12"]
+tipo = "string"
+descricao = "Coluna sem cabeçalho da planilha, com nomes de poço (1-ALS-8-AL); a fonte não a documenta."

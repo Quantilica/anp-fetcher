@@ -1,0 +1,264 @@
+# Contrato de colunas do dataset anp/pdi.
+
+[dataset]
+id = "pdi"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_area"
+nome_na_fonte = ["Área", "ÁREA"]
+tipo = "string"
+descricao = "Área de atuação do projeto ou campo de origem da obrigação, como a fonte publica."
+
+[[coluna]]
+nome = "nome_grupo_economico"
+nome_na_fonte = ["Grupo Econômico"]
+tipo = "string"
+descricao = "Grupo econômico da empresa."
+
+[[coluna]]
+nome = "valor_obrigacao"
+nome_na_fonte = ["Valor da Obrigação"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor da obrigação de investimento em pesquisa, desenvolvimento e inovação (PD&I) do campo ou do ano."
+unidade = "R$"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Ano de referência do registro."
+
+[[coluna]]
+nome = "nome_empresa"
+nome_na_fonte = ["Empresa"]
+tipo = "string"
+descricao = "Nome da empresa petrolífera."
+
+[[coluna]]
+nome = "valor_aporte_2019"
+nome_na_fonte = ["2019"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2019 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2020"
+nome_na_fonte = ["2020"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2020 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2021"
+nome_na_fonte = ["2021"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2021 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2022"
+nome_na_fonte = ["2022"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2022 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2023"
+nome_na_fonte = ["2023"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2023 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2024"
+nome_na_fonte = ["2024"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2024 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2025"
+nome_na_fonte = ["2025"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2025 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_aporte_2026"
+nome_na_fonte = ["2026"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Valor aportado pela empresa em 2026 (aporte do ano); R$ - é zero aportado e fica nulo."
+unidade = "R$"
+
+[[coluna]]
+nome = "valor_total_aportes"
+nome_na_fonte = ["Total por Empresa"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+sentinelas = ["-"]
+descricao = "Total aportado pela empresa nos anos da tabela."
+unidade = "R$"
+
+[[coluna]]
+nome = "numero_anp"
+nome_na_fonte = ["Nº ANP"]
+tipo = "string"
+descricao = "Número do projeto na ANP."
+
+[[coluna]]
+nome = "titulo"
+nome_na_fonte = ["TITULO", "TÍTULO"]
+tipo = "string"
+descricao = "Título do projeto."
+
+[[coluna]]
+nome = "nome_empresa_responsavel"
+nome_na_fonte = ["EMPRESA RESPONSÁVEL"]
+tipo = "string"
+descricao = "Empresa responsável pelo projeto."
+
+[[coluna]]
+nome = "nome_demais_proponentes"
+nome_na_fonte = ["DEMAIS PROPONENTES"]
+tipo = "string"
+descricao = "Demais empresas proponentes do projeto."
+
+[[coluna]]
+nome = "qualificacao"
+nome_na_fonte = ["QUALIFICAÇÃO"]
+tipo = "string"
+descricao = "Qualificação do projeto (pesquisa aplicada, desenvolvimento experimental, protótipo...)."
+
+[[coluna]]
+nome = "objetivo"
+nome_na_fonte = ["OBJETIVO"]
+tipo = "string"
+descricao = "Objetivo do projeto, como a fonte publica."
+
+[[coluna]]
+nome = "nome_tema"
+nome_na_fonte = ["TEMA"]
+tipo = "string"
+descricao = "Tema do projeto."
+
+[[coluna]]
+nome = "nome_subtema"
+nome_na_fonte = ["SUBTEMA"]
+tipo = "string"
+descricao = "Subtema do projeto."
+
+[[coluna]]
+nome = "nome_empresa_petrolifera_executora"
+nome_na_fonte = ["EMPRESA PETROLÍFERA EXECUTORA"]
+tipo = "string"
+descricao = "Empresa petrolífera que executa o projeto."
+
+[[coluna]]
+nome = "nome_empresa_brasileira_executora"
+nome_na_fonte = ["EMPRESA BRASILEIRA EXECUTORA"]
+tipo = "string"
+descricao = "Empresa brasileira que executa o projeto."
+
+[[coluna]]
+nome = "nome_instituicao_executora"
+nome_na_fonte = ["INSTITUIÇÃO EXECUTORA"]
+tipo = "string"
+descricao = "Instituição que executa o projeto."
+
+[[coluna]]
+nome = "nome_unidade_pesquisa_executora"
+nome_na_fonte = ["UNIDADE DE PESQUISA EXECUTORA"]
+tipo = "string"
+descricao = "Unidade de pesquisa que executa o projeto."
+
+[[coluna]]
+nome = "numero_autorizacao"
+nome_na_fonte = ["Nº AUTORIZAÇÃO", "AUTORIZAÇÃO"]
+tipo = "string"
+descricao = "Número (número/ano) da autorização do projeto."
+
+[[coluna]]
+nome = "data_inicio"
+nome_na_fonte = ["DATA INÍCIO", "DATA DE INÍCIO"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de início do projeto."
+
+[[coluna]]
+nome = "quantidade_prazo_meses"
+nome_na_fonte = ["PRAZO"]
+tipo = "int32"
+descricao = "Prazo do projeto, em meses."
+unidade = "meses"
+
+[[coluna]]
+nome = "valor_clausula"
+nome_na_fonte = ["VALOR CLAUSULA"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Valor do projeto previsto na cláusula de PD&I."
+unidade = "R$"
+
+[[coluna]]
+nome = "numero_projeto"
+nome_na_fonte = ["Nº PROJETO"]
+tipo = "string"
+descricao = "Número do projeto."
+
+[[coluna]]
+nome = "nome_empresa_petrolifera"
+nome_na_fonte = ["EMPRESA PETROLÍFERA"]
+tipo = "string"
+descricao = "Empresa petrolífera responsável pelo investimento."
+
+[[coluna]]
+nome = "data_termino"
+nome_na_fonte = ["DATA DE TÉRMINO"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de término do projeto."
+
+[[coluna]]
+nome = "nome_instituicao_credenciada_executora"
+nome_na_fonte = ["INSTITUIÇÃO CREDENCIADA EXECUTORA"]
+tipo = "string"
+descricao = "Instituição credenciada que executa o projeto."
+
+[[coluna]]
+nome = "descricao_data_publicacao"
+nome_na_fonte = ["DATA DE PUBLICAÇÃO"]
+tipo = "string"
+descricao = "Data de publicação do credenciamento, em texto: dd/mm/aaaa, mas em parte das linhas a célula traz mais de uma data e quebras de linha, como a fonte publica."
+
+[[coluna]]
+nome = "numero_credenciamento"
+nome_na_fonte = ["Nº CRED."]
+tipo = "string"
+descricao = "Número (número/ano) do credenciamento da instituição."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Sigla da UF da instituição credenciada."

@@ -1,0 +1,236 @@
+# Contrato de colunas do dataset anp/ppg-historico.
+
+[dataset]
+id = "ppg-historico"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_planilha"
+nome_na_fonte = ["planilha"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Identificador da planilha de origem, vindo do nome do arquivo (por exemplo ie-b, ie-m3)."
+
+[[coluna]]
+nome = "nome_tabela"
+nome_na_fonte = ["tabela"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Título da tabela dentro da planilha, sem o período, com a unidade ao fim (por exemplo Importação de petróleo (b))."
+
+[[coluna]]
+nome = "nome_tabela_fonte"
+nome_na_fonte = ["tabela_fonte"]
+tipo = "string"
+descricao = "Título da tabela como a planilha o escreve, com o período coberto e as notas de rodapé."
+
+[[coluna]]
+nome = "unidade"
+nome_na_fonte = ["unidade"]
+tipo = "string"
+descricao = "Unidade das linhas da tabela (b, m³, 10³ m³, bep, US$ FOB...), tirada do título da tabela."
+
+[[coluna]]
+nome = "nome_mes"
+nome_na_fonte = ["Mês"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Linha da tabela: nome do mês (Janeiro a Dezembro) ou Total do Ano."
+
+[[coluna]]
+nome = "valor_ano_2000"
+nome_na_fonte = ["ANO 2000"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2000, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2001"
+nome_na_fonte = ["ANO 2001"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2001, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2002"
+nome_na_fonte = ["ANO 2002"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2002, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2003"
+nome_na_fonte = ["ANO 2003"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2003, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2004"
+nome_na_fonte = ["ANO 2004"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2004, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2005"
+nome_na_fonte = ["ANO 2005"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2005, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2006"
+nome_na_fonte = ["ANO 2006"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2006, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2007"
+nome_na_fonte = ["ANO 2007"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2007, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2008"
+nome_na_fonte = ["ANO 2008"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2008, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2009"
+nome_na_fonte = ["ANO 2009"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2009, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2010"
+nome_na_fonte = ["ANO 2010"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2010, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2011"
+nome_na_fonte = ["ANO 2011"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2011, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2012"
+nome_na_fonte = ["ANO 2012"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2012, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2013"
+nome_na_fonte = ["ANO 2013"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2013, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2014"
+nome_na_fonte = ["ANO 2014"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2014, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2015"
+nome_na_fonte = ["ANO 2015"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2015, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2016"
+nome_na_fonte = ["ANO 2016"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2016, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2017"
+nome_na_fonte = ["ANO 2017"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2017, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2018"
+nome_na_fonte = ["ANO 2018"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2018, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2019"
+nome_na_fonte = ["ANO 2019"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2019, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2020"
+nome_na_fonte = ["ANO 2020"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2020, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2021"
+nome_na_fonte = ["ANO 2021"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2021, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2022"
+nome_na_fonte = ["ANO 2022"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2022, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2023"
+nome_na_fonte = ["ANO 2023"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2023, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2024"
+nome_na_fonte = ["ANO 2024"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2024, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2025"
+nome_na_fonte = ["ANO 2025"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2025, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "valor_ano_2026"
+nome_na_fonte = ["ANO 2026"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Valor da linha em 2026, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês."
+
+[[coluna]]
+nome = "percentual_variacao_acumulado_ano"
+nome_na_fonte = ["VARIAÇÃO DO ACUMULADO NO ANO (%)"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Variação do acumulado do ano em relação ao ano anterior."
+unidade = "%"

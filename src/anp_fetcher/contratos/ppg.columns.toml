@@ -1,0 +1,423 @@
+# Contrato de colunas do dataset anp/ppg.
+
+[dataset]
+id = "ppg"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["Estado"]
+tipo = "string"
+descricao = "Nome da unidade da federação do poço, como a fonte publica."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia", "NOM_BACIA"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar do poço (ou do campo, no arquivo de produção por campo de 2016)."
+
+[[coluna]]
+nome = "nome_poco_anp"
+nome_na_fonte = ["Nome Poço ANP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do poço na ANP; nos arquivos de 2019 a fonte o grava sob o cabeçalho ANP, que o conversor traduz."
+
+[[coluna]]
+nome = "nome_poco_operador"
+nome_na_fonte = ["Nome Poço Operador"]
+tipo = "string"
+descricao = "Nome do poço no operador; nos arquivos de 2019 a fonte o grava sob o cabeçalho Operador, que o conversor traduz."
+
+[[coluna]]
+nome = "nome_campo"
+nome_na_fonte = ["Campo", "NOM_CAMPO", "Site_Mar_Nov_Campo"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome do campo de produção, como a fonte publica."
+
+[[coluna]]
+nome = "nome_operador"
+nome_na_fonte = ["Operador"]
+tipo = "string"
+descricao = "Nome da empresa operadora do campo; nos arquivos de 2019 a fonte o grava sob o cabeçalho Operadora, que o conversor traduz."
+
+[[coluna]]
+nome = "numero_contrato"
+nome_na_fonte = ["Número do Contrato"]
+tipo = "string"
+descricao = "Número do contrato de concessão ou partilha do campo."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["Período", "PERIODO"]
+tipo = "date"
+formato = "aaaamm"
+chave_cruzamento = true
+descricao = "Mês de referência da produção (primeiro dia do mês); a fonte grava AAAA/MM."
+
+[[coluna]]
+nome = "vazao_oleo"
+nome_na_fonte = ["Óleo (bbl/dia)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média de óleo do poço no mês."
+unidade = "bbl/d"
+
+[[coluna]]
+nome = "vazao_condensado"
+nome_na_fonte = ["Condensado (bbl/dia)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média de condensado do poço no mês."
+unidade = "bbl/d"
+
+[[coluna]]
+nome = "vazao_petroleo"
+nome_na_fonte = ["Petróleo (bbl/dia)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média de petróleo (óleo mais condensado) do poço no mês."
+unidade = "bbl/d"
+
+[[coluna]]
+nome = "vazao_gas_natural_associado"
+nome_na_fonte = ["Gás Natural (Mm³/dia) Associado", "Associado", "Gás Natural (Mm³/dia) Assoc"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média de gás natural associado do poço no mês."
+unidade = "Mm³/d"
+
+[[coluna]]
+nome = "vazao_gas_natural_nao_associado"
+nome_na_fonte = ["Gás Natural (Mm³/dia) Não Associado", "Não Associado", "Gás Natural (Mm³/dia) N Assoc"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média de gás natural não associado do poço no mês."
+unidade = "Mm³/d"
+
+[[coluna]]
+nome = "vazao_gas_natural_total"
+nome_na_fonte = ["Gás Natural (Mm³/dia) Gás Total", "Total Gás Natural (Mm³/dia)", "Gás Total", "Gás Natural (Mm³/dia) Total"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média total de gás natural do poço no mês."
+unidade = "Mm³/d"
+
+[[coluna]]
+nome = "vazao_gas_royalties"
+nome_na_fonte = ["Volume Gás Royalties (Mm³/dia)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média do gás sujeito a royalties do poço no mês."
+unidade = "Mm³/d"
+
+[[coluna]]
+nome = "vazao_agua"
+nome_na_fonte = ["Água (bbl/dia)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Vazão média de água produzida do poço no mês."
+unidade = "bbl/d"
+
+[[coluna]]
+nome = "nome_instalacao_destino"
+nome_na_fonte = ["Instalação Destino"]
+tipo = "string"
+descricao = "Instalação para onde a produção do poço vai (UEP, estação coletora, tanque...)."
+
+[[coluna]]
+nome = "tipo_instalacao"
+nome_na_fonte = ["Tipo Instalação"]
+tipo = "string"
+descricao = "Tipo da instalação de destino (UEP, instalação em terra...)."
+
+[[coluna]]
+nome = "quantidade_horas_producao"
+nome_na_fonte = ["Tempo de Produção (hs por mês)"]
+tipo = "int32"
+descricao = "Horas em que o poço produziu no mês."
+unidade = "h/mês"
+
+[[coluna]]
+nome = "ambiente"
+nome_na_fonte = ["ambiente"]
+tipo = "string"
+descricao = "Ambiente do arquivo: mar, terra ou presal; vem do nome do arquivo da fonte."
+
+[[coluna]]
+nome = "producao_oleo"
+nome_na_fonte = ["OLEO_M3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Produção de óleo do campo no mês, na unidade do cabeçalho da fonte (m³); só existe no arquivo de produção por campo de 2016."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_condensado"
+nome_na_fonte = ["CONDENSADO_M3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Produção de condensado do campo no mês (m³); só existe no arquivo de produção por campo de 2016."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_gas_associado"
+nome_na_fonte = ["GAS_ASSOCIADO_M3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Produção de gás associado do campo no mês, na unidade do cabeçalho da fonte (m³); só existe no arquivo de produção por campo de 2016."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_gas_nao_associado"
+nome_na_fonte = ["GAS_N_ASSOCIADO_M3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Produção de gás não associado do campo no mês (m³); só existe no arquivo de produção por campo de 2016."
+unidade = "m³"
+
+[[coluna]]
+nome = "producao_agua"
+nome_na_fonte = ["AGUA_M3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Produção de água do campo no mês (m³); só existe no arquivo de produção por campo de 2016."
+unidade = "m³"
+
+[[coluna]]
+nome = "competencia_carga"
+nome_na_fonte = ["Período da Carga"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Mês da carga cuja caracterização (corrente, grau API, frações, composição) o arquivo traz; a fonte grava AAAA/MM."
+
+[[coluna]]
+nome = "nome_corrente"
+nome_na_fonte = ["Corrente"]
+tipo = "string"
+descricao = "Corrente (tipo) de petróleo do campo, como a fonte publica."
+
+[[coluna]]
+nome = "grau_api"
+nome_na_fonte = ["Grau API"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Grau API do petróleo da corrente."
+unidade = "°API"
+
+[[coluna]]
+nome = "faixa_corte_destilados_leves"
+nome_na_fonte = ["Fração de Destilados Leves Corte", "FrDestLEvC", "Fração de Destilados|Lev|Cort"]
+tipo = "string"
+descricao = "Faixa de temperatura de corte da fração de destilados leves (por exemplo < 290ºC), como a fonte publica."
+
+[[coluna]]
+nome = "fracao_volume_destilados_leves"
+nome_na_fonte = ["Fração de Destilados Leves Volume", "FrDestLEvV", "Fração de Destilados|Lev|Vol"]
+tipo = "string"
+descricao = "Fração em volume dos destilados leves, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica."
+
+[[coluna]]
+nome = "faixa_corte_destilados_medios"
+nome_na_fonte = ["Fração de Destilados Médios Corte", "FrDestMedC", "Fração de Destilados|Méd|Corte"]
+tipo = "string"
+descricao = "Faixa de temperatura de corte da fração de destilados medios (por exemplo < 290ºC), como a fonte publica."
+
+[[coluna]]
+nome = "fracao_volume_destilados_medios"
+nome_na_fonte = ["Fração de Destilados Médios Volume", "FrDestMedV", "Fração de Destilados|Méd|Vol"]
+tipo = "string"
+descricao = "Fração em volume dos destilados medios, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica."
+
+[[coluna]]
+nome = "faixa_corte_destilados_pesados"
+nome_na_fonte = ["Fração de Destilados Pesados Corte", "FrDestPesC", "Fração de Destilados|Pes|Corte"]
+tipo = "string"
+descricao = "Faixa de temperatura de corte da fração de destilados pesados (por exemplo < 290ºC), como a fonte publica."
+
+[[coluna]]
+nome = "fracao_volume_destilados_pesados"
+nome_na_fonte = ["Fração de Destilados Pesados Volume", "FrDestPesV", "Fração de Destilados|Pes|Vol"]
+tipo = "string"
+descricao = "Fração em volume dos destilados pesados, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica."
+
+[[coluna]]
+nome = "percentual_volume_metano"
+nome_na_fonte = ["% em Volumes Metano", "Metano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de metano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_etano"
+nome_na_fonte = ["% em Volumes Etano", "Etano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de etano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_propano"
+nome_na_fonte = ["% em Volumes Propano", "Propano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de propano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_iso_butano"
+nome_na_fonte = ["% em Volumes Iso-Butano", "Iso-Butano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de iso-butano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_butano"
+nome_na_fonte = ["% em Volumes Butano", "Butano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de butano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_iso_pentano"
+nome_na_fonte = ["% em Volumes Iso-Pentano", "Iso-Pentano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de iso-pentano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_n_pentano"
+nome_na_fonte = ["% em Volumes n-Pentano", "n-Pentano"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de n-pentano."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_hexanos"
+nome_na_fonte = ["% em Volumes Hexanos", "Hexanos"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de hexanos."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_heptanos"
+nome_na_fonte = ["% em Volumes Heptanos", "Heptanos"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de heptanos."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_octanos"
+nome_na_fonte = ["% em Volumes Octanos", "Octanos"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de octanos."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_nonanos"
+nome_na_fonte = ["% em Volumes Nonanos", "Nonanos"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de nonanos."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_decanos"
+nome_na_fonte = ["% em Volumes Decanos", "Decanos"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de decanos."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_undecanos"
+nome_na_fonte = ["% em Volumes Undecanos", "Undecanos"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de undecanos."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_oxigenio"
+nome_na_fonte = ["% em Volumes Oxigênio", "Oxigênio"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de oxigênio."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_nitrogenio"
+nome_na_fonte = ["% em Volumes Nitrogênio", "Nitrogênio"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de nitrogênio."
+unidade = "%"
+
+[[coluna]]
+nome = "percentual_volume_gas_carbonico"
+nome_na_fonte = ["% em Volumes Gás Carbônico", "Gás Carbônico"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Composição do gás natural: percentual em volume de gás carbônico."
+unidade = "%"
+
+[[coluna]]
+nome = "densidade_glp_gas"
+nome_na_fonte = ["Densidade GLP Gás"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Densidade do GLP em fase gás."
+unidade = "kg/m³"
+
+[[coluna]]
+nome = "densidade_glp_liquido"
+nome_na_fonte = ["Densidade GLP Líquido", "coluna_48"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Densidade do GLP em fase líquida; em um arquivo antigo a fonte deixa a coluna sem cabeçalho (coluna_48)."
+unidade = "kg/m³"
+
+[[coluna]]
+nome = "poder_calorifico_superior"
+nome_na_fonte = ["PCS GP (kJ/m³)", "coluna_49", "PCS GP", "PCS GP(kJ/m³)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Poder calorífico superior (PCS) do gás; em um arquivo antigo a fonte deixa a coluna sem cabeçalho (coluna_49)."
+unidade = "kJ/m³"
+
+[[coluna]]
+nome = "anp"
+nome_na_fonte = ["ANP"]
+tipo = "string"
+descricao = "Anp, como a fonte publica."
+
+[[coluna]]
+nome = "operadora"
+nome_na_fonte = ["Operadora"]
+tipo = "string"
+descricao = "Operadora, como a fonte publica."
+
+[[coluna]]
+nome = "data_hora_atualizacao"
+nome_na_fonte = ["Data de atualização"]
+tipo = "timestamp"
+formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
+descricao = "Data e hora da atualização do registro na fonte (os arquivos antigos só têm a data)."
+
+[[coluna]]
+nome = "volume_gas_royalties_mes"
+nome_na_fonte = ["Volume Gás Royalties (m³/mês)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Volume do gás sujeito a royalties do poço no mês, em m³ por mês (cabeçalho de parte dos arquivos; os demais dão a vazão em Mm³ por dia)."
+unidade = "m³/mês"

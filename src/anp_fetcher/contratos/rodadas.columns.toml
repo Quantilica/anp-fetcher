@@ -1,0 +1,203 @@
+# Contrato de colunas do dataset anp/rodadas.
+
+[dataset]
+id = "rodadas"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_rodada_licitacoes"
+nome_na_fonte = ["Rodada de Licitações"]
+tipo = "string"
+descricao = "Nome da rodada de licitações em que o bloco foi ofertado (11ª Rodada de Licitações...)."
+
+[[coluna]]
+nome = "nome_bacia"
+nome_na_fonte = ["Bacia"]
+tipo = "string"
+descricao = "Nome da bacia sedimentar, como a fonte publica."
+
+[[coluna]]
+nome = "nome_setor"
+nome_na_fonte = ["Setor"]
+tipo = "string"
+descricao = "Setor da bacia a que o bloco pertence (SC-AR4, SREC-T4...)."
+
+[[coluna]]
+nome = "nome_bloco"
+nome_na_fonte = ["Bloco"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Nome (código) do bloco."
+
+[[coluna]]
+nome = "habilitacao_minima"
+nome_na_fonte = ["Habilitação Mínima"]
+tipo = "string"
+descricao = "Habilitação mínima exigida para ofertar pelo bloco (A, B ou C)."
+
+[[coluna]]
+nome = "valor_bonus_minimo"
+nome_na_fonte = ["Bonus Mínimo"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Bônus de assinatura mínimo do bloco; a fonte escreve em parte das linhas com o prefixo R$."
+unidade = "R$"
+
+[[coluna]]
+nome = "descricao_localizacao"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Localização do bloco (terra, águas rasas, águas profundas), como a fonte publica."
+
+[[coluna]]
+nome = "foi_arrematado"
+nome_na_fonte = ["Bloco arrematado"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não", "Nao"]
+descricao = "Se o bloco foi arrematado na rodada."
+
+[[coluna]]
+nome = "tipo_solicitacao"
+nome_na_fonte = ["Tipo de solicitação ¹"]
+tipo = "string"
+descricao = "Tipo da solicitação de cessão (1, 2, 3 ou combinações como 1 e 3), conforme a nota de rodapé da planilha."
+
+[[coluna]]
+nome = "data_requerimento"
+nome_na_fonte = ["Data do requerimento"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data do requerimento de cessão."
+
+[[coluna]]
+nome = "data_entrega_documentacao_completa"
+nome_na_fonte = ["Entrega da documentação completa"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data de entrega da documentação completa da cessão."
+
+[[coluna]]
+nome = "numero_processo_cessao"
+nome_na_fonte = ["Processo de cessão"]
+tipo = "string"
+descricao = "Número do processo de cessão, como a fonte publica."
+
+[[coluna]]
+nome = "nome_rodada"
+nome_na_fonte = ["Rodada"]
+tipo = "string"
+descricao = "Rodada de licitações em forma de código (R0 a R14), como a fonte publica."
+
+[[coluna]]
+nome = "descricao_contrato"
+nome_na_fonte = ["Contrato"]
+tipo = "string"
+descricao = "Número do processo do contrato e identificação do bloco, como a fonte publica."
+
+[[coluna]]
+nome = "ambiente_operacional"
+nome_na_fonte = ["Ambiente operacional"]
+tipo = "string"
+descricao = "Ambiente operacional do bloco (terra, águas rasas, águas profundas)."
+
+[[coluna]]
+nome = "descricao_consorcio_antes_cessao"
+nome_na_fonte = ["Antes da cessão"]
+tipo = "string"
+descricao = "Consórcio antes da cessão; o asterisco marca o operador."
+
+[[coluna]]
+nome = "nome_cedente"
+nome_na_fonte = ["Cedente"]
+tipo = "string"
+descricao = "Empresa cedente da participação."
+
+[[coluna]]
+nome = "nome_cessionaria"
+nome_na_fonte = ["Cessionária"]
+tipo = "string"
+descricao = "Empresa cessionária da participação."
+
+[[coluna]]
+nome = "descricao_consorcio_apos_cessao"
+nome_na_fonte = ["Após efetivação da cessão"]
+tipo = "string"
+descricao = "Consórcio após a efetivação da cessão; o asterisco marca o operador."
+
+[[coluna]]
+nome = "numero_decisao_diretoria"
+nome_na_fonte = ["Decisão de Diretoria nº"]
+tipo = "string"
+descricao = "Número (número/ano) da decisão de diretoria da ANP que aprovou a cessão."
+
+[[coluna]]
+nome = "descricao_data_aprovacao"
+nome_na_fonte = ["Data da aprovação"]
+tipo = "string"
+descricao = "Data de aprovação da cessão, em texto: dd/mm/aaaa, mas em parte das linhas a célula traz mais de uma data e quebras de linha, como a fonte publica."
+
+[[coluna]]
+nome = "descricao_assinatura_termo_aditivo"
+nome_na_fonte = ["Assinatura do Termo Aditivo"]
+tipo = "string"
+descricao = "Assinatura do termo aditivo, em texto: uma data (dd/mm/aaaa) ou N/A, Em andamento, Desistente."
+
+[[coluna]]
+nome = "quantidade_dias_prazo"
+nome_na_fonte = ["Prazo (dias) ²"]
+tipo = "int32"
+sentinelas = ["N/A"]
+descricao = "Prazo da cessão, em dias, conforme a nota de rodapé da planilha; N/A fica nulo."
+unidade = "dias"
+
+[[coluna]]
+nome = "descricao_empresa_consorcio"
+nome_na_fonte = ["Empresa/Consórcio(*operador)"]
+tipo = "string"
+descricao = "Empresa ou consórcio vencedor, com a participação de cada uma; o asterisco marca o operador."
+
+[[coluna]]
+nome = "valor_bonus"
+nome_na_fonte = ["Bônus"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Bônus de assinatura ofertado pelo bloco."
+unidade = "R$"
+
+[[coluna]]
+nome = "descricao_conteudo_local_exploracao"
+nome_na_fonte = ["Conteúlo Local - Exploração"]
+tipo = "string"
+descricao = "Conteúdo local mínimo da fase de exploração, em texto (80%, Definido no edital); o cabeçalho da fonte tem erro de grafia (Conteúlo)."
+
+[[coluna]]
+nome = "descricao_conteudo_local_medio_desenvolvimento"
+nome_na_fonte = ["Conteúdo Local Médio - Desenvolvimento"]
+tipo = "string"
+descricao = "Conteúdo local médio da fase de desenvolvimento, em texto (85%, Definido no edital)."
+
+[[coluna]]
+nome = "quantidade_pem_unidades_trabalho"
+nome_na_fonte = ["PEM (UT)"]
+tipo = "int32"
+separador_decimal = ","
+descricao = "Programa exploratório mínimo ofertado, em unidades de trabalho (UT); a fonte usa o ponto como separador de milhar (1.000)."
+unidade = "UT"
+
+[[coluna]]
+nome = "valor_pem"
+nome_na_fonte = ["PEM (R$)"]
+tipo = "decimal(20,2)"
+separador_decimal = ","
+descricao = "Programa exploratório mínimo ofertado, em reais."
+unidade = "R$"
+
+[[coluna]]
+nome = "pontos"
+nome_na_fonte = ["Pontos"]
+tipo = "float64"
+separador_decimal = ","
+descricao = "Pontuação da oferta vencedora."
+unidade = "pontos"
