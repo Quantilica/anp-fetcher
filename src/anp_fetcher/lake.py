@@ -1702,9 +1702,35 @@ _GRUPOS_POCO = ("ppg", "producao-poco-abertos")
 
 
 def _cabecalho_da_era(group: str, frame: pl.DataFrame) -> pl.DataFrame:
-    """Dá aos cabeçalhos de uma era da fonte o das demais (``_CABECALHO_POCO_2019``)."""
-    if group in _GRUPOS_POCO and {"Operadora", "ANP", "Operador"} <= set(frame.columns):
+    """Dá aos cabeçalhos de uma era da fonte o das demais.
+
+    Dois casos da produção por poço: os arquivos de 2019 que trazem ``Operadora``
+    (``_CABECALHO_POCO_2019``) e o de fevereiro de 2019 em terra, cujo cabeçalho perdeu
+    os nomes de duas colunas do meio (o campo da corrente e o campo da composição) e
+    ficou com ``coluna_48`` e ``coluna_49`` no fim: os nomes de todas as colunas depois
+    delas estão deslocados, e a realinhação devolve cada um ao seu lugar.
+    """
+    if group not in _GRUPOS_POCO:
+        return frame
+    if {"Operadora", "ANP", "Operador"} <= set(frame.columns):
         return frame.rename(_CABECALHO_POCO_2019)
+    nomes = frame.columns
+    if (
+        nomes[-2:] == ["coluna_48", "coluna_49"]
+        and "Corrente" in nomes
+        and "% em Volumes Metano" in nomes
+    ):
+        lidos = nomes[:-2]
+        corrente = lidos.index("Corrente")
+        metano = lidos.index("% em Volumes Metano")
+        certos = (
+            lidos[:corrente]
+            + ["Fr_Coef122018.Campo"]
+            + lidos[corrente:metano]
+            + ["Fr_Volum122018.Campo"]
+            + lidos[metano:]
+        )
+        return frame.rename(dict(zip(nomes, certos, strict=True)))
     return frame
 
 

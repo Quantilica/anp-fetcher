@@ -94,29 +94,44 @@ anp-fetcher convert -i ./dados/anp --lake ./lake --dataset reservas-nacionais --
 anp-fetcher pipeline reservas-nacionais -o ./dados/anp --lake ./lake
 ```
 
-A conversão é **idempotente** (pula o que já foi convertido), lê CSV/XLS/XLSX/JSON/ZIP/7z,
-normaliza dtypes (números com vírgula decimal, strings sem espaços) e injeta a
-proveniência do `DownloadManifest` nos metadados do Parquet (`quantilica.*`).
-Grupos-chave (SHPC, reservas) têm `DataContract` de validação aplicado.
+A conversão é **idempotente** (pula o que já foi convertido), lê CSV/XLS/XLSX/JSON/ZIP/7z
+e injeta a proveniência do `DownloadManifest` nos metadados do Parquet (`quantilica.*`). O
+Parquet é **tipado por um contrato de colunas** (abaixo).
 
-#### Valores que viram nulo
+#### Contrato de colunas
 
-Nas colunas numéricas e de data, a conversão separa ausência declarada de lixo:
+Cada um dos 134 datasets tem um contrato de colunas, o arquivo
+`src/anp_fetcher/contratos/<dataset>.columns.toml` empacotado com o fetcher (2.337 colunas no
+total). Ele é a fonte única de nomes e tipos do Parquet: diz o nome da coluna no lake, o nome
+dela na fonte em cada era (o casamento ignora caixa, acento, espaço e pontuação), o tipo, o
+formato das datas, as sentinelas que viram nulo, a descrição e a unidade que alimentam a
+documentação. O conversor o lê por `anp_fetcher.lake.contrato("<dataset>")`, e o rodapé de
+cada Parquet registra `quantilica.schema_version`, a versão e o SHA-256 do contrato.
 
-- `null_values` (padrão: vazio, `-`, `--`, `N/D`, `ND`, `...`, `*`, mais `NA`, `n.a.`, `n.d.`,
-  `não disp` e `-9999`, que o leitor comum de CSV já anulava) viram nulo e são **contados**;
-- qualquer outro valor que não converte derruba o arquivo, com a coluna, a quantidade e até
-  cinco exemplos, a menos que o grupo declare `max_invalid_frac` (fração dos valores não nulos
-  da coluna, depois das sentinelas; padrão 0): dentro dela os valores viram nulo e também são
-  contados. Nos grupos `ie-abertos` e `pb-abertos` (colunas com sinal), `-9999` é número, não
-  marcador.
-
-Nada vira nulo sem registro: a contagem por coluna (e até cinco exemplos dos inválidos) vai
-para o rodapé do Parquet (`anp.quality`, JSON; `quantilica.cast_nulls` repete só os inválidos),
-para o log e para `ConvertResult.warnings` (o comando `convert` grava o rodapé; a rotina antiga
-`wrangling.convert_group`/`convert_one` só registra no log). Célula vazia entra na contagem,
-mas não gera aviso.
-Colunas de texto não passam por isso: `-` num texto é conteúdo.
+- Os nomes são `snake_case` sem acento (`nome_municipio`, `sigla_uf`, `data_coleta`,
+  `valor_venda`, `competencia`, `ano`, `mes`), com os prefixos da norma do lake. Cabeçalhos
+  diferentes da mesma coluna em eras diferentes (`Preço`/`preco`, `Período`/`PERIODO`) são uma
+  coluna só.
+- Tipos: preços e valores em reais são `decimal(p,s)` com a escala medida no bruto
+  (`valor_venda` `decimal(12,4)`, `valor_compra` `decimal(12,5)`, royalties `decimal(20,2)` a
+  `decimal(22,8)`); volumes, vazões e composições são `float64` com a unidade no contrato;
+  contagens são `int32`; datas são `date` (com `formato`), instantes `timestamp`, e as marcas
+  `Sim`/`Não` de domínio fechado, `bool`. Códigos, CNPJ e CEP ficam texto, como a fonte os
+  publica (com máscara quando ela a traz; a máscara não é removida).
+- O número de série do Excel que a fonte grava em `competencia` e `caixa` (royalties) e em
+  `data` (preços de referência) vira `date` (formato `serial_excel`); o mês por extenso (`JUL`)
+  das planilhas estatísticas vira o número em `mes`; o prefixo `R$` dos valores sai antes da
+  conversão numérica.
+- Os cabeçalhos de 2019 da produção por poço (`ANP`, `Operador`, `Operadora`) têm sentido
+  trocado em relação aos demais arquivos; o conversor os traduz antes do contrato.
+- Coluna da fonte que o contrato não declara, ou valor que não converte para o tipo (acima da
+  tolerância `max_invalid_frac`, 0,1% por padrão), **faz a conversão do arquivo falhar**, com a
+  coluna e exemplos na mensagem. Os painéis estatísticos largos (`ie`, `pb`, `pp`,
+  `ppg-historico`, `vdpb-historico`) têm uma coluna `valor_ano_AAAA` por ano: quando a ANP
+  publicar um ano novo, o contrato precisa ganhar a coluna.
+- Mudar o contrato (versão ou conteúdo) faz o próximo `convert` reconverter os arquivos, sem
+  `--force`. Os que o lake tem de antes do contrato (nomes e tipos antigos) precisam ser
+  reconstruídos.
 
 ### Integração com `quantilica-cli`
 

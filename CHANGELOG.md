@@ -7,6 +7,35 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- **Contrato de colunas** (`src/anp_fetcher/contratos/<dataset>.columns.toml`, 134 arquivos empacotados com o fetcher e lidos por `anp_fetcher.lake.contrato()`): nome do lake, nome na fonte (por era), tipo, formato, sentinelas, descrição e unidade de cada uma das 2.337 colunas. A tabela Variáveis de cada página em `docs/datasets/` passa a derivar deles.
+- `lake`: mensagens de erro de conversão com todas as linhas do erro do motor (coluna, contagem e exemplos), em vez de só a primeira.
+
+### Alterado
+
+- **BREAKING (para quem lê o lake): o Parquet passa a ser tipado pelo contrato** (`contract_version` 2, `quantilica.schema_version` 2). Os nomes de coluna e os tipos mudam em todos os datasets (o mapa completo, antigo para novo, está em cada página de `docs/datasets/`, na coluna *Na fonte* da tabela Variáveis); um lake gerado por versões anteriores precisa ser reconstruído (`convert --force` não basta: misturaria colunas antigas e novas). As regras:
+  - nomes em `snake_case` sem acento, com os prefixos da norma do lake: `Valor de Venda` vira `valor_venda`, `Data da Coleta` vira `data_coleta`, `Estado - Sigla` vira `sigla_uf`, `Municipio` vira `nome_municipio`, `CNPJ da Revenda` vira `cnpj`, `Produção de Óleo (m³)` vira `producao_oleo` (a unidade passa ao contrato), `Mês/Ano` vira `competencia`, `Nome Poço ANP` vira `nome_poco_anp`, `Óleo (bbl/dia)` vira `vazao_oleo`, `Quantidade de Produto (mil m³)` vira `quantidade_produto`;
+  - cabeçalhos de eras diferentes da mesma coluna são uma coluna só (`preco`/`preço`, `Período`/`PERIODO`, `Gás Natural (Mm³/dia) Total`/`Total Gás Natural (Mm³/dia)`...);
+  - o ano e o mês das planilhas estatísticas ficam `ano` e `mes` (`int32`; o mês por extenso `JUL` vira 7), e o mês de referência em texto (`MM/AAAA`, `mmm/AAAA`, `AAAA/MM`) vira `competencia` (`date`, primeiro dia do mês).
+- **BREAKING: tipos.** Preços e valores em reais passam de `double` ou texto a `decimal(p,s)` exato (`valor_venda` `decimal(12,4)`, `valor_compra` `decimal(12,5)`, multas e investimentos `decimal(20,2)`, royalties de 2 a 8 casas conforme a medida no bruto); volumes, vazões, composições e coordenadas, de texto a `float64`; contagens e anos, de texto a `int32`; datas, de texto a `date` e instantes a `timestamp`; as marcas `Sim`/`Não` e `S`/`N` de domínio fechado, a `bool`. Códigos, CNPJ, CEP e números de contrato seguem texto, como a fonte publica (a máscara não é removida).
+- **O serial do Excel de `royalties_*`, `participacoes_especiais` e `preco_referencia_*` vira data** (`competencia`, `data_caixa`, `data_referencia`): o lake guardava o número (`40817`) como texto.
+- O conversor não aplica mais `normalize_dtypes` nem os `DataContract` Python (`contracts.py`) ao gravar o lake: só aparam os espaços das pontas do texto, tiram o prefixo `R$` e trocam o mês por extenso; o resto é do contrato. `wrangling.convert_group`/`convert_one` (rotina antiga, fora do lake) seguem como estavam.
+- Os cabeçalhos de 2019 da produção por poço (`ANP`, `Operador`, `Operadora`) têm o sentido trocado em relação aos demais arquivos (`Operador` é o nome do poço no operador, e `Operadora` a empresa): o conversor os traduz antes do contrato, e `nome_operador` passa a ser sempre a empresa.
+- **Mais rigor.** Uma coluna nova na fonte, ou um valor que não converte (acima de `max_invalid_frac`, 0,1% por padrão), faz a conversão do arquivo falhar, com a coluna e exemplos na mensagem; antes, a coluna entrava como texto e o valor virava nulo. As tolerâncias que existem estão no contrato, por coluna: `movimentacao-derivados-liquidos-vendas-historico.quantidade_produto` (3%: em 2017 parte dos valores acima de 1 vem com um ponto a mais, `15.625.000`), `incidentes.volume`, `distribuidores.data_termino_contrato` (data impossível `31/11/2027`) e três colunas de `fiscalizacao-conteudo-local` e `preco_referencia_petroleo`.
+- Os painéis estatísticos largos (`ie`, `pb`, `pp`, `ppg-historico`, `vdpb-historico`) têm uma coluna `valor_ano_AAAA` por ano da fonte: um ano novo na planilha pede a coluna no contrato.
+- O atalho que dispensa abrir um ZIP já gravado inteiro no lake (`_recorded_whole_zips`) passa a comparar a versão e o SHA-256 do contrato do dataset; com o Parquet tipado, a comparação sem eles nunca dava "em dia".
+- O extra `analysis` passa a depender de um `quantilica-analytics` (e de um `quantilica-core`) com contrato de colunas tipado (`DataContract.from_toml`, `SCHEMA_VERSION`); os pisos de versão são fixados na release.
+
+### Removido
+
+- `_QualityLakeWriter` e o rodapé `anp.quality` do Parquet do lake: a contagem do que virou nulo passa a ser a do motor (`quantilica.cast_nulls` e `quantilica.cast_report`). `QualityReport` e `normalize_dtypes` continuam em `reader` para a rotina antiga.
+
+### Limitações conhecidas
+
+- Colunas com texto livre ou sujo na fonte ficam `string` com a descrição dizendo o motivo: profundidades, datas de conclusão e totais de caixas das tabelas de amostras de rochas e fluidos (`1.008,00 m`, `Sem data`, `#REF!`), datas com ano de dois dígitos (`26/07/12` em `pml`), percentuais com o símbolo `%` (`20.1%`, nas frações de destilados) e porcentagens de conteúdo local com `*` como legenda.
+- O motor não tem formato para `dd/mm/aa` numérico, nem tira `%` nem `m` de valores: os casos acima ficam texto.
+
 ## [2.17.1] - 2026-12-16
 
 ### Corrigido

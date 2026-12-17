@@ -88,13 +88,13 @@ tipo = "int32"
 descricao = "Número do vértice do polígono do campo; cada campo tem uma linha por vértice e por concessionário."
 
 [[coluna]]
-nome = "latitude"
+nome = "latitude_graus_minutos_segundos"
 nome_na_fonte = ["LATITUDE"]
 tipo = "string"
 descricao = "Latitude do vértice, em graus, minutos e segundos (-21:20:01,787), como a fonte publica."
 
 [[coluna]]
-nome = "longitude"
+nome = "longitude_graus_minutos_segundos"
 nome_na_fonte = ["LONGITUDE"]
 tipo = "string"
 descricao = "Longitude do vértice, em graus, minutos e segundos (-39:37:22,012), como a fonte publica."

@@ -15,7 +15,7 @@ descricao = "Mês de referência da movimentação (primeiro dia do mês)."
 [[coluna]]
 nome = "codigo_terminal"
 nome_na_fonte = ["codigo_anp_do_terminal"]
-tipo = "int64"
+tipo = "string"
 chave_cruzamento = true
 descricao = "Código do terminal na ANP."
 
@@ -40,25 +40,25 @@ descricao = "Sigla da UF do terminal."
 [[coluna]]
 nome = "codigo_sentido_operacao"
 nome_na_fonte = ["sentido_da_operacao"]
-tipo = "int64"
+tipo = "string"
 descricao = "Código do sentido da operação (1 = recepção; 2 = entrega)."
 
 [[coluna]]
 nome = "codigo_tipo_operacao"
 nome_na_fonte = ["tipo_da_operacao"]
-tipo = "int64"
+tipo = "string"
 descricao = "Código do tipo da operação."
 
 [[coluna]]
 nome = "codigo_modo_transporte"
 nome_na_fonte = ["modo_de_transporte"]
-tipo = "int64"
+tipo = "string"
 descricao = "Código do modo de transporte."
 
 [[coluna]]
 nome = "codigo_produto"
 nome_na_fonte = ["codigo_anp_do_produto"]
-tipo = "int64"
+tipo = "string"
 chave_cruzamento = true
 descricao = "Código do produto na ANP."
 

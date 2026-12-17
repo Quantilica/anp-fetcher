@@ -344,7 +344,7 @@ nome = "densidade_glp_liquido"
 nome_na_fonte = ["Densidade GLP Líquido"]
 tipo = "float64"
 separador_decimal = ","
-descricao = "Densidade do GLP em fase líquida."
+descricao = "Densidade do GLP em fase líquida. O arquivo de fevereiro de 2019 (terra) tem o cabeçalho sem os nomes de duas colunas do meio, e o conversor o realinha antes do contrato (coluna_48 era esta)."
 unidade = "kg/m³"
 
 [[coluna]]
@@ -352,7 +352,7 @@ nome = "poder_calorifico_superior"
 nome_na_fonte = ["PCS GP (kJ/m³)"]
 tipo = "float64"
 separador_decimal = ","
-descricao = "Poder calorífico superior (PCS) do gás."
+descricao = "Poder calorífico superior (PCS) do gás (coluna_49 no arquivo de fevereiro de 2019, realinhado pelo conversor)."
 unidade = "kJ/m³"
 
 [[coluna]]
