@@ -72,11 +72,10 @@ formato = ["dmy_opt_hms", "ymd_opt_hms", "dmy_hms"]
 descricao = "Instante da notificação de descoberta; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite)."
 
 [[coluna]]
-nome = "ano"
-nome_na_fonte = ["ano_dado"]
+nome = "ano_registro"
+nome_na_fonte = ["ano", "ano_dado"]
 tipo = "int32"
-separador_decimal = ","
-descricao = "Ano de referência do registro."
+descricao = "Ano do registro dentro do arquivo (o ano da perfuração ou do conjunto agregado), que pode diferir do ano do nome do arquivo (partição ano); por isso não se chama ano."
 
 [[coluna]]
 nome = "quantidade_pocos_exploratorios"

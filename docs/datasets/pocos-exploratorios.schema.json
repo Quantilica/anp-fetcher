@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "pocos-exploratorios",
-  "gerado_em": "2026-12-18T08:51:46+00:00",
+  "gerado_em": "2026-12-18T08:52:51+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -88,6 +88,14 @@
       "periodo_fim": "2026-07"
     },
     {
+      "nome": "ano_registro",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
       "nome": "quantidade_pocos_exploratorios",
       "tipos": [
         "int32"
@@ -142,14 +150,6 @@
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
-    },
-    {
-      "nome": "ano_dado",
-      "tipos": [
-        "int32"
-      ],
-      "periodo_inicio": "2023-08",
-      "periodo_fim": "2023-08"
     }
   ],
   "arquivos": 41

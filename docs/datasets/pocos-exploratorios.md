@@ -111,7 +111,7 @@ As descrições vêm do metadado "Poços Exploratórios em Blocos" (DOCX da ANP)
 | `data_hora_conclusao_poco` | `CONCLUSÃO DO POÇO` | data e hora | Instante de conclusão do poço; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
 | `houve_notificacao_descoberta` | `NOTIFICAÇÃO DE DESCOBERTA ?` / `Notificação de Descoberta` | lógico | Se o poço teve notificação de descoberta. | — | 2023-03 a 2026-07 |
 | `data_hora_notificacao_descoberta` | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | data e hora | Instante da notificação de descoberta; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
-| `ano` | `ano_dado` | inteiro | Ano de referência do registro. | — | — |
+| `ano_registro` | `ano` / `ano_dado` | inteiro | Ano do registro dentro do arquivo (o ano da perfuração ou do conjunto agregado), que pode diferir do ano do nome do arquivo (partição ano); por isso não se chama ano. | — | 2023-03 a 2026-07 |
 | `quantidade_pocos_exploratorios` | `Quantidade de Poços Exploratórios` | inteiro | Quantidade de poços exploratórios do ano, no arquivo agregado. | — | 2023-03 a 2026-07 |
 | `nome_bacias_agrupadas` | `BACIAS AGRUPADAS` | texto | Grupo de bacias (maduras, nova fronteira, margem leste...). | — | 2023-03 a 2026-07 |
 | `profundidade_final` | `PROFUNDIDADE FINAL (m)` | número | Profundidade final do poço. | m | 2023-03 a 2026-07 |
