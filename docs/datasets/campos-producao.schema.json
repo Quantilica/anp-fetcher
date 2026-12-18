@@ -1,145 +1,145 @@
 {
   "fonte": "anp",
   "dataset": "campos-producao",
-  "gerado_em": "2026-11-16T01:28:02+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "CODIGO_CAMPO",
+      "nome": "codigo_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CAMPO",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "AMBIENTE",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ESTADO",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RODADA",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SITUACAO",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RAZAO_SOCIAL/CONCESSIONARIO",
+      "nome": "razao_social_concessionario",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PARTICIPACAO (%)",
+      "nome": "percentual_participacao",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ULTIMO_MES_PRODUCAO",
+      "nome": "ultimo_mes_producao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "NUM_VERTICE",
+      "nome": "numero_vertice",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "LATITUDE",
+      "nome": "latitude_graus_minutos_segundos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LONGITUDE",
+      "nome": "longitude_graus_minutos_segundos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SIGLA_CAMPO",
+      "nome": "sigla_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NOME_CONTRATO",
+      "nome": "nome_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NUMERO_CONTRATO",
+      "nome": "numero_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SITUACAO_CAMPO",
+      "nome": "situacao_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATA_ASSINATURA",
+      "nome": "data_assinatura",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "TERMINO_FASE",
+      "nome": "data_termino_fase",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DATA_INICIO_PRODUCAO",
+      "nome": "data_inicio_producao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DATA_TERMINO_PRODUCAO",
+      "nome": "ano_termino_producao",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     }
   ],

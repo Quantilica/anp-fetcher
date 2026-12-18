@@ -1,73 +1,37 @@
 {
   "fonte": "anp",
   "dataset": "reservas-nacionais",
-  "gerado_em": "2026-12-14T22:00:35+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Campo/Área de desenvolvimento",
+      "nome": "nome_campo_area_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Estado",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2025"
     },
     {
-      "nome": "VOIP (bbl)",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "VGIP (m³)",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Petróleo Acumulado (bbl)",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Gás Natural Acumulado (m³)",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Fração Recuperada de Petróleo",
+      "nome": "volume_original_oleo_in_place",
       "tipos": [
         "double"
       ],
@@ -75,35 +39,59 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Situação",
+      "nome": "volume_original_gas_in_place",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Classificação",
+      "nome": "producao_acumulada_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2020",
-      "periodo_fim": "2020"
+      "periodo_fim": "2025"
     },
     {
-      "nome": "ANO_REFERENCIA_BAR - Ano",
+      "nome": "producao_acumulada_gas_natural",
       "tipos": [
-        "int64"
+        "double"
       ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_inicio": "2020",
+      "periodo_fim": "2025"
     },
     {
-      "nome": "ano_dado",
+      "nome": "percentual_recuperado_petroleo",
       "tipos": [
-        "int64"
+        "double"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2020",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "situacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "classificacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "ano_referencia_bar",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2020",
       "periodo_fim": "2025"
     }
   ],

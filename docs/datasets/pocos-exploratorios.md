@@ -24,19 +24,19 @@ dataset:
     chave: []
     colunas: 19
   unidades_de_medida:
-    PROFUNDIDADE FINAL (m): m
+    profundidade_final: m
   dados_pessoais:
-  - coluna: OPERADOR
+  - coluna: nome_operador
     categoria: nome fantasia de empresa operadora (pessoa jurídica)
   eras:
   - desde: 2023-03
-    mudanca: '10 colunas: sem `BACIAS AGRUPADAS`, sem profundidade final e sem a marca de pré-sal; `DATA DA NOTIFICAÇÃO DE DESCOBERTA`'
+    mudanca: '10 colunas: sem `nome_bacias_agrupadas`, sem profundidade final e sem a marca de pré-sal; `data_hora_notificacao_descoberta`'
   - desde: 2024-01
-    mudanca: '12 colunas: entram `BACIAS AGRUPADAS` e `PROFUNDIDADE FINAL (m)`'
+    mudanca: '12 colunas: entram `nome_bacias_agrupadas` e `profundidade_final`'
   - desde: 2024-11
-    mudanca: '13 colunas: `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` e `FLUIDO NOTIFICAÇÃO DESCOBERTA`; o arquivo da amostra tem só 129 linhas'
+    mudanca: '13 colunas: `data_primeira_notificacao_descoberta` e `fluido_notificacao_descoberta`; o arquivo da amostra tem só 129 linhas'
   - desde: 2025-09
-    mudanca: '14 colunas: entra `ATINGIU PRÉ-SAL?` e a coluna de data passa a se chamar `DATA 1ª DESCOBERTA`'
+    mudanca: '14 colunas: entra `atingiu_pre_sal` e a coluna de data passa a se chamar `data_primeira_descoberta`'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -66,9 +66,9 @@ Dados gerais dos poços exploratórios que tiveram a perfuração iniciada a par
 | Partições | `ano`, `mes` |
 | Chave | — |
 | Colunas | 19 |
-| Unidades de medida | `PROFUNDIDADE FINAL (m)`: m |
-| Dados pessoais | `OPERADOR` (nome fantasia de empresa operadora (pessoa jurídica)) |
-| Eras | 2023-03: 10 colunas: sem `BACIAS AGRUPADAS`, sem profundidade final e sem a marca de pré-sal; `DATA DA NOTIFICAÇÃO DE DESCOBERTA`; 2024-01: 12 colunas: entram `BACIAS AGRUPADAS` e `PROFUNDIDADE FINAL (m)`; 2024-11: 13 colunas: `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` e `FLUIDO NOTIFICAÇÃO DESCOBERTA`; o arquivo da amostra tem só 129 linhas; 2025-09: 14 colunas: entra `ATINGIU PRÉ-SAL?` e a coluna de data passa a se chamar `DATA 1ª DESCOBERTA` |
+| Unidades de medida | `profundidade_final`: m |
+| Dados pessoais | `nome_operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
+| Eras | 2023-03: 10 colunas: sem `nome_bacias_agrupadas`, sem profundidade final e sem a marca de pré-sal; `data_hora_notificacao_descoberta`; 2024-01: 12 colunas: entram `nome_bacias_agrupadas` e `profundidade_final`; 2024-11: 13 colunas: `data_primeira_notificacao_descoberta` e `fluido_notificacao_descoberta`; o arquivo da amostra tem só 129 linhas; 2025-09: 14 colunas: entra `atingiu_pre_sal` e a coluna de data passa a se chamar `data_primeira_descoberta` |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -95,41 +95,42 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/pocos-exploratorios.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm do metadado "Poços Exploratórios em Blocos" (DOCX da ANP), que descreve a era mais nova (14 colunas, sem os três nomes de coluna antigos); as colunas anteriores têm a descrição da homônima. A coluna *Período* mostra em que meses cada coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `POÇO ANP` | `POÇO ANP` | texto | Identificador padronizado do poço, conforme as regras da ANP (Resolução ANP nº 699/2017); vazio em uma linha de cada arquivo da amostra, exceto o de 2026-07. | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `BLOCO` | `BLOCO` | texto | Nome do bloco exploratório em que o poço foi perfurado. | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar. | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `ESTADO` | `ESTADO` | texto | Unidade da Federação, em sigla (`RJ`, `ES`, `RN`...). | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `AMBIENTE` | `AMBIENTE` | texto | Localização por ambiente dos blocos exploratórios sob contrato: `MAR` ou `TERRA`. | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `OPERADOR` | `OPERADOR` | texto | Empresa que opera o contrato de E&P (nome fantasia; vazio em 2 linhas de 2026-07). | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `INÍCIO DA PERFURAÇÃO` | `INÍCIO DA PERFURAÇÃO` | texto | Data em que a perfuração do poço exploratório teve início (DD/MM/AAAA, texto). | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `CONCLUSÃO DO POÇO` | `CONCLUSÃO DO POÇO` | texto | Data em que foi concluída a perfuração do poço exploratório (DD/MM/AAAA, texto); o metadado chama a coluna `CONCLUSÃO DA PERFURAÇÃO`. | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `NOTIFICAÇÃO DE DESCOBERTA ?` | `NOTIFICAÇÃO DE DESCOBERTA ?` | texto | Indica se houve indícios de hidrocarbonetos notificados à ANP durante a perfuração do poço exploratório (`Sim` ou `Não`). | — | todo | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` e mais 3 |
-| `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | texto | Data da notificação da descoberta à ANP (DD/MM/AAAA); coluna dos arquivos de 2023 a 2024-01 (nome antigo de `DATA 1ª DESCOBERTA`). | — | 2023-03 a 2024-01 | `pocos-exploratorios-01`, `pocos-exploratorios-03`, `pocos-exploratorios-04` |
-| `ano_dado` | `ano_dado` | texto | Coluna `Ano` da planilha de agosto de 2023 (a única que a traz), em texto; renomeada pelo escritor do lake porque o nome só difere da partição `ano` na caixa. | — | 2023-08 | — |
-| `Quantidade de Poços Exploratórios` | `Quantidade de Poços Exploratórios` | texto | Quantidade de poços exploratórios da linha, só na planilha de agosto de 2023, que difere das demais (descrição deduzida do nome). | — | 2023-08 | — |
-| `Notificação de Descoberta` | `Notificação de Descoberta` | texto | Indica se houve notificação de descoberta, só na planilha de agosto de 2023 (descrição deduzida do nome); nas demais o campo é `NOTIFICAÇÃO DE DESCOBERTA ?`. | — | 2023-08 | — |
-| `BACIAS AGRUPADAS` | `BACIAS AGRUPADAS` | texto | Agrupamento das bacias: `Margem Equatorial` e `Margem Leste` (mar), `Maduras` e `Nova Fronteira` (terra); não existe nos arquivos anteriores a 2024. | — | 2024-01 a 2026-07 | `pocos-exploratorios-01`, `pocos-exploratorios-07`, `pocos-exploratorios-09` e mais 1 |
-| `PROFUNDIDADE FINAL (m)` | `PROFUNDIDADE FINAL (m)` | texto | Profundidade final alcançada pelo poço, em metros (texto; não existe nos arquivos de 2023). | — | 2024-01 a 2026-07 | `pocos-exploratorios-01`, `pocos-exploratorios-07`, `pocos-exploratorios-09` e mais 1 |
-| `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | texto | Data em que foi notificada à ANP a primeira descoberta de hidrocarbonetos pelo poço exploratório; nome intermediário da coluna `DATA 1ª DESCOBERTA` (arquivo de 2024-11). | — | 2024-11 | `pocos-exploratorios-11` |
-| `FLUIDO NOTIFICAÇÃO DESCOBERTA` | `FLUIDO NOTIFICAÇÃO DESCOBERTA` | texto | Hidrocarboneto cuja descoberta foi notificada à ANP: `Petróleo`, `Gás`, `Gás e Petróleo` ou outro (4 valores na amostra); vazio nos poços sem notificação. | — | 2024-11 a 2026-07 | `pocos-exploratorios-07`, `pocos-exploratorios-09`, `pocos-exploratorios-11` |
-| `ATINGIU PRÉ-SAL?` | `ATINGIU PRÉ-SAL?` | texto | Indica se o poço atingiu o pré-sal (`Sim` ou `Não`); só nos arquivos recentes. | — | 2025-09 a 2026-07 | `pocos-exploratorios-07`, `pocos-exploratorios-09` |
-| `DATA 1ª DESCOBERTA` | `DATA 1ª DESCOBERTA` | texto | Data em que foi notificada à ANP a primeira descoberta de hidrocarbonetos pelo poço exploratório (DD/MM/AAAA); vazia nos poços sem notificação. | — | 2025-09 a 2026-07 | `pocos-exploratorios-07`, `pocos-exploratorios-09` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `nome_poco_anp` | `POÇO ANP` | texto | Nome do poço na ANP. | — | 2023-03 a 2026-07 |
+| `nome_bloco` | `BLOCO` | texto | Nome (código) do bloco. | — | 2023-03 a 2026-07 |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-03 a 2026-07 |
+| `sigla_uf` | `ESTADO` | texto | Sigla da unidade da federação do poço. | — | 2023-03 a 2026-07 |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-03 a 2026-07 |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-03 a 2026-07 |
+| `data_hora_inicio_perfuracao` | `INÍCIO DA PERFURAÇÃO` | data e hora | Instante de início da perfuração; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
+| `data_hora_conclusao_poco` | `CONCLUSÃO DO POÇO` | data e hora | Instante de conclusão do poço; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
+| `houve_notificacao_descoberta` | `NOTIFICAÇÃO DE DESCOBERTA ?` / `Notificação de Descoberta` | lógico | Se o poço teve notificação de descoberta. | — | 2023-03 a 2026-07 |
+| `data_hora_notificacao_descoberta` | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | data e hora | Instante da notificação de descoberta; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
+| `ano` | `ano_dado` | inteiro | Ano de referência do registro. | — | — |
+| `quantidade_pocos_exploratorios` | `Quantidade de Poços Exploratórios` | inteiro | Quantidade de poços exploratórios do ano, no arquivo agregado. | — | 2023-03 a 2026-07 |
+| `nome_bacias_agrupadas` | `BACIAS AGRUPADAS` | texto | Grupo de bacias (maduras, nova fronteira, margem leste...). | — | 2023-03 a 2026-07 |
+| `profundidade_final` | `PROFUNDIDADE FINAL (m)` | número | Profundidade final do poço. | m | 2023-03 a 2026-07 |
+| `data_primeira_notificacao_descoberta` | `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | data | Data da primeira notificação de descoberta do poço. | — | 2023-03 a 2026-07 |
+| `fluido_notificacao_descoberta` | `FLUIDO NOTIFICAÇÃO DESCOBERTA` | texto | Fluido da notificação de descoberta (petróleo, gás ou ambos). | — | 2023-03 a 2026-07 |
+| `atingiu_pre_sal` | `ATINGIU PRÉ-SAL?` | lógico | Se o poço atingiu o pré-sal. | — | 2023-03 a 2026-07 |
+| `data_primeira_descoberta` | `DATA 1ª DESCOBERTA` | data | Data da primeira descoberta do poço. | — | 2023-03 a 2026-07 |
 
 ## No lake
 
 - Dataset `anp/pocos-exploratorios`, particionado por `ano` e `mes`: um Parquet por CSV, `ano=<AAAA>/mes=<MM>/pocos-exploratorios_<AAAA>-<MM>.parquet`.
-- Todas as colunas são texto, com os nomes da fonte (maiúsculas, acentos, `?`).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
-- **Todos os poços em cada arquivo.** Não some os arquivos mensais: cada um repete os poços do anterior. Para uma série de poços perfurados por ano, use um único arquivo (o mais recente) e agrupe por ano de `INÍCIO DA PERFURAÇÃO`.
+- **Todos os poços em cada arquivo.** Não some os arquivos mensais: cada um repete os poços do anterior. Para uma série de poços perfurados por ano, use um único arquivo (o mais recente) e agrupe por ano de `data_hora_inicio_perfuracao`.
 - **Arquivo incompleto em 2024-11.** O da amostra tem só 129 linhas (13 KB), com início de perfuração de 27/01/1998 a 15/11/2017, enquanto os outros meses têm 1.570 a 1.798; não é um retrato completo, e a causa não é explicada pela fonte. Não use 2024-11 para contagens.
-- **Colunas mudam com o tempo.** Os arquivos de 2023 têm 10 colunas; o de 2026-07, 14. A coluna da data de descoberta tem três nomes (`DATA DA NOTIFICAÇÃO DE DESCOBERTA`, `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA`, `DATA 1ª DESCOBERTA`); ao empilhar, una por nome e normalize os três. Use `union_by_name` e `coalesce`.
-- **Linha sem nome de poço.** Cada um dos arquivos de 2023-03 a 2025-09 da amostra tem uma linha com `POÇO ANP` vazio (1.569 nomes distintos em 1.570 linhas, em 2023-03); o de 2026-07 não tem. Fora essa linha, `POÇO ANP` é único dentro do arquivo; a chave do dataset fica vazia.
+- **Colunas mudam com o tempo.** Os arquivos de 2023 têm 10 colunas; o de 2026-07, 14. A coluna da data de descoberta tem três nomes (`data_hora_notificacao_descoberta`, `data_primeira_notificacao_descoberta`, `data_primeira_descoberta`); ao empilhar, una por nome e normalize os três. Use `union_by_name` e `coalesce`.
+- **Linha sem nome de poço.** Cada um dos arquivos de 2023-03 a 2025-09 da amostra tem uma linha com `nome_poco_anp` vazio (1.569 nomes distintos em 1.570 linhas, em 2023-03); o de 2026-07 não tem. Fora essa linha, `nome_poco_anp` é único dentro do arquivo; a chave do dataset fica vazia.
 - **Poços que tiveram descoberta, mas não fluido.** Em 2026-07, 882 poços têm data de descoberta e 1.058 têm fluido preenchido; a diferença não é explicada pela fonte.
 - **Estado em sigla, ambiente em maiúsculas.** Em outros datasets da ANP, o estado vem por extenso; use uma tabela de siglas.
 - **Dados pessoais.** Não há: poços, blocos e empresas operadoras.

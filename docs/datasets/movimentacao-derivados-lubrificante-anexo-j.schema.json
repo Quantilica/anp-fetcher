@@ -1,37 +1,37 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-lubrificante-anexo-j",
-  "gerado_em": "2026-12-14T22:00:13+00:00",
+  "gerado_em": "2026-12-18T08:51:44+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Operação",
+      "nome": "nome_operacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Região",
+      "nome": "sigla_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Volume(mil m³)",
+      "nome": "volume",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

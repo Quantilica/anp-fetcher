@@ -24,34 +24,34 @@ dataset:
     colunas: 29
   unidades_de_medida:
     competencia: data (número de série do Excel, primeiro dia do mês; texto)
-    caixa: data (número de série do Excel, primeiro dia do mês; texto)
-    acre: R$ (reais; texto, vírgula decimal)
-    alagoas: R$ (reais; texto, vírgula decimal)
-    amazonas: R$ (reais; texto, vírgula decimal)
-    amapa: R$ (reais; texto, vírgula decimal)
-    bahia: R$ (reais; texto, vírgula decimal)
-    ceara: R$ (reais; texto, vírgula decimal)
-    espirito santo: R$ (reais; texto, vírgula decimal)
-    goias: R$ (reais; texto, vírgula decimal)
-    maranhao: R$ (reais; texto, vírgula decimal)
-    minas gerais: R$ (reais; texto, vírgula decimal)
-    mato grosso do sul: R$ (reais; texto, vírgula decimal)
-    mato grosso: R$ (reais; texto, vírgula decimal)
-    para: R$ (reais; texto, vírgula decimal)
-    paraiba: R$ (reais; texto, vírgula decimal)
-    pernambuco: R$ (reais; texto, vírgula decimal)
-    piaui: R$ (reais; texto, vírgula decimal)
-    parana: R$ (reais; texto, vírgula decimal)
-    rio de janeiro: R$ (reais; texto, vírgula decimal)
-    rio grande do norte: R$ (reais; texto, vírgula decimal)
-    rondonia: R$ (reais; texto, vírgula decimal)
-    roraima: R$ (reais; texto, vírgula decimal)
-    rio grande do sul: R$ (reais; texto, vírgula decimal)
-    santa catarina: R$ (reais; texto, vírgula decimal)
-    sergipe: R$ (reais; texto, vírgula decimal)
-    sao paulo: R$ (reais; texto, vírgula decimal)
-    tocantins: R$ (reais; texto, vírgula decimal)
-    distrito federal: R$ (reais; texto, vírgula decimal)
+    data_caixa: data (número de série do Excel, primeiro dia do mês; texto)
+    valor_acre: R$ (reais; texto, vírgula decimal)
+    valor_alagoas: R$ (reais; texto, vírgula decimal)
+    valor_amazonas: R$ (reais; texto, vírgula decimal)
+    valor_amapa: R$ (reais; texto, vírgula decimal)
+    valor_bahia: R$ (reais; texto, vírgula decimal)
+    valor_ceara: R$ (reais; texto, vírgula decimal)
+    valor_espirito_santo: R$ (reais; texto, vírgula decimal)
+    valor_goias: R$ (reais; texto, vírgula decimal)
+    valor_maranhao: R$ (reais; texto, vírgula decimal)
+    valor_minas_gerais: R$ (reais; texto, vírgula decimal)
+    valor_mato_grosso_do_sul: R$ (reais; texto, vírgula decimal)
+    valor_mato_grosso: R$ (reais; texto, vírgula decimal)
+    valor_para: R$ (reais; texto, vírgula decimal)
+    valor_paraiba: R$ (reais; texto, vírgula decimal)
+    valor_pernambuco: R$ (reais; texto, vírgula decimal)
+    valor_piaui: R$ (reais; texto, vírgula decimal)
+    valor_parana: R$ (reais; texto, vírgula decimal)
+    valor_rio_de_janeiro: R$ (reais; texto, vírgula decimal)
+    valor_rio_grande_do_norte: R$ (reais; texto, vírgula decimal)
+    valor_rondonia: R$ (reais; texto, vírgula decimal)
+    valor_roraima: R$ (reais; texto, vírgula decimal)
+    valor_rio_grande_do_sul: R$ (reais; texto, vírgula decimal)
+    valor_santa_catarina: R$ (reais; texto, vírgula decimal)
+    valor_sergipe: R$ (reais; texto, vírgula decimal)
+    valor_sao_paulo: R$ (reais; texto, vírgula decimal)
+    valor_tocantins: R$ (reais; texto, vírgula decimal)
+    valor_distrito_federal: R$ (reais; texto, vírgula decimal)
   dados_pessoais: nenhum
   eras:
   - desde: '2009'
@@ -59,7 +59,7 @@ dataset:
   - desde: '2012'
     mudanca: '`royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10)'
   - desde: '2016'
-    mudanca: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09)
+    mudanca: o arquivo de estados de 2016 inclui a coluna `valor_distrito_federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09)
   - desde: '2019'
     mudanca: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim
   - desde: '2021'
@@ -97,9 +97,9 @@ As participações governamentais são compensações financeiras devidas pelas 
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 29 |
-| Unidades de medida | `competencia`: data (número de série do Excel, primeiro dia do mês; texto); `caixa`: data (número de série do Excel, primeiro dia do mês; texto); `acre`: R$ (reais; texto, vírgula decimal); `alagoas`: R$ (reais; texto, vírgula decimal); `amazonas`: R$ (reais; texto, vírgula decimal); `amapa`: R$ (reais; texto, vírgula decimal); `bahia`: R$ (reais; texto, vírgula decimal); `ceara`: R$ (reais; texto, vírgula decimal); `espirito santo`: R$ (reais; texto, vírgula decimal); `goias`: R$ (reais; texto, vírgula decimal); `maranhao`: R$ (reais; texto, vírgula decimal); `minas gerais`: R$ (reais; texto, vírgula decimal); `mato grosso do sul`: R$ (reais; texto, vírgula decimal); `mato grosso`: R$ (reais; texto, vírgula decimal); `para`: R$ (reais; texto, vírgula decimal); `paraiba`: R$ (reais; texto, vírgula decimal); `pernambuco`: R$ (reais; texto, vírgula decimal); `piaui`: R$ (reais; texto, vírgula decimal); `parana`: R$ (reais; texto, vírgula decimal); `rio de janeiro`: R$ (reais; texto, vírgula decimal); `rio grande do norte`: R$ (reais; texto, vírgula decimal); `rondonia`: R$ (reais; texto, vírgula decimal); `roraima`: R$ (reais; texto, vírgula decimal); `rio grande do sul`: R$ (reais; texto, vírgula decimal); `santa catarina`: R$ (reais; texto, vírgula decimal); `sergipe`: R$ (reais; texto, vírgula decimal); `sao paulo`: R$ (reais; texto, vírgula decimal); `tocantins`: R$ (reais; texto, vírgula decimal); `distrito federal`: R$ (reais; texto, vírgula decimal) |
+| Unidades de medida | `competencia`: data (número de série do Excel, primeiro dia do mês; texto); `data_caixa`: data (número de série do Excel, primeiro dia do mês; texto); `valor_acre`: R$ (reais; texto, vírgula decimal); `valor_alagoas`: R$ (reais; texto, vírgula decimal); `valor_amazonas`: R$ (reais; texto, vírgula decimal); `valor_amapa`: R$ (reais; texto, vírgula decimal); `valor_bahia`: R$ (reais; texto, vírgula decimal); `valor_ceara`: R$ (reais; texto, vírgula decimal); `valor_espirito_santo`: R$ (reais; texto, vírgula decimal); `valor_goias`: R$ (reais; texto, vírgula decimal); `valor_maranhao`: R$ (reais; texto, vírgula decimal); `valor_minas_gerais`: R$ (reais; texto, vírgula decimal); `valor_mato_grosso_do_sul`: R$ (reais; texto, vírgula decimal); `valor_mato_grosso`: R$ (reais; texto, vírgula decimal); `valor_para`: R$ (reais; texto, vírgula decimal); `valor_paraiba`: R$ (reais; texto, vírgula decimal); `valor_pernambuco`: R$ (reais; texto, vírgula decimal); `valor_piaui`: R$ (reais; texto, vírgula decimal); `valor_parana`: R$ (reais; texto, vírgula decimal); `valor_rio_de_janeiro`: R$ (reais; texto, vírgula decimal); `valor_rio_grande_do_norte`: R$ (reais; texto, vírgula decimal); `valor_rondonia`: R$ (reais; texto, vírgula decimal); `valor_roraima`: R$ (reais; texto, vírgula decimal); `valor_rio_grande_do_sul`: R$ (reais; texto, vírgula decimal); `valor_santa_catarina`: R$ (reais; texto, vírgula decimal); `valor_sergipe`: R$ (reais; texto, vírgula decimal); `valor_sao_paulo`: R$ (reais; texto, vírgula decimal); `valor_tocantins`: R$ (reais; texto, vírgula decimal); `valor_distrito_federal`: R$ (reais; texto, vírgula decimal) |
 | Dados pessoais | nenhum |
-| Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `campo`, que o conversor tira; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `contrato` por `código do campo`; o do petróleo ganha `coluna_7` com notas de rodapé |
+| Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `valor_distrito_federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `campo`, que o conversor tira; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `contrato` por `código do campo`; o do petróleo ganha `coluna_7` com notas de rodapé |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -150,60 +150,62 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/royalties_estado.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm do metadado da ANP (`metadados.docx`, uma ficha por tabela); as unidades dos preços (R$/m³) vêm da página oficial do preço de referência do petróleo e do gás natural, e as dos royalties (R$), da página de royalties da ANP. Os contadores vêm do lake de todos os 79 arquivos convertidos (2026-11-15), mais amplo que a amostra padrão deste lote. O metadado dá datas e valores como `Data em formato 'Geral'` e `Número em formato 'Geral'`, mas o lake os guarda como texto.
 Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos royalties; com acento em parte dos preços).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `competencia` | `competencia` | texto | Mês da produção de óleo e gás que gerou os valores repassados, como número de série de data do Excel (primeiro dia do mês; `39753` é 2008-11-01), em texto; vazia nas linhas em branco do fim de alguns arquivos. Em `participacoes_especiais`, os valores são de setembro, dezembro, março e junho, o que indica o último mês do trimestre apurado (dedução). | — | todo |
-| `caixa` | `caixa` | texto | Mês do efetivo repasse (royalties) ou do recolhimento (participação especial), como número de série de data do Excel (primeiro dia do mês); é dois meses depois da `competencia` e dá o ano do arquivo (`ano`) nos royalties. | — | todo |
-| `acre` | `acre` | texto | Valor dos royalties repassado ao Estado do Acre, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `alagoas` | `alagoas` | texto | Valor dos royalties repassado ao Estado de Alagoas, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `amazonas` | `amazonas` | texto | Valor dos royalties repassado ao Estado do Amazonas, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `amapa` | `amapa` | texto | Valor dos royalties repassado ao Estado do Amapá, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `bahia` | `bahia` | texto | Valor dos royalties repassado ao Estado da Bahia, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `ceara` | `ceara` | texto | Valor dos royalties repassado ao Estado do Ceará, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `espirito santo` | `espirito santo` | texto | Valor dos royalties repassado ao Estado do Espírito Santo, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `goias` | `goias` | texto | Valor dos royalties repassado ao Estado de Goiás, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `maranhao` | `maranhao` | texto | Valor dos royalties repassado ao Estado do Maranhão, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `minas gerais` | `minas gerais` | texto | Valor dos royalties repassado ao Estado de Minas Gerais, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `mato grosso do sul` | `mato grosso do sul` | texto | Valor dos royalties repassado ao Estado de Mato Grosso do Sul, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `mato grosso` | `mato grosso` | texto | Valor dos royalties repassado ao Estado de Mato Grosso, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `para` | `para` | texto | Valor dos royalties repassado ao Estado do Pará, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `paraiba` | `paraiba` | texto | Valor dos royalties repassado ao Estado da Paraíba, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `pernambuco` | `pernambuco` | texto | Valor dos royalties repassado ao Estado de Pernambuco, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `piaui` | `piaui` | texto | Valor dos royalties repassado ao Estado do Piauí, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `parana` | `parana` | texto | Valor dos royalties repassado ao Estado do Paraná, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `rio de janeiro` | `rio de janeiro` | texto | Valor dos royalties repassado ao Estado do Rio de Janeiro, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `rio grande do norte` | `rio grande do norte` | texto | Valor dos royalties repassado ao Estado do Rio Grande do Norte, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `rondonia` | `rondonia` | texto | Valor dos royalties repassado ao Estado de Rondônia, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `roraima` | `roraima` | texto | Valor dos royalties repassado ao Estado de Roraima, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `rio grande do sul` | `rio grande do sul` | texto | Valor dos royalties repassado ao Estado do Rio Grande do Sul, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `santa catarina` | `santa catarina` | texto | Valor dos royalties repassado ao Estado de Santa Catarina, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `sergipe` | `sergipe` | texto | Valor dos royalties repassado ao Estado de Sergipe, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `sao paulo` | `sao paulo` | texto | Valor dos royalties repassado ao Estado de São Paulo, em reais, texto com vírgula decimal; só em `royalties_estado`. Tem valor diferente de zero em algum mês. | — | todo |
-| `tocantins` | `tocantins` | texto | Valor dos royalties repassado ao Estado de Tocantins, em reais, texto com vírgula decimal; só em `royalties_estado`. Vale 0 em todos os meses (estado sem produção nem confrontação). | — | todo |
-| `distrito federal` | `distrito federal` | texto | Valor dos royalties repassado ao Distrito Federal, em reais; só existe no arquivo de 2016 (12 linhas, todas 0); só em `royalties_estado`. | — | 2016 |
+| `competencia` | `competencia` | data | Mês de referência do pagamento (primeiro dia do mês); a fonte grava a data como número de série do Excel. | — | 2009 a 2025 |
+| `data_caixa` | `caixa` | data | Mês em que o valor entrou no caixa (primeiro dia do mês); a fonte grava a data como número de série do Excel. | — | 2009 a 2025 |
+| `valor_acre` | `acre` | decimal | Royalties repassados ao estado: Acre, no mês. | R$ | 2009 a 2025 |
+| `valor_alagoas` | `alagoas` | decimal | Royalties repassados ao estado: Alagoas, no mês. | R$ | 2009 a 2025 |
+| `valor_amazonas` | `amazonas` | decimal | Royalties repassados ao estado: Amazonas, no mês. | R$ | 2009 a 2025 |
+| `valor_amapa` | `amapa` | decimal | Royalties repassados ao estado: Amapa, no mês. | R$ | 2009 a 2025 |
+| `valor_bahia` | `bahia` | decimal | Royalties repassados ao estado: Bahia, no mês. | R$ | 2009 a 2025 |
+| `valor_ceara` | `ceara` | decimal | Royalties repassados ao estado: Ceara, no mês. | R$ | 2009 a 2025 |
+| `valor_espirito_santo` | `espirito santo` | decimal | Royalties repassados ao estado: Espirito Santo, no mês. | R$ | 2009 a 2025 |
+| `valor_goias` | `goias` | decimal | Royalties repassados ao estado: Goias, no mês. | R$ | 2009 a 2025 |
+| `valor_maranhao` | `maranhao` | decimal | Royalties repassados ao estado: Maranhao, no mês. | R$ | 2009 a 2025 |
+| `valor_minas_gerais` | `minas gerais` | decimal | Royalties repassados ao estado: Minas Gerais, no mês. | R$ | 2009 a 2025 |
+| `valor_mato_grosso_do_sul` | `mato grosso do sul` | decimal | Royalties repassados ao estado: Mato Grosso Do Sul, no mês. | R$ | 2009 a 2025 |
+| `valor_mato_grosso` | `mato grosso` | decimal | Royalties repassados ao estado: Mato Grosso, no mês. | R$ | 2009 a 2025 |
+| `valor_para` | `para` | decimal | Royalties repassados ao estado: Para, no mês. | R$ | 2009 a 2025 |
+| `valor_paraiba` | `paraiba` | decimal | Royalties repassados ao estado: Paraiba, no mês. | R$ | 2009 a 2025 |
+| `valor_pernambuco` | `pernambuco` | decimal | Royalties repassados ao estado: Pernambuco, no mês. | R$ | 2009 a 2025 |
+| `valor_piaui` | `piaui` | decimal | Royalties repassados ao estado: Piaui, no mês. | R$ | 2009 a 2025 |
+| `valor_parana` | `parana` | decimal | Royalties repassados ao estado: Parana, no mês. | R$ | 2009 a 2025 |
+| `valor_rio_de_janeiro` | `rio de janeiro` | decimal | Royalties repassados ao estado: Rio De Janeiro, no mês. | R$ | 2009 a 2025 |
+| `valor_rio_grande_do_norte` | `rio grande do norte` | decimal | Royalties repassados ao estado: Rio Grande Do Norte, no mês. | R$ | 2009 a 2025 |
+| `valor_rondonia` | `rondonia` | decimal | Royalties repassados ao estado: Rondonia, no mês. | R$ | 2009 a 2025 |
+| `valor_roraima` | `roraima` | decimal | Royalties repassados ao estado: Roraima, no mês. | R$ | 2009 a 2025 |
+| `valor_rio_grande_do_sul` | `rio grande do sul` | decimal | Royalties repassados ao estado: Rio Grande Do Sul, no mês. | R$ | 2009 a 2025 |
+| `valor_santa_catarina` | `santa catarina` | decimal | Royalties repassados ao estado: Santa Catarina, no mês. | R$ | 2009 a 2025 |
+| `valor_sergipe` | `sergipe` | decimal | Royalties repassados ao estado: Sergipe, no mês. | R$ | 2009 a 2025 |
+| `valor_sao_paulo` | `sao paulo` | decimal | Royalties repassados ao estado: Sao Paulo, no mês. | R$ | 2009 a 2025 |
+| `valor_tocantins` | `tocantins` | decimal | Royalties repassados ao estado: Tocantins, no mês. | R$ | 2009 a 2025 |
+| `valor_distrito_federal` | `distrito federal` | decimal | Royalties repassados ao estado: Distrito Federal, no mês. | R$ | 2009 a 2025 |
 
 ## No lake
 
 - **Este dataset.** `anp/royalties_estado` é uma variante do grupo `royalties` (grupo `royalties`), que reúne 6 tabelas no lake: `participacoes_especiais`, `preco_referencia_gn`, `preco_referencia_petroleo`, `royalties_municipio`, `royalties_uniao`. O lake tem 17 arquivo(s) Parquet neste dataset, com 29 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
 - Dataset `anp/royalties`, composto por seis datasets finos no lake: `royalties_uniao`, `royalties_estado`, `royalties_municipio`, `preco_referencia_gn` e `preco_referencia_petroleo`, particionados por `ano` (ano do arquivo, que é o ano do caixa nos royalties e o do `data` nos preços), e `participacoes_especiais`, sem partição, com os quatro recortes no mesmo Parquet.
-- Todas as colunas são texto. O conversor mantém os nomes do cabeçalho (minúsculas, com espaços em nomes como `fundo especial` e `código do campo`), descarta colunas vazias em parte dos arquivos e cria `coluna_N` para colunas sem nome com algum valor; as linhas em branco do fim dos CSV de royalties viram linhas todas nulas.
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - A coluna `recorte` de `participacoes_especiais` não existe na fonte: o conversor a cria a partir do nome do arquivo.
 
 ## Cuidados de uso
 
-- **Datas são números de série do Excel em texto.** `competencia`, `caixa` e `data` valem, por exemplo, `39753`; converta com `DATE '1899-12-30' + coluna::INTEGER`. A `competencia` é o mês da produção, e o `caixa`, dois meses depois (o do repasse); `ano` é o ano do caixa, não o da competência.
+- **Datas são números de série do Excel em texto.** `competencia`, `data_caixa` e `data` valem, por exemplo, `39753`; converta com `DATE '1899-12-30' + coluna::INTEGER`. A `competencia` é o mês da produção, e o `data_caixa`, dois meses depois (o do repasse); `ano` é o ano do caixa, não o da competência.
 - **Linhas em branco viram linhas nulas.** `royalties_uniao` tem 3 linhas nulas por arquivo desde 2012, `royalties_estado` tem 24 em 2019 e 13 em 2025; filtre `competencia IS NOT NULL` antes de contar ou somar.
 - **Valores em reais, como texto.** Troque a vírgula decimal por ponto e converta (`replace(col, ',', '.')::DOUBLE`); `royalties_municipio` tem `-` como valor em 742 linhas de 2019 (54 em `royalties minimos` e 688 em `royalties excedentes`), a tratar como 0 ou ausente. Há valores negativos (2 em royalties de municípios, 1 por coluna; 8 em participação especial por campo).
-- **Colunas que mudam entre os anos.** Preço do petróleo: `preco` (2018 a 2020) e `preço` (2021 a 2025); `contrato` até 2023 e `código do campo` em 2024 e 2025; `coluna_7` em 2024 e 2025 só traz notas. Estado: o arquivo de 2016 tem `distrito federal` e ordem diferente. Empilhe com `union_by_name` e junte as duas colunas de preço com `coalesce`.
+- **Colunas que mudam entre os anos.** Preço do petróleo: `preco` (2018 a 2020) e `preço` (2021 a 2025); `contrato` até 2023 e `código do campo` em 2024 e 2025; `coluna_7` em 2024 e 2025 só traz notas. Estado: o arquivo de 2016 tem `valor_distrito_federal` e ordem diferente. Empilhe com `union_by_name` e junte as duas colunas de preço com `coalesce`.
 - **Nomes de município e de campo não são padronizados.** Município: o sufixo da UF (`anadia-al`) aparece de 2022 a 2025 (todas as linhas de 2025); remova `-[a-z]{2}$` antes de ligar entre anos. Há 12 pares de linhas duplicadas por mês para `embu`/`sp` em 2018 (possivelmente dois municípios homônimos abreviados). Campo: minúsculas sem acento até 2018, com acento em parte das linhas de 2019, com iniciais maiúsculas em parte das de 2020 e em todas de 2021 em diante; compare nomes com `lower()` e remoção de acentos.
 - **`corrente` com `-1` e `-2`.** Em parte das linhas de petróleo, a coluna traz esses códigos no lugar do nome da corrente, e o preço foi fixado por regra (Resolução ANP nº 874/2022, arts. 5º, 8º e 12); não os trate como nomes.
 - **Valores de erro de planilha.** `#REF!` (1 linha de petróleo de 2018 e 1 de municípios de 2019), `#N/D` (13 linhas de 2021 no preço do petróleo, mais `contrato` e `corrente` em alguns campos) e `Área Não Contratada` em `contrato`; descarte antes de converter.
 - **Mês errado.** O arquivo de gás natural de 2016 tem um mês com `data` `43344` (2018-09) no lugar de `42614` (2016-09); corrija ou descarte.
 - **Participação especial não é mensal e é só até 2024.** Os quatro arquivos cobrem 73 trimestres (competência de 2006-09 a 2024-09, caixa de 2006-11 a 2024-11), não há recorte de 2025 na coleta de 2026-11-15.
-- **Chave.** Em `royalties_municipio`, (`caixa`, `municipio`, `estado`) repete em 12 casos; por serem seis tabelas, a chave do dataset fica vazia.
+- **Chave.** Em `royalties_municipio`, (`data_caixa`, `municipio`, `estado`) repete em 12 casos; por serem seis tabelas, a chave do dataset fica vazia.
 - **Dados pessoais.** Não há; só valores por ente federativo, município, campo e corrente.
 
 ## Exemplos

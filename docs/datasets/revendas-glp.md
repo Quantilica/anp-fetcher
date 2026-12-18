@@ -22,17 +22,17 @@ dataset:
     chave: []
     colunas: 14
   dados_pessoais:
-  - coluna: RAZAOSOCIAL
+  - coluna: razao_social
     categoria: razão social de pessoa jurídica (revenda), às vezes com o nome do titular
-  - coluna: CNPJ
+  - coluna: cnpj
     categoria: CNPJ de pessoa jurídica
-  - coluna: ENDERECO
+  - coluna: endereco
     categoria: endereço do estabelecimento
-  - coluna: COMPLEMENTO
+  - coluna: complemento
     categoria: endereço do estabelecimento
-  - coluna: BAIRRO
+  - coluna: nome_bairro
     categoria: endereço do estabelecimento
-  - coluna: CEP
+  - coluna: cep
     categoria: endereço do estabelecimento
   eras:
   - desde: '2026'
@@ -67,7 +67,7 @@ Cadastro dos revendedores de gás liquefeito de petróleo (GLP, o gás de cozinh
 | Chave | — |
 | Colunas | 14 |
 | Unidades de medida | — |
-| Dados pessoais | `RAZAOSOCIAL` (razão social de pessoa jurídica (revenda), às vezes com o nome do titular); `CNPJ` (CNPJ de pessoa jurídica); `ENDERECO` (endereço do estabelecimento); `COMPLEMENTO` (endereço do estabelecimento); `BAIRRO` (endereço do estabelecimento); `CEP` (endereço do estabelecimento) |
+| Dados pessoais | `razao_social` (razão social de pessoa jurídica (revenda), às vezes com o nome do titular); `cnpj` (CNPJ de pessoa jurídica); `endereco` (endereço do estabelecimento); `complemento` (endereço do estabelecimento); `nome_bairro` (endereço do estabelecimento); `cep` (endereço do estabelecimento) |
 | Eras | 2026: formato único observado no arquivo de 15/11/2026, com 14 colunas (não foi possível conferir versões antigas do arquivo) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -76,13 +76,13 @@ Cadastro dos revendedores de gás liquefeito de petróleo (GLP, o gás de cozinh
 
 - O fetcher baixa `https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-dados-cadastrais-das-revendas-de-gas-liquefeito-de-petroleo-glp/cadastro-revendas-glp.csv`, o único arquivo do catálogo; a página oficial indica "atualizado em 13/11/2026" e frequência diária (metadados).
 - O arquivo lido em 2026-11-15 tem 11.808.891 bytes e 57.243 linhas (cabeçalho mais 57.242 linhas de dados). No bruto, o nome é `revendas-glp@AAAAMMDD.csv`, em que o sufixo é a data de modificação informada pela fonte ou, se o servidor não informa, a data do download.
-- Metadados em PDF (imagem, sem texto selecionável): https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-dados-cadastrais-das-revendas-de-gas-liquefeito-de-petroleo-glp/metadados-revenda-glp.pdf, que descreve 13 colunas; o arquivo traz também a coluna `CLASSE`, descrita como "Classe de Armazenamento".
+- Metadados em PDF (imagem, sem texto selecionável): https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-dados-cadastrais-das-revendas-de-gas-liquefeito-de-petroleo-glp/metadados-revenda-glp.pdf, que descreve 13 colunas; o arquivo traz também a coluna `classe`, descrita como "Classe de Armazenamento".
 
 ## Conteúdo
 
 - **Uma vinculação por linha.** São 57.242 linhas, 57.239 CNPJs distintos e 50.329 razões sociais distintas: três CNPJs aparecem duas vezes, com distribuidoras diferentes ou datas de vinculação diferentes. Por isso não há chave simples.
-- **Distribuidoras.** 19 valores de `DISTRIBUIDORA`; `INDEPENDENTE` tem 15.616 linhas, seguida de SUPERGASBRAS ENERGIA (8.453), NACIONAL GAS BUTANO (8.060), LIQUIGAS (5.956) e ULTRAGAZ (5.738).
-- **Classe de armazenamento.** `CLASSE` tem 114 combinações distintas; as mais frequentes são `1 AREA  - Classe II - NBR 15514` (18.546), `1 AREA  - Classe III - NBR 15514` (14.150) e `1 AREA  - Classe I - NBR 15514` (9.877); parte dos registros cita a Portaria DNC 27/96 em vez da NBR 15514.
+- **Distribuidoras.** 19 valores de `nome_distribuidora`; `INDEPENDENTE` tem 15.616 linhas, seguida de SUPERGASBRAS ENERGIA (8.453), NACIONAL GAS BUTANO (8.060), LIQUIGAS (5.956) e ULTRAGAZ (5.738).
+- **Classe de armazenamento.** `classe` tem 114 combinações distintas; as mais frequentes são `1 AREA  - Classe II - NBR 15514` (18.546), `1 AREA  - Classe III - NBR 15514` (14.150) e `1 AREA  - Classe I - NBR 15514` (9.877); parte dos registros cita a Portaria DNC 27/96 em vez da NBR 15514.
 - **Geografia.** Todas as 27 UFs, com SP (9.503), MG (6.735) e RS (4.650) à frente, e 5.161 nomes de município distintos.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
@@ -93,25 +93,27 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm do documento de metadados da ANP (PDF em imagem, 13 colunas) e dos valores observados; os nomes das colunas do lake são os do cabeçalho do arquivo, em maiúsculas e sem espaços (o metadado "Código SIMP" é `CODIGOISIMP`). O metadado chama `CLASSE` de "Classe de Armazenamento" e `DISTRIBUIDORA` de "Distribuidora".
+O Parquet é tipado pelo contrato de colunas (`contratos/revendas-glp.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm do documento de metadados da ANP (PDF em imagem, 13 colunas) e dos valores observados; os nomes das colunas do lake são os do cabeçalho do arquivo, em maiúsculas e sem espaços (o metadado "Código SIMP" é `codigo_isimp`). O metadado chama `classe` de "Classe de Armazenamento" e `nome_distribuidora` de "Distribuidora".
 Todas as colunas são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CODIGOISIMP` | `CODIGOISIMP` | texto | Código da revenda no SIMP (Sistema de Informações de Movimentação de Produtos da ANP); vazio em 14 linhas da amostra | — | — |
-| `AUTORIZACAO` | `AUTORIZACAO` | texto | Número da autorização da revenda (formatos como `GLP/BA0174939` e `001/GLP/MG0022110`) | — | — |
-| `DATAPUBLICACAO` | `DATAPUBLICACAO` | texto | Data em que foi publicada a autorização da revenda, no formato `dd/mm/aaaa` | — | — |
-| `RAZAOSOCIAL` | `RAZAOSOCIAL` | texto | Razão social da revenda | — | — |
-| `CNPJ` | `CNPJ` | texto | Número do Cadastro Nacional da Pessoa Jurídica (CNPJ) da revenda, com 14 dígitos e sem pontuação | — | — |
-| `ENDERECO` | `ENDERECO` | texto | Endereço (logradouro e número, separados por vírgula) da revenda | — | — |
-| `COMPLEMENTO` | `COMPLEMENTO` | texto | Complemento do endereço da revenda; vazio quando não há | — | — |
-| `BAIRRO` | `BAIRRO` | texto | Bairro onde está estabelecida a revenda | — | — |
-| `CEP` | `CEP` | texto | Código de endereçamento postal do local da revenda, sem hífen; CEPs que começam em zero perdem o zero | — | — |
-| `UF` | `UF` | texto | Unidade da Federação onde está estabelecida a revenda | — | — |
-| `MUNICIPIO` | `MUNICIPIO` | texto | Município onde está estabelecida a revenda, em maiúsculas e em geral sem acentos | — | — |
-| `DISTRIBUIDORA` | `DISTRIBUIDORA` | texto | Distribuidora à qual a revenda é vinculada, ou `INDEPENDENTE` para as revendas que não estão vinculadas a um distribuidor | — | — |
-| `DATAVINCULACAO` | `DATAVINCULACAO` | texto | Data de vinculação da revenda ao distribuidor, no formato `dd/mm/aaaa` | — | — |
-| `CLASSE` | `CLASSE` | texto | Classe de armazenamento de GLP da revenda: número de áreas, classe (I a VI ou Especial) e norma (NBR 15514 ou Portaria DNC 27/96); pode listar mais de uma área separada por vírgula | — | — |
+| `codigo_isimp` | `CODIGOISIMP` | texto | Código do agente no sistema i-SIMP da ANP. | — | — |
+| `numero_autorizacao` | `AUTORIZACAO` | texto | Número da autorização de exercício da atividade, como a fonte publica. | — | — |
+| `data_publicacao` | `DATAPUBLICACAO` | data | Data de publicação da autorização. | — | — |
+| `razao_social` | `RAZAOSOCIAL` | texto | Razão social da empresa, como a fonte publica. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ da revenda, como a fonte publica (sem máscara nesta fonte). | — | — |
+| `endereco` | `ENDERECO` | texto | Endereço, como a fonte publica. | — | — |
+| `complemento` | `COMPLEMENTO` | texto | Complemento do endereço, como a fonte publica. | — | — |
+| `nome_bairro` | `BAIRRO` | texto | Bairro do endereço, como a fonte publica. | — | — |
+| `cep` | `CEP` | texto | CEP, como a fonte publica. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `nome_municipio` | `MUNICIPIO` | texto | Nome do município, como a fonte publica. | — | — |
+| `nome_distribuidora` | `DISTRIBUIDORA` | texto | Distribuidora a que a revenda de GLP é vinculada. | — | — |
+| `data_vinculacao` | `DATAVINCULACAO` | data | Data de vinculação da revenda à distribuidora ou à bandeira. | — | — |
+| `classe` | `CLASSE` | texto | Classe da revenda de GLP, como a fonte publica. | — | — |
 
 ## No lake
 
@@ -121,9 +123,9 @@ Todas as colunas são texto.
 ## Cuidados de uso
 
 - **É um retrato, não uma série.** O arquivo traz o cadastro do dia; revendas desligadas somem e vinculações anteriores a distribuidoras não aparecem.
-- **Datas inválidas em `DATAVINCULACAO`.** Oito linhas têm ano anterior a 2000, entre elas anos impossíveis como `11/09/0204`, `03/03/0205` e `16/12/1208` (digitação errada na fonte); desconsidere vinculações com ano menor que 2000 ou valide com o ano da autorização.
-- **Linhas sem código SIMP.** 14 linhas têm `CODIGOISIMP` vazio e uma mesma revenda pode ter dois registros (por exemplo, `CODIGOISIMP` 1052732, com vinculações a COPA ENERGIA em 2007 e INDEPENDENTE em 2021); não use `CODIGOISIMP` nem `CNPJ` isoladamente como chave.
-- **`CLASSE` composta.** Em revendas com mais de uma área, a coluna repete a classe separada por vírgula (por exemplo, `1 AREA  - Classe II - NBR 15514 , 1 AREA  - Classe II - NBR 15514`).
+- **Datas inválidas em `data_vinculacao`.** Oito linhas têm ano anterior a 2000, entre elas anos impossíveis como `11/09/0204`, `03/03/0205` e `16/12/1208` (digitação errada na fonte); desconsidere vinculações com ano menor que 2000 ou valide com o ano da autorização.
+- **Linhas sem código SIMP.** 14 linhas têm `codigo_isimp` vazio e uma mesma revenda pode ter dois registros (por exemplo, `codigo_isimp` 1052732, com vinculações a COPA ENERGIA em 2007 e INDEPENDENTE em 2021); não use `codigo_isimp` nem `cnpj` isoladamente como chave.
+- **`classe` composta.** Em revendas com mais de uma área, a coluna repete a classe separada por vírgula (por exemplo, `1 AREA  - Classe II - NBR 15514 , 1 AREA  - Classe II - NBR 15514`).
 - **CEP sem zero à esquerda.** Há CEPs com 7 dígitos (o zero inicial se perdeu) e valores como `0`; complete com zeros até 8 dígitos antes de juntar com outras bases.
 - **Dados pessoais.** A razão social e o endereço identificam a revenda (pessoa jurídica); em empresas individuais a razão social pode trazer o nome do titular. Dados públicos da ANP, mas evite divulgação que exponha pessoa física.
 

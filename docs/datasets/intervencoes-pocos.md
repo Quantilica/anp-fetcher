@@ -22,13 +22,13 @@ dataset:
     chave: []
     colunas: 12
   unidades_de_medida:
-    Dias_em_intervenção: dias
+    quantidade_dias_intervencao: dias
   dados_pessoais:
-  - coluna: Operador_atual
+  - coluna: nome_operador_atual
     categoria: nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)
-  - coluna: Operador_epoca
+  - coluna: nome_operador_epoca
     categoria: nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)
-  - coluna: Sonda
+  - coluna: nome_sonda
     categoria: nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)
   eras:
   - desde: '2013'
@@ -62,8 +62,8 @@ Relação das intervenções sofridas pelos poços, desde as perfurações até 
 | Partições | — |
 | Chave | — |
 | Colunas | 12 |
-| Unidades de medida | `Dias_em_intervenção`: dias |
-| Dados pessoais | `Operador_atual` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)); `Operador_epoca` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)); `Sonda` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)) |
+| Unidades de medida | `quantidade_dias_intervencao`: dias |
+| Dados pessoais | `nome_operador_atual` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)); `nome_operador_epoca` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)); `nome_sonda` (nome de empresa operadora ou nome de sonda (pessoa jurídica ou equipamento)) |
 | Eras | 2013: sete arquivos bienais com as mesmas 12 colunas (2013-2014 a 2025-2026); o último vai até o início de 30/09/2026 na amostra |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -78,7 +78,7 @@ Relação das intervenções sofridas pelos poços, desde as perfurações até 
 
 - **Uma linha por intervenção.** Linhas na amostra: 10.654 (2013-2014), 10.675 (2015-2016), 6.157 (2019-2020), 9.752 (2023-2024) e 8.383 (2025-2026). Em cada arquivo, os inícios vão do primeiro dia do primeiro ano da janela até o último dia do segundo (o arquivo de 2025-2026 vai até 30/09/2026); os términos podem ser posteriores (até 20/10/2026).
 - **Objetivos.** Na amostra: `Restauração` (33.143), `Completação` (6.989), `Perfuração` (3.102), `Abandono` (1.413), `Avaliação` (612) e `TLD` (46); 316 linhas não têm objetivo.
-- **Duração.** `Dias_em_intervenção` vai de 1 a 479 dias na amostra, e nenhuma linha tem término anterior ao início.
+- **Duração.** `quantidade_dias_intervencao` vai de 1 a 479 dias na amostra, e nenhuma linha tem término anterior ao início.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -88,35 +88,37 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/intervencoes-pocos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm do metadado "Intervenção em Poços" (DOCX da ANP, criado em junho de 2026), que descreve as 12 colunas; a sigla `TLD` do objetivo não é explicada pelo metadado (provavelmente teste de longa duração).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Nome_poço_anp` | `Nome_poço_anp` | texto | Nome do poço atribuído conforme a Resolução ANP nº 699/2017 (nulo em uma linha do arquivo de 2025-2026). | — | — |
-| `Nome_poço_operador` | `Nome_poço_operador` | texto | Nome do poço atribuído pelo operador. | — | — |
-| `Campo` | `Campo` | texto | Nome do campo do qual o poço faz parte. | — | — |
-| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar onde o poço foi perfurado (maiúsculas). | — | — |
-| `Operador_atual` | `Operador_atual` | texto | Empresa operadora do poço atualmente. | — | — |
-| `Operador_epoca` | `Operador_epoca` | texto | Empresa operadora do poço na época da intervenção; vazia em parte das linhas (1.107 das 8.383 do arquivo de 2025-2026). | — | — |
-| `Ambiente` | `Ambiente` | texto | Ambiente geográfico onde o poço se localiza: `TERRA` ou `MAR`. | — | — |
-| `Sonda` | `Sonda` | texto | Nome da sonda operando no poço durante a intervenção; `POÇO SEM SONDA` e `SONDA DE PRODUÇÃO TERRESTRE ...` aparecem como valores. | — | — |
-| `Objetivo` | `Objetivo` | texto | Objetivo da intervenção: `Restauração`, `Completação`, `Perfuração`, `Abandono`, `Avaliação` ou `TLD` (seis valores, mais 316 linhas sem objetivo na amostra). | — | — |
-| `Data_início` | `Data_início` | texto | Data de início da intervenção (DD/MM/AAAA, texto). | — | — |
-| `Data_término` | `Data_término` | texto | Data de término da intervenção (DD/MM/AAAA, texto). | — | — |
-| `Dias_em_intervenção` | `Dias_em_intervenção` | texto | Quantidade de dias em intervenção, inteiro (de 1 a 479 na amostra). | — | — |
+| `nome_poco_anp` | `Nome_poço_anp` | texto | Nome do poço na ANP. | — | — |
+| `nome_poco_operador` | `Nome_poço_operador` | texto | Nome do poço no operador. | — | — |
+| `nome_campo` | `Campo` | texto | Nome do campo de produção, como a fonte publica. | — | — |
+| `nome_bacia` | `Bacia` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `nome_operador_atual` | `Operador_atual` | texto | Operador atual do poço. | — | — |
+| `nome_operador_epoca` | `Operador_epoca` | texto | Operador do poço na época da intervenção. | — | — |
+| `ambiente` | `Ambiente` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
+| `nome_sonda` | `Sonda` | texto | Sonda usada na intervenção (ou poço sem sonda). | — | — |
+| `objetivo` | `Objetivo` | texto | Objetivo da intervenção (perfuração, completação, restauração...). | — | — |
+| `data_inicio` | `Data_início` | data | Data de início da intervenção. | — | — |
+| `data_termino` | `Data_término` | data | Data de término da intervenção. | — | — |
+| `quantidade_dias_intervencao` | `Dias_em_intervenção` | inteiro | Duração da intervenção. | dias | — |
 
 ## No lake
 
 - Dataset `anp/intervencoes-pocos`, sem partição: um Parquet por janela bienal, `intervencoes-pocos-<anoi>-<anof>.parquet`.
-- Todas as colunas são texto, inclusive as datas (DD/MM/AAAA) e os dias.
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
 - **Janela pelo início, não pelo término.** Cada arquivo traz as intervenções que começaram na janela; uma intervenção que começou em dezembro de 2014 e terminou em 2015 está em 2013-2014, com o término no ano seguinte (o maior término do arquivo de 2013-2014 é 14/06/2015).
 - **Arquivos recentes são reescritos.** O de 2025-2026 muda a cada atualização mensal; os mais antigos são estáveis.
 - **Sem chave.** `(Nome_poço_anp, Data_início, Sonda, Objetivo)` repete em 2 linhas do arquivo de 2013-2014 (10.652 combinações em 10.654 linhas), e há uma linha sem nome de poço em 2025-2026.
-- **Operador da época em branco.** `Operador_epoca` está vazio em 51 linhas de 2013-2014 e em 1.107 de 2025-2026; use `Operador_atual` como alternativa, sabendo que pode ser outro operador.
-- **Objetivo ausente e sondas fictícias.** 316 linhas sem objetivo, e `Sonda` traz `POÇO SEM SONDA` (intervenção sem sonda) e `SONDA DE PRODUÇÃO TERRESTRE ...`, que não são equipamentos únicos; não conte sondas distintas sem filtrar esses valores.
+- **Operador da época em branco.** `nome_operador_epoca` está vazio em 51 linhas de 2013-2014 e em 1.107 de 2025-2026; use `nome_operador_atual` como alternativa, sabendo que pode ser outro operador.
+- **Objetivo ausente e sondas fictícias.** 316 linhas sem objetivo, e `nome_sonda` traz `POÇO SEM SONDA` (intervenção sem sonda) e `SONDA DE PRODUÇÃO TERRESTRE ...`, que não são equipamentos únicos; não conte sondas distintas sem filtrar esses valores.
 - **Dados pessoais.** Não há: poços, campos, sondas e operadoras.
 
 ## Exemplos

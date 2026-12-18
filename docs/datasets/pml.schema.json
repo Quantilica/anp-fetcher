@@ -1,115 +1,115 @@
 {
   "fonte": "anp",
   "dataset": "pml",
-  "gerado_em": "2026-11-16T03:16:56+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "AMOSTRA",
+      "nome": "codigo_amostra",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DETENTOR",
+      "nome": "nome_detentor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ_DETENTOR",
+      "nome": "cnpj_detentor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MARCA_COMERCIAL",
+      "nome": "nome_marca_comercial",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "GRAU_SAE",
+      "nome": "grau_sae",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "REGISTRO",
+      "nome": "numero_registro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NÍVEL_DESEMPENHO",
+      "nome": "nivel_desempenho",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LOTE",
+      "nome": "lote",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATA_FABRICAÇÃO",
+      "nome": "descricao_data_fabricacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RESULTADO_FINAL",
+      "nome": "resultado_final",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RESULTADO_REGISTRO",
+      "nome": "resultado_registro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RESULTADO_QUALIDADE",
+      "nome": "resultado_qualidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RESUMO",
+      "nome": "resumo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MUNICÍPIO",
+      "nome": "descricao_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BOLETIM",
+      "nome": "nome_boletim",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "OBSERVAÇÃO",
+      "nome": "observacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

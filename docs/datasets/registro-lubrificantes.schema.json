@@ -1,127 +1,127 @@
 {
   "fonte": "anp",
   "dataset": "registro-lubrificantes",
-  "gerado_em": "2026-11-16T01:34:50+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "REG",
+      "nome": "numero_registro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SITUACAO",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PROCESSO",
+      "nome": "numero_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "MARCA_COMERCIAL",
+      "nome": "nome_marca_comercial",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DETENTOR",
+      "nome": "nome_detentor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ_DETENTOR",
+      "nome": "cnpj_detentor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TIPO_EMPRESA",
+      "nome": "tipo_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TIPO_PRODUTO",
+      "nome": "tipo_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "FINALIDADE",
+      "nome": "finalidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "APLICACAO",
+      "nome": "aplicacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUTOR",
+      "nome": "nome_produtor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ORIGEM",
+      "nome": "origem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SAE",
+      "nome": "grau_sae",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ISO",
+      "nome": "grau_iso",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NLGI",
+      "nome": "grau_nlgi",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ND",
+      "nome": "nivel_desempenho",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "COMPOSICAO",
+      "nome": "composicao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ACONDICIONAMENTO",
+      "nome": "acondicionamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "OBS.",
+      "nome": "observacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

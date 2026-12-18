@@ -1,106 +1,106 @@
 {
   "fonte": "anp",
   "dataset": "pads-andamento",
-  "gerado_em": "2026-12-14T22:00:14+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "CÓDIGO DO PAD",
+      "nome": "codigo_pad",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BLOCO",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "RODADA",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "SITUAÇÃO",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "INÍCIO EFETIVO",
+      "nome": "data_hora_inicio_efetivo",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "TÉRMINO PREVISTO",
+      "nome": "data_hora_termino_previsto",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "AMBIENTE",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CONTRATADOS",
+      "nome": "descricao_contratados",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIAS AGRUPADAS",
+      "nome": "nome_bacias_agrupadas",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024-01",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "REGIME CONTRATUAL",
+      "nome": "regime_contratual",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024-02",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     }
   ],

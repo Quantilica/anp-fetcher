@@ -14,7 +14,7 @@ dataset:
   unidade: um resultado de um documento de fiscalização (o mesmo número de documento repete quando há mais de um resultado)
   granularidade:
     espacial: 'local fiscalizado: UF, município, bairro e endereço (sem coordenadas)'
-    temporal: data do documento de fiscalização (`DATA DO DF`), dia a dia, de 1998-01-27 a 2026-10-04 na amostra
+    temporal: data do documento de fiscalização (`data_documento_fiscalizacao`), dia a dia, de 1998-01-27 a 2026-10-04 na amostra
   formato_bruto: duas planilhas XLSX (1998 a 2018 e 2019 em diante), uma aba de dados cada
   lake:
     estado: convertido
@@ -22,21 +22,21 @@ dataset:
     chave: []
     colunas: 11
   unidades_de_medida:
-    Número do Documento: identificador (sem unidade)
+    numero_documento: identificador (sem unidade)
   dados_pessoais:
-  - coluna: CNPJ/CPF
+  - coluna: cnpj_cpf
     categoria: CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do agente fiscalizado
-  - coluna: Agente Econômico
+  - coluna: nome_agente_economico
     categoria: razão social de empresa fiscalizada
-  - coluna: Bairro
+  - coluna: nome_bairro
     categoria: endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)
-  - coluna: ENDEREÇO
+  - coluna: endereco
     categoria: endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)
   eras:
   - desde: '1998'
-    mudanca: 'arquivo de 1998 a 2018 (`fisc-1998-2018`): sem o procedimento `Boletim de Fiscalização`; `Segmento Fiscalizado` vazio em 32.777 linhas (8%)'
+    mudanca: 'arquivo de 1998 a 2018 (`fisc-1998-2018`): sem o procedimento `Boletim de Fiscalização`; `segmento_fiscalizado` vazio em 32.777 linhas (8%)'
   - desde: '2019'
-    mudanca: 'arquivo de 2019 em diante (`fisc-2019`): entra o procedimento `Boletim de Fiscalização` (59.989 linhas) e o segmento `Agente Não Regulado` (3.720 linhas); os segmentos distintos passam de 21 para 36; `Segmento Fiscalizado` quase sempre preenchido (243.905 de 244.247)'
+    mudanca: 'arquivo de 2019 em diante (`fisc-2019`): entra o procedimento `Boletim de Fiscalização` (59.989 linhas) e o segmento `Agente Não Regulado` (3.720 linhas); os segmentos distintos passam de 21 para 36; `segmento_fiscalizado` quase sempre preenchido (243.905 de 244.247)'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -60,15 +60,15 @@ Dados brutos do painel dinâmico da fiscalização do abastecimento da Superinte
 | Periodicidade | mensal (metadados da ANP), com prazo de dois meses entre o mês da fiscalização e o da publicação, segundo a página oficial |
 | Cobertura | 1998-01 a em-curso |
 | Unidade (uma linha) | um resultado de um documento de fiscalização (o mesmo número de documento repete quando há mais de um resultado) |
-| Granularidade | espacial: local fiscalizado: UF, município, bairro e endereço (sem coordenadas); temporal: data do documento de fiscalização (`DATA DO DF`), dia a dia, de 1998-01-27 a 2026-10-04 na amostra |
+| Granularidade | espacial: local fiscalizado: UF, município, bairro e endereço (sem coordenadas); temporal: data do documento de fiscalização (`data_documento_fiscalizacao`), dia a dia, de 1998-01-27 a 2026-10-04 na amostra |
 | Formato bruto | duas planilhas XLSX (1998 a 2018 e 2019 em diante), uma aba de dados cada |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 11 |
-| Unidades de medida | `Número do Documento`: identificador (sem unidade) |
-| Dados pessoais | `CNPJ/CPF` (CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do agente fiscalizado); `Agente Econômico` (razão social de empresa fiscalizada); `Bairro` (endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)); `ENDEREÇO` (endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)) |
-| Eras | 1998: arquivo de 1998 a 2018 (`fisc-1998-2018`): sem o procedimento `Boletim de Fiscalização`; `Segmento Fiscalizado` vazio em 32.777 linhas (8%); 2019: arquivo de 2019 em diante (`fisc-2019`): entra o procedimento `Boletim de Fiscalização` (59.989 linhas) e o segmento `Agente Não Regulado` (3.720 linhas); os segmentos distintos passam de 21 para 36; `Segmento Fiscalizado` quase sempre preenchido (243.905 de 244.247) |
+| Unidades de medida | `numero_documento`: identificador (sem unidade) |
+| Dados pessoais | `cnpj_cpf` (CNPJ de pessoa jurídica e CPF de pessoa física (11 dígitos) do agente fiscalizado); `nome_agente_economico` (razão social de empresa fiscalizada); `nome_bairro` (endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)); `endereco` (endereço do estabelecimento fiscalizado (que pode ser residência de pessoa física em casos de CPF; nesses o endereço vem vazio)) |
+| Eras | 1998: arquivo de 1998 a 2018 (`fisc-1998-2018`): sem o procedimento `Boletim de Fiscalização`; `segmento_fiscalizado` vazio em 32.777 linhas (8%); 2019: arquivo de 2019 em diante (`fisc-2019`): entra o procedimento `Boletim de Fiscalização` (59.989 linhas) e o segmento `Agente Não Regulado` (3.720 linhas); os segmentos distintos passam de 21 para 36; `segmento_fiscalizado` quase sempre preenchido (243.905 de 244.247) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -88,7 +88,7 @@ Dados brutos do painel dinâmico da fiscalização do abastecimento da Superinte
 
 - **Procedimentos mais frequentes em 1998-2018:** auto de infração (147.300), termo de coleta de amostra (94.566), notificação (87.013) e medida reparadora de conduta (25.630). De 2019 em diante: boletim de fiscalização (59.989), notificação (51.646), auto de infração (49.278) e medida reparadora de conduta (36.773).
 - **Segmentos:** revenda de combustíveis lidera nos dois arquivos (282.194 e 190.282 linhas), seguida de revenda de GLP (57.918 e 30.073) e distribuidor de combustíveis líquidos (16.850 e 7.743).
-- **Pessoas físicas:** o `CNPJ/CPF` tem 11 dígitos (CPF) em 6.366 linhas de 1998-2018 e 1.294 de 2019 em diante; nessas linhas `Agente Econômico` e `ENDEREÇO` vêm vazios.
+- **Pessoas físicas:** o `cnpj_cpf` tem 11 dígitos (CPF) em 6.366 linhas de 1998-2018 e 1.294 de 2019 em diante; nessas linhas `nome_agente_economico` e `endereco` vêm vazios.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -98,36 +98,38 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-Os metadados da ANP para este conjunto não trazem dicionário de colunas; as descrições abaixo são deduzidas do nome e dos valores observados. As duas planilhas têm as mesmas 11 colunas, com os mesmos nomes. `DATA DO DF` vem como data e `Número do Documento` como inteiro; as demais colunas são texto.
+O Parquet é tipado pelo contrato de colunas (`contratos/fiscalizacao.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `UF` | `UF` | texto | Sigla da unidade da federação onde a fiscalização foi feita | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Município` | `Município` | texto | Município do local fiscalizado (em maiúsculas; a grafia acentuada varia) | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Bairro` | `Bairro` | texto | Bairro do local fiscalizado; vazio em parte das linhas | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `ENDEREÇO` | `ENDEREÇO` | texto | Endereço do local fiscalizado (logradouro e número em texto livre); vazio quando o autuado é pessoa física (CPF) | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `CNPJ/CPF` | `CNPJ/CPF` | texto | CNPJ (14 dígitos) ou CPF (11 dígitos) do agente econômico fiscalizado, só dígitos; há valores curtos de 1 dígito, que são marcadores sem documento (309 linhas em 1998-2018 e 5 em 2019 em diante) | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Agente Econômico` | `Agente Econômico` | texto | Nome do agente econômico fiscalizado (razão social); vazio quando o documento é CPF ou o valor é marcador | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Segmento Fiscalizado` | `Segmento Fiscalizado` | texto | Segmento do abastecimento a que pertence o agente: por exemplo, `Revenda de Combustíveis`, `Revenda de GLP`, `Distribuidor de Combustíveis Líquidos`, `Distribuidor de GLP`, `Agente Não Regulado`, `TRR`; vazio em parte das linhas | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `DATA DO DF` | `DATA DO DF` | date32[day] | Data do documento de fiscalização (DF), como data | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Número do Documento` | `Número do Documento` | inteiro | Número do documento de fiscalização; repete em várias linhas quando o mesmo documento tem mais de um resultado | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Procedimento de Fiscalização` | `Procedimento de Fiscalização` | texto | Tipo do documento ou procedimento lavrado: `Auto de Infração`, `Termo de Coleta de Amostra`, `Notificação`, `Medida Reparadora de Conduta`, `Auto de Interdição`, `Termo Final de Medida Cautelar`, `Auto de Apreensão`, `Termo Fiel Depositário`, `Boletim de Fiscalização` (só de 2019 em diante), entre outros | — | — | `fisc-1998-2018`, `fisc-2019` |
-| `Resultado` | `Resultado` | texto | Resultado ou irregularidade constatada na fiscalização, em texto de uma lista de valores (593 valores distintos em 1998-2018 e 495 de 2019 em diante), por exemplo `Sem Registro de Ocorrência` | — | — | `fisc-1998-2018`, `fisc-2019` |
+Os metadados da ANP para este conjunto não trazem dicionário de colunas; as descrições abaixo são deduzidas do nome e dos valores observados. As duas planilhas têm as mesmas 11 colunas, com os mesmos nomes. `data_documento_fiscalizacao` vem como data e `numero_documento` como inteiro; as demais colunas são texto.
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `nome_municipio` | `Município` | texto | Nome do município, como a fonte publica. | — | — |
+| `nome_bairro` | `Bairro` | texto | Bairro do endereço, como a fonte publica. | — | — |
+| `endereco` | `ENDEREÇO` | texto | Endereço, como a fonte publica. | — | — |
+| `cnpj_cpf` | `CNPJ/CPF` | texto | CNPJ ou CPF do agente econômico fiscalizado, como a fonte publica (a fonte traz também códigos de identificação internos, como M2300705000000). | — | — |
+| `nome_agente_economico` | `Agente Econômico` | texto | Nome do agente econômico fiscalizado. | — | — |
+| `segmento_fiscalizado` | `Segmento Fiscalizado` | texto | Segmento da atividade fiscalizada (revenda de combustíveis, revenda de GLP, distribuição...). | — | — |
+| `data_documento_fiscalizacao` | `DATA DO DF` | data | Data do documento de fiscalização (DF). | — | — |
+| `numero_documento` | `Número do Documento` | texto | Número do documento de fiscalização; a fonte usa valores negativos como marcador em parte das linhas. | — | — |
+| `procedimento_fiscalizacao` | `Procedimento de Fiscalização` | texto | Procedimento de fiscalização adotado (auto de infração, notificação, termo de coleta de amostra...). | — | — |
+| `resultado` | `Resultado` | texto | Resultado da fiscalização, como a fonte publica. | — | — |
 
 ## No lake
 
 - Dataset `anp/fiscalizacao`, sem partições; um Parquet por planilha, `fisc-1998-2018.parquet` e `fisc-2019.parquet`.
-- `DATA DO DF` é gravada como data (a planilha tem células de data) e `Número do Documento`, como inteiro; as demais colunas são texto. O CNPJ/CPF fica como texto de dígitos, sem formatação.
+- `data_documento_fiscalizacao` é gravada como data (a planilha tem células de data) e `numero_documento`, como inteiro; as demais colunas são texto. O CNPJ/CPF fica como texto de dígitos, sem formatação.
 
 ## Cuidados de uso
 
 - **Uma linha não é uma infração confirmada.** A fonte avisa que só o julgamento definitivo do processo sancionador comprova a infração; documentos como o boletim de fiscalização e o termo de coleta de amostra não indicam, por si, irregularidade.
 - **Número de documento repete.** 225.923 números distintos em 403.977 linhas (1998-2018) e 141.290 em 244.247 (2019 em diante): um documento pode ter vários resultados. Conte documentos com `count(distinct)`.
 - **Duas planilhas com a mesma estrutura:** use `union_all` das duas para a série completa de 1998 até hoje; o rótulo «2019 a 2025» da página não vale para as datas do arquivo.
-- **`CNPJ/CPF` com marcadores.** Há valores de 1 dígito (309 e 5 linhas) que não são documento; ao ligar a outras tabelas por CNPJ, descarte valores de menos de 11 dígitos.
+- **`cnpj_cpf` com marcadores.** Há valores de 1 dígito (309 e 5 linhas) que não são documento; ao ligar a outras tabelas por CNPJ, descarte valores de menos de 11 dígitos.
 - **Pessoa física.** Linhas com CPF de 11 dígitos trazem o documento de pessoa física; nome e endereço vêm vazios nessas linhas, mas o CPF continua no arquivo, e isso é dado pessoal.
-- **`Resultado` é texto de uma lista grande** (593 e 495 valores distintos), com variações de grafia; agrupe com cuidado.
-- **Dependência de vazios.** `Segmento Fiscalizado` é vazio em 8% das linhas de 1998-2018 e `Procedimento de Fiscalização`, em 487; `Bairro` e `ENDEREÇO` também têm vazios.
+- **`resultado` é texto de uma lista grande** (593 e 495 valores distintos), com variações de grafia; agrupe com cuidado.
+- **Dependência de vazios.** `segmento_fiscalizado` é vazio em 8% das linhas de 1998-2018 e `procedimento_fiscalizacao`, em 487; `nome_bairro` e `endereco` também têm vazios.
 
 ## Exemplos
 

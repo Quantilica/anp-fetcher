@@ -1,163 +1,155 @@
 {
   "fonte": "anp",
   "dataset": "pocos-exploratorios",
-  "gerado_em": "2026-12-14T22:00:19+00:00",
+  "gerado_em": "2026-12-18T08:51:46+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "POÇO ANP",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BLOCO",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "ESTADO",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "AMBIENTE",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "INÍCIO DA PERFURAÇÃO",
+      "nome": "data_hora_inicio_perfuracao",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CONCLUSÃO DO POÇO",
+      "nome": "data_hora_conclusao_poco",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "NOTIFICAÇÃO DE DESCOBERTA ?",
+      "nome": "houve_notificacao_descoberta",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2023-03",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "DATA DA NOTIFICAÇÃO DE DESCOBERTA",
+      "nome": "data_hora_notificacao_descoberta",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-03",
-      "periodo_fim": "2024-07"
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "quantidade_pocos_exploratorios",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "nome_bacias_agrupadas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "profundidade_final",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "data_primeira_notificacao_descoberta",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "fluido_notificacao_descoberta",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "atingiu_pre_sal",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "data_primeira_descoberta",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2023-03",
+      "periodo_fim": "2026-07"
     },
     {
       "nome": "ano_dado",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2023-08",
       "periodo_fim": "2023-08"
-    },
-    {
-      "nome": "Quantidade de Poços Exploratórios",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-08",
-      "periodo_fim": "2023-08"
-    },
-    {
-      "nome": "Notificação de Descoberta",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-08",
-      "periodo_fim": "2023-08"
-    },
-    {
-      "nome": "BACIAS AGRUPADAS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024-01",
-      "periodo_fim": "2026-07"
-    },
-    {
-      "nome": "PROFUNDIDADE FINAL (m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024-01",
-      "periodo_fim": "2026-07"
-    },
-    {
-      "nome": "DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024-08",
-      "periodo_fim": "2024-12"
-    },
-    {
-      "nome": "FLUIDO NOTIFICAÇÃO DESCOBERTA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024-08",
-      "periodo_fim": "2026-07"
-    },
-    {
-      "nome": "ATINGIU PRÉ-SAL?",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-07"
-    },
-    {
-      "nome": "DATA 1ª DESCOBERTA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-07"
     }
   ],
   "arquivos": 41

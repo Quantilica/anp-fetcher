@@ -1,67 +1,67 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-trr-vendas-distribuidor-uf-atual",
-  "gerado_em": "2026-12-15T12:03:03+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Código do Produto",
+      "nome": "codigo_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome do Produto",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF de Origem",
+      "nome": "sigla_uf_origem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Região de Origem",
+      "nome": "sigla_regiao_origem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF de Destino",
+      "nome": "sigla_uf_destino",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Região de Destino",
+      "nome": "sigla_regiao_destino",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Mercado Destinatário",
+      "nome": "nome_mercado_destinatario",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Quantidade de Produto (mil m³)",
+      "nome": "quantidade_produto",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

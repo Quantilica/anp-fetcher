@@ -1,289 +1,289 @@
 {
   "fonte": "anp",
   "dataset": "distribuidores",
-  "gerado_em": "2026-11-16T01:37:32+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "TIPO DE CONTRATO",
+      "nome": "tipo_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RAZÃO SOCIAL DA CEDENTE",
+      "nome": "razao_social_cedente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ DA CEDENTE",
+      "nome": "cnpj_cedente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "N° AO DA CEDENTE",
+      "nome": "numero_autorizacao_operacao_cedente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MUNICÍPIO DA CEDENTE",
+      "nome": "nome_municipio_cedente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF DA CEDENTE",
+      "nome": "sigla_uf_cedente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RAZÃO SOCIAL DA CESSIONÁRIA",
+      "nome": "razao_social_cessionaria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ DA CESSIONÁRIA",
+      "nome": "cnpj_cessionaria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "N° DA AEA CESSIONÁRIA",
+      "nome": "numero_autorizacao_exercicio_cessionaria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)",
+      "nome": "descricao_ato_homologacao_inicio_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PROCESSO",
+      "nome": "numero_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TÉRMINO CONTRATO",
+      "nome": "data_termino_contrato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "VOLUME (m³)",
+      "nome": "volume_contratado",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Gasolina A",
+      "nome": "volume_gasolina_a",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Gasolina A - Premium",
+      "nome": "volume_gasolina_a_premium",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Gasolina C",
+      "nome": "volume_gasolina_c",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "B100",
+      "nome": "volume_b100",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "EAC",
+      "nome": "volume_eac",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "EHC",
+      "nome": "volume_ehc",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Óleo Diesel A S500",
+      "nome": "volume_oleo_diesel_a_s500",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Óleo Diesel A S10",
+      "nome": "volume_oleo_diesel_a_s10",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Óleo Diesel B S500",
+      "nome": "volume_oleo_diesel_b_s500",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Óleo Diesel B S10",
+      "nome": "volume_oleo_diesel_b_s10",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Diesel C S10",
+      "nome": "volume_oleo_diesel_c_s10",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Óleo Diesel Mar",
+      "nome": "volume_oleo_diesel_mar",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "OC - 1A",
+      "nome": "volume_oleo_combustivel_1a",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "OC - 1B",
+      "nome": "volume_oleo_combustivel_1b",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "GAV",
+      "nome": "volume_gav",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "QAV",
+      "nome": "volume_qav",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Querosene Iluminante",
+      "nome": "volume_querosene_iluminante",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Código Agente",
+      "nome": "codigo_agente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Código Agente i-SIMP",
+      "nome": "codigo_agente_isimp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome Reduzido",
+      "nome": "nome_reduzido",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Razão Social",
+      "nome": "razao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Endereço da Matriz",
+      "nome": "endereco_matriz",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bairro",
+      "nome": "nome_bairro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Municipio",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CEP",
+      "nome": "cep",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Situação",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Início da Situação",
+      "nome": "data_inicio_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data Publicação",
+      "nome": "data_publicacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Tipo de Ato",
+      "nome": "tipo_ato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Tipo de Autorização",
+      "nome": "tipo_autorizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Número da Autorização",
+      "nome": "numero_autorizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data Fim",
+      "nome": "data_fim",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     }
   ],

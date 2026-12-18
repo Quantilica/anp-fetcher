@@ -1,127 +1,115 @@
 {
   "fonte": "anp",
   "dataset": "vdpb-abertos",
-  "gerado_em": "2026-11-16T03:16:10+00:00",
+  "gerado_em": "2026-12-18T08:51:51+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Mês/Ano",
+      "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Região Origem",
+      "nome": "nome_regiao_origem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Região Destino",
+      "nome": "nome_regiao_destino",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Vendas de Biodiesel",
+      "nome": "vendas_biodiesel",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "MÊS",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "GRANDE REGIÃO",
+      "nome": "nome_grande_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UNIDADE DA FEDERAÇÃO",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUTO",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "VENDAS",
+      "nome": "vendas",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "COMBUSTÍVEL",
+      "nome": "nome_combustivel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "REGIÃO",
+      "nome": "nome_vasilhame",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ESTADO",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "VASILHAME",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CÓDIGO IBGE",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "MUNICÍPIO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "P13",
+      "nome": "vendas_glp_p13",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "OUTROS",
+      "nome": "vendas_glp_outros",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "SEGMENTO",
+      "nome": "nome_segmento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

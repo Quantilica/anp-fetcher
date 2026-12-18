@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "royalties_estado",
-  "gerado_em": "2026-12-14T22:00:35+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [
     "ano"
   ],
@@ -9,234 +9,234 @@
     {
       "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "caixa",
+      "nome": "data_caixa",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "acre",
+      "nome": "valor_acre",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "alagoas",
+      "nome": "valor_alagoas",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "amazonas",
+      "nome": "valor_amazonas",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "amapa",
+      "nome": "valor_amapa",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "bahia",
+      "nome": "valor_bahia",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "ceara",
+      "nome": "valor_ceara",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "espirito santo",
+      "nome": "valor_espirito_santo",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "goias",
+      "nome": "valor_goias",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "maranhao",
+      "nome": "valor_maranhao",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "minas gerais",
+      "nome": "valor_minas_gerais",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "mato grosso do sul",
+      "nome": "valor_mato_grosso_do_sul",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "mato grosso",
+      "nome": "valor_mato_grosso",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "para",
+      "nome": "valor_para",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "paraiba",
+      "nome": "valor_paraiba",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "pernambuco",
+      "nome": "valor_pernambuco",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "piaui",
+      "nome": "valor_piaui",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "parana",
+      "nome": "valor_parana",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "rio de janeiro",
+      "nome": "valor_rio_de_janeiro",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "rio grande do norte",
+      "nome": "valor_rio_grande_do_norte",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "rondonia",
+      "nome": "valor_rondonia",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "roraima",
+      "nome": "valor_roraima",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "rio grande do sul",
+      "nome": "valor_rio_grande_do_sul",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "santa catarina",
+      "nome": "valor_santa_catarina",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "sergipe",
+      "nome": "valor_sergipe",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "sao paulo",
+      "nome": "valor_sao_paulo",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "tocantins",
+      "nome": "valor_tocantins",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "distrito federal",
+      "nome": "valor_distrito_federal",
       "tipos": [
-        "large_string"
+        "decimal128(22, 6)"
       ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
     }
   ],
   "arquivos": 17

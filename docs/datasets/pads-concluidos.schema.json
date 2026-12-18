@@ -1,114 +1,114 @@
 {
   "fonte": "anp",
   "dataset": "pads-concluidos",
-  "gerado_em": "2026-12-14T22:00:15+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "CÓDIGO DO PAD",
+      "nome": "codigo_pad",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BLOCO",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "RODADA",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "INÍCIO EFETIVO",
+      "nome": "data_hora_inicio_efetivo",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "TÉRMINO EFETIVO",
+      "nome": "data_hora_termino_efetivo",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "DECLAROU COMERCIALIDADE",
+      "nome": "declarou_comercialidade",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CAMPO/ÁREA DE DESENVOLVIMENTO",
+      "nome": "nome_campo_area_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2023-11"
-    },
-    {
-      "nome": "BACIAS AGRUPADAS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-12",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "AMBIENTE",
+      "nome": "nome_bacias_agrupadas",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "ÁREA DE DESENVOLVIMENTO",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "REGIME CONTRATUAL",
+      "nome": "nome_area_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024-02",
+      "periodo_inicio": "2023-02",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "regime_contratual",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     }
   ],

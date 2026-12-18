@@ -14,7 +14,7 @@ dataset:
   unidade: um processo administrativo sancionador em trâmite no mês de referência
   granularidade:
     espacial: não informada (sem bloco, bacia ou município; o motivo cita blocos em texto livre)
-    temporal: mês do arquivo (fotografia); `DATA DO AUTO` é a data do auto de infração
+    temporal: mês do arquivo (fotografia); `data_auto` é a data do auto de infração
   formato_bruto: CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho; 9 colunas
   lake:
     estado: convertido
@@ -24,20 +24,20 @@ dataset:
     chave:
     - ano
     - mes
-    - Nº PROCESSO
+    - numero_processo
     colunas: 9
   unidades_de_medida:
-    MULTA APLICADA: R$ (reais)
+    valor_multa_aplicada: R$ (reais)
   dados_pessoais:
-  - coluna: EMPRESA
+  - coluna: nome_empresa
     categoria: razão social de empresa autuada (pessoa jurídica)
-  - coluna: CNPJ/CPF
+  - coluna: cnpj_cpf
     categoria: CNPJ de pessoa jurídica (o campo admite CPF)
   eras:
   - desde: 2023-02
-    mudanca: '9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, `MULTA APLICADA` e `RECURSO` (as duas últimas com espaços no início e no fim do cabeçalho da fonte, que o conversor tira); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07'
+    mudanca: '9 colunas: `nome_empresa`, `cnpj_cpf`, `numero_processo`, `numero_df`, `data_auto`, `motivo`, `situacao_processual`, `valor_multa_aplicada` e `recurso` (as duas últimas com espaços no início e no fim do cabeçalho da fonte, que o conversor tira); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07'
   - desde: 2026-07
-    mudanca: '`Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos'
+    mudanca: '`numero_df` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos'
   revisado_em: '2026-12-15'
   versao_fetcher: 2.15.1
 ---
@@ -61,15 +61,15 @@ Fotografia mensal dos processos administrativos sancionadores relativos à explo
 | Periodicidade | mensal (metadados da ANP); o lake guarda uma fotografia por mês |
 | Cobertura | 2023-02 a em-curso |
 | Unidade (uma linha) | um processo administrativo sancionador em trâmite no mês de referência |
-| Granularidade | espacial: não informada (sem bloco, bacia ou município; o motivo cita blocos em texto livre); temporal: mês do arquivo (fotografia); `DATA DO AUTO` é a data do auto de infração |
+| Granularidade | espacial: não informada (sem bloco, bacia ou município; o motivo cita blocos em texto livre); temporal: mês do arquivo (fotografia); `data_auto` é a data do auto de infração |
 | Formato bruto | CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho; 9 colunas |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
-| Chave | `ano`, `mes`, `Nº PROCESSO` |
+| Chave | `ano`, `mes`, `numero_processo` |
 | Colunas | 9 |
-| Unidades de medida | `MULTA APLICADA`: R$ (reais) |
-| Dados pessoais | `EMPRESA` (razão social de empresa autuada (pessoa jurídica)); `CNPJ/CPF` (CNPJ de pessoa jurídica (o campo admite CPF)) |
-| Eras | 2023-02: 9 colunas: `EMPRESA`, `CNPJ/CPF`, `Nº PROCESSO`, `Nº DF`, `DATA DO AUTO`, `MOTIVO`, `SITUAÇÃO PROCESSUAL`, `MULTA APLICADA` e `RECURSO` (as duas últimas com espaços no início e no fim do cabeçalho da fonte, que o conversor tira); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07; 2026-07: `Nº DF` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos |
+| Unidades de medida | `valor_multa_aplicada`: R$ (reais) |
+| Dados pessoais | `nome_empresa` (razão social de empresa autuada (pessoa jurídica)); `cnpj_cpf` (CNPJ de pessoa jurídica (o campo admite CPF)) |
+| Eras | 2023-02: 9 colunas: `nome_empresa`, `cnpj_cpf`, `numero_processo`, `numero_df`, `data_auto`, `motivo`, `situacao_processual`, `valor_multa_aplicada` e `recurso` (as duas últimas com espaços no início e no fim do cabeçalho da fonte, que o conversor tira); a estrutura é a mesma em todos os seis arquivos da amostra, até 2026-07; 2026-07: `numero_df` passa a vir com espaços como separador (`218 000 25 33 647146`) em vez de pontos |
 | Revisado em | 2026-12-15 |
 | Versão do fetcher | 2.15.1 |
 
@@ -82,7 +82,7 @@ Fotografia mensal dos processos administrativos sancionadores relativos à explo
 
 ## Conteúdo
 
-- **O que é uma linha:** um processo sancionador. `Nº PROCESSO` é único em cada arquivo da amostra (27 processos em 2023-02, 26 em 2023-03, 23 em 2023-12, 20 em 2024-11, 25 em 2025-09 e 33 em 2026-07).
+- **O que é uma linha:** um processo sancionador. `numero_processo` é único em cada arquivo da amostra (27 processos em 2023-02, 26 em 2023-03, 23 em 2023-12, 20 em 2024-11, 25 em 2025-09 e 33 em 2026-07).
 - **Linhas em branco:** o arquivo de 2023-02 tem 118 linhas lidas, das quais 91 vazias; 2023-12 tem 100 (77 vazias), 2024-11 tem 91 (71) e 2026-07 tem 57 (24). São linhas `;;;;;;;;` do fim do CSV da fonte, que o conversor mantém.
 - **Multa:** a coluna de multa está preenchida em 21 de 27 processos em 2023-02 e em 2 de 33 em 2026-07, porque os processos recentes ainda estão em instrução.
 
@@ -97,36 +97,38 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/processos-sancionadores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm dos metadados da ANP (documento «Processos sancionadores de exploração de petróleo e gás natural», seção Colunas), cujos nomes têm o prefixo da seção do painel («DADOS GERAIS:», «ANDAMENTO DO PROCESSO:», «RESULTADO DO PROCESSO:»); o arquivo CSV não traz esse prefixo. O lake guarda tudo como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `EMPRESA` | `EMPRESA` | texto | Nome da empresa autuada, com contrato ativo (razão social; o texto da fonte pode vir com espaço no início) | — | todo |
-| `CNPJ/CPF` | `CNPJ/CPF` | texto | CNPJ (ou CPF) do concessionário ou contratado autuado, com pontuação; na amostra, todos os 154 valores têm 14 dígitos (CNPJ) | — | todo |
-| `Nº PROCESSO` | `Nº PROCESSO` | texto | Número do processo administrativo sancionador (formato `48610.NNNNNN/AAAA-DD`) | — | todo |
-| `Nº DF` | `Nº DF` | texto | Número do documento de fiscalização (DF); o separador varia entre pontos (`809.000.19.33.474076`) e espaços (`218 000 25 33 647146`) | — | todo |
-| `DATA DO AUTO` | `DATA DO AUTO` | texto | Data do auto de infração que inicia o processo administrativo sancionador (dd/mm/aaaa) | — | todo |
-| `MOTIVO` | `MOTIVO` | texto | Fundamentação da autuação: o descumprimento que originou o auto de infração (texto livre) | — | todo |
-| `SITUAÇÃO PROCESSUAL` | `SITUAÇÃO PROCESSUAL` | texto | Situação do andamento do processo administrativo no mês do arquivo (texto livre, por exemplo, «Encaminhado para registro no Cadin.») | — | todo |
-| `MULTA APLICADA` | `MULTA APLICADA` | texto | Valor da multa aplicada como resultado do processo, em reais, escrito como `R$ 65.000,00` (vazio enquanto não há multa); o cabeçalho da fonte tem espaços no início e no fim do nome | — | todo |
-| `RECURSO` | `RECURSO` | texto | Indica se houve recurso (`SIM`, `NÃO.`) ou descreve a decisão sobre o recurso (texto livre, por exemplo, «Indeferimento do Recurso»); o cabeçalho da fonte tem espaços no início e no fim do nome (menos na planilha de abril e maio de 2023). O lake guarda o nome sem espaços nas pontas em todos os arquivos. | — | 2023-04 a 2023-05 |
+| `nome_empresa` | `EMPRESA` | texto | Empresa autuada. | — | 2023-02 a 2026-07 |
+| `cnpj_cpf` | `CNPJ/CPF` | texto | CNPJ ou CPF da empresa autuada, como a fonte publica (com máscara). | — | 2023-02 a 2026-07 |
+| `numero_processo` | `Nº PROCESSO` | texto | Número do processo sancionador. | — | 2023-02 a 2026-07 |
+| `numero_df` | `Nº DF` | texto | Número do documento de fiscalização (DF) que originou o auto. | — | 2023-02 a 2026-07 |
+| `data_auto` | `DATA DO AUTO` | data | Data do auto de infração. | — | 2023-02 a 2026-07 |
+| `motivo` | `MOTIVO` | texto | Motivo da autuação, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `situacao_processual` | `SITUAÇÃO PROCESSUAL` | texto | Situação do processo (aguardando intimação, encaminhado para registro...). | — | 2023-02 a 2026-07 |
+| `valor_multa_aplicada` | `MULTA APLICADA` | decimal | Valor da multa aplicada; a fonte escreve R$ 140.000,00 e o conversor tira o prefixo. | R$ | 2023-02 a 2026-07 |
+| `recurso` | `RECURSO` | texto | Se houve recurso (SIM ou NÃO), como a fonte publica (a grafia varia: NÃO e NÃO.). | — | 2023-02 a 2026-07 |
 
 ## No lake
 
 - Dataset `anp/processos-sancionadores`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `processos-sancionadores_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços entre as palavras), sem os espaços do início e do fim. Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
-- As colunas `MULTA APLICADA` e `RECURSO` têm espaços no início e no fim do nome no cabeçalho original; o conversor os tira, e as planilhas de 2023-04 e 2023-05 (sem espaços) e as demais usam o mesmo nome.
+- As colunas `valor_multa_aplicada` e `recurso` têm espaços no início e no fim do nome no cabeçalho original; o conversor os tira, e as planilhas de 2023-04 e 2023-05 (sem espaços) e as demais usam o mesmo nome.
 
 ## Cuidados de uso
 
-- **Cada arquivo é uma fotografia, e o conjunto não acumula.** Um processo concluído some do arquivo seguinte. Para a situação atual use só a partição mais recente; para o histórico de um processo, procure o `Nº PROCESSO` nos vários meses.
-- **Linhas em branco viram dados.** O conversor mantém as linhas vazias do fim do CSV (91 de 118 em 2023-02). Descarte as linhas com `Nº PROCESSO` nulo.
-- **Espaços nos valores.** Os espaços das pontas dos nomes de coluna saem na conversão; o texto das células não é aparado (`EMPRESA` pode vir com espaço no início).
+- **Cada arquivo é uma fotografia, e o conjunto não acumula.** Um processo concluído some do arquivo seguinte. Para a situação atual use só a partição mais recente; para o histórico de um processo, procure o `numero_processo` nos vários meses.
+- **Linhas em branco viram dados.** O conversor mantém as linhas vazias do fim do CSV (91 de 118 em 2023-02). Descarte as linhas com `numero_processo` nulo.
+- **Espaços nos valores.** Os espaços das pontas dos nomes de coluna saem na conversão; o texto das células não é aparado (`nome_empresa` pode vir com espaço no início).
 - **Valor da multa em texto.** `R$ 65.000,00`: tire o prefixo, os pontos e troque a vírgula antes de converter. A coluna é vazia para processos sem multa aplicada.
 - **A situação processual não é definitiva.** A fonte avisa que os autuados têm direito ao contraditório e à ampla defesa; só o julgamento definitivo comprova a infração. Não trate uma linha como infração confirmada.
-- **`Nº DF` com dois formatos** (pontos e espaços); normalize antes de ligar a outras tabelas, como a de multas.
-- **Dados identificáveis.** Há razão social e CNPJ da empresa autuada, e os campos de texto livre podem citar contratos e decisões. O campo `CNPJ/CPF` admite CPF; na amostra todos têm 14 dígitos (CNPJ).
+- **`numero_df` com dois formatos** (pontos e espaços); normalize antes de ligar a outras tabelas, como a de multas.
+- **Dados identificáveis.** Há razão social e CNPJ da empresa autuada, e os campos de texto livre podem citar contratos e decisões. O campo `cnpj_cpf` admite CPF; na amostra todos têm 14 dígitos (CNPJ).
 - **Metadados com erros de grafia** (por exemplo, «Dados gerais referente àda situação»); a descrição das colunas abaixo é a do conteúdo.
 
 ## Exemplos

@@ -20,20 +20,20 @@ dataset:
     estado: convertido
     particoes: []
     chave:
-    - CODIGOISIMP
+    - codigo_isimp
     colunas: 13
   dados_pessoais:
-  - coluna: RAZAOSOCIAL
+  - coluna: razao_social
     categoria: razão social de pessoa jurídica (posto), às vezes com o nome do titular
-  - coluna: CNPJ
+  - coluna: cnpj
     categoria: CNPJ de pessoa jurídica
-  - coluna: ENDERECO
+  - coluna: endereco
     categoria: endereço do estabelecimento
-  - coluna: COMPLEMENTO
+  - coluna: complemento
     categoria: endereço do estabelecimento
-  - coluna: BAIRRO
+  - coluna: nome_bairro
     categoria: endereço do estabelecimento
-  - coluna: CEP
+  - coluna: cep
     categoria: endereço do estabelecimento
   eras:
   - desde: '2026'
@@ -65,10 +65,10 @@ Cadastro dos revendedores varejistas de combustíveis automotivos (postos de com
 | Formato bruto | CSV com separador `;`, UTF-8 sem BOM e CRLF, com cabeçalho na primeira linha |
 | Estado no lake | convertido |
 | Partições | — |
-| Chave | `CODIGOISIMP` |
+| Chave | `codigo_isimp` |
 | Colunas | 13 |
 | Unidades de medida | — |
-| Dados pessoais | `RAZAOSOCIAL` (razão social de pessoa jurídica (posto), às vezes com o nome do titular); `CNPJ` (CNPJ de pessoa jurídica); `ENDERECO` (endereço do estabelecimento); `COMPLEMENTO` (endereço do estabelecimento); `BAIRRO` (endereço do estabelecimento); `CEP` (endereço do estabelecimento) |
+| Dados pessoais | `razao_social` (razão social de pessoa jurídica (posto), às vezes com o nome do titular); `cnpj` (CNPJ de pessoa jurídica); `endereco` (endereço do estabelecimento); `complemento` (endereço do estabelecimento); `nome_bairro` (endereço do estabelecimento); `cep` (endereço do estabelecimento) |
 | Eras | 2026: formato único observado no arquivo de 15/11/2026, com 13 colunas; os registros de autorização vão de 2000 a 2026 (não foi possível conferir versões antigas do arquivo) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -81,10 +81,10 @@ Cadastro dos revendedores varejistas de combustíveis automotivos (postos de com
 
 ## Conteúdo
 
-- **Um posto por linha.** `CODIGOISIMP` e `CNPJ` não se repetem na amostra (45.840 valores distintos em cada), de modo que o arquivo tem um registro por posto.
+- **Um posto por linha.** `codigo_isimp` e `cnpj` não se repetem na amostra (45.840 valores distintos em cada), de modo que o arquivo tem um registro por posto.
 - **Só postos em operação.** A página oficial descreve o conjunto como os revendedores "que estão em operação"; o arquivo não tem coluna de situação nem postos cancelados.
-- **Datas.** `DATAPUBLICACAO` vai de 18/08/2000 a 11/11/2026 e `DATAVINCULACAO` de 18/08/2000 a 12/11/2026 (todas válidas no formato `dd/mm/aaaa`).
-- **Bandeiras.** 64 valores distintos de `BANDEIRA`; `BANDEIRA BRANCA` responde por 21.962 dos 45.840 postos, seguida de VIBRA (6.957), IPIRANGA (5.639) e RAIZEN (4.801).
+- **Datas.** `data_publicacao` vai de 18/08/2000 a 11/11/2026 e `data_vinculacao` de 18/08/2000 a 12/11/2026 (todas válidas no formato `dd/mm/aaaa`).
+- **Bandeiras.** 64 valores distintos de `nome_bandeira`; `BANDEIRA BRANCA` responde por 21.962 dos 45.840 postos, seguida de VIBRA (6.957), IPIRANGA (5.639) e RAIZEN (4.801).
 - **Geografia.** Os 45.840 postos estão nas 27 UFs, com SP (8.388), MG (5.046) e BA (3.729) à frente, e em 5.254 nomes de município distintos.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
@@ -95,24 +95,26 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm do documento de metadados da ANP (PDF em imagem, 13 colunas, "Código SIMP" ... "Data Vinculação"). Os nomes das colunas do lake são os do cabeçalho do arquivo, em maiúsculas e sem espaços (por exemplo, o metadado "Código SIMP" é a coluna `CODIGOISIMP`).
-Todas as colunas são texto; os códigos e rótulos de `BANDEIRA` não têm tabela na fonte.
+O Parquet é tipado pelo contrato de colunas (`contratos/revendedores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm do documento de metadados da ANP (PDF em imagem, 13 colunas, "Código SIMP" ... "Data Vinculação"). Os nomes das colunas do lake são os do cabeçalho do arquivo, em maiúsculas e sem espaços (por exemplo, o metadado "Código SIMP" é a coluna `codigo_isimp`).
+Todas as colunas são texto; os códigos e rótulos de `nome_bandeira` não têm tabela na fonte.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CODIGOISIMP` | `CODIGOISIMP` | texto | Código da revenda no SIMP (Sistema de Informações de Movimentação de Produtos da ANP) | — | — |
-| `AUTORIZACAO` | `AUTORIZACAO` | texto | Número da autorização da revenda (formato `PR/UF` seguido de dígitos na amostra) | — | — |
-| `DATAPUBLICACAO` | `DATAPUBLICACAO` | texto | Data em que foi publicada a autorização da revenda, no formato `dd/mm/aaaa` | — | — |
-| `RAZAOSOCIAL` | `RAZAOSOCIAL` | texto | Razão social da revenda | — | — |
-| `CNPJ` | `CNPJ` | texto | Número do Cadastro Nacional da Pessoa Jurídica (CNPJ) da revenda, com 14 dígitos e sem pontuação | — | — |
-| `ENDERECO` | `ENDERECO` | texto | Endereço (logradouro e número, separados por vírgula) da revenda | — | — |
-| `COMPLEMENTO` | `COMPLEMENTO` | texto | Complemento do endereço da revenda; vazio quando não há | — | — |
-| `BAIRRO` | `BAIRRO` | texto | Bairro onde está estabelecida a revenda | — | — |
-| `CEP` | `CEP` | texto | Código de endereçamento postal do local da revenda, sem hífen; os CEPs que começam em zero perdem o zero (7 dígitos) | — | — |
-| `UF` | `UF` | texto | Unidade da Federação onde está estabelecida a revenda | — | — |
-| `MUNICIPIO` | `MUNICIPIO` | texto | Município onde está estabelecida a revenda, em maiúsculas e em geral sem acentos | — | — |
-| `BANDEIRA` | `BANDEIRA` | texto | Distribuidora à qual a revenda é vinculada, ou `BANDEIRA BRANCA` para as revendas que não estão vinculadas a um distribuidor | — | — |
-| `DATAVINCULACAO` | `DATAVINCULACAO` | texto | Data de vinculação da revenda ao distribuidor (bandeira), no formato `dd/mm/aaaa` | — | — |
+| `codigo_isimp` | `CODIGOISIMP` | texto | Código do agente no sistema i-SIMP da ANP. | — | — |
+| `numero_autorizacao` | `AUTORIZACAO` | texto | Número da autorização de exercício da atividade, como a fonte publica. | — | — |
+| `data_publicacao` | `DATAPUBLICACAO` | data | Data de publicação da autorização. | — | — |
+| `razao_social` | `RAZAOSOCIAL` | texto | Razão social da empresa, como a fonte publica. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ da revenda, como a fonte publica (sem máscara nesta fonte). | — | — |
+| `endereco` | `ENDERECO` | texto | Endereço, como a fonte publica. | — | — |
+| `complemento` | `COMPLEMENTO` | texto | Complemento do endereço, como a fonte publica. | — | — |
+| `nome_bairro` | `BAIRRO` | texto | Bairro do endereço, como a fonte publica. | — | — |
+| `cep` | `CEP` | texto | CEP, como a fonte publica. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `nome_municipio` | `MUNICIPIO` | texto | Nome do município, como a fonte publica. | — | — |
+| `nome_bandeira` | `BANDEIRA` | texto | Bandeira (distribuidora) do posto, ou BANDEIRA BRANCA. | — | — |
+| `data_vinculacao` | `DATAVINCULACAO` | data | Data de vinculação da revenda à distribuidora ou à bandeira. | — | — |
 
 ## No lake
 
@@ -121,12 +123,12 @@ Todas as colunas são texto; os códigos e rótulos de `BANDEIRA` não têm tabe
 
 ## Cuidados de uso
 
-- **É um retrato, não uma série.** Cada arquivo traz o cadastro do dia; postos que deixaram de operar somem e a bandeira anterior de um posto não aparece (só a vinculação vigente, em `DATAVINCULACAO`).
+- **É um retrato, não uma série.** Cada arquivo traz o cadastro do dia; postos que deixaram de operar somem e a bandeira anterior de um posto não aparece (só a vinculação vigente, em `data_vinculacao`).
 - **CEP sem zero à esquerda.** Dos 45.840 CEPs, 43.129 têm 8 dígitos, 2.707 têm 7 (o zero inicial se perdeu), 1 tem 5 e 3 valem `0`. Complete com zeros à esquerda até 8 dígitos antes de juntar com outras bases e trate `0` como ausente.
-- **Complemento vazio.** 32.520 linhas têm `COMPLEMENTO` nulo e 70 têm texto vazio; trate os dois como ausência.
-- **Valores estranhos em `BANDEIRA`.** Há valores curtos que parecem abreviações ou erros de cadastro (`SP` em 314 postos, `FAN` em 157, `UNI` em 2 e `GP` em 1); não foram verificados na fonte. `BANDEIRA BRANCA` indica posto sem vínculo com distribuidora.
+- **Complemento vazio.** 32.520 linhas têm `complemento` nulo e 70 têm texto vazio; trate os dois como ausência.
+- **Valores estranhos em `nome_bandeira`.** Há valores curtos que parecem abreviações ou erros de cadastro (`SP` em 314 postos, `FAN` em 157, `UNI` em 2 e `GP` em 1); não foram verificados na fonte. `BANDEIRA BRANCA` indica posto sem vínculo com distribuidora.
 - **Dados pessoais.** A razão social e o endereço identificam o posto (pessoa jurídica); em empresas individuais a razão social pode trazer o nome do titular. Os dados são públicos da ANP, mas evite divulgação que exponha pessoa física.
-- **`DATAPUBLICACAO` e `DATAVINCULACAO` são texto `dd/mm/aaaa`.** Converta com `strptime`; na amostra todas as linhas preenchidas são datas válidas (uma linha tem `AUTORIZACAO`, `DATAPUBLICACAO` e `DATAVINCULACAO` nulas).
+- **`data_publicacao` e `data_vinculacao` são texto `dd/mm/aaaa`.** Converta com `strptime`; na amostra todas as linhas preenchidas são datas válidas (uma linha tem `numero_autorizacao`, `data_publicacao` e `data_vinculacao` nulas).
 
 ## Exemplos
 

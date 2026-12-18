@@ -1,55 +1,55 @@
 {
   "fonte": "anp",
   "dataset": "atividades-investimentos",
-  "gerado_em": "2026-11-16T03:11:39+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Ambiente",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Atividade",
+      "nome": "nome_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Quantidade realizada",
+      "nome": "quantidade_realizada",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Unidade da Atividade",
+      "nome": "unidade_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Investimento R$",
+      "nome": "valor_investimento_reais",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Investimento US$",
+      "nome": "valor_investimento_dolares",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     }
   ],

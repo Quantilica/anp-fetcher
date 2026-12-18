@@ -1,47 +1,47 @@
 {
   "fonte": "anp",
   "dataset": "vdpb",
-  "gerado_em": "2026-12-14T22:00:44+00:00",
+  "gerado_em": "2026-12-18T08:51:51+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CÓDIGO IBGE",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2000",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Município",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2000",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Vendas",
+      "nome": "vendas",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2000",
       "periodo_fim": "2024"
     },
     {
-      "nome": "produto",
+      "nome": "codigo_produto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2000",
       "periodo_fim": "2024"
     },
     {
-      "nome": "produto_fonte",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2000",
       "periodo_fim": "2024"
@@ -49,7 +49,7 @@
     {
       "nome": "unidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2000",
       "periodo_fim": "2024"

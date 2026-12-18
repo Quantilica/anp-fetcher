@@ -1,175 +1,167 @@
 {
   "fonte": "anp",
   "dataset": "producao-fdp-mar",
-  "gerado_em": "2026-12-14T22:00:24+00:00",
+  "gerado_em": "2026-12-18T08:51:47+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "ano_dado",
+      "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mês/Ano",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Estado",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Campo",
+      "nome": "nome_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Poço",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ambiente",
+      "nome": "nome_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Instalação",
+      "nome": "producao_oleo",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Produção de Óleo (m³)",
+      "nome": "producao_condensado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Produção de Condensado (m³)",
+      "nome": "producao_gas_associado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Produção de Gás Associado (Mm³)",
+      "nome": "producao_gas_nao_associado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Produção de Gás Não Associado (Mm³)",
+      "nome": "producao_agua",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Produção de Água (m³)",
+      "nome": "injecao_gas",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Gás (Mm³)",
+      "nome": "injecao_agua_recuperacao_secundaria",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Água para Recuperação Secundária (m³)",
+      "nome": "injecao_agua_descarte",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Água para Descarte (m³)",
+      "nome": "injecao_gas_carbonico",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Gás Carbônico (Mm³)",
+      "nome": "injecao_nitrogenio",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Nitrogênio (Mm³)",
+      "nome": "injecao_vapor_agua",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Vapor de Água (t)",
+      "nome": "injecao_polimeros",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Injeção de Polímeros (m³)",
+      "nome": "injecao_outros_fluidos",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Injeção de Outros Fluidos (m³)",
-      "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"

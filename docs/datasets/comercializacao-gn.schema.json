@@ -1,49 +1,49 @@
 {
   "fonte": "anp",
   "dataset": "comercializacao-gn",
-  "gerado_em": "2026-11-16T01:44:42+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Preço em Reais por MMBtu",
+      "nome": "preco_medio",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Volume em mil metros cúbicos/dia",
+      "nome": "volume_medio_diario",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "TipoMercado",
+      "nome": "tipo_mercado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RegiãoAgregada",
+      "nome": "nome_regiao_agregada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BaciaAgregada",
+      "nome": "nome_bacia_agregada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

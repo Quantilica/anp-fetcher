@@ -1,73 +1,73 @@
 {
   "fonte": "anp",
   "dataset": "fiscalizacao",
-  "gerado_em": "2026-11-16T01:38:23+00:00",
+  "gerado_em": "2026-12-18T08:51:43+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Município",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bairro",
+      "nome": "nome_bairro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ENDEREÇO",
+      "nome": "endereco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ/CPF",
+      "nome": "cnpj_cpf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Agente Econômico",
+      "nome": "nome_agente_economico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Segmento Fiscalizado",
+      "nome": "segmento_fiscalizado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATA DO DF",
+      "nome": "data_documento_fiscalizacao",
       "tipos": [
         "date32[day]"
       ]
     },
     {
-      "nome": "Número do Documento",
+      "nome": "numero_documento",
       "tipos": [
-        "int64"
+        "string"
       ]
     },
     {
-      "nome": "Procedimento de Fiscalização",
+      "nome": "procedimento_fiscalizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Resultado",
+      "nome": "resultado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

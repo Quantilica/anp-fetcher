@@ -1,61 +1,61 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-lubrificante-anexo-c",
-  "gerado_em": "2026-12-14T22:00:12+00:00",
+  "gerado_em": "2026-12-18T08:51:44+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Código do Produto",
+      "nome": "codigo_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Descrição do Produto",
+      "nome": "descricao_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Região do Produtor",
+      "nome": "sigla_regiao_produtor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF do Produtor",
+      "nome": "sigla_uf_produtor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Código da Operação",
+      "nome": "codigo_operacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Descrição da Operação",
+      "nome": "descricao_operacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Volume(L)",
+      "nome": "volume",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

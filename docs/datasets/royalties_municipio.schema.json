@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "royalties_municipio",
-  "gerado_em": "2026-12-14T22:00:36+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [
     "ano"
   ],
@@ -9,66 +9,66 @@
     {
       "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "caixa",
+      "nome": "data_caixa",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "municipio",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "estado",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "royalties minimos",
+      "nome": "valor_royalties_minimos",
       "tipos": [
-        "large_string"
+        "decimal128(22, 8)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "royalties excedentes",
+      "nome": "valor_royalties_excedentes",
       "tipos": [
-        "large_string"
+        "decimal128(22, 8)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "coluna_8",
+      "nome": "coluna_sem_titulo_8",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
     },
     {
-      "nome": "coluna_9",
+      "nome": "coluna_sem_titulo_9",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
+      "periodo_inicio": "2009",
+      "periodo_fim": "2025"
     }
   ],
   "arquivos": 17

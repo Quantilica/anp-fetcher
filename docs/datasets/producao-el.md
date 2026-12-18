@@ -14,7 +14,7 @@ dataset:
   unidade: 'um mês, uma unidade da federação e uma localização (terra ou mar): o volume produzido, queimado, consumido ou disponível; na série de LGN, um mês e uma unidade da federação'
   granularidade:
     espacial: unidade da federação (11 estados produtores) e grande região, com localização terra ou mar (menos no LGN)
-    temporal: mês (`ANO` e `MÊS`)
+    temporal: mês (`ano` e `mes`)
   formato_bruto: seis CSV em UTF-8 com BOM, separados por ponto e vírgula, decimal em vírgula
   lake:
     estado: convertido
@@ -22,10 +22,10 @@ dataset:
     chave: []
     colunas: 10
   unidades_de_medida:
-    PRODUÇÃO: m³ (petróleo, LGN) ou mil m³ (gás natural)
-    QUEIMADO: mil m³
-    CONSUMO: mil m³
-    DISPONÍVEL: mil m³
+    producao: m³ (petróleo, LGN) ou mil m³ (gás natural)
+    queimado: mil m³
+    consumo: mil m³
+    disponivel: mil m³
   dados_pessoais: nenhum
   eras:
   - desde: '1997'
@@ -55,13 +55,13 @@ Seis séries mensais da ANP, por unidade da federação e, exceto para o LGN, po
 | Periodicidade | mensal; a ANP atualiza os arquivos até o último dia do mês subsequente ao de referência |
 | Cobertura | 1997-01 a em-curso |
 | Unidade (uma linha) | um mês, uma unidade da federação e uma localização (terra ou mar): o volume produzido, queimado, consumido ou disponível; na série de LGN, um mês e uma unidade da federação |
-| Granularidade | espacial: unidade da federação (11 estados produtores) e grande região, com localização terra ou mar (menos no LGN); temporal: mês (`ANO` e `MÊS`) |
+| Granularidade | espacial: unidade da federação (11 estados produtores) e grande região, com localização terra ou mar (menos no LGN); temporal: mês (`ano` e `mes`) |
 | Formato bruto | seis CSV em UTF-8 com BOM, separados por ponto e vírgula, decimal em vírgula |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 10 |
-| Unidades de medida | `PRODUÇÃO`: m³ (petróleo, LGN) ou mil m³ (gás natural); `QUEIMADO`: mil m³; `CONSUMO`: mil m³; `DISPONÍVEL`: mil m³ |
+| Unidades de medida | `producao`: m³ (petróleo, LGN) ou mil m³ (gás natural); `queimado`: mil m³; `consumo`: mil m³; `disponivel`: mil m³ |
 | Dados pessoais | nenhum |
 | Eras | 1997: séries de petróleo, LGN e gás natural, em m³ (petróleo e LGN) e mil m³ (gás), desde janeiro de 1997; 2000: séries de queima e perda, consumo próprio e gás disponível, em mil m³, desde janeiro de 2000 |
 | Revisado em | 2026-12-14 |
@@ -76,16 +76,16 @@ Seis séries mensais da ANP, por unidade da federação e, exceto para o LGN, po
 
 ## Conteúdo
 
-- **Um valor por mês, UF e localização.** Cada série tem uma coluna de valor própria (`PRODUÇÃO`, `QUEIMADO`, `CONSUMO` ou `DISPONÍVEL`), e o conversor guarda uma tabela por série. Contagens de linhas na amostra e primeiro e último mês:
+- **Um valor por mês, UF e localização.** Cada série tem uma coluna de valor própria (`producao`, `queimado`, `consumo` ou `disponivel`), e o conversor guarda uma tabela por série. Contagens de linhas na amostra e primeiro e último mês:
 
 | Arquivo no lake | Série | Linhas | Período | Coluna de valor |
 |---|---|---|---|---|
-| `pel-petroleo` | produção de petróleo (m³) | 7.920 | 1997-01 a 2026-12 (veja Cuidados de uso) | `PRODUÇÃO` |
-| `pel-lgn` | produção de LGN (m³), sem localização | 3.567 (357 por estado, em geral) | 1997-01 a 2026-09 | `PRODUÇÃO` |
-| `pel-gas-natural` | produção de gás natural (mil m³) | 7.775 | 1997-01 a 2026-09 | `PRODUÇÃO` |
-| `pel-queima-perda` | queima e perda de gás natural (mil m³) | 7.043 | 2000-01 a 2026-09 | `QUEIMADO` |
-| `pel-consumo-proprio` | consumo próprio de gás natural na E&P (mil m³) | 7.034 | 2000-01 a 2026-09 | `CONSUMO` |
-| `pel-gn-disponivel` | gás natural disponível (mil m³) | 7.049 | 2000-01 a 2026-09 | `DISPONÍVEL` |
+| `pel-petroleo` | produção de petróleo (m³) | 7.920 | 1997-01 a 2026-12 (veja Cuidados de uso) | `producao` |
+| `pel-lgn` | produção de LGN (m³), sem localização | 3.567 (357 por estado, em geral) | 1997-01 a 2026-09 | `producao` |
+| `pel-gas-natural` | produção de gás natural (mil m³) | 7.775 | 1997-01 a 2026-09 | `producao` |
+| `pel-queima-perda` | queima e perda de gás natural (mil m³) | 7.043 | 2000-01 a 2026-09 | `queimado` |
+| `pel-consumo-proprio` | consumo próprio de gás natural na E&P (mil m³) | 7.034 | 2000-01 a 2026-09 | `consumo` |
+| `pel-gn-disponivel` | gás natural disponível (mil m³) | 7.049 | 2000-01 a 2026-09 | `disponivel` |
 
 - **Chave (conferida na amostra, por série).** `(ANO, MÊS, UNIDADE DA FEDERAÇÃO, LOCALIZAÇÃO)` é única em cinco séries e `(ANO, MÊS, UNIDADE DA FEDERAÇÃO)` na de LGN. Como as séries têm colunas diferentes, a chave do dataset fica vazia.
 - **Estados.** São 11 unidades da federação na produção de petróleo: Alagoas, Amazonas, Bahia, Ceará, Espírito Santo, Maranhão, Paraná, Rio de Janeiro, Rio Grande do Norte, Sergipe e São Paulo; o LGN tem 10 (sem o Maranhão). O total de gás natural de 2025 na tabela (65.421.555 mil m³) é igual ao `Total do Ano` de 2025 da planilha nacional de gás do `ppg`.
@@ -98,36 +98,38 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados em PDF da ANP de cada série ("Produção nacional de petróleo", "... de LGN", "... de gás natural", "Queima e perda de gás natural", "Consumo próprio de gás natural na E&P" e "Gás natural disponível"), que descrevem as mesmas seis colunas comuns e a coluna de valor de cada série.
-A coluna *Arquivos* mostra as séries em que cada coluna aparece (`PRODUÇÃO` está em três, as demais colunas de valor, em uma só).
+O Parquet é tipado pelo contrato de colunas (`contratos/producao-el.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `ANO` | `ANO` | texto | Ano de referência. | — | — | `pel-consumo-proprio`, `pel-gas-natural`, `pel-gn-disponivel` e mais 3 |
-| `MÊS` | `MÊS` | texto | Mês de referência, abreviado em maiúsculas (`JAN` a `DEZ`). | — | — | `pel-consumo-proprio`, `pel-gas-natural`, `pel-gn-disponivel` e mais 3 |
-| `GRANDE REGIÃO` | `GRANDE REGIÃO` | texto | Grande região do Brasil, com o prefixo `REGIÃO ` (Norte, Nordeste, Sudeste ou Sul; não há produção nas demais). | — | — | `pel-consumo-proprio`, `pel-gas-natural`, `pel-gn-disponivel` e mais 3 |
-| `UNIDADE DA FEDERAÇÃO` | `UNIDADE DA FEDERAÇÃO` | texto | Unidade da Federação (nome por extenso, em maiúsculas). | — | — | `pel-consumo-proprio`, `pel-gas-natural`, `pel-gn-disponivel` e mais 3 |
-| `PRODUTO` | `PRODUTO` | texto | Nome do produto: `PETRÓLEO`, `LGN` ou `GÁS NATURAL`. | — | — | `pel-consumo-proprio`, `pel-gas-natural`, `pel-gn-disponivel` e mais 3 |
-| `LOCALIZAÇÃO` | `LOCALIZAÇÃO` | texto | Localização da produção: `TERRA` ou `MAR` (ausente na tabela de LGN). | — | — | `pel-consumo-proprio`, `pel-gas-natural`, `pel-gn-disponivel` e mais 2 |
-| `CONSUMO` | `CONSUMO` | texto | Volume de gás natural consumido na própria E&P no mês, em mil m³ (áreas de produção e UPGNs, segundo as notas do metadado). | — | — | `pel-consumo-proprio` |
-| `PRODUÇÃO` | `PRODUÇÃO` | texto | Volume produzido no mês: em m³ para petróleo (`pel-petroleo`) e LGN (`pel-lgn`) e em mil m³ para gás natural (`pel-gas-natural`). | — | — | `pel-gas-natural`, `pel-lgn`, `pel-petroleo` |
-| `DISPONÍVEL` | `DISPONÍVEL` | texto | Volume de gás natural disponível no mês, em mil m³; pode ser negativo (o metadado não descreve o cálculo). | — | — | `pel-gn-disponivel` |
-| `QUEIMADO` | `QUEIMADO` | texto | Volume de gás natural queimado e/ou perdido no mês, em mil m³ (no metadado da ANP a coluna se chama `QUEIMA E PERDA`; no arquivo, `QUEIMADO`). | — | — | `pel-queima-perda` |
+As descrições vêm dos metadados em PDF da ANP de cada série ("Produção nacional de petróleo", "... de LGN", "... de gás natural", "Queima e perda de gás natural", "Consumo próprio de gás natural na E&P" e "Gás natural disponível"), que descrevem as mesmas seis colunas comuns e a coluna de valor de cada série.
+A coluna *Arquivos* mostra as séries em que cada coluna aparece (`producao` está em três, as demais colunas de valor, em uma só).
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `ANO` | inteiro | Ano de referência do registro. | — | — |
+| `mes` | `MÊS` | inteiro | Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número. | — | — |
+| `nome_grande_regiao` | `GRANDE REGIÃO` | texto | Grande região do país, como a fonte publica (REGIÃO NORDESTE...). | — | — |
+| `nome_uf` | `UNIDADE DA FEDERAÇÃO` | texto | Nome da unidade da federação, como a fonte publica. | — | — |
+| `nome_produto` | `PRODUTO` | texto | Produto, como a fonte publica. | — | — |
+| `localizacao` | `LOCALIZAÇÃO` | texto | Localização da produção: terra ou mar. | — | — |
+| `consumo` | `CONSUMO` | número | Volume consumido no mês (próprio, na unidade de produção). | m³ | — |
+| `producao` | `PRODUÇÃO` | número | Produção do mês (petróleo e LGN em m³; gás natural em mil m³). | m³ | — |
+| `disponivel` | `DISPONÍVEL` | número | Volume disponível do mês (produção menos consumo, queima e perdas). | m³ | — |
+| `queimado` | `QUEIMADO` | número | Volume queimado no mês. | m³ | — |
 
 ## No lake
 
 - Dataset `anp/producao-el`, sem partições: um Parquet por série, `pel-petroleo.parquet`, `pel-lgn.parquet`, `pel-gas-natural.parquet`, `pel-queima-perda.parquet`, `pel-consumo-proprio.parquet` e `pel-gn-disponivel.parquet`.
-- Todas as colunas são texto, inclusive `ANO` e os volumes (vírgula decimal, sem ponto de milhar nas amostras). Os nomes são os da fonte (maiúsculas e acentos), sem a marca de ordem de bytes.
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
-- **Meses futuros com zero na série de petróleo.** `pel-petroleo` tem linhas para outubro a dezembro de 2026 (22 por mês, todas com `PRODUÇÃO` igual a `0`), embora o dado só vá até setembro; as outras cinco séries terminam em setembro de 2026. Zeros desses meses não são produção nula: descarte os meses posteriores ao último publicado.
+- **Meses futuros com zero na série de petróleo.** `pel-petroleo` tem linhas para outubro a dezembro de 2026 (22 por mês, todas com `producao` igual a `0`), embora o dado só vá até setembro; as outras cinco séries terminam em setembro de 2026. Zeros desses meses não são produção nula: descarte os meses posteriores ao último publicado.
 - **Zero é frequente.** 2.447 das 7.920 linhas de petróleo valem `0` (inclusive os três meses acima, 66 linhas): estados e localizações sem produção em um mês trazem a linha, com zero.
 - **Gás disponível pode ser negativo.** `pel-gn-disponivel` tem 683 linhas com valor negativo (por exemplo `-2,2737` em Bahia, mar, 2000-01), compatível com consumo, queima e reinjeção maiores que a produção, mas o metadado não descreve o cálculo.
-- **Nome da coluna de queima.** O metadado fala em `QUEIMA E PERDA`, mas o arquivo traz `QUEIMADO`; o valor soma queima e perda.
-- **Texto com vírgula decimal.** `PRODUÇÃO` é texto (`4030`, `137599,3333`); troque a vírgula por ponto antes do cast. Os meses vêm abreviados em maiúsculas (`JAN`...), não como número.
+- **Nome da coluna de queima.** O metadado fala em `QUEIMA E PERDA`, mas o arquivo traz `queimado`; o valor soma queima e perda.
+- **Texto com vírgula decimal.** `producao` é texto (`4030`, `137599,3333`); troque a vírgula por ponto antes do cast. Os meses vêm abreviados em maiúsculas (`JAN`...), não como número.
 - **Unidades diferentes por série.** Petróleo e LGN em m³; gás natural, queima, consumo e disponível em mil m³ (`1000m3` no nome do arquivo). Volumes de gás referem-se a 20 °C e 1 atm, segundo a planilha nacional.
-- **LGN sem localização.** `pel-lgn` não tem a coluna `LOCALIZAÇÃO` (6 colunas no lake, contra 7 nas demais séries); o LGN é separado nas UPGNs, e a ANP não o divide em terra e mar.
+- **LGN sem localização.** `pel-lgn` não tem a coluna `localizacao` (6 colunas no lake, contra 7 nas demais séries); o LGN é separado nas UPGNs, e a ANP não o divide em terra e mar.
 - **Dados pessoais.** Não há: dados agregados por estado.
 
 ## Exemplos

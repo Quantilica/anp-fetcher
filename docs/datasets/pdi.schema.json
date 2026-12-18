@@ -1,253 +1,229 @@
 {
   "fonte": "anp",
   "dataset": "pdi",
-  "gerado_em": "2026-12-15T12:03:03+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Área",
+      "nome": "nome_area",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Grupo Econômico",
+      "nome": "nome_grupo_economico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Valor da Obrigação",
+      "nome": "valor_obrigacao",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Empresa",
+      "nome": "nome_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "2019",
+      "nome": "valor_aporte_2019",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2020",
+      "nome": "valor_aporte_2020",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2021",
+      "nome": "valor_aporte_2021",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2022",
+      "nome": "valor_aporte_2022",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2023",
+      "nome": "valor_aporte_2023",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2024",
+      "nome": "valor_aporte_2024",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2025",
+      "nome": "valor_aporte_2025",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "2026",
+      "nome": "valor_aporte_2026",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Total por Empresa",
+      "nome": "valor_total_aportes",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Nº ANP",
+      "nome": "numero_anp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TITULO",
+      "nome": "titulo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMPRESA RESPONSÁVEL",
+      "nome": "nome_empresa_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DEMAIS PROPONENTES",
+      "nome": "nome_demais_proponentes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "QUALIFICAÇÃO",
+      "nome": "qualificacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "OBJETIVO",
+      "nome": "objetivo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ÁREA",
+      "nome": "nome_tema",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TEMA",
+      "nome": "nome_subtema",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SUBTEMA",
+      "nome": "nome_empresa_petrolifera_executora",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMPRESA PETROLÍFERA EXECUTORA",
+      "nome": "nome_empresa_brasileira_executora",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMPRESA BRASILEIRA EXECUTORA",
+      "nome": "nome_instituicao_executora",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "INSTITUIÇÃO EXECUTORA",
+      "nome": "nome_unidade_pesquisa_executora",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UNIDADE DE PESQUISA EXECUTORA",
+      "nome": "numero_autorizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nº AUTORIZAÇÃO",
+      "nome": "data_inicio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DATA INÍCIO",
+      "nome": "quantidade_prazo_meses",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "PRAZO",
+      "nome": "valor_clausula",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "VALOR CLAUSULA",
+      "nome": "numero_projeto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nº PROJETO",
+      "nome": "nome_empresa_petrolifera",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TÍTULO",
+      "nome": "data_termino",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "EMPRESA PETROLÍFERA",
+      "nome": "nome_instituicao_credenciada_executora",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATA DE INÍCIO",
+      "nome": "descricao_data_publicacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATA DE TÉRMINO",
+      "nome": "numero_credenciamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "INSTITUIÇÃO CREDENCIADA EXECUTORA",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "AUTORIZAÇÃO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "DATA DE PUBLICAÇÃO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Nº CRED.",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "UF",
-      "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

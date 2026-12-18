@@ -1,127 +1,121 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos",
-  "gerado_em": "2026-12-14T22:00:05+00:00",
+  "gerado_em": "2026-12-18T08:51:41+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Poço",
+      "nome": "nome_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Caixas",
+      "nome": "quantidade_caixas",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Depositária",
+      "nome": "nome_depositaria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Depósito",
+      "nome": "nome_deposito",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Cidade",
+      "nome": "nome_cidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Município/Estado do Depósito",
+      "nome": "descricao_municipio_estado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Poços e Levantamentos ↓",
+      "nome": "codigo_poco_levantamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Código API do poço",
+      "nome": "codigo_api_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nº de caixas de amostras de calha",
+      "nome": "quantidade_caixas_calha",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Nº de caixas de testemunhos",
+      "nome": "quantidade_caixas_testemunhos",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Nº de caixas de amostras laterais",
+      "nome": "quantidade_caixas_laterais",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Observações ↓",
+      "nome": "observacoes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia Sedimentar",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome do Poço ANP",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Profundidade da Amostra (m)",
+      "nome": "descricao_profundidade_amostra",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Quantidade de Lâminas Delgadas",
+      "nome": "quantidade_laminas_delgadas",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Quantidade de Lâminas Bioestratigráficas",
+      "nome": "quantidade_laminas_bioestratigraficas",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Tamanho das Lâminas* (LxAxP em milímetros)",
+      "nome": "descricao_tamanho_laminas",
       "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Observações**",
-      "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

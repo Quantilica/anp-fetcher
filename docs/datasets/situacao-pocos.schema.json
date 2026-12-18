@@ -1,151 +1,151 @@
 {
   "fonte": "anp",
   "dataset": "situacao-pocos",
-  "gerado_em": "2026-11-16T01:43:19+00:00",
+  "gerado_em": "2026-12-18T08:51:50+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Nome_poço_anp",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Campo",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Operador_atual",
+      "nome": "nome_operador_atual",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_início_perfuração",
+      "nome": "data_inicio_perfuracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_término_perfuração",
+      "nome": "data_termino_perfuracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_conclusão_poço",
+      "nome": "data_conclusao_poco",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_início_operação_(mês/ano)",
+      "nome": "competencia_inicio_operacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_última_operação_(mês/ano)",
+      "nome": "competencia_ultima_operacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_início_produção_(mês/ano)",
+      "nome": "competencia_inicio_producao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_última_produçaõ_(mês/ano)",
+      "nome": "competencia_ultima_producao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_início_injeção_(mês/ano)",
+      "nome": "competencia_inicio_injecao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_última_injeção_(mês/ano)",
+      "nome": "competencia_ultima_injecao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Em_operação_(produção_ou_injeção)",
+      "nome": "em_operacao",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "Ambiente",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Latitude_da_base",
+      "nome": "latitude_base",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Longitude_da_base",
+      "nome": "longitude_base",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Estado",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_de_referência_situação",
+      "nome": "data_referencia_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_atualização_da_situação",
+      "nome": "data_atualizacao_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Situação_do_poço",
+      "nome": "situacao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Método_de_elevação",
+      "nome": "metodo_elevacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Última_intervenção",
+      "nome": "tipo_ultima_intervencao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_última_intervenção",
+      "nome": "data_ultima_intervencao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     }
   ],

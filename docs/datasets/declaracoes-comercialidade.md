@@ -14,7 +14,7 @@ dataset:
   unidade: uma declaração de comercialidade (PAD, bloco e área de desenvolvimento) acumulada até o mês do arquivo
   granularidade:
     espacial: bloco e bacia; ambiente (terra ou mar) a partir de 2023-12; sem coordenadas
-    temporal: mês do arquivo (fotografia); `DATA DECLARAÇÃO COMERCIALIDADE` é a data do evento
+    temporal: mês do arquivo (fotografia); `data_declaracao_comercialidade` é a data do evento
   formato_bruto: CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho
   lake:
     estado: convertido
@@ -24,19 +24,19 @@ dataset:
     chave: []
     colunas: 12
   dados_pessoais:
-  - coluna: OPERADOR
+  - coluna: nome_operador
     categoria: nome de empresas (pessoas jurídicas) operadoras
-  - coluna: OPERADOR_DC
+  - coluna: nome_operador_declaracao
     categoria: nome de empresas (pessoas jurídicas) operadoras
   eras:
   - desde: 2023-02
-    mudanca: '7 colunas: `BLOCO` (singular) e `CAMPO/ ÁREA DE DESENVOLVIMENTO`, sem `AMBIENTE`; as datas do arquivo de 2023-02 vêm como `aaaa-mm-dd hh:mm:ss`'
+    mudanca: '7 colunas: `bloco` (singular) e `nome_campo_area_desenvolvimento`, sem `ambiente`; as datas do arquivo de 2023-02 vêm como `aaaa-mm-dd hh:mm:ss`'
   - desde: 2023-12
-    mudanca: '8 colunas: `BLOCO(S)`, `AMBIENTE` e `ÁREA DE DESENVOLVIMENTO` (a coluna `CAMPO/ ÁREA DE DESENVOLVIMENTO` perde o prefixo); a amostra não tem os meses entre 2023-03 e 2023-12'
+    mudanca: '8 colunas: `bloco`, `ambiente` e `nome_area_desenvolvimento` (a coluna `nome_campo_area_desenvolvimento` perde o prefixo); a amostra não tem os meses entre 2023-03 e 2023-12'
   - desde: 2024-11
-    mudanca: '9 colunas: entra `REGIME CONTRATUAL`; a amostra não tem os meses entre 2023-12 e 2024-11'
+    mudanca: '9 colunas: entra `regime_contratual`; a amostra não tem os meses entre 2023-12 e 2024-11'
   - desde: 2026-07
-    mudanca: '10 colunas: entra `OPERADOR_DC`; `RODADA` e `REGIME CONTRATUAL` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`)'
+    mudanca: '10 colunas: entra `nome_operador_declaracao`; `nome_rodada` e `regime_contratual` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`)'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -60,15 +60,15 @@ Fotografia mensal das declarações de comercialidade de descobertas feitas nos 
 | Periodicidade | mensal (metadados da ANP); o lake guarda uma fotografia por mês |
 | Cobertura | 2023-02 a em-curso |
 | Unidade (uma linha) | uma declaração de comercialidade (PAD, bloco e área de desenvolvimento) acumulada até o mês do arquivo |
-| Granularidade | espacial: bloco e bacia; ambiente (terra ou mar) a partir de 2023-12; sem coordenadas; temporal: mês do arquivo (fotografia); `DATA DECLARAÇÃO COMERCIALIDADE` é a data do evento |
+| Granularidade | espacial: bloco e bacia; ambiente (terra ou mar) a partir de 2023-12; sem coordenadas; temporal: mês do arquivo (fotografia); `data_declaracao_comercialidade` é a data do evento |
 | Formato bruto | CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
 | Colunas | 12 |
 | Unidades de medida | — |
-| Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras); `OPERADOR_DC` (nome de empresas (pessoas jurídicas) operadoras) |
-| Eras | 2023-02: 7 colunas: `BLOCO` (singular) e `CAMPO/ ÁREA DE DESENVOLVIMENTO`, sem `AMBIENTE`; as datas do arquivo de 2023-02 vêm como `aaaa-mm-dd hh:mm:ss`; 2023-12: 8 colunas: `BLOCO(S)`, `AMBIENTE` e `ÁREA DE DESENVOLVIMENTO` (a coluna `CAMPO/ ÁREA DE DESENVOLVIMENTO` perde o prefixo); a amostra não tem os meses entre 2023-03 e 2023-12; 2024-11: 9 colunas: entra `REGIME CONTRATUAL`; a amostra não tem os meses entre 2023-12 e 2024-11; 2026-07: 10 colunas: entra `OPERADOR_DC`; `RODADA` e `REGIME CONTRATUAL` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`) |
+| Dados pessoais | `nome_operador` (nome de empresas (pessoas jurídicas) operadoras); `nome_operador_declaracao` (nome de empresas (pessoas jurídicas) operadoras) |
+| Eras | 2023-02: 7 colunas: `bloco` (singular) e `nome_campo_area_desenvolvimento`, sem `ambiente`; as datas do arquivo de 2023-02 vêm como `aaaa-mm-dd hh:mm:ss`; 2023-12: 8 colunas: `bloco`, `ambiente` e `nome_area_desenvolvimento` (a coluna `nome_campo_area_desenvolvimento` perde o prefixo); a amostra não tem os meses entre 2023-03 e 2023-12; 2024-11: 9 colunas: entra `regime_contratual`; a amostra não tem os meses entre 2023-12 e 2024-11; 2026-07: 10 colunas: entra `nome_operador_declaracao`; `nome_rodada` e `regime_contratual` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -82,8 +82,8 @@ Fotografia mensal das declarações de comercialidade de descobertas feitas nos 
 ## Conteúdo
 
 - **O que é uma linha:** uma declaração de comercialidade, identificada pelo par PAD e área de desenvolvimento. O acumulado cresce com o tempo: de 249 linhas em 2023-02 a 272 em 2026-07 na amostra (descontadas as 2 linhas de rodapé dos arquivos que as têm).
-- **`CÓDIGO DO PAD` não é único:** na amostra, 2025-09 tem 268 linhas e 238 códigos distintos, porque um PAD pode dar origem a mais de uma área de desenvolvimento ou cobrir mais de um bloco.
-- **Datas:** `DATA DECLARAÇÃO COMERCIALIDADE` cobre declarações antigas (por exemplo, 19/12/2005 e 21/07/2006 na amostra) e recentes (27/10/2025 no arquivo de 2026-07).
+- **`codigo_pad` não é único:** na amostra, 2025-09 tem 268 linhas e 238 códigos distintos, porque um PAD pode dar origem a mais de uma área de desenvolvimento ou cobrir mais de um bloco.
+- **Datas:** `data_declaracao_comercialidade` cobre declarações antigas (por exemplo, 19/12/2005 e 21/07/2006 na amostra) e recentes (27/10/2025 no arquivo de 2026-07).
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -96,27 +96,28 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP (documento «Declarações de comercialidade na fase de exploração», seção Colunas), com os nomes antigos das colunas mapeados para os do dicionário. `OPERADOR_DC` não consta do dicionário. O lake guarda tudo como texto.
+O Parquet é tipado pelo contrato de colunas (`contratos/declaracoes-comercialidade.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm dos metadados da ANP (documento «Declarações de comercialidade na fase de exploração», seção Colunas), com os nomes antigos das colunas mapeados para os do dicionário. `nome_operador_declaracao` não consta do dicionário. O lake guarda tudo como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CÓDIGO DO PAD` | `CÓDIGO DO PAD` | texto | Código do PAD (Plano de Avaliação de Descobertas), que corresponde ao nome da acumulação principal da área do PAD | — | todo |
-| `BLOCO` | `BLOCO` | texto | Nome do bloco exploratório: parte de uma bacia sedimentar, de superfície poligonal, onde se fazem atividades de exploração ou produção de petróleo e gás natural | — | 2023-02 a 2023-03 |
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar onde está o bloco | — | todo |
-| `OPERADOR` | `OPERADOR` | texto | Empresa designada pelos consorciados para conduzir as operações na área sob contrato (nome fantasia) | — | todo |
-| `RODADA` | `RODADA` | texto | Rodada de licitação (ou ciclo de oferta permanente) de origem do bloco; pode listar mais de uma, separadas por vírgula, quando a linha reúne blocos de rodadas diferentes | — | todo |
-| `DATA DECLARAÇÃO COMERCIALIDADE` | `DATA DECLARAÇÃO COMERCIALIDADE` | texto | Data da declaração de comercialidade, em que o concessionário comunica à ANP a descoberta comercial (dd/mm/aaaa; no arquivo de 2023-02, aaaa-mm-dd hh:mm:ss) | — | todo |
-| `CAMPO/ ÁREA DE DESENVOLVIMENTO` | `CAMPO/ ÁREA DE DESENVOLVIMENTO` | texto | Nome do campo ou da área de desenvolvimento (nome da coluna na versão mais antiga do arquivo; equivale a ÁREA DE DESENVOLVIMENTO) | — | 2023-02 a 2023-03 |
-| `AMBIENTE` | `AMBIENTE` | texto | Localização do bloco por ambiente: terra ou mar (a caixa do texto varia entre os arquivos: TERRA, Terra, MAR, Mar) | — | 2023-12 a 2026-07 |
-| `BLOCO(S)` | `BLOCO(S)` | texto | Nome do bloco ou dos blocos exploratórios da área; vários blocos aparecem separados por vírgula | — | 2023-12 a 2026-07 |
-| `ÁREA DE DESENVOLVIMENTO` | `ÁREA DE DESENVOLVIMENTO` | texto | Nome da área de desenvolvimento: área produtora de petróleo ou gás natural, de um ou mais reservatórios, a profundidades variáveis | — | 2023-12 a 2026-07 |
-| `REGIME CONTRATUAL` | `REGIME CONTRATUAL` | texto | Modalidade do regime contratual da área: Concessão ou Partilha | — | 2024-11 a 2026-07 |
-| `OPERADOR_DC` | `OPERADOR_DC` | texto | Operador no momento da declaração de comercialidade (descrição deduzida do nome e dos valores observados: difere de `OPERADOR` em 93 das 272 linhas de 2026-07); não consta do dicionário da ANP | — | 2026-07 |
+| `codigo_pad` | `CÓDIGO DO PAD` | texto | Código do Programa de Avaliação de Descoberta (PAD). | — | 2023-02 a 2026-07 |
+| `bloco` | `BLOCO` / `BLOCO(S)` | texto | Bloco, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `data_declaracao_comercialidade` | `DATA DECLARAÇÃO COMERCIALIDADE` | data | Data da declaração de comercialidade. | — | 2023-02 a 2026-07 |
+| `nome_campo_area_desenvolvimento` | `CAMPO/ ÁREA DE DESENVOLVIMENTO` | texto | Nome do campo ou da área de desenvolvimento declarada comercial. | — | 2023-02 a 2026-07 |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_area_desenvolvimento` | `ÁREA DE DESENVOLVIMENTO` | texto | Nome da área de desenvolvimento, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `regime_contratual` | `REGIME CONTRATUAL` | texto | Regime contratual: concessão, partilha ou ambos. | — | 2023-02 a 2026-07 |
+| `nome_operador_declaracao` | `OPERADOR_DC` | texto | Operador na declaração de comercialidade, como a fonte publica. | — | 2023-02 a 2026-07 |
 
 ## No lake
 
 - Dataset `anp/declaracoes-comercialidade`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `declaracoes-comercialidade_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços). Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
 
 ## Cuidados de uso
@@ -126,8 +127,8 @@ As descrições vêm dos metadados da ANP (documento «Declarações de comercia
 - **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). Normalize antes de converter para data.
 - **Colunas entram e saem com o tempo** (ver as eras); ao empilhar meses use `union_by_name` e espere nulos nas colunas novas.
 - **Rodapé com texto de filtro.** O texto «Filtros aplicados: CAMPO não é Gavião Mateiro-errado» é uma anotação do painel (um filtro de campo mal nomeado), não um dado.
-- **Dois nomes de coluna para o mesmo campo.** `BLOCO`/`BLOCO(S)` e `CAMPO/ ÁREA DE DESENVOLVIMENTO`/`ÁREA DE DESENVOLVIMENTO` são o mesmo campo em eras diferentes; junte-os com `coalesce` ao empilhar meses.
-- **`AMBIENTE` e `REGIME CONTRATUAL` escritos de formas diferentes** (`Terra`, `Mar`, `Concessão`, `Partilha`), sem a variação de caixa dos conjuntos de blocos sob contrato; confira antes de filtrar.
+- **Dois nomes de coluna para o mesmo campo.** `bloco`/`bloco` e `nome_campo_area_desenvolvimento`/`nome_area_desenvolvimento` são o mesmo campo em eras diferentes; junte-os com `coalesce` ao empilhar meses.
+- **`ambiente` e `regime_contratual` escritos de formas diferentes** (`Terra`, `Mar`, `Concessão`, `Partilha`), sem a variação de caixa dos conjuntos de blocos sob contrato; confira antes de filtrar.
 
 ## Exemplos
 

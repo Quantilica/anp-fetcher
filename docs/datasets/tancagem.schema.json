@@ -1,14 +1,14 @@
 {
   "fonte": "anp",
   "dataset": "tancagem",
-  "gerado_em": "2026-12-14T22:00:41+00:00",
+  "gerado_em": "2026-12-18T08:51:50+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "Data",
+      "nome": "data_referencia",
       "tipos": [
         "date32[day]"
       ],
@@ -16,87 +16,87 @@
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "NomeEmpresarial",
+      "nome": "razao_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Uf",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Municipio",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Cnpj",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "CodInstalacao",
+      "nome": "codigo_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Segmento",
+      "nome": "nome_segmento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "DetalheInstalacao",
+      "nome": "descricao_detalhe_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Tag",
+      "nome": "tag_unidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "TipoDaUnidade",
+      "nome": "tipo_unidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "GrupoDeProdutos",
+      "nome": "nome_grupo_produtos",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2022-06",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "TancagemM3",
+      "nome": "capacidade_tancagem",
       "tipos": [
         "double"
       ],

@@ -24,24 +24,24 @@ dataset:
     chave:
     - ano
     - mes
-    - BLOCO
+    - nome_bloco
     colunas: 22
   unidades_de_medida:
-    ÁREA (MIL km²): mil km²
-    UTs COMPROMISSADAS: unidades de trabalho (UT)
-    QTD POÇOS PERFURADOS: poços (contagem)
+    area: mil km²
+    quantidade_uts_compromissadas: unidades de trabalho (UT)
+    quantidade_pocos_perfurados: poços (contagem)
   dados_pessoais:
-  - coluna: OPERADOR
+  - coluna: nome_operador
     categoria: nome de empresas (pessoas jurídicas) operadoras e contratadas
-  - coluna: CONTRATADOS
+  - coluna: descricao_contratados
     categoria: nome de empresas (pessoas jurídicas) operadoras e contratadas
   eras:
   - desde: 2023-04
-    mudanca: '20 colunas: sem `BACIAS AGRUPADAS` nem `REGIME CONTRATUAL`, e `BACIA` vem antes de `AMBIENTE`'
+    mudanca: '20 colunas: sem `nome_bacias_agrupadas` nem `regime_contratual`, e `nome_bacia` vem antes de `ambiente`'
   - desde: 2024-02
-    mudanca: '22 colunas: entram `BACIAS AGRUPADAS` e `REGIME CONTRATUAL` e a ordem passa a `AMBIENTE`, `BACIAS AGRUPADAS`, `BACIA`; a amostra não tem os meses entre 2023-05 e 2024-02, então o mês exato da mudança não foi conferido'
+    mudanca: '22 colunas: entram `nome_bacias_agrupadas` e `regime_contratual` e a ordem passa a `ambiente`, `nome_bacias_agrupadas`, `nome_bacia`; a amostra não tem os meses entre 2023-05 e 2024-02, então o mês exato da mudança não foi conferido'
   - desde: 2024-12
-    mudanca: '`REGIME CONTRATUAL` passa a trazer também `OP4_BE` e `OPartilha` (valores de rodada/ciclo da oferta permanente no lugar do regime) em parte dos blocos'
+    mudanca: '`regime_contratual` passa a trazer também `OP4_BE` e `OPartilha` (valores de rodada/ciclo da oferta permanente no lugar do regime) em parte dos blocos'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -69,11 +69,11 @@ Fotografia mensal dos blocos exploratórios que estão sob contrato de exploraç
 | Formato bruto | CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
-| Chave | `ano`, `mes`, `BLOCO` |
+| Chave | `ano`, `mes`, `nome_bloco` |
 | Colunas | 22 |
-| Unidades de medida | `ÁREA (MIL km²)`: mil km²; `UTs COMPROMISSADAS`: unidades de trabalho (UT); `QTD POÇOS PERFURADOS`: poços (contagem) |
-| Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras e contratadas); `CONTRATADOS` (nome de empresas (pessoas jurídicas) operadoras e contratadas) |
-| Eras | 2023-04: 20 colunas: sem `BACIAS AGRUPADAS` nem `REGIME CONTRATUAL`, e `BACIA` vem antes de `AMBIENTE`; 2024-02: 22 colunas: entram `BACIAS AGRUPADAS` e `REGIME CONTRATUAL` e a ordem passa a `AMBIENTE`, `BACIAS AGRUPADAS`, `BACIA`; a amostra não tem os meses entre 2023-05 e 2024-02, então o mês exato da mudança não foi conferido; 2024-12: `REGIME CONTRATUAL` passa a trazer também `OP4_BE` e `OPartilha` (valores de rodada/ciclo da oferta permanente no lugar do regime) em parte dos blocos |
+| Unidades de medida | `area`: mil km²; `quantidade_uts_compromissadas`: unidades de trabalho (UT); `quantidade_pocos_perfurados`: poços (contagem) |
+| Dados pessoais | `nome_operador` (nome de empresas (pessoas jurídicas) operadoras e contratadas); `descricao_contratados` (nome de empresas (pessoas jurídicas) operadoras e contratadas) |
+| Eras | 2023-04: 20 colunas: sem `nome_bacias_agrupadas` nem `regime_contratual`, e `nome_bacia` vem antes de `ambiente`; 2024-02: 22 colunas: entram `nome_bacias_agrupadas` e `regime_contratual` e a ordem passa a `ambiente`, `nome_bacias_agrupadas`, `nome_bacia`; a amostra não tem os meses entre 2023-05 e 2024-02, então o mês exato da mudança não foi conferido; 2024-12: `regime_contratual` passa a trazer também `OP4_BE` e `OPartilha` (valores de rodada/ciclo da oferta permanente no lugar do regime) em parte dos blocos |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -87,10 +87,10 @@ Fotografia mensal dos blocos exploratórios que estão sob contrato de exploraç
 
 ## Conteúdo
 
-- **O que é uma linha:** um bloco sob contrato num mês. Na amostra, `BLOCO` é único dentro de cada arquivo (275 linhas de dados em 2023-04, 251 em 2024-02, 420 em 2024-12, 400 em 2025-10 e 419 em 2026-07, sem as 2 linhas de rodapé que os quatro primeiros arquivos carregam), enquanto `CONTRATO` repete quando um contrato reúne mais de um bloco (400 linhas e 398 contratos distintos em 2025-10).
-- **Fase e período:** `PERÍODO` diz em que etapa o bloco está (valores observados: 1º PE, 2º PE, SUSPENSO e PRORROGADO POR PAD) e `FASE EXPLORATÓRIA VENCIMENTO` o prazo final; `PRESENÇA PAD` marca blocos com plano de avaliação de descobertas (266 de 2.043 linhas da amostra).
+- **O que é uma linha:** um bloco sob contrato num mês. Na amostra, `nome_bloco` é único dentro de cada arquivo (275 linhas de dados em 2023-04, 251 em 2024-02, 420 em 2024-12, 400 em 2025-10 e 419 em 2026-07, sem as 2 linhas de rodapé que os quatro primeiros arquivos carregam), enquanto `numero_contrato` repete quando um contrato reúne mais de um bloco (400 linhas e 398 contratos distintos em 2025-10).
+- **Fase e período:** `nome_periodo_exploratorio` diz em que etapa o bloco está (valores observados: 1º PE, 2º PE, SUSPENSO e PRORROGADO POR PAD) e `data_vencimento_fase_exploratoria` o prazo final; `possui_pad` marca blocos com plano de avaliação de descobertas (266 de 2.043 linhas da amostra).
 - **Ambiente:** 1.261 linhas de terra e 782 de mar na amostra (soma dos seis arquivos da amostra, sem as linhas de rodapé).
-- **Metadados da ANP:** descrevem 21 campos (inclusive `BACIAS AGRUPADAS`); o arquivo atual tem 22 colunas, e `REGIME CONTRATUAL` não consta do dicionário deste conjunto.
+- **Metadados da ANP:** descrevem 21 campos (inclusive `nome_bacias_agrupadas`); o arquivo atual tem 22 colunas, e `regime_contratual` não consta do dicionário deste conjunto.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -103,38 +103,40 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP (documento «Blocos sob contrato», seção Colunas); onde o nome da coluna do arquivo difere do nome do dicionário, vale a descrição do dicionário para o campo correspondente. A descrição de `REGIME CONTRATUAL`, ausente deste dicionário, vem dos dicionários dos demais conjuntos da fase de exploração (PADs e declarações de comercialidade).
+O Parquet é tipado pelo contrato de colunas (`contratos/blocos-contrato.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm dos metadados da ANP (documento «Blocos sob contrato», seção Colunas); onde o nome da coluna do arquivo difere do nome do dicionário, vale a descrição do dicionário para o campo correspondente. A descrição de `regime_contratual`, ausente deste dicionário, vem dos dicionários dos demais conjuntos da fase de exploração (PADs e declarações de comercialidade).
 O dicionário define o tipo como texto, data, número inteiro e número decimal, mas o lake guarda tudo como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `BLOCO` | `BLOCO` | texto | Nome do bloco exploratório: parte de uma bacia sedimentar, de superfície poligonal, onde se fazem atividades de exploração ou produção de petróleo e gás natural | — | todo |
-| `CONTRATO` | `CONTRATO` | texto | Código do contrato de E&P assinado entre o agente econômico e a ANP (número do processo, sem pontuação); um contrato pode cobrir mais de um bloco | — | todo |
-| `OPERADOR` | `OPERADOR` | texto | Empresa designada pelos consorciados para conduzir as operações na área sob contrato (nome fantasia) | — | todo |
-| `CONTRATADOS` | `CONTRATADOS` | texto | Empresas contratadas e sua participação percentual no contrato; o operador vem marcado com asterisco (observado nos valores) | — | todo |
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar onde está o bloco | — | todo |
-| `AMBIENTE` | `AMBIENTE` | texto | Localização do bloco por ambiente: terra ou mar (a caixa do texto varia entre os arquivos: TERRA, Terra, MAR, Mar) | — | todo |
-| `ÁREA (MIL km²)` | `ÁREA (MIL km²)` | texto | Área do bloco delimitada pelo polígono contratual, ou a parcela que o concessionário retém após devoluções parciais, em mil km² (vírgula decimal) | — | todo |
-| `RODADA` | `RODADA` | texto | Rodada de licitação (ou ciclo de oferta permanente) de origem do bloco; pode listar mais de uma, separadas por vírgula, quando a linha reúne blocos de rodadas diferentes | — | todo |
-| `PERÍODO` | `PERÍODO` | texto | Período exploratório em que o bloco está (1º PE, 2º PE, 3º PE, período único, SUSPENSO ou PRORROGADO POR PAD, conforme os valores observados) | — | todo |
-| `PRESENÇA PAD` | `PRESENÇA PAD` | texto | Indica se há ou houve plano de avaliação de descobertas (PAD): «HÁ/HOUVE PAD» ou «NÃO HÁ/HOUVE PAD» | — | todo |
-| `DATA ASSINATURA CONTRATO` | `DATA ASSINATURA CONTRATO` | texto | Data em que o contrato de E&P foi assinado (dd/mm/aaaa) | — | todo |
-| `DATA INÍCIO SUSPENSÃO` | `DATA INÍCIO SUSPENSÃO` | texto | Data em que a suspensão do contrato começou (dd/mm/aaaa); vazia se o contrato não está ou não esteve suspenso | — | todo |
-| `1º PE VENCIMENTO` | `1º PE VENCIMENTO` | texto | Data de vencimento do 1º período exploratório | — | todo |
-| `2º PE VENCIMENTO` | `2º PE VENCIMENTO` | texto | Data de vencimento do 2º período exploratório | — | todo |
-| `3º PE VENCIMENTO` | `3º PE VENCIMENTO` | texto | Data de vencimento do 3º período exploratório | — | todo |
-| `ÚLTIMO PAD VENCIMENTO` | `ÚLTIMO PAD VENCIMENTO` | texto | Data de vencimento do último plano de avaliação de descobertas (PAD) | — | todo |
-| `FASE EXPLORATÓRIA VENCIMENTO` | `FASE EXPLORATÓRIA VENCIMENTO` | texto | Data de vencimento da fase exploratória: a do último período exploratório ou a do último PAD, quando a fase está prorrogada por PAD | — | todo |
-| `UTs COMPROMISSADAS` | `UTs COMPROMISSADAS` | texto | Unidades de trabalho (UT) comprometidas no programa exploratório mínimo do contrato; a UT é a unidade que converte os diferentes trabalhos exploratórios | — | todo |
-| `QTD POÇOS PERFURADOS` | `QTD POÇOS PERFURADOS` | texto | Número de poços perfurados na área contratada até a divulgação do arquivo | — | todo |
-| `POÇOS PERFURADOS` | `POÇOS PERFURADOS` | texto | Nome(s) ANP do(s) poço(s) perfurado(s) na área contratada (categorias 1 a 6 da RANP nº 699/2017), separados por vírgula | — | todo |
-| `BACIAS AGRUPADAS` | `BACIAS AGRUPADAS` | texto | Agrupamento das bacias sedimentares: Margem Equatorial, Margem Leste, Maduras (terrestres) e Nova Fronteira (terrestres); o dicionário da ANP lista as bacias de cada grupo | — | 2024-02 a 2026-07 |
-| `REGIME CONTRATUAL` | `REGIME CONTRATUAL` | texto | Modalidade do regime contratual da área: Concessão ou Partilha | — | 2024-02 a 2026-07 |
+| `nome_bloco` | `BLOCO` | texto | Nome (código) do bloco exploratório. | — | 2023-04 a 2026-07 |
+| `numero_contrato` | `CONTRATO` | texto | Número do contrato de exploração, como a fonte publica. | — | 2023-04 a 2026-07 |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-04 a 2026-07 |
+| `descricao_contratados` | `CONTRATADOS` | texto | Empresas contratadas e suas participações (o operador vem marcado com asterisco), como a fonte publica. | — | 2023-04 a 2026-07 |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-04 a 2026-07 |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-04 a 2026-07 |
+| `area` | `ÁREA (MIL km²)` | número | Área do bloco; os arquivos de 2023 em diante usam ponto decimal e os anteriores, vírgula. | mil km² | 2023-04 a 2026-07 |
+| `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | 2023-04 a 2026-07 |
+| `nome_periodo_exploratorio` | `PERÍODO` | texto | Período exploratório em que o bloco está (1º PE, 2º PE, suspenso, prorrogado por PAD...). | — | 2023-04 a 2026-07 |
+| `possui_pad` | `PRESENÇA PAD` | lógico | Se há ou houve Programa de Avaliação de Descoberta (PAD) no bloco. | — | 2023-04 a 2026-07 |
+| `data_assinatura_contrato` | `DATA ASSINATURA CONTRATO` | data | Data de assinatura do contrato. | — | 2023-04 a 2026-07 |
+| `data_inicio_suspensao` | `DATA INÍCIO SUSPENSÃO` | data | Data de início da suspensão do prazo do contrato. | — | 2023-04 a 2026-07 |
+| `data_vencimento_1o_periodo_exploratorio` | `1º PE VENCIMENTO` | data | Data de vencimento do 1º período exploratório. | — | 2023-04 a 2026-07 |
+| `data_vencimento_2o_periodo_exploratorio` | `2º PE VENCIMENTO` | data | Data de vencimento do 2º período exploratório. | — | 2023-04 a 2026-07 |
+| `data_vencimento_3o_periodo_exploratorio` | `3º PE VENCIMENTO` | data | Data de vencimento do 3º período exploratório. | — | 2023-04 a 2026-07 |
+| `data_vencimento_ultimo_pad` | `ÚLTIMO PAD VENCIMENTO` | data | Data de vencimento do último Programa de Avaliação de Descoberta. | — | 2023-04 a 2026-07 |
+| `data_vencimento_fase_exploratoria` | `FASE EXPLORATÓRIA VENCIMENTO` | data | Data de vencimento da fase exploratória. | — | 2023-04 a 2026-07 |
+| `quantidade_uts_compromissadas` | `UTs COMPROMISSADAS` | número | Unidades de trabalho (UT) compromissadas no programa exploratório mínimo. | UT | 2023-04 a 2026-07 |
+| `quantidade_pocos_perfurados` | `QTD POÇOS PERFURADOS` | inteiro | Quantidade de poços perfurados no bloco. | — | 2023-04 a 2026-07 |
+| `nomes_pocos_perfurados` | `POÇOS PERFURADOS` | texto | Nomes dos poços perfurados, separados por vírgula, como a fonte publica. | — | 2023-04 a 2026-07 |
+| `nome_bacias_agrupadas` | `BACIAS AGRUPADAS` | texto | Grupo de bacias a que o bloco pertence (maduras, nova fronteira, margem leste...). | — | 2023-04 a 2026-07 |
+| `regime_contratual` | `REGIME CONTRATUAL` | texto | Regime contratual: concessão, partilha, cessão onerosa. | — | 2023-04 a 2026-07 |
 
 ## No lake
 
 - Dataset `anp/blocos-contrato`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `blocos-contrato_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços). Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
 
 ## Cuidados de uso
@@ -143,9 +145,9 @@ O dicionário define o tipo como texto, data, número inteiro e número decimal,
 - **Linhas de rodapé e linhas vazias viram dados.** Os arquivos do painel trazem, depois dos dados, uma linha em branco e uma linha de texto com os filtros do painel (por exemplo, «Nenhum filtro aplicado» ou «Filtros aplicados: ...»), que o conversor grava como duas linhas quase totalmente nulas, uma delas com o texto na primeira coluna. Na amostra, os rodapés estão nos arquivos de 2023-04, 2023-05, 2024-02 e 2024-12 e não estão nos de 2025-10 e 2026-07. Descarte as linhas em que a coluna de identificação seja nula ou comece por «Filtro»/«Nenhum filtro».
 - **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). Normalize antes de converter para data.
 - **Colunas entram e saem com o tempo** (ver as eras); ao empilhar meses use `union_by_name` e espere nulos nas colunas novas.
-- **`REGIME CONTRATUAL` com valores que não são regime.** Nos arquivos de 2024-12 e 2025-10 da amostra, 181 e 184 linhas trazem `OP4_BE` (nome do ciclo de oferta permanente, o mesmo valor de `RODADA`) e uma traz `OPartilha`, em vez de Concessão ou Partilha; o defeito está no CSV da fonte (conferido no arquivo bruto de 2024-12). Em 2026-07 só restam `Concessão`, `Partilha` e `OPartilha`.
-- **Nomes de coluna diferentes do dicionário.** O arquivo traz `DATA ASSINATURA CONTRATO` e `QTD POÇOS PERFURADOS`, e o dicionário escreve `DATA DA ASSINATURA CONTRATO` e `QTD DE POÇOS PERFURADOS`.
-- **`CONTRATADOS` é texto composto.** Participações e operador (asterisco) vêm numa só cadeia, por exemplo `*Petrobras - 50%, BP Energy - 50%`; separe por vírgula e extraia os percentuais para analisar o consórcio.
+- **`regime_contratual` com valores que não são regime.** Nos arquivos de 2024-12 e 2025-10 da amostra, 181 e 184 linhas trazem `OP4_BE` (nome do ciclo de oferta permanente, o mesmo valor de `nome_rodada`) e uma traz `OPartilha`, em vez de Concessão ou Partilha; o defeito está no CSV da fonte (conferido no arquivo bruto de 2024-12). Em 2026-07 só restam `Concessão`, `Partilha` e `OPartilha`.
+- **Nomes de coluna diferentes do dicionário.** O arquivo traz `data_assinatura_contrato` e `quantidade_pocos_perfurados`, e o dicionário escreve `DATA DA ASSINATURA CONTRATO` e `QTD DE POÇOS PERFURADOS`.
+- **`descricao_contratados` é texto composto.** Participações e operador (asterisco) vêm numa só cadeia, por exemplo `*Petrobras - 50%, BP Energy - 50%`; separe por vírgula e extraia os percentuais para analisar o consórcio.
 - **Operador e contratados são pessoas jurídicas.** Os nomes de empresas são informação pública do contrato; não há dado de pessoa física na amostra.
 
 ## Exemplos

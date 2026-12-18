@@ -14,7 +14,7 @@ dataset:
   unidade: um produtor de biodiesel numa UF num mês (2005 a 2023); uma grande região num mês (biodiesel de 2024 em diante); ou um tipo de etanol numa UF num mês
   granularidade:
     espacial: UF (e produtor) ou grande região, conforme o arquivo
-    temporal: mês (`ANO` e `MÊS`)
+    temporal: mês (`ano` e `mes`)
   formato_bruto: CSV com separador `;`, vírgula decimal e UTF-8 com BOM; três arquivos
   lake:
     estado: convertido
@@ -22,9 +22,9 @@ dataset:
     chave: []
     colunas: 7
   unidades_de_medida:
-    PRODUÇÃO: m³
+    producao: m³
   dados_pessoais:
-  - coluna: PRODUTOR
+  - coluna: nome_produtor
     categoria: nome de produtor de biodiesel (pessoa jurídica)
   eras:
   - desde: '2005'
@@ -56,14 +56,14 @@ Três arquivos CSV da ANP com a produção de biocombustíveis em m³: biodiesel
 | Periodicidade | mensal; a página informa atualização até o último dia do mês seguinte (arquivos atualizados em 15/10/2026 e 28/10/2026, com dados até setembro de 2026) |
 | Cobertura | 2005-01 a 2026-09 |
 | Unidade (uma linha) | um produtor de biodiesel numa UF num mês (2005 a 2023); uma grande região num mês (biodiesel de 2024 em diante); ou um tipo de etanol numa UF num mês |
-| Granularidade | espacial: UF (e produtor) ou grande região, conforme o arquivo; temporal: mês (`ANO` e `MÊS`) |
+| Granularidade | espacial: UF (e produtor) ou grande região, conforme o arquivo; temporal: mês (`ano` e `mes`) |
 | Formato bruto | CSV com separador `;`, vírgula decimal e UTF-8 com BOM; três arquivos |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 7 |
-| Unidades de medida | `PRODUÇÃO`: m³ |
-| Dados pessoais | `PRODUTOR` (nome de produtor de biodiesel (pessoa jurídica)) |
+| Unidades de medida | `producao`: m³ |
+| Dados pessoais | `nome_produtor` (nome de produtor de biodiesel (pessoa jurídica)) |
 | Eras | 2005: biodiesel por UF e produtor de janeiro de 2005 a dezembro de 2023 (arquivo `producao-biodiesel-m3-2005-2023.csv`); 2012: etanol anidro e hidratado por UF desde janeiro de 2012; 2024: biodiesel só por grande região (sem UF nem produtor), de janeiro de 2024 em diante, no arquivo `producao-biodiesel-m3-2024-2026.csv`; nele o mês vem por extenso (`Janeiro`) e não abreviado (`JAN`) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -81,22 +81,24 @@ Três arquivos CSV da ANP com a produção de biocombustíveis em m³: biodiesel
 - **`pba-biodiesel-2005-2023`**: 23.864 linhas, de 2005-01 a 2023-12, uma por mês, UF e produtor (105 produtores em 17 UFs); 16.376 linhas têm produção zero. A soma de 2023 (7.532.436 m³) é a mesma da planilha de totais do grupo `pb`.
 - **`pba-biodiesel-2024-2026`**: 165 linhas, de 2024-01 a 2026-09, uma por mês e grande região (33 meses × 5 regiões); produção de 9,05 milhões de m³ em 2024, 9,84 milhões em 2025 e 7,75 milhões de janeiro a setembro de 2026.
 - **`pba-etanol`**: 9.558 linhas, de 2012-01 a 2026-09 (177 meses × 27 UFs × 2 tipos de etanol), grade completa; 4.404 linhas têm produção zero (UF sem produção do tipo no mês). A soma de 2024 (36.961.311 m³) é a mesma da planilha de totais do grupo `pb`.
-- **Chave.** Em cada arquivo as combinações (`ANO`, `MÊS`, UF e produtor; `ANO`, `MÊS` e região; `ANO`, `MÊS`, UF e produto) não se repetem na amostra; como as colunas diferem, a chave do conjunto não é declarada.
+- **Chave.** Em cada arquivo as combinações (`ano`, `mes`, UF e produtor; `ano`, `mes` e região; `ano`, `mes`, UF e produto) não se repetem na amostra; como as colunas diferem, a chave do conjunto não é declarada.
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP (um PDF por arquivo). `ANO` e `MÊS` são texto; `PRODUÇÃO` é decimal (a vírgula decimal é convertida).
-As colunas `UNIDADE DA FEDERAÇÃO`, `PRODUTOR` e `PRODUTO` não existem no arquivo de biodiesel de 2024 em diante (veja a coluna Arquivos).
+O Parquet é tipado pelo contrato de colunas (`contratos/pb-abertos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `ANO` | `ANO` | texto | Ano de referência, com quatro dígitos | — | — | `pba-biodiesel`, `pba-etanol` |
-| `MÊS` | `MÊS` | texto | Mês de referência: abreviado em três letras maiúsculas (`JAN` a `DEZ`) nos arquivos de biodiesel de 2005 a 2023 e de etanol; por extenso (`Janeiro` a `Dezembro`) no de biodiesel de 2024 a 2026 | JAN = janeiro; FEV = fevereiro; MAR = março; ABR = abril; MAI = maio; JUN = junho; JUL = julho; AGO = agosto; SET = setembro; OUT = outubro; NOV = novembro; DEZ = dezembro | — | `pba-biodiesel`, `pba-etanol` |
-| `GRANDE REGIÃO` | `GRANDE REGIÃO` | texto | Grande região do Brasil; no arquivo de etanol a grafia é `REGIÃO CENTRO OESTE` (sem hífen) | REGIÃO CENTRO-OESTE = Centro-Oeste; REGIÃO NORDESTE = Nordeste; REGIÃO NORTE = Norte; REGIÃO SUDESTE = Sudeste; REGIÃO SUL = Sul | — | `pba-biodiesel`, `pba-etanol` |
-| `UNIDADE DA FEDERAÇÃO` | `UNIDADE DA FEDERAÇÃO` | texto | Nome da unidade da federação do produtor (por exemplo `BAHIA`, `SÃO PAULO`), em maiúsculas; no arquivo de biodiesel de 2005 a 2023 só aparecem as 17 UFs com produção | — | — | `pba-biodiesel`, `pba-etanol` |
-| `PRODUTOR` | `PRODUTOR` | texto | Nome do produtor de biodiesel (B100): unidade produtora autorizada pela ANP, em maiúsculas, em geral com a marca ou a planta e, às vezes, o nome anterior entre parênteses (por exemplo `JBS (EX-BRACOL EX-BERTIN)`) | — | — | `pba-biodiesel` |
-| `PRODUTO` | `PRODUTO` | texto | Produto: `BIODIESEL` (arquivo de biodiesel) ou o tipo de etanol (arquivo de etanol) | BIODIESEL = biodiesel B100; ANIDRO = etanol anidro; HIDRATADO = etanol hidratado | — | `pba-biodiesel`, `pba-etanol` |
-| `PRODUÇÃO` | `PRODUÇÃO` | decimal | Volume produzido no mês, em m³ | — | — | `pba-biodiesel`, `pba-etanol` |
+As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são texto; `producao` é decimal (a vírgula decimal é convertida).
+As colunas `nome_uf`, `nome_produtor` e `nome_produto` não existem no arquivo de biodiesel de 2024 em diante (veja a coluna Arquivos).
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `ANO` | inteiro | Ano de referência do registro. | — | — |
+| `mes` | `MÊS` | inteiro | Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número. | — | — |
+| `nome_grande_regiao` | `GRANDE REGIÃO` | texto | Grande região do país, como a fonte publica (REGIÃO NORDESTE...). | — | — |
+| `nome_uf` | `UNIDADE DA FEDERAÇÃO` | texto | Nome da unidade da federação, como a fonte publica. | — | — |
+| `nome_produtor` | `PRODUTOR` | texto | Nome da usina ou do produtor de biocombustível. | — | — |
+| `nome_produto` | `PRODUTO` | texto | Produto, como a fonte publica. | — | — |
+| `producao` | `PRODUÇÃO` | número | Produção do biocombustível no mês, em m³. | m³ | — |
 
 ## No lake
 
@@ -105,12 +107,12 @@ As colunas `UNIDADE DA FEDERAÇÃO`, `PRODUTOR` e `PRODUTO` não existem no arqu
 
 ## Cuidados de uso
 
-- **Dois recortes de biodiesel.** Para uma série contínua de biodiesel por região de 2005 a 2026, agregue o arquivo antigo por `GRANDE REGIÃO` e junte com o novo; o antigo tem UF e produtor, o novo não.
-- **Grafias diferentes.** `MÊS` abreviado (`JAN`) nos arquivos de 2005 a 2023 e de etanol, por extenso (`Janeiro`) no biodiesel de 2024 em diante; `GRANDE REGIÃO` é `REGIÃO CENTRO-OESTE` no biodiesel e `REGIÃO CENTRO OESTE` no etanol.
-- **Zeros não são lacunas.** As grades são completas: um produtor ou UF sem produção no mês aparece com `PRODUÇÃO` zero (dois terços das linhas de biodiesel de 2005 a 2023).
-- **Nomes de produtores mudam.** O texto de `PRODUTOR` carrega marcas e nomes anteriores entre parênteses (`OLEOPLAN NORDESTE (EX-V-BIODIESEL)`); não foi conferido se o mesmo produtor tem uma só grafia ao longo dos anos.
+- **Dois recortes de biodiesel.** Para uma série contínua de biodiesel por região de 2005 a 2026, agregue o arquivo antigo por `nome_grande_regiao` e junte com o novo; o antigo tem UF e produtor, o novo não.
+- **Grafias diferentes.** `mes` abreviado (`JAN`) nos arquivos de 2005 a 2023 e de etanol, por extenso (`Janeiro`) no biodiesel de 2024 em diante; `nome_grande_regiao` é `REGIÃO CENTRO-OESTE` no biodiesel e `REGIÃO CENTRO OESTE` no etanol.
+- **Zeros não são lacunas.** As grades são completas: um produtor ou UF sem produção no mês aparece com `producao` zero (dois terços das linhas de biodiesel de 2005 a 2023).
+- **Nomes de produtores mudam.** O texto de `nome_produtor` carrega marcas e nomes anteriores entre parênteses (`OLEOPLAN NORDESTE (EX-V-BIODIESEL)`); não foi conferido se o mesmo produtor tem uma só grafia ao longo dos anos.
 - **Dados preliminares.** A ANP avisa que os valores podem ser ajustados.
-- **Dados pessoais.** `PRODUTOR` é nome de produtor de biodiesel (pessoa jurídica), dado público; não há dados de pessoas físicas.
+- **Dados pessoais.** `nome_produtor` é nome de produtor de biodiesel (pessoa jurídica), dado público; não há dados de pessoas físicas.
 
 ## Exemplos
 

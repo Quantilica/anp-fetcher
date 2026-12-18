@@ -14,7 +14,7 @@ dataset:
   unidade: o preço médio e o volume diário de venda de gás natural num mês, para uma agregação (região e tipo de mercado, bacia ou total)
   granularidade:
     espacial: região agregada (distribuidoras), bacia agregada (produtores) ou nacional (comercializadores)
-    temporal: mês (colunas `Ano` e `Mês`)
+    temporal: mês (colunas `ano` e `mes`)
   formato_bruto: 3 CSV em UTF-16 little-endian com BOM, separador `;`, CRLF e cabeçalho entre aspas; decimais com vírgula
   lake:
     estado: convertido
@@ -22,8 +22,8 @@ dataset:
     chave: []
     colunas: 7
   unidades_de_medida:
-    Preço em Reais por MMBtu: R$ por MMBtu (com impostos)
-    Volume em mil metros cúbicos/dia: mil m³ por dia (média diária do mês)
+    preco_medio: R$ por MMBtu (com impostos)
+    volume_medio_diario: mil m³ por dia (média diária do mês)
   dados_pessoais: nenhum
   eras:
   - desde: '2019'
@@ -53,13 +53,13 @@ Dados abertos de comercialização de gás natural divulgados mensalmente pela A
 | Periodicidade | mensal; as três tabelas foram atualizadas em 19/10/2026, segundo a página oficial, e os metadados são de 22/04/2026 |
 | Cobertura | 2019-09 a 2026-08 |
 | Unidade (uma linha) | o preço médio e o volume diário de venda de gás natural num mês, para uma agregação (região e tipo de mercado, bacia ou total) |
-| Granularidade | espacial: região agregada (distribuidoras), bacia agregada (produtores) ou nacional (comercializadores); temporal: mês (colunas `Ano` e `Mês`) |
+| Granularidade | espacial: região agregada (distribuidoras), bacia agregada (produtores) ou nacional (comercializadores); temporal: mês (colunas `ano` e `mes`) |
 | Formato bruto | 3 CSV em UTF-16 little-endian com BOM, separador `;`, CRLF e cabeçalho entre aspas; decimais com vírgula |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 7 |
-| Unidades de medida | `Preço em Reais por MMBtu`: R$ por MMBtu (com impostos); `Volume em mil metros cúbicos/dia`: mil m³ por dia (média diária do mês) |
+| Unidades de medida | `preco_medio`: R$ por MMBtu (com impostos); `volume_medio_diario`: mil m³ por dia (média diária do mês) |
 | Dados pessoais | nenhum |
 | Eras | 2019: `cgn-distribuidoras` e `cgn-produtores` começam em setembro de 2019 (84 meses até agosto de 2026); 2021: `cgn-comercializadores` começa em dezembro de 2021 (57 meses até agosto de 2026) |
 | Revisado em | 2026-12-14 |
@@ -74,17 +74,17 @@ Dados abertos de comercialização de gás natural divulgados mensalmente pela A
 
 ## Conteúdo
 
-- **Três tabelas num dataset.** O lake guarda um Parquet por tabela, e a coluna *Arquivos* do dicionário mostra a que tabela cada coluna pertence; `Ano`, `Mês`, o preço e o volume existem nas três.
+- **Três tabelas num dataset.** O lake guarda um Parquet por tabela, e a coluna *Arquivos* do dicionário mostra a que tabela cada coluna pertence; `ano`, `mes`, o preço e o volume existem nas três.
 
 | Tabela (Parquet) | O que é uma linha | Linhas | Período | Colunas próprias |
 |---|---|---|---|---|
-| `cgn-distribuidoras` | vendas a distribuidoras e consumidores livres, num mês, por tipo de mercado e região agregada | 420 | 2019-09 a 2026-08 | `TipoMercado`, `RegiãoAgregada` |
-| `cgn-produtores` | vendas entre produtores e comercializadores de gás rico, num mês, por bacia agregada | 252 | 2019-09 a 2026-08 | `BaciaAgregada` |
+| `cgn-distribuidoras` | vendas a distribuidoras e consumidores livres, num mês, por tipo de mercado e região agregada | 420 | 2019-09 a 2026-08 | `tipo_mercado`, `nome_regiao_agregada` |
+| `cgn-produtores` | vendas entre produtores e comercializadores de gás rico, num mês, por bacia agregada | 252 | 2019-09 a 2026-08 | `nome_bacia_agregada` |
 | `cgn-comercializadores` | vendas de gás processado entre comercializadores, num mês (total nacional) | 57 | 2021-12 a 2026-08 | nenhuma |
 
 - **Agregações.** Em `cgn-distribuidoras` há cinco grupos por mês: mercado Não Térmico em Norte-Nordeste, Sudeste e Sul-Centro-Oeste e mercado Térmico em Norte-Nordeste e Sudeste-Sul-Centro-Oeste (84 meses vezes 5 grupos = 420 linhas). Em `cgn-produtores` há três por mês: Santos, Campos e Demais Bacias (84 vezes 3 = 252).
-- **Chaves.** Em cada tabela, `Ano`, `Mês` e as colunas de agregação identificam a linha (420, 252 e 57 combinações distintas em 420, 252 e 57 linhas).
-- **Preço ausente.** `Preço em Reais por MMBtu` vem vazio em 94 das 420 linhas de `cgn-distribuidoras` e em 13 das 252 de `cgn-produtores`; as 57 linhas de `cgn-comercializadores` têm preço.
+- **Chaves.** Em cada tabela, `ano`, `mes` e as colunas de agregação identificam a linha (420, 252 e 57 combinações distintas em 420, 252 e 57 linhas).
+- **Preço ausente.** `preco_medio` vem vazio em 94 das 420 linhas de `cgn-distribuidoras` e em 13 das 252 de `cgn-produtores`; as 57 linhas de `cgn-comercializadores` têm preço.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -94,18 +94,20 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos três documentos de metadados da ANP (22/04/2026), que descrevem as mesmas variáveis. Os nomes das colunas do lake são os do cabeçalho de cada arquivo (por exemplo, o metadado "Tipo Mercado" é a coluna `TipoMercado`).
+O Parquet é tipado pelo contrato de colunas (`contratos/comercializacao-gn.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm dos três documentos de metadados da ANP (22/04/2026), que descrevem as mesmas variáveis. Os nomes das colunas do lake são os do cabeçalho de cada arquivo (por exemplo, o metadado "Tipo Mercado" é a coluna `tipo_mercado`).
 Todas as colunas são texto, inclusive o preço (com vírgula decimal) e o volume.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | texto | Ano de comercialização do gás (texto) | — | — | `cgn-comercializadores`, `cgn-distribuidoras`, `cgn-produtores` |
-| `Mês` | `Mês` | texto | Mês de comercialização do gás, de 1 a 12 e sem zero à esquerda (texto) | — | — | `cgn-comercializadores`, `cgn-distribuidoras`, `cgn-produtores` |
-| `Preço em Reais por MMBtu` | `Preço em Reais por MMBtu` | texto | Preço médio de venda do gás natural, ponderado pelo volume comercializado na agregação da linha (região agregada, bacia agregada ou total, conforme a tabela), com impostos, em reais por milhão de BTU (MMBtu); texto com vírgula decimal, vazio em parte das linhas | — | — | `cgn-comercializadores`, `cgn-distribuidoras`, `cgn-produtores` |
-| `Volume em mil metros cúbicos/dia` | `Volume em mil metros cúbicos/dia` | texto | Média diária de venda do gás natural, em mil metros cúbicos (1.000 m³) por dia; texto com número inteiro | — | — | `cgn-comercializadores`, `cgn-distribuidoras`, `cgn-produtores` |
-| `TipoMercado` | `TipoMercado` | texto | Tipo do mercado atendido pela venda do gás: termelétrico ou não termelétrico (`cgn-distribuidoras`). Os metadados chamam o campo de "Tipo Mercado" | Térmico = mercado termelétrico; Não Térmico = mercado não termelétrico | — | `cgn-distribuidoras` |
-| `RegiãoAgregada` | `RegiãoAgregada` | texto | Agregação das regiões geográficas brasileiras (`cgn-distribuidoras`); depende do tipo de mercado | Norte-Nordeste = Norte e Nordeste (os dois mercados); Sudeste = só no mercado não térmico; Sul-Centro-Oeste = só no mercado não térmico; Sudeste-Sul-Centro-Oeste = só no mercado térmico | — | `cgn-distribuidoras` |
-| `BaciaAgregada` | `BaciaAgregada` | texto | Agregação das bacias sedimentares brasileiras (`cgn-produtores`); `Demais Bacias` reúne todas as bacias que não sejam Santos e Campos | Santos = Bacia de Santos; Campos = Bacia de Campos; Demais Bacias = todas as outras bacias sedimentares | — | `cgn-produtores` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `Ano` | inteiro | Ano de referência do registro. | — | — |
+| `mes` | `Mês` | inteiro | Mês de referência do registro (1 a 12). | — | — |
+| `preco_medio` | `Preço em Reais por MMBtu` | número | Preço médio da comercialização de gás natural. | R$/MMBtu | — |
+| `volume_medio_diario` | `Volume em mil metros cúbicos/dia` | número | Volume médio diário comercializado. | mil m³/dia | — |
+| `tipo_mercado` | `TipoMercado` | texto | Tipo de mercado: térmico ou não térmico. | — | — |
+| `nome_regiao_agregada` | `RegiãoAgregada` | texto | Região agregada (Norte-Nordeste, Sudeste, Sul-Centro-Oeste), como a fonte publica. | — | — |
+| `nome_bacia_agregada` | `BaciaAgregada` | texto | Bacia ou grupo de bacias de origem do gás (Campos, Santos, demais bacias), como a fonte publica. | — | — |
 
 ## No lake
 
@@ -114,7 +116,7 @@ Todas as colunas são texto, inclusive o preço (com vírgula decimal) e o volum
 
 ## Cuidados de uso
 
-- **Números são texto com vírgula.** Troque a vírgula por ponto e converta (`try_cast(replace("Preço em Reais por MMBtu", ',', '.') AS DOUBLE)`); `Mês` não tem zero à esquerda, então ordene por `try_cast("Mês" AS INT)`.
+- **Números são texto com vírgula.** Troque a vírgula por ponto e converta (`try_cast(replace("Preço em Reais por MMBtu", ',', '.') AS DOUBLE)`); `mes` não tem zero à esquerda, então ordene por `try_cast("Mês" AS INT)`.
 - **O preço é médio ponderado de uma agregação, não um preço de contrato.** Os dados são declaratórios, agregados para preservar o sigilo comercial; o preço inclui impostos e o volume é uma média diária do mês.
 - **Preço vazio.** 94 linhas de `cgn-distribuidoras` e 13 de `cgn-produtores` não têm preço; não use zero no lugar.
 - **Agregações diferentes em cada mercado.** `Sudeste` e `Sul-Centro-Oeste` só existem no mercado Não Térmico, e `Sudeste-Sul-Centro-Oeste` só no Térmico; compare regiões dentro do mesmo tipo de mercado.

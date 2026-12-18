@@ -1,1033 +1,997 @@
 {
   "fonte": "anp",
   "dataset": "fiscalizacao-conteudo-local",
-  "gerado_em": "2026-12-15T13:52:00+00:00",
+  "gerado_em": "2026-12-18T08:51:43+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Rodada",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Campo",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Contrato de Concessão",
+      "nome": "numero_contrato_concessao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data da Declaração de Comercialidade:",
+      "nome": "data_declaracao_comercialidade",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Término da Etapa de Desenvolvimento:",
+      "nome": "data_termino_etapa_desenvolvimento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Operador",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Número do Processo de Análise",
+      "nome": "numero_processo_analise",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data Abertura do Processo de Fiscalização",
+      "nome": "data_abertura_processo_fiscalizacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data de Emissão do Relatório Fiscalização",
+      "nome": "data_emissao_relatorio_fiscalizacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Situação Atual do Processo",
+      "nome": "situacao_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Multa Aplicada Auto de Infração",
+      "nome": "valor_multa_auto_infracao",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Número do Processo de Auto de Infração",
+      "nome": "numero_processo_auto_infracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Número do Auto de Infração",
+      "nome": "numero_auto_infracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data de Emissão do Auto de Infração",
+      "nome": "data_emissao_auto_infracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Multa Aplicada após Decisão de Julgamento",
+      "nome": "valor_multa_apos_julgamento",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Multa Recolhida (R$)",
+      "nome": "valor_multa_recolhida",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Data de Recolhimento da Multa",
+      "nome": "data_recolhimento_multa",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Situação da Multa",
+      "nome": "situacao_multa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Construção de Poços",
+      "nome": "compromisso_cl_construcao_de_pocos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Sistema de Coleta e Escoamento da Produção",
+      "nome": "compromisso_cl_sistema_de_coleta_e_escoamento_da_producao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - UEP Construção, Integração e Montagem",
+      "nome": "compromisso_cl_uep_construcao_integracao_e_montagem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - UEP Engenharia",
+      "nome": "compromisso_cl_uep_engenharia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - UEP Máquinas e Equipamentos",
+      "nome": "compromisso_cl_uep_maquinas_e_equipamentos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Construção de Poços",
+      "nome": "realizado_cl_construcao_de_pocos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Sistema de Coleta e Escoamento da Produção",
+      "nome": "realizado_cl_sistema_de_coleta_e_escoamento_da_producao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - UEP Construção, Integração e Montagem",
+      "nome": "realizado_cl_uep_construcao_integracao_e_montagem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - UEP Engenharia",
+      "nome": "realizado_cl_uep_engenharia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - UEP Máquinas e Equipamentos",
+      "nome": "realizado_cl_uep_maquinas_e_equipamentos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data de Declaração de Comercialidade:",
+      "nome": "compromisso_cl_total_na_etapa_de_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Total na Etapa de Desenvolvimento",
+      "nome": "realizado_cl_total_na_etapa_de_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - Total na Etapa de Desenvolvimento",
+      "nome": "compromisso_cl_area_1",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data da Declaração de Comercialidade",
+      "nome": "compromisso_cl_area_2",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Área 1",
+      "nome": "realizado_cl_area_1",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Área 2",
+      "nome": "realizado_cl_area_2",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Área 1",
+      "nome": "compromisso_cl_i_1_afretamento_de_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Área 2",
+      "nome": "compromisso_cl_i_2_1_cabeca_de_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Total na Etapa de Desenvolvimento",
+      "nome": "compromisso_cl_i_2_2_revestimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.1 Afretamento de Sonda",
+      "nome": "compromisso_cl_i_2_3_coluna_de_producao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.2.1 Cabeça de Poço",
+      "nome": "compromisso_cl_i_2_4_equipamentos_de_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.2.2 Revestimento",
+      "nome": "compromisso_cl_i_2_5_brocas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.2.3 Coluna de Produção",
+      "nome": "compromisso_cl_i_3_1_sistema_eletrico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.2.4 Equipamentos de Poço",
+      "nome": "compromisso_cl_i_3_2_sistema_de_automacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.2.5 Brocas",
+      "nome": "compromisso_cl_i_3_3_sistema_de_telecomunicacoes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.3.1 Sistema Elétrico",
+      "nome": "compromisso_cl_i_3_4_sistema_de_medicao_fiscal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.3.2 Sistema de Automação",
+      "nome": "compromisso_cl_i_3_5_instrumentacao_de_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.3.3 Sistema de Telecomunicações",
+      "nome": "compromisso_cl_i_4_apoio_logistico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.3.4 Sistema de Medição Fiscal",
+      "nome": "compromisso_cl_i_5_arvore_de_natal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.3.5 Instrumentação de Campo",
+      "nome": "compromisso_cl_ii_10_gerenciamento_construcao_e_montagem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.4 Apoio Logístico",
+      "nome": "compromisso_cl_ii_2_manifolds",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - I.5 Árvore de Natal",
+      "nome": "compromisso_cl_ii_5_dutos_de_escoamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - II.10 Gerenciamento, Construção e Montagem",
+      "nome": "compromisso_cl_ii_6_sistema_de_bombeio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - II.2 Manifolds",
+      "nome": "compromisso_cl_ii_8_engenharia_basica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - II.5 Dutos de Escoamento",
+      "nome": "compromisso_cl_ii_9_engenharia_de_detalhamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - II.6 Sistema de Bombeio",
+      "nome": "compromisso_cl_iii_11_1_engenharia_basica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - II.8 Engenharia Básica",
+      "nome": "compromisso_cl_iii_11_2_engenharia_de_detalhamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - II.9 Engenharia de Detalhamento",
+      "nome": "compromisso_cl_iii_11_3_gerenciamento_de_servico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.1 Engenharia Básica",
+      "nome": "compromisso_cl_iii_11_4_1_vasos_de_pressao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.2 Engenharia de Detalhamento",
+      "nome": "compromisso_cl_iii_11_4_10_compressores_alternativos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.3 Gerenciamento de Serviço",
+      "nome": "compromisso_cl_iii_11_4_11_motores_a_diesel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.1 Vasos de Pressão",
+      "nome": "compromisso_cl_iii_11_4_12_valvulas_ate_24",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.10 Compressores Alternativos",
+      "nome": "compromisso_cl_iii_11_4_13_filtros",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.11 Motores a Diesel (até 600 HP)",
+      "nome": "compromisso_cl_iii_11_4_14_queimadores",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.12 Válvulas até 24''",
+      "nome": "compromisso_cl_iii_11_4_15_protecao_catodica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.13 Filtros",
+      "nome": "compromisso_cl_iil_11_4_16_sistema_eletrico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.14 Queimadores",
+      "nome": "compromisso_cl_iil_11_4_17_sistema_de_automacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.15 Proteção Catódica",
+      "nome": "compromisso_cl_iii_11_4_18_sistema_de_telecomunicacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - IIL.11.4.16 Sistema Elétrico",
+      "nome": "compromisso_cl_iii_11_4_19_sistema_de_medicao_fiscal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - IIL.11.4.17 Sistema de Automação",
+      "nome": "compromisso_cl_iii_11_4_2_fornos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.18 Sistema de Telecomunicação",
+      "nome": "compromisso_cl_iii_11_4_20_instrumentacao_de_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL -III.11.4.19 Sistema de Medição Fiscal",
+      "nome": "compromisso_cl_iii_11_4_3_tanques",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.2 Fornos",
+      "nome": "compromisso_cl_iii_11_4_4_torres_de_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.20 Instrumentação de Campo",
+      "nome": "compromisso_cl_iii_11_4_5_torres_de_resfriamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.3 Tanques",
+      "nome": "compromisso_cl_iii_11_4_6_trocadores_de_calor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.4 Torres de Processo",
+      "nome": "compromisso_cl_iii_11_4_7_bombas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.5 Torres de Resfriamento",
+      "nome": "compromisso_cl_iii_11_4_8_turbinas_a_vapor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.6 Trocadores de Calor",
+      "nome": "compromisso_cl_iii_11_4_9_compressores_parafusos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.7 Bombas",
+      "nome": "compromisso_cl_iii_11_5_construcao_e_montagem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.8 Turbinas a vapor",
+      "nome": "realizado_cl_i_1_afretamento_de_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.4.9 Compressores Parafusos",
+      "nome": "realizado_cl_i_2_1_cabeca_de_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - III.11.5 Construção e Montagem",
+      "nome": "realizado_cl_i_2_2_revestimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.1 Afretamento de Sonda",
+      "nome": "realizado_cl_i_2_3_coluna_de_producao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.2.1 Cabeça de Poço",
+      "nome": "realizado_cl_i_2_4_equipamentos_de_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.2.2 Revestimento",
+      "nome": "realizado_cl_i_2_5_brocas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.2.3 Coluna de Produção",
+      "nome": "realizado_cl_i_3_1_sistema_eletrico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.2.4 Equipamentos de Poço",
+      "nome": "realizado_cl_i_3_2_sistema_de_automacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.2.5 Brocas",
+      "nome": "realizado_cl_i_3_3_sistema_de_telecomunicacoes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.3.1 Sistema Elétrico",
+      "nome": "realizado_cl_i_3_4_sistema_de_medicao_fiscal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.3.2 Sistema de Automação",
+      "nome": "realizado_cl_i_3_5_instrumentacao_de_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.3.3 Sistema de Telecomunicações",
+      "nome": "realizado_cl_i_4_apoio_logistico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.3.4 Sistema de Medição Fiscal",
+      "nome": "realizado_cl_i_5_arvore_de_natal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.3.5 Instrumentação de Campo",
+      "nome": "realizado_cl_ii_10_gerenciamento_construcao_e_montagem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.4 Apoio Logístico",
+      "nome": "realizado_cl_ii_2_manifolds",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - I.5 Árvore de Natal",
+      "nome": "realizado_cl_ii_5_dutos_de_escoamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - II.10 Gerenciamento, Construção e Montagem",
+      "nome": "realizado_cl_ii_6_sistema_de_bombeio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - II.2 Manifolds",
+      "nome": "realizado_cl_ii_8_engenharia_basica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - II.5 Dutos de Escoamento",
+      "nome": "realizado_cl_ii_9_engenharia_de_detalhamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - II.6 Sistema de Bombeio",
+      "nome": "realizado_cl_iii_11_1_engenharia_basica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - II.8 Engenharia Básica",
+      "nome": "realizado_cl_iii_11_2_engenharia_de_detalhamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - II.9 Engenharia de Detalhamento",
+      "nome": "realizado_cl_iii_11_3_gerenciamento_de_servico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.1 Engenharia Básica",
+      "nome": "realizado_cl_iii_11_4_1_vasos_de_pressao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.2 Engenharia de Detalhamento",
+      "nome": "realizado_cl_iii_11_4_10_compressores_alternativos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.3 Gerenciamento de Serviço",
+      "nome": "realizado_cl_iii_11_4_11_motores_a_diesel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.1 Vasos de Pressão",
+      "nome": "realizado_cl_iii_11_4_12_valvulas_ate_24",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.10 Compressores Alternativos",
+      "nome": "realizado_cl_iii_11_4_13_filtros",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.11 Motores a Diesel (até 600 HP)",
+      "nome": "realizado_cl_iii_11_4_14_queimadores",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.12 Válvulas até 24''",
+      "nome": "realizado_cl_iii_11_4_15_protecao_catodica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.13 Filtros",
+      "nome": "realizado_cl_iil_11_4_16_sistema_eletrico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.14 Queimadores",
+      "nome": "realizado_cl_iil_11_4_17_sistema_de_automacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.15 Proteção Catódica",
+      "nome": "realizado_cl_iii_11_4_18_sistema_de_telecomunicacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - IIL.11.4.16 Sistema Elétrico",
+      "nome": "realizado_cl_iii_11_4_19_sistema_de_medicao_fiscal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - IIL.11.4.17 Sistema de Automação",
+      "nome": "realizado_cl_iii_11_4_2_fornos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.18 Sistema de Telecomunicação",
+      "nome": "realizado_cl_iii_11_4_20_instrumentacao_de_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL -III.11.4.19 Sistema de Medição Fiscal",
+      "nome": "realizado_cl_iii_11_4_3_tanques",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.2 Fornos",
+      "nome": "realizado_cl_iii_11_4_4_torres_de_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.20 Instrumentação de Campo",
+      "nome": "realizado_cl_iii_11_4_5_torres_de_resfriamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.3 Tanques",
+      "nome": "realizado_cl_iii_11_4_6_trocadores_de_calor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.4 Torres de Processo",
+      "nome": "realizado_cl_iii_11_4_7_bombas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.5 Torres de Resfriamento",
+      "nome": "realizado_cl_iii_11_4_8_turbinas_a_vapor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.6 Trocadores de Calor",
+      "nome": "realizado_cl_iii_11_4_9_compressores_parafusos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.7 Bombas",
+      "nome": "realizado_cl_iii_11_5_construcao_e_montagem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.8 Turbinas a vapor",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.4.9 Compressores Parafusos",
+      "nome": "data_assinatura_contrato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Realizado CL - III.11.5 Construção e Montagem",
+      "nome": "data_termino_fase_exploracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data da Declarção de Comercialidade",
+      "nome": "compromisso_cl_aquisicao_de_dados_de_geologia_e_geofisica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Término da Etapa de Desenvolvimento",
+      "nome": "compromisso_cl_interpretacao_e_processamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bloco",
+      "nome": "compromisso_cl_perfuracao_completacao_avaliacao_de_pocos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data de Assinatura do Contrato:",
+      "nome": "compromisso_cl_total_na_fase_de_exploracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Término da Fase de Exploração:",
+      "nome": "realizado_cl_aquisicao_de_dados_de_geologia_e_geofisica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Aquisição de Dados de Geologia e Geofísica",
+      "nome": "realizado_cl_interpretacao_e_processamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Interpretação e Processamento",
+      "nome": "realizado_cl_perfuracao_completacao_avaliacao_de_pocos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Perfuração + Completação + Avaliação de Poços",
+      "nome": "realizado_cl_total_na_fase_de_exploracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Total na Fase de Exploração",
+      "nome": "compromisso_cl_aquisicao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Aquisição de Dados de Geologia e Geofísica",
+      "nome": "compromisso_cl_processamento_e_interpretacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Interpretação e Processamento",
+      "nome": "compromisso_cl_afretamento_sonda_sonda_perfuracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Perfuração + Completação + Avaliação de Poços",
+      "nome": "compromisso_cl_perfuracao_completacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Total na Fase de Exploração",
+      "nome": "compromisso_cl_cabeca_de_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Contrato de Concessão:",
+      "nome": "compromisso_cl_revestimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Aquisição",
+      "nome": "compromisso_cl_coluna_de_producao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Processamento e Interpretação",
+      "nome": "compromisso_cl_equipamentos_do_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Afretamento Sonda/Sonda Perfuração",
+      "nome": "compromisso_cl_brocas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Perfuração + Completação",
+      "nome": "compromisso_cl_sistemas_auxiliares",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Cabeça de Poço",
+      "nome": "compromisso_cl_sistema_eletrico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Revestimento",
+      "nome": "compromisso_cl_sistema_de_automacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Coluna de Produção",
+      "nome": "compromisso_cl_sistema_de_telecomunicacoes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Equipamentos do Poço",
+      "nome": "compromisso_cl_sistema_de_medicao_fiscal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Brocas",
+      "nome": "compromisso_cl_instrumentacao_de_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Sistemas Auxiliares",
+      "nome": "compromisso_cl_apoio_logistico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Sistema Elétrico",
+      "nome": "realizado_cl_aquisicao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Sistema de Automação",
+      "nome": "realizado_cl_processamento_e_interpretacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Sistema de Telecomunicações",
+      "nome": "realizado_cl_afretamento_sonda_sonda_perfuracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Sistema de Medição Fiscal",
+      "nome": "realizado_cl_perfuracao_completacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Instrumentação de Campo",
+      "nome": "realizado_cl_cabeca_de_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Compromisso CL - Apoio Logístico",
+      "nome": "realizado_cl_revestimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Aquisição",
+      "nome": "realizado_cl_coluna_de_producao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Processamento e Interpretação",
+      "nome": "realizado_cl_equipamentos_do_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Afretamento Sonda/Sonda Perfuração",
+      "nome": "realizado_cl_brocas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Perfuração + Completação",
+      "nome": "realizado_cl_sistemas_auxiliares",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Cabeça de Poço",
+      "nome": "realizado_cl_sistema_eletrico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Revestimento",
+      "nome": "realizado_cl_sistema_de_automacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Coluna de Produção",
+      "nome": "realizado_cl_sistema_de_telecomunicacoes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Equipamentos do Poço",
+      "nome": "realizado_cl_sistema_de_medicao_fiscal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Brocas",
+      "nome": "realizado_cl_instrumentacao_de_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CL Realizado - Sistemas Auxiliares",
+      "nome": "realizado_cl_apoio_logistico",
       "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CL Realizado - Sistema Elétrico",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CL Realizado - Sistema de Automação",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CL Realizado - Sistema de Telecomunicações",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CL Realizado - Sistema de Medição Fiscal",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CL Realizado - Instrumentação de Campo",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CL Realizado - Apoio Logístico",
-      "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

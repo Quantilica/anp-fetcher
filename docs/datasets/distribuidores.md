@@ -22,44 +22,44 @@ dataset:
     chave: []
     colunas: 47
   unidades_de_medida:
-    VOLUME (m³): m³
-    Gasolina A: m³
-    Gasolina A - Premium: m³
-    Gasolina C: m³
-    B100: m³
-    EAC: m³
-    EHC: m³
-    Óleo Diesel A S500: m³
-    Óleo Diesel A S10: m³
-    Óleo Diesel B S500: m³
-    Óleo Diesel B S10: m³
-    Diesel C S10: m³
-    Óleo Diesel Mar: m³
-    OC - 1A: m³
-    OC - 1B: m³
-    GAV: m³
-    QAV: m³
-    Querosene Iluminante: m³
+    volume_contratado: m³
+    volume_gasolina_a: m³
+    volume_gasolina_a_premium: m³
+    volume_gasolina_c: m³
+    volume_b100: m³
+    volume_eac: m³
+    volume_ehc: m³
+    volume_oleo_diesel_a_s500: m³
+    volume_oleo_diesel_a_s10: m³
+    volume_oleo_diesel_b_s500: m³
+    volume_oleo_diesel_b_s10: m³
+    volume_oleo_diesel_c_s10: m³
+    volume_oleo_diesel_mar: m³
+    volume_oleo_combustivel_1a: m³
+    volume_oleo_combustivel_1b: m³
+    volume_gav: m³
+    volume_qav: m³
+    volume_querosene_iluminante: m³
   dados_pessoais:
-  - coluna: RAZÃO SOCIAL DA CEDENTE
+  - coluna: razao_social_cedente
     categoria: razão social de pessoa jurídica
-  - coluna: RAZÃO SOCIAL DA CESSIONÁRIA
+  - coluna: razao_social_cessionaria
     categoria: razão social de pessoa jurídica
-  - coluna: Nome Reduzido
+  - coluna: nome_reduzido
     categoria: razão social de pessoa jurídica
-  - coluna: Razão Social
+  - coluna: razao_social
     categoria: razão social de pessoa jurídica
-  - coluna: CNPJ DA CEDENTE
+  - coluna: cnpj_cedente
     categoria: CNPJ de pessoa jurídica
-  - coluna: CNPJ DA CESSIONÁRIA
+  - coluna: cnpj_cessionaria
     categoria: CNPJ de pessoa jurídica
-  - coluna: CNPJ
+  - coluna: cnpj
     categoria: CNPJ de pessoa jurídica
-  - coluna: Endereço da Matriz
+  - coluna: endereco_matriz
     categoria: endereço da empresa
-  - coluna: Bairro
+  - coluna: nome_bairro
     categoria: endereço da empresa
-  - coluna: CEP
+  - coluna: cep
     categoria: endereço da empresa
   eras:
   - desde: '2026'
@@ -93,8 +93,8 @@ Conjunto da ANP sobre distribuidores de combustíveis líquidos, reunindo três 
 | Partições | — |
 | Chave | — |
 | Colunas | 47 |
-| Unidades de medida | `VOLUME (m³)`: m³; `Gasolina A`: m³; `Gasolina A - Premium`: m³; `Gasolina C`: m³; `B100`: m³; `EAC`: m³; `EHC`: m³; `Óleo Diesel A S500`: m³; `Óleo Diesel A S10`: m³; `Óleo Diesel B S500`: m³; `Óleo Diesel B S10`: m³; `Diesel C S10`: m³; `Óleo Diesel Mar`: m³; `OC - 1A`: m³; `OC - 1B`: m³; `GAV`: m³; `QAV`: m³; `Querosene Iluminante`: m³ |
-| Dados pessoais | `RAZÃO SOCIAL DA CEDENTE` (razão social de pessoa jurídica); `RAZÃO SOCIAL DA CESSIONÁRIA` (razão social de pessoa jurídica); `Nome Reduzido` (razão social de pessoa jurídica); `Razão Social` (razão social de pessoa jurídica); `CNPJ DA CEDENTE` (CNPJ de pessoa jurídica); `CNPJ DA CESSIONÁRIA` (CNPJ de pessoa jurídica); `CNPJ` (CNPJ de pessoa jurídica); `Endereço da Matriz` (endereço da empresa); `Bairro` (endereço da empresa); `CEP` (endereço da empresa) |
+| Unidades de medida | `volume_contratado`: m³; `volume_gasolina_a`: m³; `volume_gasolina_a_premium`: m³; `volume_gasolina_c`: m³; `volume_b100`: m³; `volume_eac`: m³; `volume_ehc`: m³; `volume_oleo_diesel_a_s500`: m³; `volume_oleo_diesel_a_s10`: m³; `volume_oleo_diesel_b_s500`: m³; `volume_oleo_diesel_b_s10`: m³; `volume_oleo_diesel_c_s10`: m³; `volume_oleo_diesel_mar`: m³; `volume_oleo_combustivel_1a`: m³; `volume_oleo_combustivel_1b`: m³; `volume_gav`: m³; `volume_qav`: m³; `volume_querosene_iluminante`: m³ |
+| Dados pessoais | `razao_social_cedente` (razão social de pessoa jurídica); `razao_social_cessionaria` (razão social de pessoa jurídica); `nome_reduzido` (razão social de pessoa jurídica); `razao_social` (razão social de pessoa jurídica); `cnpj_cedente` (CNPJ de pessoa jurídica); `cnpj_cessionaria` (CNPJ de pessoa jurídica); `cnpj` (CNPJ de pessoa jurídica); `endereco_matriz` (endereço da empresa); `nome_bairro` (endereço da empresa); `cep` (endereço da empresa) |
 | Eras | 2026: formato único observado nos arquivos de 15/11/2026; os metadados em PDF (de 2021) descrevem colunas diferentes das dos arquivos atuais, sobretudo nos inutilizadores (veja Cuidados de uso) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -108,7 +108,7 @@ Conjunto da ANP sobre distribuidores de combustíveis líquidos, reunindo três 
 
 ## Conteúdo
 
-- **Três tabelas num dataset.** O lake guarda um Parquet por tabela, e a coluna *Arquivos* do dicionário indica de qual tabela vem cada coluna; 13 colunas (de `Código Agente` a `Data Publicação`) são comuns a `distribuidores-filiais` e `distribuidores-inutilizadores-glp`.
+- **Três tabelas num dataset.** O lake guarda um Parquet por tabela, e a coluna *Arquivos* do dicionário indica de qual tabela vem cada coluna; 13 colunas (de `codigo_agente` a `data_publicacao`) são comuns a `distribuidores-filiais` e `distribuidores-inutilizadores-glp`.
 
 | Tabela (Parquet) | O que é uma linha | Linhas | Colunas | Atualização na fonte |
 |---|---|---|---|---|
@@ -117,8 +117,8 @@ Conjunto da ANP sobre distribuidores de combustíveis líquidos, reunindo três 
 | `distribuidores-inutilizadores-glp` | um agente cadastrado para inutilizar botijões de GLP | 36 | 14 | semestral (metadados); arquivo de 09/04/2026 |
 
 - **Distribuidores (`distribuidores-filiais`).** Apesar do título "autorizados ao exercício da atividade", o arquivo traz o histórico: 346 linhas CANCELADA, 181 AUTORIZADA, 147 AUTORIZAÇÃO REVOGADA, 23 HABILITAÇÃO REVOGADA, 7 HABILITADA, 5 AUTORIZADA POR DECISÃO JUDICIAL e 1 INOPERANTE (3 sem situação). Os 713 CNPJs são únicos e estão em 25 UFs, com SP (268), PR (100) e RJ (62) à frente.
-- **Contratos (`distribuidores-cessao-espaco`).** 1.338 contratos de CESSÃO DE ESPAÇO e 622 de CARREGAMENTO, com 137 cedentes (244 CNPJs) e 173 cessionárias (864 CNPJs); a maior cedente é a Transpetro (426 contratos). Cada contrato traz o volume total e o volume por produto (17 colunas de produto, de `Gasolina A` a `Querosene Iluminante`). `PROCESSO` tem 1.948 valores distintos em 1.960 linhas, isto é, alguns processos aparecem em mais de uma linha (possivelmente aditivos, o que não foi verificado). As datas dos ofícios de homologação vão de 20/06/2004 a 29/10/2026.
-- **Inutilizadores (`distribuidores-inutilizadores-glp`).** 36 agentes (30 CADASTRADA e 6 OPERAÇÃO) em 11 UFs, com SP (8), CE (5) e PA (4) à frente; `Data Fim` e `Data Publicação` vêm vazias em todas as linhas.
+- **Contratos (`distribuidores-cessao-espaco`).** 1.338 contratos de CESSÃO DE ESPAÇO e 622 de CARREGAMENTO, com 137 cedentes (244 CNPJs) e 173 cessionárias (864 CNPJs); a maior cedente é a Transpetro (426 contratos). Cada contrato traz o volume total e o volume por produto (17 colunas de produto, de `volume_gasolina_a` a `volume_querosene_iluminante`). `numero_processo` tem 1.948 valores distintos em 1.960 linhas, isto é, alguns processos aparecem em mais de uma linha (possivelmente aditivos, o que não foi verificado). As datas dos ofícios de homologação vão de 20/06/2004 a 29/10/2026.
+- **Inutilizadores (`distribuidores-inutilizadores-glp`).** 36 agentes (30 CADASTRADA e 6 OPERAÇÃO) em 11 UFs, com SP (8), CE (5) e PA (4) à frente; `data_fim` e `data_publicacao` vêm vazias em todas as linhas.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -128,58 +128,60 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/distribuidores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm dos três documentos de metadados da ANP (2021) e, quando o arquivo atual difere do metadado, dos valores observados na amostra. Os nomes das colunas do lake são os do cabeçalho de cada arquivo (`distribuidores-cessao-espaco` em maiúsculas e com grau `N°`; as demais com acento e espaços).
 Todas as colunas são texto. As siglas dos produtos do contrato (EAC, EHC, GAV, QAV) não são expandidas nos metadados; a expansão registrada é a dedução a partir da sigla.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `TIPO DE CONTRATO` | `TIPO DE CONTRATO` | texto | Tipo de contrato homologado | CESSÃO DE ESPAÇO = 1.338 contratos; CARREGAMENTO = 622 contratos | — | `distribuidores-cessao-espaco` |
-| `RAZÃO SOCIAL DA CEDENTE` | `RAZÃO SOCIAL DA CEDENTE` | texto | Nome da empresa cedente (base, refinaria, terminal ou produtora que cede o espaço ou o ponto de carregamento) | — | — | `distribuidores-cessao-espaco` |
-| `CNPJ DA CEDENTE` | `CNPJ DA CEDENTE` | texto | Número de inscrição da empresa cedente no CNPJ, com pontuação | — | — | `distribuidores-cessao-espaco` |
-| `N° AO DA CEDENTE` | `N° AO DA CEDENTE` | texto | Número e ano da Autorização de Operação (AO) da instalação cedente, publicada no DOU (por exemplo, `432/2023`) | — | — | `distribuidores-cessao-espaco` |
-| `MUNICÍPIO DA CEDENTE` | `MUNICÍPIO DA CEDENTE` | texto | Município onde se localiza a empresa cedente | — | — | `distribuidores-cessao-espaco` |
-| `UF DA CEDENTE` | `UF DA CEDENTE` | texto | Unidade Federativa onde se localiza a empresa cedente | — | — | `distribuidores-cessao-espaco` |
-| `RAZÃO SOCIAL DA CESSIONÁRIA` | `RAZÃO SOCIAL DA CESSIONÁRIA` | texto | Nome da empresa cessionária (distribuidor de combustíveis líquidos, de aviação, de GLP ou TRR) | — | — | `distribuidores-cessao-espaco` |
-| `CNPJ DA CESSIONÁRIA` | `CNPJ DA CESSIONÁRIA` | texto | Número de inscrição da empresa cessionária no CNPJ, com pontuação | — | — | `distribuidores-cessao-espaco` |
-| `N° DA AEA CESSIONÁRIA` | `N° DA AEA CESSIONÁRIA` | texto | Número e ano da Autorização de Exercício de Atividade (AEA) da cessionária, publicada no DOU; traz o texto `Aviação` em alguns contratos e erros de digitação (`823/22024`) | — | — | `distribuidores-cessao-espaco` |
-| `INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)` | `INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)` | texto | Ato de homologação do contrato: número/ano do Ofício SDL (`Ofício SDL 427 de 30/01/2026`) ou do despacho, com a data. É texto, não uma data; em duas linhas a palavra vem grafada `Oficío` | — | — | `distribuidores-cessao-espaco` |
-| `PROCESSO` | `PROCESSO` | texto | Número do processo SEI do contrato homologado | — | — | `distribuidores-cessao-espaco` |
-| `TÉRMINO CONTRATO` | `TÉRMINO CONTRATO` | texto | Data de término do contrato. Os metadados dizem `DD/MM/AAAA`, mas 1.956 das 1.960 linhas vêm como número de série de data do Excel (`46387` é 31/12/2026) e quatro têm valores inválidos (`31/11/2026`, `31/09/2027`, `413194`, `413256`) | — | — | `distribuidores-cessao-espaco` |
-| `VOLUME (m³)` | `VOLUME (m³)` | texto | Volume total do contrato, somatório dos volumes de todos os produtos, em m³ (texto; vírgula decimal em 37 linhas, como `754,5`) | — | — | `distribuidores-cessao-espaco` |
-| `Gasolina A` | `Gasolina A` | texto | Volume de gasolina A em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Gasolina A - Premium` | `Gasolina A - Premium` | texto | Volume de gasolina A Premium em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Gasolina C` | `Gasolina C` | texto | Volume de gasolina C em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `B100` | `B100` | texto | Volume de biodiesel B100 em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `EAC` | `EAC` | texto | Volume de EAC (sigla da fonte; etanol anidro combustível, deduzido da sigla) em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `EHC` | `EHC` | texto | Volume de EHC (sigla da fonte; etanol hidratado combustível, deduzido da sigla) em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Óleo Diesel A S500` | `Óleo Diesel A S500` | texto | Volume de óleo diesel A S500 em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Óleo Diesel A S10` | `Óleo Diesel A S10` | texto | Volume de óleo diesel A S10 em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Óleo Diesel B S500` | `Óleo Diesel B S500` | texto | Volume de óleo diesel B S500 em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Óleo Diesel B S10` | `Óleo Diesel B S10` | texto | Volume de óleo diesel B S10 em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Diesel C S10` | `Diesel C S10` | texto | Volume de diesel C S10 (coluna que existe no arquivo mas não nos metadados) em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Óleo Diesel Mar` | `Óleo Diesel Mar` | texto | Volume de óleo diesel Mar em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `OC - 1A` | `OC - 1A` | texto | Volume de óleo combustível 1A em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `OC - 1B` | `OC - 1B` | texto | Volume de óleo combustível 1B em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `GAV` | `GAV` | texto | Volume de GAV (sigla da fonte; gasolina de aviação, deduzida da sigla) em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `QAV` | `QAV` | texto | Volume de QAV (sigla da fonte; querosene de aviação, deduzida da sigla) em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Querosene Iluminante` | `Querosene Iluminante` | texto | Volume de querosene iluminante em contrato, em m³ (texto; vírgula decimal quando há fração) | — | — | `distribuidores-cessao-espaco` |
-| `Código Agente` | `Código Agente` | texto | Código do agente (número). Não é único: no arquivo `distribuidores-filiais` o código 1288 aparece em dois CNPJs (matriz e filial) | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Código Agente i-SIMP` | `Código Agente i-SIMP` | texto | Código do agente no i-SIMP (número); vazio em 36 linhas de `distribuidores-filiais` | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `CNPJ` | `CNPJ` | texto | Número de inscrição da empresa no Cadastro Nacional da Pessoa Jurídica, com pontuação (`00.000.000/0000-00`); um por estabelecimento (matriz ou filial) | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Nome Reduzido` | `Nome Reduzido` | texto | Nome reduzido da empresa | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Razão Social` | `Razão Social` | texto | Nome (razão social) da empresa | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Endereço da Matriz` | `Endereço da Matriz` | texto | Endereço onde a matriz está localizada (logradouro e número, texto livre) | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Bairro` | `Bairro` | texto | Bairro onde a empresa está localizada | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Municipio` | `Municipio` | texto | Município onde a empresa está localizada, em maiúsculas e em geral sem acentos | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `UF` | `UF` | texto | Unidade Federativa onde a empresa está localizada | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `CEP` | `CEP` | texto | Número do Código de Endereço Postal de onde a empresa se localiza, no formato `99999-999` | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Situação` | `Situação` | texto | Situação do agente. Os metadados de `distribuidores-filiais` citam "Autorizada" e "Autorizada por Decisão Judicial", mas o arquivo traz também situações encerradas; em `distribuidores-inutilizadores-glp` os valores são CADASTRADA e OPERAÇÃO | CANCELADA = 346 linhas em `distribuidores-filiais`; AUTORIZADA = 181 linhas; AUTORIZAÇÃO REVOGADA = 147; HABILITAÇÃO REVOGADA = 23; HABILITADA = 7; AUTORIZADA POR DECISÃO JUDICIAL = 5; INOPERANTE = 1; … (lista completa no dicionário da fonte) | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Início da Situação` | `Início da Situação` | texto | Data de início da situação atual (`dd/mm/aaaa`); `01/01/1900` é valor-padrão (placeholder) em 171 linhas de `distribuidores-filiais`, quase todas CANCELADA | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Data Publicação` | `Data Publicação` | texto | Data de publicação do ato (`dd/mm/aaaa`); vazia em 305 das 713 linhas de `distribuidores-filiais` e em todas as de `distribuidores-inutilizadores-glp` | — | — | `distribuidores-filiais`, `distribuidores-inutilizadores-glp` |
-| `Tipo de Ato` | `Tipo de Ato` | texto | Tipo do ato que originou a situação (`distribuidores-filiais`) | DESPACHO = 221 linhas; AUTORIZAÇÃO = 187 linhas | — | `distribuidores-filiais` |
-| `Tipo de Autorização` | `Tipo de Autorização` | texto | Tipo de autorização, `AUTORIZAÇÃO DE EXERCÍCIO DE ATIVIDADE` quando preenchido (`distribuidores-filiais`; vazio em 511 linhas) | — | — | `distribuidores-filiais` |
-| `Número da Autorização` | `Número da Autorização` | texto | Número da autorização da empresa (`distribuidores-filiais`); os metadados chamam o campo de "Número do Ato". Pode vir como `00` ou como referência de ofício (`Ofício 117 (5016708)`) | — | — | `distribuidores-filiais` |
-| `Data Fim` | `Data Fim` | texto | Data de fim da atividade (`dd/mm/aaaa`); coluna do arquivo `distribuidores-inutilizadores-glp`, vazia em todas as linhas da amostra | — | — | `distribuidores-inutilizadores-glp` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `tipo_contrato` | `TIPO DE CONTRATO` | texto | Tipo do contrato de cessão de espaço ou de carregamento. | — | — |
+| `razao_social_cedente` | `RAZÃO SOCIAL DA CEDENTE` | texto | Razão social da empresa cedente do espaço. | — | — |
+| `cnpj_cedente` | `CNPJ DA CEDENTE` | texto | CNPJ da cedente, como a fonte publica, com máscara. | — | — |
+| `numero_autorizacao_operacao_cedente` | `N° AO DA CEDENTE` | texto | Número da autorização de operação (AO) da cedente, no formato número/ano. | — | — |
+| `nome_municipio_cedente` | `MUNICÍPIO DA CEDENTE` | texto | Município da cedente. | — | — |
+| `sigla_uf_cedente` | `UF DA CEDENTE` | texto | Sigla da unidade da federação da cedente. | — | — |
+| `razao_social_cessionaria` | `RAZÃO SOCIAL DA CESSIONÁRIA` | texto | Razão social da empresa cessionária do espaço. | — | — |
+| `cnpj_cessionaria` | `CNPJ DA CESSIONÁRIA` | texto | CNPJ da cessionária, como a fonte publica, com máscara. | — | — |
+| `numero_autorizacao_exercicio_cessionaria` | `N° DA AEA CESSIONÁRIA` | texto | Número da autorização de exercício de atividade (AEA) da cessionária, no formato número/ano. | — | — |
+| `descricao_ato_homologacao_inicio_contrato` | `INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)` | texto | Ato de homologação que marca o início do contrato (ofício e data), como a fonte publica. | — | — |
+| `numero_processo` | `PROCESSO` | texto | Número do processo administrativo, como a fonte publica. | — | — |
+| `data_termino_contrato` | `TÉRMINO CONTRATO` | data | Data de término do contrato; a fonte traz datas impossíveis (31/11/2027) em poucas linhas, que ficam nulas. | — | — |
+| `volume_contratado` | `VOLUME (m³)` | número | Volume total contratado. | m³ | — |
+| `volume_gasolina_a` | `Gasolina A` | número | Volume contratado de gasolina A. | m³ | — |
+| `volume_gasolina_a_premium` | `Gasolina A - Premium` | número | Volume contratado de gasolina A premium. | m³ | — |
+| `volume_gasolina_c` | `Gasolina C` | número | Volume contratado de gasolina C. | m³ | — |
+| `volume_b100` | `B100` | número | Volume contratado de biodiesel (B100). | m³ | — |
+| `volume_eac` | `EAC` | número | Volume contratado de etanol anidro combustível (EAC). | m³ | — |
+| `volume_ehc` | `EHC` | número | Volume contratado de etanol hidratado combustível (EHC). | m³ | — |
+| `volume_oleo_diesel_a_s500` | `Óleo Diesel A S500` | número | Volume contratado de óleo diesel A S500. | m³ | — |
+| `volume_oleo_diesel_a_s10` | `Óleo Diesel A S10` | número | Volume contratado de óleo diesel A S10. | m³ | — |
+| `volume_oleo_diesel_b_s500` | `Óleo Diesel B S500` | número | Volume contratado de óleo diesel B S500. | m³ | — |
+| `volume_oleo_diesel_b_s10` | `Óleo Diesel B S10` | número | Volume contratado de óleo diesel B S10. | m³ | — |
+| `volume_oleo_diesel_c_s10` | `Diesel C S10` | número | Volume contratado de óleo diesel C S10. | m³ | — |
+| `volume_oleo_diesel_mar` | `Óleo Diesel Mar` | número | Volume contratado de óleo diesel marítimo. | m³ | — |
+| `volume_oleo_combustivel_1a` | `OC - 1A` | número | Volume contratado de óleo combustível 1A. | m³ | — |
+| `volume_oleo_combustivel_1b` | `OC - 1B` | número | Volume contratado de óleo combustível 1B. | m³ | — |
+| `volume_gav` | `GAV` | número | Volume contratado de gasolina de aviação (GAV). | m³ | — |
+| `volume_qav` | `QAV` | número | Volume contratado de querosene de aviação (QAV). | m³ | — |
+| `volume_querosene_iluminante` | `Querosene Iluminante` | número | Volume contratado de querosene iluminante. | m³ | — |
+| `codigo_agente` | `Código Agente` | texto | Código do agente (distribuidor) na ANP. | — | — |
+| `codigo_agente_isimp` | `Código Agente i-SIMP` | texto | Código do agente no sistema i-SIMP da ANP. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida). | — | — |
+| `nome_reduzido` | `Nome Reduzido` | texto | Nome reduzido (curto) do distribuidor. | — | — |
+| `razao_social` | `Razão Social` | texto | Razão social da empresa, como a fonte publica. | — | — |
+| `endereco_matriz` | `Endereço da Matriz` | texto | Endereço da matriz do distribuidor, como a fonte publica. | — | — |
+| `nome_bairro` | `Bairro` | texto | Bairro do endereço, como a fonte publica. | — | — |
+| `nome_municipio` | `Municipio` | texto | Nome do município, como a fonte publica. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `cep` | `CEP` | texto | CEP, como a fonte publica. | — | — |
+| `situacao` | `Situação` | texto | Situação da autorização do distribuidor (autorizada, cancelada, revogada...). | — | — |
+| `data_inicio_situacao` | `Início da Situação` | data | Data de início da situação atual da autorização. | — | — |
+| `data_publicacao` | `Data Publicação` | data | Data de publicação do ato de autorização. | — | — |
+| `tipo_ato` | `Tipo de Ato` | texto | Tipo do ato (autorização, despacho). | — | — |
+| `tipo_autorizacao` | `Tipo de Autorização` | texto | Tipo da autorização (autorização de exercício de atividade, autorização de operação...). | — | — |
+| `numero_autorizacao` | `Número da Autorização` | texto | Número da autorização, como a fonte publica (pode trazer o ofício). | — | — |
+| `data_fim` | `Data Fim` | data | Data de fim da autorização; vazia em todas as linhas do lake. | — | — |
 
 ## No lake
 
@@ -188,13 +190,13 @@ Todas as colunas são texto. As siglas dos produtos do contrato (EAC, EHC, GAV, 
 
 ## Cuidados de uso
 
-- **Não é só "autorizados".** `distribuidores-filiais` tem mais linhas canceladas (346) do que autorizadas (181); para a lista de distribuidores ativos filtre `Situação` em `AUTORIZADA` e `AUTORIZADA POR DECISÃO JUDICIAL`.
-- **`Início da Situação` = `01/01/1900`** em 171 linhas de `distribuidores-filiais` (169 CANCELADA) é um valor-padrão, não uma data real.
-- **Chaves não são únicas.** `Código Agente` se repete em dois CNPJs (por exemplo, o código 1288 da TIC TRANSPORTES LTDA., matriz e filial) e `Código Agente i-SIMP` falta em 36 linhas; em `distribuidores-cessao-espaco`, `PROCESSO` tem 12 repetições. Use `CNPJ` em `distribuidores-filiais`.
-- **`TÉRMINO CONTRATO` não é data legível.** Quase todas as linhas trazem o número de série de data do Excel (data = 30/12/1899 mais o número de dias; em DuckDB, `date '1899-12-30' + n`); `31/11/2026` e `31/09/2027` são datas inexistentes e `413194` e `413256` equivalem ao ano 3031, provável erro de digitação.
-- **`INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)` é texto livre**, no formato `Ofício SDL <número> de <data>`; extraia a data com expressão regular (duas linhas trazem `Oficío`).
-- **Volumes são texto, com vírgula decimal em 37 linhas.** Troque a vírgula por ponto antes de converter (`replace(..., ',', '.')`); a coluna `VOLUME (m³)` é o total declarado e pode diferir da soma dos produtos em contratos com fração. Os produtos EAC, EHC, GAV e QAV usam siglas não expandidas nos metadados.
-- **Metadados desatualizados.** Os metadados de 2021 listam colunas que o arquivo atual não tem (`Processo Relacionado` e `Óleo Diesel Não Rodoviário`, nos contratos; `Código Instalação i-SIMP`, `Nome da Instalação` e `Número` nos inutilizadores) e o arquivo de contratos traz `Diesel C S10`, que não consta nos metadados.
+- **Não é só "autorizados".** `distribuidores-filiais` tem mais linhas canceladas (346) do que autorizadas (181); para a lista de distribuidores ativos filtre `situacao` em `AUTORIZADA` e `AUTORIZADA POR DECISÃO JUDICIAL`.
+- **`data_inicio_situacao` = `01/01/1900`** em 171 linhas de `distribuidores-filiais` (169 CANCELADA) é um valor-padrão, não uma data real.
+- **Chaves não são únicas.** `codigo_agente` se repete em dois CNPJs (por exemplo, o código 1288 da TIC TRANSPORTES LTDA., matriz e filial) e `codigo_agente_isimp` falta em 36 linhas; em `distribuidores-cessao-espaco`, `numero_processo` tem 12 repetições. Use `cnpj` em `distribuidores-filiais`.
+- **`data_termino_contrato` não é data legível.** Quase todas as linhas trazem o número de série de data do Excel (data = 30/12/1899 mais o número de dias; em DuckDB, `date '1899-12-30' + n`); `31/11/2026` e `31/09/2027` são datas inexistentes e `413194` e `413256` equivalem ao ano 3031, provável erro de digitação.
+- **`descricao_ato_homologacao_inicio_contrato` é texto livre**, no formato `Ofício SDL <número> de <data>`; extraia a data com expressão regular (duas linhas trazem `Oficío`).
+- **Volumes são texto, com vírgula decimal em 37 linhas.** Troque a vírgula por ponto antes de converter (`replace(..., ',', '.')`); a coluna `volume_contratado` é o total declarado e pode diferir da soma dos produtos em contratos com fração. Os produtos EAC, EHC, GAV e QAV usam siglas não expandidas nos metadados.
+- **Metadados desatualizados.** Os metadados de 2021 listam colunas que o arquivo atual não tem (`Processo Relacionado` e `Óleo Diesel Não Rodoviário`, nos contratos; `Código Instalação i-SIMP`, `Nome da Instalação` e `Número` nos inutilizadores) e o arquivo de contratos traz `volume_oleo_diesel_c_s10`, que não consta nos metadados.
 - **Dados pessoais.** Só há razões sociais e CNPJ de empresas (distribuidores, cedentes, cessionárias, requalificadoras) e o endereço da matriz; em empresas individuais a razão social pode trazer o nome do titular.
 
 ## Exemplos

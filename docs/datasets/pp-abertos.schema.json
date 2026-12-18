@@ -1,65 +1,65 @@
 {
   "fonte": "anp",
   "dataset": "pp-abertos",
-  "gerado_em": "2026-11-16T03:20:38+00:00",
+  "gerado_em": "2026-12-18T08:51:46+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "MÊS",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "UNIDADE DA FEDERAÇÃO",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "REFINARIA",
+      "nome": "nome_refinaria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUTO",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUÇÃO",
+      "nome": "producao",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "PRODUTOR",
+      "nome": "nome_produtor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CENTRAL PETROQUÍMICA",
+      "nome": "nome_central_petroquimica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MATÉRIA PRIMA",
+      "nome": "nome_materia_prima",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PROCESSADO",
+      "nome": "volume_processado",
       "tipos": [
         "double"
       ]

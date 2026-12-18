@@ -1,23 +1,23 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-depositarias",
-  "gerado_em": "2026-12-14T22:00:08+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "servico",
+      "nome": "nome_servico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "detalhes",
+      "nome": "descricao_detalhes",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -25,7 +25,7 @@
     {
       "nome": "unidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -33,23 +33,23 @@
     {
       "nome": "valor",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "valor_texto",
+      "nome": "descricao_valor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "moeda",
+      "nome": "codigo_moeda",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -57,23 +57,23 @@
     {
       "nome": "valor_2",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "valor_2_texto",
+      "nome": "descricao_valor_2",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "moeda_2",
+      "nome": "codigo_moeda_2",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -81,31 +81,31 @@
     {
       "nome": "valor_3",
       "tipos": [
-        "double"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "valor_3_texto",
+      "nome": "descricao_valor_3",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "moeda_3",
+      "nome": "codigo_moeda_3",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "membro",
+      "nome": "nome_membro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"

@@ -20,18 +20,18 @@ dataset:
     estado: convertido
     particoes: []
     chave:
-    - Tipo
-    - Municipio
-    - UF
-    - Operador
+    - tipo_terminal
+    - nome_municipio
+    - sigla_uf
+    - nome_operador
     colunas: 8
   unidades_de_medida:
-    Numero_de_tanques: tanques (unidades)
-    Capacidade_nominal_petroleo: m³
-    Capacidade_nominal_derivados_biocombustiveis: m³
-    Capacidade_nominal_GLP: m³
+    quantidade_tanques: tanques (unidades)
+    capacidade_nominal_petroleo: m³
+    capacidade_nominal_derivados_biocombustiveis: m³
+    capacidade_nominal_glp: m³
   dados_pessoais:
-  - coluna: Operador
+  - coluna: nome_operador
     categoria: nome de pessoa jurídica (empresa operadora do terminal)
   eras:
   - desde: '2026'
@@ -63,10 +63,10 @@ Relação dos terminais autorizados a operar pela ANP (exceto terminais de GNL),
 | Formato bruto | CSV com separador `,` e UTF-8, com cabeçalho; a ANP publica também uma versão `.xlsx` do mesmo conteúdo |
 | Estado no lake | convertido |
 | Partições | — |
-| Chave | `Tipo`, `Municipio`, `UF`, `Operador` |
+| Chave | `tipo_terminal`, `nome_municipio`, `sigla_uf`, `nome_operador` |
 | Colunas | 8 |
-| Unidades de medida | `Numero_de_tanques`: tanques (unidades); `Capacidade_nominal_petroleo`: m³; `Capacidade_nominal_derivados_biocombustiveis`: m³; `Capacidade_nominal_GLP`: m³ |
-| Dados pessoais | `Operador` (nome de pessoa jurídica (empresa operadora do terminal)) |
+| Unidades de medida | `quantidade_tanques`: tanques (unidades); `capacidade_nominal_petroleo`: m³; `capacidade_nominal_derivados_biocombustiveis`: m³; `capacidade_nominal_glp`: m³ |
+| Dados pessoais | `nome_operador` (nome de pessoa jurídica (empresa operadora do terminal)) |
 | Eras | 2026: formato único observado no arquivo de 15/11/2026, com 8 colunas e 141 terminais (não foi possível conferir versões antigas do arquivo); a página indica a versão dos metadados de 12/06/2026 |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -79,7 +79,7 @@ Relação dos terminais autorizados a operar pela ANP (exceto terminais de GNL),
 
 ## Conteúdo
 
-- **Um terminal por linha.** Na amostra, as 141 linhas têm 141 valores distintos de `Operador`, 77 municípios e 23 UFs; por tipo: 65 terrestres, 62 marítimos, 10 fluviais e 4 lacustres.
+- **Um terminal por linha.** Na amostra, as 141 linhas têm 141 valores distintos de `nome_operador`, 77 municípios e 23 UFs; por tipo: 65 terrestres, 62 marítimos, 10 fluviais e 4 lacustres.
 - **Capacidades por grupo de produto.** 125 dos 141 terminais têm capacidade de petróleo igual a zero, 119 têm capacidade de GLP igual a zero e 13 têm capacidade de derivados e biocombustíveis igual a zero; 5 terminais têm todas as capacidades e o número de tanques iguais a zero.
 - **Escopo.** A página oficial descreve a relação dos terminais autorizados a operação pela ANP, exceto os terminais de GNL.
 
@@ -91,19 +91,21 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm do documento de metadados da ANP (versão de 12/06/2026). Os nomes das colunas do lake são os do cabeçalho do arquivo, com sublinhado (`Numero_de_tanques`, `Capacidade_nominal_*`).
+O Parquet é tipado pelo contrato de colunas (`contratos/armazenagem-terminais.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm do documento de metadados da ANP (versão de 12/06/2026). Os nomes das colunas do lake são os do cabeçalho do arquivo, com sublinhado (`quantidade_tanques`, `Capacidade_nominal_*`).
 Todas as colunas ficam como texto, inclusive as numéricas, que a fonte escreve com ponto decimal e uma casa (`16.0`, `23377.0`).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Tipo` | `Tipo` | texto | Tipo de terminal (a fonte admite quatro tipos) | FLUVIAL = fluvial; LACUSTRE = lacustre; MARÍTIMO = marítimo; TERRESTRE = terrestre | — |
-| `Municipio` | `Municipio` | texto | Nome do município onde o terminal está localizado | — | — |
-| `UF` | `UF` | texto | Sigla da unidade da federação onde o terminal está localizado | — | — |
-| `Operador` | `Operador` | texto | Identificação da empresa que opera o terminal (nome da empresa seguido do local, como `TRANSPETRO ITABUNA`) | — | — |
-| `Numero_de_tanques` | `Numero_de_tanques` | texto | Número de tanques autorizados a operação, inclusive tanques de resíduos; texto com uma casa decimal (`16.0`) | — | — |
-| `Capacidade_nominal_petroleo` | `Capacidade_nominal_petroleo` | texto | Capacidade de armazenagem nominal dos tanques de petróleo autorizados a operação, em metros cúbicos (m³), inclusive tanques de resíduos; texto com uma casa decimal | — | — |
-| `Capacidade_nominal_derivados_biocombustiveis` | `Capacidade_nominal_derivados_biocombustiveis` | texto | Capacidade de armazenagem nominal dos tanques de derivados de petróleo (exceto GLP) e biocombustíveis autorizados a operação, em metros cúbicos (m³); texto com uma casa decimal | — | — |
-| `Capacidade_nominal_GLP` | `Capacidade_nominal_GLP` | texto | Capacidade de armazenagem nominal dos tanques de gás liquefeito de petróleo (GLP) autorizados a operação, em metros cúbicos (m³); texto com uma casa decimal | — | — |
+| `tipo_terminal` | `Tipo` | texto | Tipo do terminal: terrestre, marítimo ou fluvial. | — | — |
+| `nome_municipio` | `Municipio` | texto | Nome do município, como a fonte publica. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `nome_operador` | `Operador` | texto | Nome da empresa operadora, como a fonte publica. | — | — |
+| `quantidade_tanques` | `Numero_de_tanques` | número | Número de tanques do terminal; a fonte grava o número com uma casa decimal (4.0). | — | — |
+| `capacidade_nominal_petroleo` | `Capacidade_nominal_petroleo` | número | Capacidade nominal de armazenagem de petróleo do terminal. | m³ | — |
+| `capacidade_nominal_derivados_biocombustiveis` | `Capacidade_nominal_derivados_biocombustiveis` | número | Capacidade nominal de armazenagem de derivados e biocombustíveis do terminal. | m³ | — |
+| `capacidade_nominal_glp` | `Capacidade_nominal_GLP` | número | Capacidade nominal de armazenagem de GLP do terminal. | m³ | — |
 
 ## No lake
 
@@ -112,7 +114,7 @@ Todas as colunas ficam como texto, inclusive as numéricas, que a fonte escreve 
 
 ## Cuidados de uso
 
-- **Colunas numéricas guardadas como texto.** Converta com `try_cast(... AS DOUBLE)` antes de somar; os valores têm formato `16.0`. Capacidades estão em m³ e `Numero_de_tanques` em unidades.
+- **Colunas numéricas guardadas como texto.** Converta com `try_cast(... AS DOUBLE)` antes de somar; os valores têm formato `16.0`. Capacidades estão em m³ e `quantidade_tanques` em unidades.
 - **A capacidade de petróleo inclui tanques de resíduos** e o número de tanques também (metadados da ANP); a capacidade de derivados exclui o GLP, que tem coluna própria.
 - **Zero não é sempre "sem tancagem".** Em 5 terminais o número de tanques e as três capacidades são zero (por exemplo `NAVEMAZÔNIA MANAUS`); a fonte não diz se isso indica terminal sem tancagem autorizada ou dado ainda não informado. Trate como ausência de informação ao calcular médias por terminal.
 - **Retrato sem data na linha.** O arquivo não tem coluna de data; a data do retrato é a da atualização na página (20/10/2026) ou a do sufixo do arquivo bruto.

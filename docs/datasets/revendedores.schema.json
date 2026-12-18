@@ -1,85 +1,85 @@
 {
   "fonte": "anp",
   "dataset": "revendedores",
-  "gerado_em": "2026-11-16T01:33:50+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "CODIGOISIMP",
+      "nome": "codigo_isimp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "AUTORIZACAO",
+      "nome": "numero_autorizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATAPUBLICACAO",
+      "nome": "data_publicacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "RAZAOSOCIAL",
+      "nome": "razao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ENDERECO",
+      "nome": "endereco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "COMPLEMENTO",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BAIRRO",
+      "nome": "nome_bairro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CEP",
+      "nome": "cep",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MUNICIPIO",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BANDEIRA",
+      "nome": "nome_bandeira",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATAVINCULACAO",
+      "nome": "data_vinculacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     }
   ],

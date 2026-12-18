@@ -1,67 +1,67 @@
 {
   "fonte": "anp",
   "dataset": "producao-el",
-  "gerado_em": "2026-11-16T01:39:38+00:00",
+  "gerado_em": "2026-12-18T08:51:47+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "MÊS",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "GRANDE REGIÃO",
+      "nome": "nome_grande_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UNIDADE DA FEDERAÇÃO",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUTO",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LOCALIZAÇÃO",
+      "nome": "localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CONSUMO",
+      "nome": "consumo",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "PRODUÇÃO",
+      "nome": "producao",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "DISPONÍVEL",
+      "nome": "disponivel",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "QUEIMADO",
+      "nome": "queimado",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

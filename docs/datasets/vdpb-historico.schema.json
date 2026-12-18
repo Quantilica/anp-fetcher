@@ -1,203 +1,203 @@
 {
   "fonte": "anp",
   "dataset": "vdpb-historico",
-  "gerado_em": "2026-12-14T22:00:45+00:00",
+  "gerado_em": "2026-12-18T08:51:51+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "planilha",
+      "nome": "nome_planilha",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "tabela",
+      "nome": "nome_tabela",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "tabela_fonte",
+      "nome": "nome_tabela_fonte",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
       "nome": "unidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "nome_mes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ANO 2000",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "ANO 2001",
+      "nome": "valor_ano_2000",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2002",
+      "nome": "valor_ano_2001",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2003",
+      "nome": "valor_ano_2002",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2004",
+      "nome": "valor_ano_2003",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2005",
+      "nome": "valor_ano_2004",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2006",
+      "nome": "valor_ano_2005",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2007",
+      "nome": "valor_ano_2006",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2008",
+      "nome": "valor_ano_2007",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2009",
+      "nome": "valor_ano_2008",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2010",
+      "nome": "valor_ano_2009",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2011",
+      "nome": "valor_ano_2010",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2012",
+      "nome": "valor_ano_2011",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2013",
+      "nome": "valor_ano_2012",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2014",
+      "nome": "valor_ano_2013",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2015",
+      "nome": "valor_ano_2014",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2016",
+      "nome": "valor_ano_2015",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2017",
+      "nome": "valor_ano_2016",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2018",
+      "nome": "valor_ano_2017",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2019",
+      "nome": "valor_ano_2018",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2020",
+      "nome": "valor_ano_2019",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2021",
+      "nome": "valor_ano_2020",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2022",
+      "nome": "valor_ano_2021",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2023",
+      "nome": "valor_ano_2022",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2024",
+      "nome": "valor_ano_2023",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2025",
+      "nome": "valor_ano_2024",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "ANO 2026",
+      "nome": "valor_ano_2025",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "VARIAÇÃO DO ACUMULADO NO ANO (%)",
+      "nome": "valor_ano_2026",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_variacao_acumulado_ano",
       "tipos": [
         "double"
       ]

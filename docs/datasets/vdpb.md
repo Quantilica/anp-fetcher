@@ -23,7 +23,7 @@ dataset:
     chave: []
     colunas: 6
   unidades_de_medida:
-    Vendas: litro ou quilo, conforme a coluna `unidade`
+    vendas: litro ou quilo, conforme a coluna `unidade`
   dados_pessoais: nenhum
   eras:
   - desde: '2000'
@@ -63,7 +63,7 @@ Dois conjuntos de planilhas da ANP sobre as vendas de combustíveis pelas distri
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 6 |
-| Unidades de medida | `Vendas`: litro ou quilo, conforme a coluna `unidade` |
+| Unidades de medida | `vendas`: litro ou quilo, conforme a coluna `unidade` |
 | Dados pessoais | nenhum |
 | Eras | 2000: primeiros arquivos municipais (2000) e primeiros totais mensais (janeiro de 2000); 2007: até 2006 a fonte era o Demonstrativo de Controle de Produtos (DCP) e as vendas incluem o consumo próprio das distribuidoras; a partir de 2007 a fonte é o Sistema de Informações de Movimentação de Produtos (SIMP) e só entram as vendas; 2010: o produto de etanol passa a se chamar `ETANOL HIDRATADO` no título da planilha municipal (de 2000 a 2009 é `ALCOOL HIDRATADO`); 2017: as planilhas municipais passam a ser `.xlsx` (até 2016 são `.xls`, com exceções) |
 | Revisado em | 2026-12-14 |
@@ -78,8 +78,8 @@ Dois conjuntos de planilhas da ANP sobre as vendas de combustíveis pelas distri
 
 ## Conteúdo
 
-- **Planilhas municipais** (dataset `anp/vdpb`, partição `ano`): 100 arquivos (4 produtos × 25 anos, 2000 a 2024), 306.650 linhas. Cada planilha tem quatro linhas de título (órgão, produto, `UNIDADE DE MEDIDA` e `ANO`), o cabeçalho (`CÓDIGO IBGE`, `Município`, `Vendas`) e as linhas de dados; o conversor acrescenta `produto`, `produto_fonte` e `unidade`.
-- **Linhas que não são município.** Das 306.650 linhas, 303.499 têm código IBGE de 7 dígitos (5.978 municípios distintos); as demais são linhas de estado (nome do estado, da UF ou `ESTADO <nome>`, sem código) e de total (`TOTAL BRASIL`, `Total TO`, `TOTAL GERAL`). Em 83 das 97 combinações de ano e produto cuja linha de total do Brasil foi identificada pelo nome, a soma de `Vendas` das linhas com código de 7 dígitos coincide com esse total; nas outras 14 há diferenças (por exemplo, etanol de 2000 a 2002 e asfalto de 2011 e 2012); outras três combinações trazem o total com outro rótulo (`Total Geral` na coluna de código, por exemplo) e não entraram na comparação.
+- **Planilhas municipais** (dataset `anp/vdpb`, partição `ano`): 100 arquivos (4 produtos × 25 anos, 2000 a 2024), 306.650 linhas. Cada planilha tem quatro linhas de título (órgão, produto, `UNIDADE DE MEDIDA` e `ANO`), o cabeçalho (`codigo_municipio_ibge`, `nome_municipio`, `vendas`) e as linhas de dados; o conversor acrescenta `codigo_produto`, `nome_produto` e `unidade`.
+- **Linhas que não são município.** Das 306.650 linhas, 303.499 têm código IBGE de 7 dígitos (5.978 municípios distintos); as demais são linhas de estado (nome do estado, da UF ou `ESTADO <nome>`, sem código) e de total (`TOTAL BRASIL`, `Total TO`, `TOTAL GERAL`). Em 83 das 97 combinações de ano e produto cuja linha de total do Brasil foi identificada pelo nome, a soma de `vendas` das linhas com código de 7 dígitos coincide com esse total; nas outras 14 há diferenças (por exemplo, etanol de 2000 a 2002 e asfalto de 2011 e 2012); outras três combinações trazem o total com outro rótulo (`Total Geral` na coluna de código, por exemplo) e não entraram na comparação.
 - **Unidades.** Asfalto em quilos (`QUILO`); etanol hidratado, gasolina C e gasolina de aviação em litros (`LITRO`).
 - **Três planilhas repetidas pela fonte.** `gasolina-c` de 2004, `asfalto` de 2006 e `gasolina-aviacao` de 2014 são idênticas (byte a byte) às de 2003, 2007 e 2015, respectivamente, e trazem o ano dessas no título (`ANO 2003`, `ANO: 2007`, `ANO: 2015`). Na partição `ano` do lake, esses três anos de cada produto repetem os dados do ano vizinho.
 - **Planilhas de totais** (dataset `anp/vdpb-historico`, sem partição): duas planilhas, `vendas-combustiveis-m3` e `vendas-combustiveis-b`, com 10 tabelas de 13 linhas cada (260 linhas no total), em formato largo (uma coluna por ano, de `ANO 2000` a `ANO 2026`). O lake só tem o total geral de cada tabela dinâmica (filtros em «Tudo»): não há abertura por UF, produto, segmento ou vasilhame. Os pares «por Unidade da Federação» e «por Grande Região» têm valores idênticos (conferido nos derivados por produto).
@@ -129,30 +129,32 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições das colunas municipais vêm dos títulos e do cabeçalho das planilhas (e dos metadados do arquivo CSV equivalente); as das planilhas de totais, do índice e das notas. `Vendas` é texto: converta com `try_cast(Vendas AS DOUBLE)`.
-Os nomes `CÓDIGO IBGE`, `Município`, `Vendas`, `produto`, `produto_fonte`, `unidade` e `ano` são das planilhas municipais; `planilha`, `tabela`, `tabela_fonte`, `Mês`, `ANO AAAA` e `VARIAÇÃO DO ACUMULADO NO ANO (%)` são das de totais (veja a coluna Arquivos).
+O Parquet é tipado pelo contrato de colunas (`contratos/vdpb.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições das colunas municipais vêm dos títulos e do cabeçalho das planilhas (e dos metadados do arquivo CSV equivalente); as das planilhas de totais, do índice e das notas. `vendas` é texto: converta com `try_cast(Vendas AS DOUBLE)`.
+Os nomes `codigo_municipio_ibge`, `nome_municipio`, `vendas`, `codigo_produto`, `nome_produto`, `unidade` e `ano` são das planilhas municipais; `planilha`, `tabela`, `tabela_fonte`, `Mês`, `ANO AAAA` e `VARIAÇÃO DO ACUMULADO NO ANO (%)` são das de totais (veja a coluna Arquivos).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CÓDIGO IBGE` | `CÓDIGO IBGE` | texto | Código IBGE do município (7 dígitos); vazio, nulo ou `0` nas linhas de estado e de total, e `Total Geral` em uma linha de 2022 (veja Cuidados de uso) | — | todo |
-| `Município` | `Município` | texto | Nome do município, em maiúsculas e em geral sem acentos; nas linhas sem código traz o nome do estado (`ACRE`, `AC` ou `ESTADO ACRE`, conforme o ano) ou o total (`TOTAL BRASIL`, `Total TO`) | — | todo |
-| `Vendas` | `Vendas` | texto | Volume vendido no ano, em texto: litros (etanol hidratado, gasolina C e gasolina de aviação) ou quilos (asfalto), conforme a coluna `unidade`; vazio nas linhas de estado de alguns anos | — | todo |
-| `produto` | `produto` | texto | Produto da planilha, no formato do nome do arquivo (criado pelo conversor) | asfalto = asfalto; etanol-hidratado = etanol hidratado; gasolina-aviacao = gasolina de aviação; gasolina-c = gasolina C | todo |
-| `produto_fonte` | `produto_fonte` | texto | Produto como escrito no título da planilha (por exemplo `ASFALTO`, `ALCOOL HIDRATADO` até 2009 e `ETANOL HIDRATADO` depois, `GASOLINA DE AVIAÇÃO`, `GASOLINA C`); criado pelo conversor a partir do título | — | todo |
-| `unidade` | `unidade` | texto | Unidade de medida declarada no título da planilha (`UNIDADE DE MEDIDA:`); criada pelo conversor | LITRO = litro; QUILO = quilo (kg) | todo |
+| `codigo_municipio_ibge` | `CÓDIGO IBGE` | texto | Código IBGE do município (7 dígitos); a planilha traz também a linha Total Geral. | — | 2000 a 2024 |
+| `nome_municipio` | `Município` | texto | Nome do município, como a fonte publica. | — | 2000 a 2024 |
+| `vendas` | `Vendas` | número | Vendas do produto no município, na unidade de unidade; a linha de total traz o rótulo TOTAL, que fica nulo. | — | 2000 a 2024 |
+| `codigo_produto` | `produto` | texto | Identificador do produto (gasolina-c, etanol-hidratado, asfalto...), tirado do nome do arquivo. | — | 2000 a 2024 |
+| `nome_produto` | `produto_fonte` | texto | Nome do produto como a planilha o escreve no título. | — | 2000 a 2024 |
+| `unidade` | `unidade` | texto | Unidade das vendas na planilha (LITRO, QUILO...). | — | 2000 a 2024 |
 
 ## No lake
 
 - **Este dataset.** `anp/vdpb` é uma das 2 tabelas do lake do grupo `vdpb`; cada uma tem página e esquema próprios: `vdpb-historico`. O lake tem 100 arquivo(s) Parquet neste dataset, com 6 colunas.
 - Dois datasets: `anp/vdpb`, particionado por `ano`, um Parquet por planilha municipal (`ano=<AAAA>/vendas-municipais-<produto>_<AAAA>.parquet`), e `anp/vdpb-historico`, sem partição, um Parquet por planilha de totais (`vendas-combustiveis-m3.parquet` e `vendas-combustiveis-b.parquet`).
-- As colunas `produto`, `produto_fonte`, `unidade` (e `planilha`, `tabela`, `tabela_fonte`) são acrescentadas pelo conversor. `ano` vem do nome do arquivo.
+- As colunas `codigo_produto`, `nome_produto`, `unidade` (e `planilha`, `tabela`, `tabela_fonte`) são acrescentadas pelo conversor. `ano` vem do nome do arquivo.
 
 ## Cuidados de uso
 
-- **Linhas de estado e de total no meio dos municípios.** Somar `Vendas` sem filtro conta cada venda duas ou três vezes (município, estado, total). Filtre `regexp_full_match("CÓDIGO IBGE", '[0-9]{7}')`; duas linhas de gasolina de aviação (2001 e 2003) têm Brasília como `53000108`, com 8 dígitos, e ficam de fora do filtro.
+- **Linhas de estado e de total no meio dos municípios.** Somar `vendas` sem filtro conta cada venda duas ou três vezes (município, estado, total). Filtre `regexp_full_match("CÓDIGO IBGE", '[0-9]{7}')`; duas linhas de gasolina de aviação (2001 e 2003) têm Brasília como `53000108`, com 8 dígitos, e ficam de fora do filtro.
 - **Anos repetidos.** As partições `ano=2004` de gasolina C, `ano=2006` de asfalto e `ano=2014` de gasolina de aviação contêm os dados de 2003, 2007 e 2015. Use os arquivos CSV (`vdpb-abertos`) para esses anos: lá os valores de 2004, 2006 e 2014 são outros (por exemplo, gasolina C de 2004: 23,17 bilhões de litros contra 21,79 bilhões de 2003).
-- **`Vendas` em texto.** Está vazia em 354 linhas, quase todas de estado (sem código); as unidades mudam entre produtos (`unidade`).
-- **Município repetido.** A combinação `ano`, `produto` e `CÓDIGO IBGE` repete-se em 45 casos entre as linhas com código válido.
+- **`vendas` em texto.** Está vazia em 354 linhas, quase todas de estado (sem código); as unidades mudam entre produtos (`unidade`).
+- **Município repetido.** A combinação `ano`, `codigo_produto` e `codigo_municipio_ibge` repete-se em 45 casos entre as linhas com código válido.
 - **Quebra de série em 2007.** Até 2006 os volumes incluem o consumo próprio das distribuidoras e vêm de outra fonte (DCP).
 - **Planilhas de totais.** Não some tabelas diferentes nem as duas planilhas (m³ e barris); em `Total do Ano`, o ano corrente cobre só os meses publicados; em barris, os valores são os de m³ multiplicados por 6,28981 (conferido nos totais anuais das 10 tabelas).
 - **Dados pessoais.** Nenhum: são totais por município, estado e Brasil.

@@ -22,36 +22,36 @@ dataset:
     chave: []
     colunas: 129
   unidades_de_medida:
-    Topo (m): m (metros)
-    Base (m): m (metros)
-    LATITUDE: graus decimais
-    LONGITUDE: graus decimais
-    VOLUME: GB (gigabytes)
-    TAMANHO (GB): GB (gigabytes)
-    LATITUDE_BASE_DD: graus decimais
-    LONGITUDE_BASE_DD: graus decimais
-    PROFUNDIDADE_VERTICAL_M: m (metros)
-    PROFUNDIDADE_SONDADOR_M: m (metros)
-    PROFUNDIDADE_MEDIDA_M: m (metros)
-    MESA_ROTATIVA: m (metros)
-    COTA_ALTIMETRICA_M: m (metros)
-    LAMINA_D_AGUA_M: m (metros)
+    profundidade_topo: m (metros)
+    profundidade_base: m (metros)
+    latitude: graus decimais
+    longitude: graus decimais
+    descricao_volume: GB (gigabytes)
+    tamanho: GB (gigabytes)
+    latitude_base: graus decimais
+    longitude_base: graus decimais
+    profundidade_vertical: m (metros)
+    profundidade_sondador: m (metros)
+    profundidade_medida: m (metros)
+    altura_mesa_rotativa: m (metros)
+    cota_altimetrica: m (metros)
+    lamina_dagua: m (metros)
   dados_pessoais:
-  - coluna: OPERADOR
+  - coluna: nome_operador
     categoria: nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo
-  - coluna: EMPRESA
+  - coluna: nome_empresa
     categoria: nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo
-  - coluna: E.A.D
+  - coluna: nome_empresa_aquisicao_dados
     categoria: nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo
-  - coluna: Operadora
+  - coluna: nome_operadora
     categoria: nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo
   eras:
   - desde: '2019'
-    mudanca: listagens de poços públicos de 2019 a 2021 com `INICIO`, `TERMINO` e `CONCLUSAO` com hora (`dd/mm/aaaa 00:00`) e `TIPO` em texto; só o arquivo de 2019 tem `TITULARIDADE`
+    mudanca: listagens de poços públicos de 2019 a 2021 com `data_hora_inicio`, `data_hora_termino` e `data_hora_conclusao` com hora (`dd/mm/aaaa 00:00`) e `tipo` em texto; só o arquivo de 2019 tem `titularidade`
   - desde: '2022'
-    mudanca: 'poços públicos de 2022 e 2023: datas sem hora; `TIPO` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto'
+    mudanca: 'poços públicos de 2022 e 2023: datas sem hora; `tipo` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto'
   - desde: '2023'
-    mudanca: 'poços públicos de 2023: entra `ATINGIU_PRESAL`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas)'
+    mudanca: 'poços públicos de 2023: entra `atingiu_pre_sal`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas)'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -81,9 +81,9 @@ O acervo de dados técnicos da ANP, armazenado no BDEP (Banco de Dados de Explor
 | Partições | — |
 | Chave | — |
 | Colunas | 129 |
-| Unidades de medida | `Topo (m)`: m (metros); `Base (m)`: m (metros); `LATITUDE`: graus decimais; `LONGITUDE`: graus decimais; `VOLUME`: GB (gigabytes); `TAMANHO (GB)`: GB (gigabytes); `LATITUDE_BASE_DD`: graus decimais; `LONGITUDE_BASE_DD`: graus decimais; `PROFUNDIDADE_VERTICAL_M`: m (metros); `PROFUNDIDADE_SONDADOR_M`: m (metros); `PROFUNDIDADE_MEDIDA_M`: m (metros); `MESA_ROTATIVA`: m (metros); `COTA_ALTIMETRICA_M`: m (metros); `LAMINA_D_AGUA_M`: m (metros) |
-| Dados pessoais | `OPERADOR` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `EMPRESA` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `E.A.D` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `Operadora` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo) |
-| Eras | 2019: listagens de poços públicos de 2019 a 2021 com `INICIO`, `TERMINO` e `CONCLUSAO` com hora (`dd/mm/aaaa 00:00`) e `TIPO` em texto; só o arquivo de 2019 tem `TITULARIDADE`; 2022: poços públicos de 2022 e 2023: datas sem hora; `TIPO` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto; 2023: poços públicos de 2023: entra `ATINGIU_PRESAL`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas) |
+| Unidades de medida | `profundidade_topo`: m (metros); `profundidade_base`: m (metros); `latitude`: graus decimais; `longitude`: graus decimais; `descricao_volume`: GB (gigabytes); `tamanho`: GB (gigabytes); `latitude_base`: graus decimais; `longitude_base`: graus decimais; `profundidade_vertical`: m (metros); `profundidade_sondador`: m (metros); `profundidade_medida`: m (metros); `altura_mesa_rotativa`: m (metros); `cota_altimetrica`: m (metros); `lamina_dagua`: m (metros) |
+| Dados pessoais | `nome_operador` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa_aquisicao_dados` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_operadora` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo) |
+| Eras | 2019: listagens de poços públicos de 2019 a 2021 com `data_hora_inicio`, `data_hora_termino` e `data_hora_conclusao` com hora (`dd/mm/aaaa 00:00`) e `tipo` em texto; só o arquivo de 2019 tem `titularidade`; 2022: poços públicos de 2022 e 2023: datas sem hora; `tipo` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto; 2023: poços públicos de 2023: entra `atingiu_pre_sal`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -109,9 +109,9 @@ As 15 tabelas e seus formatos:
 | `adt-pocos-publicos-2019` a `-2023` | poços perfurados que se tornaram públicos em cada ano | 213, 218, 174, 141 e 106 | 58 a 59 |
 | `adt-sismicos-publicos-2019` a `-2023` | levantamentos sísmicos que se tornaram públicos em cada ano | 138, 340, 225, 155 e 52 | 5, 7, 7, 5 e 15 |
 
-- **Ano nos nomes dos arquivos de poços e sísmicas** é o ano em que o dado se tornou público, e não o ano da perfuração ou da aquisição: o arquivo de poços de 2023 tem poços concluídos em 2021 (`CONCLUSAO` em 2021) e o de 2022, poços concluídos em 2020, na amostra.
-- **Programas geofísicos:** 3.908 programas, 3.610 nomes distintos; a coluna `Tipo` é `Exclusivo` (1.595), `Não-Exclusivo` (1.015), `Exclusivo (Pré-98)` (1.184) ou `de Fomento` (114); `Inicio` vai de 01/01/1961 a 31/07/2026 e `Público em`, até 25/02/2041.
-- **Dados geoquímicos:** 4.665 linhas para 3.598 poços; `Carbono Orgânico Total` e `Pirólise` são as análises mais marcadas (3.711 e 3.704 linhas).
+- **Ano nos nomes dos arquivos de poços e sísmicas** é o ano em que o dado se tornou público, e não o ano da perfuração ou da aquisição: o arquivo de poços de 2023 tem poços concluídos em 2021 (`data_hora_conclusao` em 2021) e o de 2022, poços concluídos em 2020, na amostra.
+- **Programas geofísicos:** 3.908 programas, 3.610 nomes distintos; a coluna `tipo` é `Exclusivo` (1.595), `Não-Exclusivo` (1.015), `Exclusivo (Pré-98)` (1.184) ou `de Fomento` (114); `data_hora_inicio` vai de 01/01/1961 a 31/07/2026 e `data_publico_em`, até 25/02/2041.
+- **Dados geoquímicos:** 4.665 linhas para 3.598 poços; `carbono_organico_total` e `pirolise` são as análises mais marcadas (3.711 e 3.704 linhas).
 - **PROMAR:** 5.417 itens (poços e sísmica 2D e 3D) das bacias marítimas Camamu-Almada, Campos, Ceará, Cumuruxatiba, Espírito Santo, Jequitinhonha, Potiguar, Santos e Sergipe-Alagoas.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
@@ -122,153 +122,141 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nome da coluna do arquivo difere do dicionário (por exemplo, `Tipo` em programas geofísicos, que o dicionário chama de «Natureza»), vale a descrição do dicionário para o campo correspondente. Colunas sem dicionário têm descrição deduzida do nome e dos valores. A coluna *Arquivos* diz em quais tabelas a coluna aparece (os poços e sísmicas de cada ano têm os nomes `adt-pocos-publicos-AAAA` e `adt-sismicos-publicos-AAAA`). Os nomes de coluna que diferem só na caixa (`TIPO` e `Tipo`, `BACIA` e `Bacia`) são colunas distintas no lake. O lake guarda tudo como texto.
+O Parquet é tipado pelo contrato de colunas (`contratos/acervo-dados-tecnicos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Poço` | `Poço` | texto | Nome do poço em que foram adquiridos os dados geoquímicos | — | — | `adt-dados-geoquimicos` |
-| `Extensão do Arquivo` | `Extensão do Arquivo` | texto | Extensão do arquivo que contém os dados (pdf, xls*, doc*, ppt*, png, jpg) | — | — | `adt-dados-geoquimicos` |
-| `Fonte dos Dados` | `Fonte dos Dados` | texto | Local onde o dado está armazenado na ANP: LITOTECA (repositório de dados digitais oriundos de amostras de rochas e fluidos) ou SIGEP | — | — | `adt-dados-geoquimicos` |
-| `Tipo de Geoquímica` | `Tipo de Geoquímica` | texto | Tipo de dado geoquímico: GEOQUIMICADEROCHA ou GEOQUIMICADEFLUIDO | — | — | `adt-dados-geoquimicos` |
-| `Topo (m)` | `Topo (m)` | texto | Profundidade mínima do intervalo de aquisição de dados, em metros (vírgula decimal) | — | — | `adt-dados-geoquimicos` |
-| `Base (m)` | `Base (m)` | texto | Profundidade máxima do intervalo de aquisição de dados, em metros (vírgula decimal) | — | — | `adt-dados-geoquimicos` |
-| `Cromatografia Gasosa` | `Cromatografia Gasosa` | texto | Indica se houve análise de cromatografia gasosa (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Cromatografia Líquida` | `Cromatografia Líquida` | texto | Indica se houve análise de cromatografia líquida (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Relatório` | `Relatório` | texto | Indica se houve elaboração de relatório das análises (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Análise de Óleo` | `Análise de Óleo` | texto | Indica se houve análise de óleo (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Análise de Gás` | `Análise de Gás` | texto | Indica se houve análise de gás (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Análise de Fluidos` | `Análise de Fluidos` | texto | Indica se houve análise de fluidos (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Análise de Água` | `Análise de Água` | texto | Indica se houve análise de água (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Biomarcadores` | `Biomarcadores` | texto | Indica se houve análise de biomarcadores (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Aromáticos` | `Aromáticos` | texto | Indica se houve análise de aromáticos (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Saturados` | `Saturados` | texto | Indica se houve análise de saturados (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Isótopos` | `Isótopos` | texto | Indica se houve análise de isótopos (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Espectrometria de Massas` | `Espectrometria de Massas` | texto | Indica se houve análise de espectrometria de massas (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Diamantoides` | `Diamantoides` | texto | Indica se houve análise de diamantoides (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Carbono Orgânico Total` | `Carbono Orgânico Total` | texto | Indica se houve análise de carbono orgânico total (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Pirólise` | `Pirólise` | texto | Indica se houve análise de pirólise (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Inclusões Fluidas` | `Inclusões Fluidas` | texto | Indica se houve análise de inclusões fluidas (`X` quando sim); vazia em todas as linhas do arquivo | — | — | `adt-dados-geoquimicos` |
-| `Sumário de Óleo Cru` | `Sumário de Óleo Cru` | texto | Indica se houve análise de sumário de óleo cru (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `PVT` | `PVT` | texto | Indica se houve análise de PVT (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Re/Os de Asfaltenos` | `Re/Os de Asfaltenos` | texto | Indica se houve análise de Re/Os de asfaltenos (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Litogeoquímica` | `Litogeoquímica` | texto | Indica se houve análise de litogeoquímica (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Reflectância de Vitrinita` | `Reflectância de Vitrinita` | texto | Indica se houve análise de reflectância de vitrinita (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `Viscosidade` | `Viscosidade` | texto | Indica se houve análise de viscosidade (`X` quando sim) | — | — | `adt-dados-geoquimicos` |
-| `CADASTRO` | `CADASTRO` | texto | Em `dados-geoquimicos`: código único de cadastro do dado geoquímico. Em `pocos-publicos`: conjunto de algarismos que identifica o poço de forma unívoca e permanente (código API) | — | — | `adt-dados-geoquimicos`, `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020` e mais 3 |
-| `OPERADOR` | `OPERADOR` | texto | Operador (concessionário) responsável pela aquisição ou pelo poço (nome fantasia) | — | — | `adt-dados-geoquimicos`, `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020` e mais 3 |
-| `ESTADO` | `ESTADO` | texto | Sigla do estado onde se localiza o poço perfurado (em `pocos-publicos`, onde a perfuração foi iniciada) | — | — | `adt-dados-geoquimicos`, `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020` e mais 3 |
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar onde se situa o poço, o estudo ou o dado (`estudos` e `promar` também usam esta coluna) | — | — | `adt-dados-geoquimicos`, `adt-estudos`, `adt-pocos-publicos-2019` e mais 5 |
-| `CAMPO` | `CAMPO` | texto | Nome do campo de produção onde se situa o poço (quando aplicável) | — | — | `adt-dados-geoquimicos`, `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020` e mais 3 |
-| `TITULARIDADE` | `TITULARIDADE` | texto | Indica se o dado é Confidencial (em período de sigilo, com acesso restrito) ou Público, acessível a terceiros nos termos da norma vigente | — | — | `adt-dados-geoquimicos`, `adt-estudos`, `adt-pocos-publicos-2019` |
-| `LATITUDE` | `LATITUDE` | texto | Latitude, em notação decimal, da coordenada geográfica do topo do poço (vírgula decimal) | — | — | `adt-dados-geoquimicos` |
-| `LONGITUDE` | `LONGITUDE` | texto | Longitude, em notação decimal, da coordenada geográfica do topo do poço (vírgula decimal) | — | — | `adt-dados-geoquimicos` |
-| `DATUM` | `DATUM` | texto | Sistema geodésico de referência das coordenadas; atualmente só o SIRGAS2000 é adotado no Brasil | — | — | `adt-dados-geoquimicos` |
-| `DIRECAO` | `DIRECAO` | texto | Direção de perfuração do poço: vertical, direcional ou horizontal | — | — | `adt-dados-geoquimicos`, `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020` e mais 3 |
-| `NOME DO ESTUDO` | `NOME DO ESTUDO` | texto | Título do estudo geológico, geofísico ou geoquímico | — | — | `adt-estudos` |
-| `ESTUDO` | `ESTUDO` | texto | Tipo de estudo: Geológico, Geofísico, Geoquímico ou Misto | — | — | `adt-estudos` |
-| `EMPRESA` | `EMPRESA` | texto | Nome fantasia ou sigla da empresa ou instituição responsável pelo estudo | — | — | `adt-estudos` |
-| `NATUREZA DA AQUISIÇÃO` | `NATUREZA DA AQUISIÇÃO` | texto | Tipo de aquisição: Exclusivo, Não Exclusivo ou Fomento | — | — | `adt-estudos` |
-| `DATA CONCLUSÃO` | `DATA CONCLUSÃO` | texto | Ano de conclusão do estudo | — | — | `adt-estudos` |
-| `Nome` | `Nome` | texto | Nome do programa geofísico (programas geofísicos e sísmicos de 2023) ou do levantamento geoquímico (levantamentos) | — | — | `adt-levantamentos-geoquimicos`, `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Bacia` | `Bacia` | texto | Bacia onde ocorreu o levantamento ou o programa; `(múltiplas)` ou `(não informada)` em casos especiais | — | — | `adt-levantamentos-geoquimicos`, `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Natureza da atividade` | `Natureza da atividade` | texto | Tipo de aquisição: Exclusivo, Não-Exclusivo ou de Fomento | — | — | `adt-levantamentos-geoquimicos` |
-| `Início Aquisição` | `Início Aquisição` | texto | Data de início da aquisição (dd/mm/aaaa) | — | — | `adt-levantamentos-geoquimicos` |
-| `Término Aquisição` | `Término Aquisição` | texto | Data de término da aquisição (dd/mm/aaaa) | — | — | `adt-levantamentos-geoquimicos` |
-| `Ambiente` | `Ambiente` | texto | Ambiente da aquisição: Terrestre ou Marítimo | — | — | `adt-levantamentos-geoquimicos` |
-| `Confidencialidade` | `Confidencialidade` | texto | Indica se o programa ou levantamento é Confidencial (em sigilo) ou Público | — | — | `adt-levantamentos-geoquimicos`, `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Shape` | `Shape` | texto | Indica se o shapefile de levantamentos geoquímicos registra o levantamento (`Sim` ou `Não`) | — | — | `adt-levantamentos-geoquimicos` |
-| `POCO` | `POCO` | texto | Nome do poço para a ANP, conforme a Resolução ANP nº 699/2017 (símbolos alfanuméricos que o identificam) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `POCO_OPERADOR` | `POCO_OPERADOR` | texto | Nome do poço no cadastro próprio do operador | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `BLOCO` | `BLOCO` | texto | Nome do bloco exploratório onde se situa o poço, quando aplicável | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `SIG_CAMPO` | `SIG_CAMPO` | texto | Sigla do campo de produção, quando aplicável | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TERRA_MAR` | `TERRA_MAR` | texto | Ambiente da perfuração: T (terra) ou M (mar) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `POCO_POS_ANP` | `POCO_POS_ANP` | texto | `S`: poço posterior à criação da ANP (pós-98); `N`: poço anterior (pré-98) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TIPO` | `TIPO` | texto | Em `pocos-publicos`: tipo de poço (Exploratório, categorias 1 a 6; Explotatório, 7 e 8; Especial, 9; Estocagem, 10), que nos arquivos de 2022 e 2023 vem como o código da categoria (`7`, `8`, `9`, `1`) e, em 2020, vazio em 203 de 218 linhas. Em `sismicos-publicos` 2019 a 2022: tipo de levantamento (2D ou 3D). Em `promar`: tipo do dado (POÇO, SISMICA_2D ou SISMICA_3D) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 7 |
-| `CATEGORIA` | `CATEGORIA` | texto | Finalidade principal original do poço (há dez categorias; por exemplo, Pioneiro, Desenvolvimento, Injeção, Especial) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `RECLASSIFICACAO` | `RECLASSIFICACAO` | texto | Reclassificação do poço, quando aplicável (por exemplo, `EXTENSÃO PARA GÁS NATURAL`, `PRODUTOR COMERCIAL`) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `SITUACAO` | `SITUACAO` | texto | Qualificação do poço segundo o estado mecânico atual e a condição operacional (por exemplo, `PRODUZINDO`, `ARRASADO`) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `INICIO` | `INICIO` | texto | Data de início da perfuração do poço, quando a broca começou a avançar em subsuperfície (dd/mm/aaaa; nos arquivos de 2019 a 2021 com hora) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TERMINO` | `TERMINO` | texto | Data de término da perfuração, quando se atingiu a profundidade final sem perspectiva de continuidade | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `CONCLUSAO` | `CONCLUSAO` | texto | Data de conclusão do poço, quando terminaram as atividades diretamente relacionadas à perfuração | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `LATITUDE_BASE_4C` | `LATITUDE_BASE_4C` | texto | Latitude da coordenada da base do poço em graus, minutos e segundos (`-12:29:43,653`) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `LONGITUDE_BASE_4C` | `LONGITUDE_BASE_4C` | texto | Longitude da coordenada da base do poço em graus, minutos e segundos | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `LATITUDE_BASE_DD` | `LATITUDE_BASE_DD` | texto | Latitude da coordenada da base do poço em notação decimal (vírgula decimal) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `LONGITUDE_BASE_DD` | `LONGITUDE_BASE_DD` | texto | Longitude da coordenada da base do poço em notação decimal (vírgula decimal) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `DATUM_HORIZONTAL` | `DATUM_HORIZONTAL` | texto | Sistema geodésico de referência das coordenadas (SIRGAS2000) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TIPO_DE_COORDENADA_DE_BASE` | `TIPO_DE_COORDENADA_DE_BASE` | texto | Indica se a coordenada da base de perfuração é definitiva ou provisória | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PROFUNDIDADE_VERTICAL_M` | `PROFUNDIDADE_VERTICAL_M` | texto | Profundidade final vertical da perfuração, em metros (vírgula decimal; pode ser negativa em relação ao nível do mar) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PROFUNDIDADE_SONDADOR_M` | `PROFUNDIDADE_SONDADOR_M` | texto | Profundidade final do poço pelo sondador, em metros | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PROFUNDIDADE_MEDIDA_M` | `PROFUNDIDADE_MEDIDA_M` | texto | Profundidade medida da base do intervalo perfilado, em metros | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `REFERENCIA_DE_PROFUNDIDADE` | `REFERENCIA_DE_PROFUNDIDADE` | texto | Referência de profundidade do sondador, sempre MR (mesa rotativa) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `MESA_ROTATIVA` | `MESA_ROTATIVA` | texto | Elevação da mesa rotativa em relação ao nível médio do mar, em metros | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `COTA_ALTIMETRICA_M` | `COTA_ALTIMETRICA_M` | texto | Altitude acima do nível médio do mar, em metros | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `LAMINA_D_AGUA_M` | `LAMINA_D_AGUA_M` | texto | Profundidade da lâmina d'água na perfuração, em metros, quando aplicável | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `DATUM_VERTICAL` | `DATUM_VERTICAL` | texto | Datum vertical, sempre NM (nível médio do mar) | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `UNIDADE_ESTRATIGRAFICA` | `UNIDADE_ESTRATIGRAFICA` | texto | Caracterização hierarquizada de unidades geológicas; vazia em todas as linhas dos arquivos da amostra | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `GEOLOGIA_GRUPO_FINAL` | `GEOLOGIA_GRUPO_FINAL` | texto | Grupo estratigráfico final: unidade formal de categoria imediatamente superior à formação | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `GEOLOGIA_FORMACAO_FINAL` | `GEOLOGIA_FORMACAO_FINAL` | texto | Formação estratigráfica final, unidade fundamental da nomenclatura formal | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `GEOLOGIA_MEMBRO_FINAL` | `GEOLOGIA_MEMBRO_FINAL` | texto | Membro estratigráfico final, unidade formal imediatamente abaixo da formação | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `CDPE` | `CDPE` | texto | Indica se existe o dado CDPE (Consolidação de Documentos de Poços Exploratórios); `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `AGP` | `AGP` | texto | Indica se existe o dado AGP (Arquivo Geral de Poço); `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PC` | `PC` | texto | Indica se existe o Perfil Composto; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PAG` | `PAG` | texto | Indica se existe o PAG (Perfil de Acompanhamento Geológico); `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PERFIS_CONVENCIONAIS` | `PERFIS_CONVENCIONAIS` | texto | Indica se existem perfis de registro contínuo, sem avanço da perfuração; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `DURANTE_PERFURACAO` | `DURANTE_PERFURACAO` | texto | Indica se existem dados de perfilagem durante a perfuração (LWD); `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PERFIS_DIGITAIS` | `PERFIS_DIGITAIS` | texto | Indica se existem perfis digitais do poço; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PERFIS_PROCESSADOS` | `PERFIS_PROCESSADOS` | texto | Indica se existem perfis processados; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `PERFIS_ESPECIAIS` | `PERFIS_ESPECIAIS` | texto | Indica se existem perfis de amostragem discreta (sísmica de poço, testes a cabo, registro de pressão, canhoneio); `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `AMOSTRA_LATERAL` | `AMOSTRA_LATERAL` | texto | Indica se foi coletada amostra lateral; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `SISMICA` | `SISMICA` | texto | Indica se foi feita aquisição de sísmica de poço; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TABELA_TEMPO_PROFUNDIDADE` | `TABELA_TEMPO_PROFUNDIDADE` | texto | Indica se existe a tabela de relação tempo x profundidade; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `DADOS_DIRECIONAIS` | `DADOS_DIRECIONAIS` | texto | Indica se existem dados direcionais (profundidade, inclinação, azimute, afastamentos, coordenadas); `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TESTE_A_CABO` | `TESTE_A_CABO` | texto | Indica se existem dados de teste a cabo; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TESTE_DE_FORMACAO` | `TESTE_DE_FORMACAO` | texto | Indica se existe o dado de Teste de Formação; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `CANHONEIO` | `CANHONEIO` | texto | Indica se existem dados de canhoneio; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `TESTEMUNHO` | `TESTEMUNHO` | texto | Indica se foi coletado testemunho no poço; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `GEOQUIMICA` | `GEOQUIMICA` | texto | Indica se existem dados de análise geoquímica de poço; `Existe` ou vazio | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `SIG_SONDA` | `SIG_SONDA` | texto | Sigla da sonda usada na perfuração | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `NOM_SONDA` | `NOM_SONDA` | texto | Nome da sonda usada na perfuração | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `DHA_ATUALIZACAO` | `DHA_ATUALIZACAO` | texto | Data (com hora, nos arquivos antigos) de atualização do conjunto de dados | — | — | `adt-pocos-publicos-2019`, `adt-pocos-publicos-2020`, `adt-pocos-publicos-2021` e mais 2 |
-| `ATINGIU_PRESAL` | `ATINGIU_PRESAL` | texto | Indica se a perfuração atingiu o pré-sal: `S` atingiu, `N` não atingiu, `I` não se aplica (poço terrestre); só no arquivo de 2023 | — | — | `adt-pocos-publicos-2023` |
-| `Categoria` | `Categoria` | texto | Categoria do programa: Levantamento Geofísico ou Reprocessamento | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Tipo` | `Tipo` | texto | Tipo de aquisição do programa geofísico: Exclusivo, Exclusivo (Pré-98), Não-Exclusivo ou de Fomento (os metadados dos programas geofísicos chamam esta coluna de «Natureza») | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Autorização` | `Autorização` | texto | Autorização correspondente (por exemplo, `Aut. 12/2018`), exclusiva de dados exclusivos | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Inicio` | `Inicio` | texto | Data de início da aquisição ou das atividades (dd/mm/aaaa) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Término Real` | `Término Real` | texto | Data de término da aquisição ou das atividades (dd/mm/aaaa) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Público em` | `Público em` | texto | Data em que o programa se tornou (ou se tornará) público, findo o período de sigilo (dd/mm/aaaa) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Ato Normativo` | `Ato Normativo` | texto | Ato normativo específico aplicado ao período de sigilo (`Res. 11/2011`, `Res. 1/2015`) ou `Normal`, sem ato específico | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Tecnologia` | `Tecnologia` | texto | Tecnologia geofísica utilizada (por exemplo, Sísmica 2D, Sísmica 3D, Gravimetria, Magnetometria, Eletromagnético) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Bloco` | `Bloco` | texto | Bloco exploratório correspondente (`múltiplos` ou `(não informado)` em casos especiais) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Campo` | `Campo` | texto | Campo de produção correspondente (`múltiplos` ou `(não informado)` em casos especiais) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `E.A.D` | `E.A.D` | texto | Empresa de Aquisição de Dados (EAD) ou operadora que realizou as atividades | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `Operadora` | `Operadora` | texto | Operadora que contratou a EAD para o levantamento exclusivo (vazia nos demais) | — | — | `adt-programas-geofisicos`, `adt-sismicos-publicos-2023` |
-| `NOME` | `NOME` | texto | Nome do dado de poço ou do programa sísmico (PROMAR) | — | — | `adt-promar` |
-| `TAMANHO (GB)` | `TAMANHO (GB)` | texto | Tamanho do dado, em gigabytes (vírgula decimal) | — | — | `adt-promar` |
-| `DT_GERACAO` | `DT_GERACAO` | texto | Data de geração do conjunto de dados (dd/mm/aaaa) | — | — | `adt-sismicos-publicos-2019`, `adt-sismicos-publicos-2020`, `adt-sismicos-publicos-2021` |
-| `VOLUME` | `VOLUME` | texto | Tamanho do dado sísmico, em gigabytes (vírgula decimal); `Não informado` em parte das linhas de 2021 | — | — | `adt-sismicos-publicos-2019`, `adt-sismicos-publicos-2020`, `adt-sismicos-publicos-2021` |
-| `PROJETO` | `PROJETO` | texto | Nome do projeto sísmico, associado ao levantamento | — | — | `adt-sismicos-publicos-2019`, `adt-sismicos-publicos-2020`, `adt-sismicos-publicos-2021` e mais 1 |
-| `TIPO_PROCESSAMENTO` | `TIPO_PROCESSAMENTO` | texto | Tipo de processamento aplicado ao dado sísmico (por exemplo, Field Data, PSTM, PSDM) | — | — | `adt-sismicos-publicos-2019`, `adt-sismicos-publicos-2020` |
-| `CONFIDENCIALIDADE` | `CONFIDENCIALIDADE` | texto | «Público» ou «Público em <ano>» (todos os dados da listagem de 2019 e 2020 são públicos) | — | — | `adt-sismicos-publicos-2019`, `adt-sismicos-publicos-2020` |
-| `LEVANTAMENTO` | `LEVANTAMENTO` | texto | Nome do levantamento sísmico | — | — | `adt-sismicos-publicos-2019`, `adt-sismicos-publicos-2020` |
-| `TIPO_PROC` | `TIPO_PROC` | texto | Tipo de processamento aplicado ao dado sísmico (por exemplo, Field Data, PSTM); nome da coluna nos arquivos de 2021 e 2022 | — | — | `adt-sismicos-publicos-2021`, `adt-sismicos-publicos-2022` |
-| `PROGRAMA SÍSMICO` | `PROGRAMA SÍSMICO` | texto | Nome do programa sísmico (arquivo de 2021); descrição deduzida do nome e dos valores, que repetem os de `PROJETO`; não consta dos metadados | — | — | `adt-sismicos-publicos-2021` |
-| `PÚBLICO EM` | `PÚBLICO EM` | texto | Data em que o dado se torna público (dd/mm/aaaa; arquivo de 2021); descrição deduzida do nome | — | — | `adt-sismicos-publicos-2021` |
-| `CONF` | `CONF` | texto | Titularidade do dado: Público ou Confidencial (arquivo de 2022) | — | — | `adt-sismicos-publicos-2022` |
-| `LEVANT` | `LEVANT` | texto | Nome do levantamento sísmico (nome da coluna no arquivo de 2022) | — | — | `adt-sismicos-publicos-2022` |
+As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nome da coluna do arquivo difere do dicionário (por exemplo, `tipo` em programas geofísicos, que o dicionário chama de «Natureza»), vale a descrição do dicionário para o campo correspondente. Colunas sem dicionário têm descrição deduzida do nome e dos valores. A coluna *Arquivos* diz em quais tabelas a coluna aparece (os poços e sísmicas de cada ano têm os nomes `adt-pocos-publicos-AAAA` e `adt-sismicos-publicos-AAAA`). Os nomes de coluna que diferem só na caixa (`tipo` e `tipo`, `nome_bacia` e `nome_bacia`) são colunas distintas no lake. O lake guarda tudo como texto.
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `nome_poco` | `Poço` / `POCO` | texto | Nome do poço, como a fonte publica. | — | — |
+| `extensao_arquivo` | `Extensão do Arquivo` | texto | Extensão do arquivo do dado (xls, pdf, xlsx...). | — | — |
+| `nome_fonte_dados` | `Fonte dos Dados` | texto | Sistema de onde o dado vem (SIGEP, Litoteca). | — | — |
+| `tipo_geoquimica` | `Tipo de Geoquímica` | texto | Tipo de geoquímica (de rocha ou de fluido). | — | — |
+| `profundidade_topo` | `Topo (m)` | número | Profundidade do topo do intervalo analisado. | m | — |
+| `profundidade_base` | `Base (m)` | número | Profundidade da base do intervalo analisado. | m | — |
+| `cromatografia_gasosa` | `Cromatografia Gasosa` | texto | Marca X quando o poço tem o dado de cromatografia gasosa no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `cromatografia_liquida` | `Cromatografia Líquida` | texto | Marca X quando o poço tem o dado de cromatografia líquida no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `relatorio` | `Relatório` | texto | Marca X quando o poço tem o dado de relatório no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `analise_de_oleo` | `Análise de Óleo` | texto | Marca X quando o poço tem o dado de análise de óleo no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `analise_de_gas` | `Análise de Gás` | texto | Marca X quando o poço tem o dado de análise de gás no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `analise_de_fluidos` | `Análise de Fluidos` | texto | Marca X quando o poço tem o dado de análise de fluidos no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `analise_de_agua` | `Análise de Água` | texto | Marca X quando o poço tem o dado de análise de água no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `biomarcadores` | `Biomarcadores` | texto | Marca X quando o poço tem o dado de biomarcadores no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `aromaticos` | `Aromáticos` | texto | Marca X quando o poço tem o dado de aromáticos no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `saturados` | `Saturados` | texto | Marca X quando o poço tem o dado de saturados no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `isotopos` | `Isótopos` | texto | Marca X quando o poço tem o dado de isótopos no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `espectrometria_de_massas` | `Espectrometria de Massas` | texto | Marca X quando o poço tem o dado de espectrometria de massas no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `diamantoides` | `Diamantoides` | texto | Marca X quando o poço tem o dado de diamantoides no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `carbono_organico_total` | `Carbono Orgânico Total` | texto | Marca X quando o poço tem o dado de carbono orgânico total no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `pirolise` | `Pirólise` | texto | Marca X quando o poço tem o dado de pirólise no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `inclusoes_fluidas` | `Inclusões Fluidas` | texto | Marca X quando o poço tem o dado de inclusões fluidas no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `sumario_de_oleo_cru` | `Sumário de Óleo Cru` | texto | Marca X quando o poço tem o dado de sumário de óleo cru no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `pvt` | `PVT` | texto | Marca X quando o poço tem o dado de pvt no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `re_os_de_asfaltenos` | `Re/Os de Asfaltenos` | texto | Marca X quando o poço tem o dado de re/os de asfaltenos no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `litogeoquimica` | `Litogeoquímica` | texto | Marca X quando o poço tem o dado de litogeoquímica no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `reflectancia_de_vitrinita` | `Reflectância de Vitrinita` | texto | Marca X quando o poço tem o dado de reflectância de vitrinita no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `viscosidade` | `Viscosidade` | texto | Marca X quando o poço tem o dado de viscosidade no acervo; vazio quando não tem (o X é uma legenda e fica como veio). | — | — |
+| `codigo_cadastro` | `CADASTRO` | texto | Código de cadastro do poço na ANP. | — | — |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | — |
+| `sigla_uf` | `ESTADO` | texto | Sigla da unidade da federação. | — | — |
+| `nome_bacia` | `BACIA` / `Bacia` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `nome_campo` | `CAMPO` / `Campo` | texto | Nome do campo de produção, como a fonte publica. | — | — |
+| `titularidade` | `TITULARIDADE` | texto | Titularidade do dado: público ou confidencial. | — | — |
+| `latitude` | `LATITUDE` | número | Latitude do poço, em graus decimais. | graus | — |
+| `longitude` | `LONGITUDE` | número | Longitude do poço, em graus decimais. | graus | — |
+| `datum` | `DATUM` | texto | Datum das coordenadas (SIRGAS2000). | — | — |
+| `direcao_poco` | `DIRECAO` | texto | Direção do poço (vertical, direcional, horizontal). | — | — |
+| `nome_estudo` | `NOME DO ESTUDO` | texto | Nome do estudo geoquímico ou geológico. | — | — |
+| `tipo_estudo` | `ESTUDO` | texto | Tipo de estudo (geológico, geoquímico, misto). | — | — |
+| `nome_empresa` | `EMPRESA` | texto | Empresa que fez o estudo. | — | — |
+| `natureza_aquisicao` | `NATUREZA DA AQUISIÇÃO` | texto | Natureza da aquisição do estudo (exclusivo, não exclusivo, fomento). | — | — |
+| `descricao_conclusao_estudo` | `DATA CONCLUSÃO` | texto | Conclusão do estudo, em texto: em geral o ano (2005), em poucas linhas uma data completa, como a fonte publica. | — | — |
+| `nome_levantamento` | `Nome` / `NOME` | texto | Nome do levantamento ou do poço, como a fonte publica. | — | — |
+| `natureza_atividade` | `Natureza da atividade` | texto | Natureza da atividade de aquisição (exclusivo, fomento, não exclusivo). | — | — |
+| `data_inicio_aquisicao` | `Início Aquisição` | data | Data de início da aquisição. | — | — |
+| `data_termino_aquisicao` | `Término Aquisição` | data | Data de término da aquisição. | — | — |
+| `ambiente` | `Ambiente` / `TERRA_MAR` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
+| `confidencialidade` | `Confidencialidade` / `CONFIDENCIALIDADE` / `CONF` | texto | Situação de confidencialidade do dado (público, confidencial, público em uma data). | — | — |
+| `possui_shape` | `Shape` | lógico | Se o levantamento tem arquivo shape. | — | — |
+| `nome_poco_operador` | `POCO_OPERADOR` | texto | Nome do poço no operador. | — | — |
+| `nome_bloco` | `BLOCO` / `Bloco` | texto | Nome (código) do bloco. | — | — |
+| `sigla_campo` | `SIG_CAMPO` | texto | Sigla do campo (ou código numérico, em parte das linhas). | — | — |
+| `poco_pos_anp` | `POCO_POS_ANP` | texto | Marca S nos poços perfurados depois da criação da ANP, como a fonte publica. | — | — |
+| `tipo` | `TIPO` / `Tipo` | texto | Tipo do registro (poço, ou a natureza do levantamento sísmico), como a fonte publica. | — | — |
+| `categoria` | `CATEGORIA` / `Categoria` | texto | Categoria do poço ou do levantamento (desenvolvimento, reprocessamento, levantamento geofísico...). | — | — |
+| `reclassificacao` | `RECLASSIFICACAO` | texto | Reclassificação do poço (extensão para gás, seco com indícios...). | — | — |
+| `situacao_poco` | `SITUACAO` | texto | Situação do poço (produzindo, abandonado permanentemente, fechado...). | — | — |
+| `data_hora_inicio` | `INICIO` / `Inicio` | data e hora | Início da perfuração do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
+| `data_hora_termino` | `TERMINO` | data e hora | Término da perfuração do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
+| `data_hora_conclusao` | `CONCLUSAO` | data e hora | Conclusão do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
+| `latitude_base_graus_minutos_segundos` | `LATITUDE_BASE_4C` | texto | Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica. | — | — |
+| `longitude_base_graus_minutos_segundos` | `LONGITUDE_BASE_4C` | texto | Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica. | — | — |
+| `latitude_base` | `LATITUDE_BASE_DD` | número | Latitude da base do poço, em graus decimais. | graus | — |
+| `longitude_base` | `LONGITUDE_BASE_DD` | número | Longitude da base do poço, em graus decimais. | graus | — |
+| `datum_horizontal` | `DATUM_HORIZONTAL` | texto | Datum horizontal das coordenadas da base do poço. | — | — |
+| `tipo_coordenada_base` | `TIPO_DE_COORDENADA_DE_BASE` | texto | Tipo da coordenada da base do poço (definitiva). | — | — |
+| `profundidade_vertical` | `PROFUNDIDADE_VERTICAL_M` | número | Profundidade vertical final do poço. | m | — |
+| `profundidade_sondador` | `PROFUNDIDADE_SONDADOR_M` | número | Profundidade final do poço pelo sondador. | m | — |
+| `profundidade_medida` | `PROFUNDIDADE_MEDIDA_M` | número | Profundidade final medida do poço. | m | — |
+| `referencia_profundidade` | `REFERENCIA_DE_PROFUNDIDADE` | texto | Referência das profundidades (MR: mesa rotativa). | — | — |
+| `altura_mesa_rotativa` | `MESA_ROTATIVA` | número | Altura da mesa rotativa. | m | — |
+| `cota_altimetrica` | `COTA_ALTIMETRICA_M` | número | Cota altimétrica do poço. | m | — |
+| `lamina_dagua` | `LAMINA_D_AGUA_M` | número | Lâmina d'água no local do poço. | m | — |
+| `datum_vertical` | `DATUM_VERTICAL` | texto | Datum vertical das cotas (NM: nível do mar). | — | — |
+| `unidade_estratigrafica` | `UNIDADE_ESTRATIGRAFICA` | texto | Unidade estratigráfica atingida pelo poço. | — | — |
+| `nome_grupo_geologico_final` | `GEOLOGIA_GRUPO_FINAL` | texto | Grupo geológico em que o poço terminou. | — | — |
+| `nome_formacao_geologica_final` | `GEOLOGIA_FORMACAO_FINAL` | texto | Formação geológica em que o poço terminou. | — | — |
+| `nome_membro_geologico_final` | `GEOLOGIA_MEMBRO_FINAL` | texto | Membro geológico em que o poço terminou. | — | — |
+| `cdpe` | `CDPE` | texto | Marca Existe quando o poço tem o dado cdpe no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `agp` | `AGP` | texto | Marca Existe quando o poço tem o dado agp no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `pc` | `PC` | texto | Marca Existe quando o poço tem o dado pc no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `pag` | `PAG` | texto | Marca Existe quando o poço tem o dado pag no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `perfis_convencionais` | `PERFIS_CONVENCIONAIS` | texto | Marca Existe quando o poço tem o dado perfis convencionais no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `durante_perfuracao` | `DURANTE_PERFURACAO` | texto | Marca Existe quando o poço tem o dado durante perfuracao no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `perfis_digitais` | `PERFIS_DIGITAIS` | texto | Marca Existe quando o poço tem o dado perfis digitais no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `perfis_processados` | `PERFIS_PROCESSADOS` | texto | Marca Existe quando o poço tem o dado perfis processados no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `perfis_especiais` | `PERFIS_ESPECIAIS` | texto | Marca Existe quando o poço tem o dado perfis especiais no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `amostra_lateral` | `AMOSTRA_LATERAL` | texto | Marca Existe quando o poço tem o dado amostra lateral no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `sismica` | `SISMICA` | texto | Marca Existe quando o poço tem o dado sismica no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `tabela_tempo_profundidade` | `TABELA_TEMPO_PROFUNDIDADE` | texto | Marca Existe quando o poço tem o dado tabela tempo profundidade no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `dados_direcionais` | `DADOS_DIRECIONAIS` | texto | Marca Existe quando o poço tem o dado dados direcionais no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `teste_a_cabo` | `TESTE_A_CABO` | texto | Marca Existe quando o poço tem o dado teste a cabo no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `teste_de_formacao` | `TESTE_DE_FORMACAO` | texto | Marca Existe quando o poço tem o dado teste de formacao no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `canhoneio` | `CANHONEIO` | texto | Marca Existe quando o poço tem o dado canhoneio no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `testemunho` | `TESTEMUNHO` | texto | Marca Existe quando o poço tem o dado testemunho no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `geoquimica` | `GEOQUIMICA` | texto | Marca Existe quando o poço tem o dado geoquimica no acervo; vazio quando não tem (a legenda fica como veio). | — | — |
+| `sigla_sonda` | `SIG_SONDA` | texto | Sigla da sonda que perfurou o poço. | — | — |
+| `nome_sonda` | `NOM_SONDA` | texto | Nome da sonda que perfurou o poço. | — | — |
+| `data_hora_atualizacao` | `DHA_ATUALIZACAO` | data e hora | Data e hora da atualização do registro na fonte. | — | — |
+| `atingiu_pre_sal` | `ATINGIU_PRESAL` | texto | Se o poço atingiu o pré-sal: S, N ou I (indefinido), como a fonte publica. | — | — |
+| `numero_autorizacao` | `Autorização` | texto | Número (número/ano) da autorização do levantamento. | — | — |
+| `data_termino_real` | `Término Real` | data | Data de término real do levantamento. | — | — |
+| `data_publico_em` | `Público em` / `PÚBLICO EM` | data | Data a partir da qual o dado é público. | — | — |
+| `ato_normativo` | `Ato Normativo` | texto | Ato normativo que rege o sigilo do dado (normal, portaria, resolução). | — | — |
+| `tecnologia` | `Tecnologia` | texto | Tecnologia de aquisição do levantamento (eletromagnético, gravimetria...). | — | — |
+| `nome_empresa_aquisicao_dados` | `E.A.D` | texto | Empresa de aquisição de dados (E.A.D.) do levantamento. | — | — |
+| `nome_operadora` | `Operadora` | texto | Empresa operadora do levantamento. | — | — |
+| `tamanho` | `TAMANHO (GB)` | número | Tamanho dos dados do levantamento. | GB | — |
+| `data_geracao` | `DT_GERACAO` | data | Data de geração do registro. | — | — |
+| `descricao_volume` | `VOLUME` | texto | Volume do dado, em texto como a fonte publica (0 ou um número com vírgula). | — | — |
+| `nome_projeto` | `PROJETO` | texto | Nome do projeto de aquisição sísmica. | — | — |
+| `tipo_processamento` | `TIPO_PROCESSAMENTO` / `TIPO_PROC` | texto | Tipo de processamento sísmico (PSTM, PSDM, dados de campo). | — | — |
+| `nome_levantamento_sismico` | `LEVANTAMENTO` / `LEVANT` | texto | Nome do levantamento sísmico. | — | — |
+| `nome_programa_sismico` | `PROGRAMA SÍSMICO` | texto | Nome do programa sísmico. | — | — |
 
 ## No lake
 
 - Dataset `anp/acervo-dados-tecnicos`, sem partições; um Parquet por tabela, no padrão `adt-<tabela>.parquet`.
-- Todas as colunas são texto. Os números usam vírgula decimal, e as datas, `dd/mm/aaaa` (com ` 00:00` nas listagens de poços de 2019 a 2021).
-- As colunas de presença de dados dos poços (`CDPE`, `PC`, `SISMICA`, etc.) trazem `Existe` ou vazio.
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
+- As colunas de presença de dados dos poços (`cdpe`, `pc`, `sismica`, etc.) trazem `Existe` ou vazio.
 
 ## Cuidados de uso
 
 - **Não são os dados em si.** As tabelas listam o que existe no acervo (e o que está público), com bacia, poço e datas; os dados técnicos exigem pedido de acesso à ANP.
-- **A estrutura muda entre tabelas e anos.** As listagens de sísmicos têm quatro estruturas (2019 e 2020, 2021, 2022 e 2023); coalesça `TIPO_PROCESSAMENTO`/`TIPO_PROC`, `LEVANTAMENTO`/`LEVANT`, `CONFIDENCIALIDADE`/`CONF` e `PÚBLICO EM`/`Público em` antes de empilhar. O arquivo de 2022 tem só 5 colunas, sem datas nem volume.
-- **`TIPO` em poços é inconsistente.** Em 2020 a coluna vem vazia em 203 de 218 linhas, e em 2022 e 2023 traz o código da categoria (`7`, `8`, `9`, `1`) em vez do texto Exploratório/Explotatório; use `CATEGORIA` ou o primeiro dígito do nome do poço para classificar.
+- **A estrutura muda entre tabelas e anos.** As listagens de sísmicos têm quatro estruturas (2019 e 2020, 2021, 2022 e 2023); coalesça `tipo_processamento`/`tipo_processamento`, `nome_levantamento_sismico`/`nome_levantamento_sismico`, `confidencialidade`/`confidencialidade` e `data_publico_em`/`data_publico_em` antes de empilhar. O arquivo de 2022 tem só 5 colunas, sem datas nem volume.
+- **`tipo` em poços é inconsistente.** Em 2020 a coluna vem vazia em 203 de 218 linhas, e em 2022 e 2023 traz o código da categoria (`7`, `8`, `9`, `1`) em vez do texto Exploratório/Explotatório; use `categoria` ou o primeiro dígito do nome do poço para classificar.
 - **Campos de presença.** A ausência de dado aparece como campo vazio; só os campos de presença trazem a palavra `Existe`.
-- **`Bacia`, `Bloco`, `Campo` com marcadores** `(múltiplas)`, `(não informado)` e `(não informada)` em programas geofísicos e sísmicos de 2023; filtre antes de ligar a tabelas de bacias.
+- **`nome_bacia`, `nome_bloco`, `nome_campo` com marcadores** `(múltiplas)`, `(não informado)` e `(não informada)` em programas geofísicos e sísmicos de 2023; filtre antes de ligar a tabelas de bacias.
 - **Datas e números em texto** (`dd/mm/aaaa`, `1.935,00`, `-5,418273000000`); converta antes de calcular. Os valores de profundidade podem ser negativos em relação ao nível do mar.
 - **Dado geoquímico antigo.** A tabela de dados geoquímicos foi publicada em 26/03/2018, antes do padrão ANP3 (Resolução ANP nº 725/2018, sucedido pela nº 916/2023); atualização em 6/8/2021.
 - **Confidencialidade.** A coluna de titularidade indica se o dado ainda está em sigilo; as listagens públicas por ano só têm dados que já se tornaram públicos.

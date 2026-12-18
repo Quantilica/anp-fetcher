@@ -1,79 +1,79 @@
 {
   "fonte": "anp",
   "dataset": "intervencoes-pocos",
-  "gerado_em": "2026-12-14T22:00:12+00:00",
+  "gerado_em": "2026-12-18T08:51:43+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Nome_poço_anp",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome_poço_operador",
+      "nome": "nome_poco_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Campo",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Operador_atual",
+      "nome": "nome_operador_atual",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Operador_epoca",
+      "nome": "nome_operador_epoca",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Ambiente",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Sonda",
+      "nome": "nome_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Objetivo",
+      "nome": "objetivo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_início",
+      "nome": "data_inicio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Data_término",
+      "nome": "data_termino",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Dias_em_intervenção",
+      "nome": "quantidade_dias_intervencao",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     }
   ],

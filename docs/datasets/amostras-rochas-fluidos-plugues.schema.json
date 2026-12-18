@@ -1,105 +1,97 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-plugues",
-  "gerado_em": "2026-12-14T22:00:09+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Bacia sedimentar",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Código do poço (API)",
+      "nome": "codigo_api_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nome do poço (ANP)",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Número do testemunho",
+      "nome": "numero_testemunho",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Profundidade do plugue (m)",
+      "nome": "descricao_profundidade_plugue",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Orientação do plugue (H ou V)",
+      "nome": "orientacao_plugue",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Total de caixas",
+      "nome": "quantidade_caixas",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Data de conclusão do poço",
+      "nome": "descricao_data_conclusao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Depositária",
+      "nome": "nome_depositaria",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Município/Estado",
+      "nome": "descricao_municipio_estado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Identificador da caixa",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Município",
+      "nome": "identificador_caixa",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     }
   ],

@@ -1,228 +1,228 @@
 {
   "fonte": "anp",
   "dataset": "producao-zona",
-  "gerado_em": "2026-12-14T22:00:33+00:00",
+  "gerado_em": "2026-12-18T08:51:48+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "Zona",
+      "nome": "nome_zona",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Pré-sal",
+      "nome": "pre_sal",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Período",
+      "nome": "nome_periodo_geologico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Época",
+      "nome": "nome_epoca_geologica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Idade",
+      "nome": "nome_idade_geologica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Grupo",
+      "nome": "nome_grupo_litoestratigrafico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Formação",
+      "nome": "nome_formacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Membro",
+      "nome": "nome_membro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2025-06"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Nome poço ANP",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Campo",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Ambiente",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Data",
+      "nome": "data_referencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Óleo (m³/d)",
+      "nome": "vazao_oleo",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Condensado (m³/d)",
+      "nome": "vazao_condensado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Petróleo (m³/d)",
+      "nome": "vazao_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Gás associado (Mil m³/d)",
+      "nome": "vazao_gas_associado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Gás não associado (Mil m³/d)",
+      "nome": "vazao_gas_nao_associado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Gás total (Mil m³/d)",
+      "nome": "vazao_gas_total",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Água (m³/d)",
+      "nome": "vazao_agua",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Água injetada para descarte (m³/d)",
+      "nome": "vazao_injecao_agua_descarte",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Água injetada para rec. secundária (m³/d)",
+      "nome": "vazao_injecao_agua_recuperacao_secundaria",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Vapor injetado (t/d)",
+      "nome": "vazao_injecao_vapor",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Gás injetado (Mil m³/d)",
+      "nome": "vazao_injecao_gas",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "CO2 injetado (Mil m³/d)",
+      "nome": "vazao_injecao_gas_carbonico",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "N2 injetado (Mil m³/d)",
+      "nome": "vazao_injecao_nitrogenio",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     },
     {
-      "nome": "Outros fluidos injetados (m³/d)",
+      "nome": "vazao_injecao_outros_fluidos",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014-10",
-      "periodo_fim": "2026-09"
+      "periodo_fim": "2026-10"
     }
   ],
-  "arquivos": 144
+  "arquivos": 145
 }

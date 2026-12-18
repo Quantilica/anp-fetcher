@@ -1,73 +1,73 @@
 {
   "fonte": "anp",
   "dataset": "aditamento-conteudo-local",
-  "gerado_em": "2026-11-16T03:10:28+00:00",
+  "gerado_em": "2026-12-18T08:51:41+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ordem",
+      "nome": "numero_ordem",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Solicitação",
+      "nome": "descricao_solicitacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data do Protocolo",
+      "nome": "data_protocolo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Contrato",
+      "nome": "numero_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Operador do Contrato",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome do Bloco / Campo",
+      "nome": "nome_bloco_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Localização",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Rodada",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Status",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Link Extrato DOU",
+      "nome": "descricao_extrato_dou",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

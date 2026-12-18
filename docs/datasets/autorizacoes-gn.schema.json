@@ -1,91 +1,91 @@
 {
   "fonte": "anp",
   "dataset": "autorizacoes-gn",
-  "gerado_em": "2026-11-16T01:44:42+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Empresa",
+      "nome": "nome_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TipoDaAutorizacao",
+      "nome": "tipo_autorizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TipoDeInstalacao",
+      "nome": "tipo_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NomeDaInstalacao",
+      "nome": "nome_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Gasoduto",
+      "nome": "nome_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Trecho",
+      "nome": "nome_trecho",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Extensao",
+      "nome": "extensao",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Diametro",
+      "nome": "diametro",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Capacidade",
+      "nome": "capacidade",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "TipoDoAto",
+      "nome": "tipo_ato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NumeroDoAto",
+      "nome": "numero_ato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DataDaOutorga",
+      "nome": "data_outorga",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DataDePublicacaoDOU",
+      "nome": "data_publicacao_dou",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Observacao",
+      "nome": "observacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

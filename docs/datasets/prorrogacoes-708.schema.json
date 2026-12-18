@@ -1,58 +1,58 @@
 {
   "fonte": "anp",
   "dataset": "prorrogacoes-708",
-  "gerado_em": "2026-12-14T22:00:34+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "Bloco",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "Contrato",
+      "nome": "nome_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "Operador",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "Etapa Prorrogada",
+      "nome": "nome_etapa_prorrogada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "Efetivação da Prorrogação",
+      "nome": "data_efetivacao_prorrogacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2025-09"
+      "periodo_fim": "2026-07"
     },
     {
-      "nome": "Data de Adesão à Resolução",
+      "nome": "data_adesao_resolucao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
-      "periodo_inicio": "2025-10",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     }
   ],

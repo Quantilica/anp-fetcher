@@ -28,7 +28,7 @@ dataset:
   - desde: '2018'
     mudanca: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços
   - desde: '2021'
-    mudanca: '`Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas'
+    mudanca: '`Município/Estado` passa a vir antes de `nome_depositaria`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas'
   - desde: '2024'
     mudanca: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas
   revisado_em: '2026-12-14'
@@ -62,7 +62,7 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Colunas | 20 |
 | Unidades de medida | — |
 | Dados pessoais | nenhum |
-| Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
+| Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `Município/Estado` passa a vir antes de `nome_depositaria`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -123,30 +123,31 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/amostras-rochas-fluidos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`servico`, `detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. O lake guarda as tabelas de consolidação como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Poço` | `Poço` | texto | Nome do poço na ANP (DAA 2015 e DAA da Petrobras 2015) | — | — |
-| `Caixas` | `Caixas` | texto | Número de caixas com as amostras desse poço | — | — |
-| `Depositária` | `Depositária` | texto | Nome fantasia da empresa ou instituição que guarda a amostra (fiel depositária) | — | 2017 a 2025 |
-| `Depósito` | `Depósito` | texto | Empresa contratada pela depositária para guardar a amostra; às vezes, a própria depositária | — | — |
-| `Cidade` | `Cidade` | texto | Cidade onde fica o depósito | — | — |
-| `UF` | `UF` | texto | Sigla do estado onde fica o depósito | — | — |
-| `Município/Estado do Depósito` | `Município/Estado do Depósito` | texto | Município e estado onde fica o depósito (DAA 2016) | — | — |
-| `Poços e Levantamentos ↓` | `Poços e Levantamentos ↓` | texto | Nome do poço na ANP (DAA 2016), sem os hifens em parte das linhas (por exemplo, `1ALV3DBA`) | — | — |
-| `Código API do poço` | `Código API do poço` | texto | Cadastro do poço na ANP (DAA 2016) | — | — |
-| `Nº de caixas de amostras de calha` | `Nº de caixas de amostras de calha` | texto | Número de caixas com amostras de calha desse poço (DAA 2016) | — | — |
-| `Nº de caixas de testemunhos` | `Nº de caixas de testemunhos` | texto | Número de caixas com testemunhos desse poço (DAA 2016) | — | — |
-| `Nº de caixas de amostras laterais` | `Nº de caixas de amostras laterais` | texto | Número de caixas com amostras laterais desse poço (DAA 2016) | — | — |
-| `Observações ↓` | `Observações ↓` | texto | Observações de preenchimento opcional (DAA 2016) | — | — |
-| `Bacia Sedimentar` | `Bacia Sedimentar` | texto | Bacia sedimentar do poço (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
-| `Nome do Poço ANP` | `Nome do Poço ANP` | texto | Nome do poço no cadastro da ANP (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
-| `Profundidade da Amostra (m)` | `Profundidade da Amostra (m)` | texto | Profundidade da amostra, em metros (tabela de lâminas de 2016; descrição deduzida do nome). | m | — |
-| `Quantidade de Lâminas Delgadas` | `Quantidade de Lâminas Delgadas` | texto | Número de lâminas delgadas da amostra (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
-| `Quantidade de Lâminas Bioestratigráficas` | `Quantidade de Lâminas Bioestratigráficas` | texto | Número de lâminas bioestratigráficas da amostra (tabela de lâminas de 2016; descrição deduzida do nome). | — | — |
-| `Tamanho das Lâminas* (LxAxP em milímetros)` | `Tamanho das Lâminas* (LxAxP em milímetros)` | texto | Dimensões das lâminas (largura x altura x profundidade), em milímetros; o asterisco do nome remete a uma nota que o arquivo não traz (tabela de lâminas de 2016). | mm | — |
-| `Observações**` | `Observações**` | texto | Observações da depositária sobre a amostra; os asteriscos do nome remetem a notas que o arquivo não traz (tabela de lâminas de 2016). | — | — |
+| `nome_poco` | `Poço` | texto | Nome do poço, como a fonte publica (em formas variadas: 1-ALV-3D-BA, 1JD  0001  AM). | — | — |
+| `quantidade_caixas` | `Caixas` | inteiro | Quantidade de caixas de amostras do poço no depósito. | — | — |
+| `nome_depositaria` | `Depositária` | texto | Empresa depositária das amostras, como a fonte publica. | — | — |
+| `nome_deposito` | `Depósito` | texto | Nome do depósito onde as amostras ficam. | — | — |
+| `nome_cidade` | `Cidade` | texto | Cidade do depósito. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `descricao_municipio_estado` | `Município/Estado do Depósito` | texto | Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica. | — | — |
+| `codigo_poco_levantamento` | `Poços e Levantamentos ↓` | texto | Identificador do poço ou do levantamento, na grafia compacta (1ALV3DBA), como a fonte publica. | — | — |
+| `codigo_api_poco` | `Código API do poço` | texto | Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada). | — | — |
+| `quantidade_caixas_calha` | `Nº de caixas de amostras de calha` | inteiro | Quantidade de caixas de amostras de calha do poço. | — | — |
+| `quantidade_caixas_testemunhos` | `Nº de caixas de testemunhos` | inteiro | Quantidade de caixas de testemunhos do poço. | — | — |
+| `quantidade_caixas_laterais` | `Nº de caixas de amostras laterais` | inteiro | Quantidade de caixas de amostras laterais do poço. | — | — |
+| `observacoes` | `Observações ↓` / `Observações**` | texto | Observações da planilha sobre o poço ou o levantamento. | — | — |
+| `nome_bacia` | `Bacia Sedimentar` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `nome_poco_anp` | `Nome do Poço ANP` | texto | Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS). | — | — |
+| `descricao_profundidade_amostra` | `Profundidade da Amostra (m)` | texto | Profundidade ou intervalo da amostra, em metros, em texto (2956,05 ou 1773/2133). | m | — |
+| `quantidade_laminas_delgadas` | `Quantidade de Lâminas Delgadas` | inteiro | Quantidade de lâminas delgadas do poço. | — | — |
+| `quantidade_laminas_bioestratigraficas` | `Quantidade de Lâminas Bioestratigráficas` | inteiro | Quantidade de lâminas bioestratigráficas do poço. | — | — |
+| `descricao_tamanho_laminas` | `Tamanho das Lâminas* (LxAxP em milímetros)` | texto | Tamanho das lâminas (largura x altura x profundidade, em milímetros), em texto livre. | mm | — |
 
 ## No lake
 

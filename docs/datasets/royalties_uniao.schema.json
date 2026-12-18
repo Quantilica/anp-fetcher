@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "royalties_uniao",
-  "gerado_em": "2026-12-14T22:00:36+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [
     "ano"
   ],
@@ -9,71 +9,71 @@
     {
       "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "caixa",
+      "nome": "data_caixa",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "estados",
+      "nome": "valor_estados",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "municipios",
+      "nome": "valor_municipios",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "fundo especial",
+      "nome": "valor_fundo_especial",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "comando da marinha",
+      "nome": "valor_comando_marinha",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "mct",
+      "nome": "valor_mct",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "fundo social",
+      "nome": "valor_fundo_social",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"
     },
     {
-      "nome": "educacao e saude",
+      "nome": "valor_educacao_saude",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2009",
       "periodo_fim": "2025"

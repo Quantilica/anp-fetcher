@@ -22,35 +22,35 @@ dataset:
     - ano
     - semestre
     chave:
-    - CNPJ da Revenda
-    - Produto
-    - Data da Coleta
+    - cnpj
+    - nome_produto
+    - data_coleta
     colunas: 16
   unidades_de_medida:
-    Valor de Venda: R$ por litro (gasolina, etanol, diesel), R$ por m³ (GNV) ou R$ por botijão de 13 kg (GLP), conforme `Unidade de Medida`
-    Valor de Compra: R$ por litro, R$ por m³ ou R$ por botijão de 13 kg, conforme `Unidade de Medida`
+    valor_venda: R$ por litro (gasolina, etanol, diesel), R$ por m³ (GNV) ou R$ por botijão de 13 kg (GLP), conforme `unidade_medida`
+    valor_compra: R$ por litro, R$ por m³ ou R$ por botijão de 13 kg, conforme `unidade_medida`
   dados_pessoais:
-  - coluna: Revenda
+  - coluna: nome_revenda
     categoria: razão social de pessoa jurídica (revenda)
-  - coluna: CNPJ da Revenda
+  - coluna: cnpj
     categoria: CNPJ de pessoa jurídica
-  - coluna: Nome da Rua
+  - coluna: nome_rua
     categoria: endereço do estabelecimento da revenda
-  - coluna: Numero Rua
+  - coluna: numero_rua
     categoria: endereço do estabelecimento da revenda
-  - coluna: Complemento
+  - coluna: complemento
     categoria: endereço do estabelecimento da revenda
-  - coluna: Bairro
+  - coluna: nome_bairro
     categoria: endereço do estabelecimento da revenda
-  - coluna: Cep
+  - coluna: cep
     categoria: endereço do estabelecimento da revenda
   eras:
   - desde: '2004'
-    mudanca: 'arquivo do 1º semestre de 2004 (amostra: preços de 10/05/2004 a 30/06/2004), com `Valor de Compra` preenchido em parte das linhas e `Bandeira` com um único valor distinto'
+    mudanca: 'arquivo do 1º semestre de 2004 (amostra: preços de 10/05/2004 a 30/06/2004), com `valor_compra` preenchido em parte das linhas e `nome_bandeira` com um único valor distinto'
   - desde: '2020'
-    mudanca: 'amostra do 1º semestre de 2020: `Bandeira` passa a ter 16 valores distintos e `Valor de Compra` ainda traz preço em parte das linhas, até 30/06/2020'
+    mudanca: 'amostra do 1º semestre de 2020: `nome_bandeira` passa a ter 16 valores distintos e `valor_compra` ainda traz preço em parte das linhas, até 30/06/2020'
   - desde: '2025'
-    mudanca: 'amostra de 2025: `Valor de Compra` vem vazio em todas as linhas; no 2º semestre de 2025 o CNPJ passa a vir só com os 14 dígitos, sem pontuação'
+    mudanca: 'amostra de 2025: `valor_compra` vem vazio em todas as linhas; no 2º semestre de 2025 o CNPJ passa a vir só com os 14 dígitos, sem pontuação'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -78,11 +78,11 @@ Série histórica dos preços de revenda do gás liquefeito de petróleo envasil
 | Formato bruto | CSV (44 arquivos), um por semestre, em `.../shpc/dsas/glp/`; separador `;`, UTF-8 com BOM, CRLF |
 | Estado no lake | convertido |
 | Partições | `ano`, `semestre` |
-| Chave | `CNPJ da Revenda`, `Produto`, `Data da Coleta` |
+| Chave | `cnpj`, `nome_produto`, `data_coleta` |
 | Colunas | 16 |
-| Unidades de medida | `Valor de Venda`: R$ por litro (gasolina, etanol, diesel), R$ por m³ (GNV) ou R$ por botijão de 13 kg (GLP), conforme `Unidade de Medida`; `Valor de Compra`: R$ por litro, R$ por m³ ou R$ por botijão de 13 kg, conforme `Unidade de Medida` |
-| Dados pessoais | `Revenda` (razão social de pessoa jurídica (revenda)); `CNPJ da Revenda` (CNPJ de pessoa jurídica); `Nome da Rua` (endereço do estabelecimento da revenda); `Numero Rua` (endereço do estabelecimento da revenda); `Complemento` (endereço do estabelecimento da revenda); `Bairro` (endereço do estabelecimento da revenda); `Cep` (endereço do estabelecimento da revenda) |
-| Eras | 2004: arquivo do 1º semestre de 2004 (amostra: preços de 10/05/2004 a 30/06/2004), com `Valor de Compra` preenchido em parte das linhas e `Bandeira` com um único valor distinto; 2020: amostra do 1º semestre de 2020: `Bandeira` passa a ter 16 valores distintos e `Valor de Compra` ainda traz preço em parte das linhas, até 30/06/2020; 2025: amostra de 2025: `Valor de Compra` vem vazio em todas as linhas; no 2º semestre de 2025 o CNPJ passa a vir só com os 14 dígitos, sem pontuação |
+| Unidades de medida | `valor_venda`: R$ por litro (gasolina, etanol, diesel), R$ por m³ (GNV) ou R$ por botijão de 13 kg (GLP), conforme `unidade_medida`; `valor_compra`: R$ por litro, R$ por m³ ou R$ por botijão de 13 kg, conforme `unidade_medida` |
+| Dados pessoais | `nome_revenda` (razão social de pessoa jurídica (revenda)); `cnpj` (CNPJ de pessoa jurídica); `nome_rua` (endereço do estabelecimento da revenda); `numero_rua` (endereço do estabelecimento da revenda); `complemento` (endereço do estabelecimento da revenda); `nome_bairro` (endereço do estabelecimento da revenda); `cep` (endereço do estabelecimento da revenda) |
+| Eras | 2004: arquivo do 1º semestre de 2004 (amostra: preços de 10/05/2004 a 30/06/2004), com `valor_compra` preenchido em parte das linhas e `nome_bandeira` com um único valor distinto; 2020: amostra do 1º semestre de 2020: `nome_bandeira` passa a ter 16 valores distintos e `valor_compra` ainda traz preço em parte das linhas, até 30/06/2020; 2025: amostra de 2025: `valor_compra` vem vazio em todas as linhas; no 2º semestre de 2025 o CNPJ passa a vir só com os 14 dígitos, sem pontuação |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -99,7 +99,7 @@ Série histórica dos preços de revenda do gás liquefeito de petróleo envasil
 
 - **Uma linha é o preço do botijão P13 numa revenda em uma data de coleta.** O único produto é `GLP`, sempre em `R$ / 13 kg`.
 - **Dimensão da amostra do lake.** Os 6 arquivos amostrados (2004-S1, 2009-S1, 2014-S2, 2020-S1, 2025-S1 e 2025-S2) somam 698.761 linhas, de 45.925 a 213.453 por semestre, com 33.999 CNPJs distintos; a série completa tem 44 semestres.
-- **Chave.** Na amostra, a combinação `CNPJ da Revenda`, `Produto` e `Data da Coleta` não se repete (698.761 linhas e 698.761 combinações).
+- **Chave.** Na amostra, a combinação `cnpj`, `nome_produto` e `data_coleta` não se repete (698.761 linhas e 698.761 combinações).
 - **Faixa de preços na amostra.** O preço mediano passa de R$ 30 em 2004 para R$ 35 em 2009, R$ 44 em 2014, R$ 70 em 2020 e R$ 110 em 2025; o máximo de 2025 é R$ 170.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
@@ -114,42 +114,44 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm do dicionário de campos do documento de metadados da ANP (`metadados-serie-historica-precos-combustiveis-1.pdf`, atualizado em 06/03/2026), comum a todos os arquivos da série; os nomes das colunas do lake são iguais aos do cabeçalho da fonte (com espaços e maiúsculas).
-A fonte não traz tabela de códigos; as listas de `Produto`, `Unidade de Medida` e `Regiao - Sigla` abaixo são os valores conferidos na amostra do lake.
+O Parquet é tipado pelo contrato de colunas (`contratos/shpc-glp.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Regiao - Sigla` | `Regiao - Sigla` | texto | Sigla da região do país em que fica a revenda pesquisada | CO = Centro-Oeste; N = Norte; NE = Nordeste; S = Sul; SE = Sudeste | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Estado - Sigla` | `Estado - Sigla` | texto | Sigla da unidade da federação (UF) da revenda pesquisada | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Municipio` | `Municipio` | texto | Nome do município da revenda pesquisada, em maiúsculas e em geral sem acentos | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Revenda` | `Revenda` | texto | Nome (razão social) da revenda pesquisada | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `CNPJ da Revenda` | `CNPJ da Revenda` | texto | Número do Cadastro Nacional da Pessoa Jurídica (CNPJ) da revenda pesquisada, com 14 dígitos; a pontuação varia entre arquivos (veja Cuidados de uso) | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Nome da Rua` | `Nome da Rua` | texto | Nome do logradouro da revenda pesquisada | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Numero Rua` | `Numero Rua` | texto | Número do logradouro da revenda pesquisada, em texto (traz `S/N` e `SN` para sem número) | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Complemento` | `Complemento` | texto | Complemento do logradouro da revenda pesquisada; vazio quando não há | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Bairro` | `Bairro` | texto | Nome do bairro da revenda pesquisada | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Cep` | `Cep` | texto | Código de Endereçamento Postal (CEP) do logradouro da revenda pesquisada, no formato `99999-999` | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Produto` | `Produto` | texto | Nome do combustível pesquisado | GLP = gás liquefeito de petróleo em botijão de 13 kg (P13) | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Data da Coleta` | `Data da Coleta` | date32[day] | Data em que o preço foi coletado na revenda (a pesquisa é semanal, mas as datas caem em vários dias da semana) | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Valor de Venda` | `Valor de Venda` | decimal | Preço de venda ao consumidor final praticado pela revenda na data da coleta | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Valor de Compra` | `Valor de Compra` | decimal | Preço de distribuição, isto é, o preço de venda da distribuidora ao posto revendedor. Segundo o dicionário da fonte, a série existe até agosto de 2020; nos arquivos mais recentes a coluna vem vazia | — | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Unidade de Medida` | `Unidade de Medida` | texto | Unidade em que os preços da linha estão expressos | R$ / 13 kg = preço do botijão de 13 kg | todo | `shpc-glp-S1`, `shpc-glp-S2` |
-| `Bandeira` | `Bandeira` | texto | Nome da bandeira da revenda: o posto bandeirado exibe a marca comercial de uma distribuidora e só pode vender combustíveis dela; o posto de bandeira branca não exibe marca e pode comprar de qualquer distribuidora | BRANCA = revenda sem marca de distribuidora | todo | `shpc-glp-S1`, `shpc-glp-S2` |
+As descrições vêm do dicionário de campos do documento de metadados da ANP (`metadados-serie-historica-precos-combustiveis-1.pdf`, atualizado em 06/03/2026), comum a todos os arquivos da série.
+A fonte não traz tabela de códigos; as listas de `nome_produto`, `unidade_medida` e `sigla_regiao` abaixo são os valores conferidos na amostra do lake.
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `sigla_regiao` | `Regiao - Sigla` | texto | Sigla da região do país em que fica a revenda pesquisada (CO, N, NE, S ou SE). | — | — |
+| `sigla_uf` | `Estado - Sigla` | texto | Sigla da unidade da federação da revenda pesquisada. | — | — |
+| `nome_municipio` | `Municipio` | texto | Nome do município da revenda pesquisada, em caixa alta, como a fonte publica. | — | — |
+| `nome_revenda` | `Revenda` | texto | Razão social ou nome fantasia da revenda pesquisada, como a fonte publica. | — | — |
+| `cnpj` | `CNPJ da Revenda` | texto | CNPJ da revenda pesquisada, como a fonte publica: com máscara (99.999.999/9999-99) na maior parte dos arquivos e só com os 14 dígitos em parte dos de 2025; a máscara não é removida. | — | — |
+| `nome_rua` | `Nome da Rua` | texto | Logradouro do endereço da revenda, como a fonte publica. | — | — |
+| `numero_rua` | `Numero Rua` | texto | Número do endereço da revenda (texto: admite S/N e complementos). | — | — |
+| `complemento` | `Complemento` | texto | Complemento do endereço da revenda, como a fonte publica. | — | — |
+| `nome_bairro` | `Bairro` | texto | Bairro do endereço da revenda, como a fonte publica. | — | — |
+| `cep` | `Cep` | texto | CEP da revenda, como a fonte publica, com hífen (99999-999). | — | — |
+| `nome_produto` | `Produto` | texto | Produto pesquisado (GASOLINA, GASOLINA ADITIVADA, ETANOL, DIESEL, DIESEL S10, GNV, GLP). | — | — |
+| `data_coleta` | `Data da Coleta` | data | Data em que o preço foi coletado na revenda. | — | — |
+| `valor_venda` | `Valor de Venda` | decimal | Preço de venda ao consumidor final, na unidade de unidade_medida. | R$ | — |
+| `valor_compra` | `Valor de Compra` | decimal | Preço de compra (distribuição) pago pela revenda, na unidade de unidade_medida; só consta de parte dos arquivos até 2020 e fica nulo nos demais. | R$ | — |
+| `unidade_medida` | `Unidade de Medida` | texto | Unidade a que se refere o preço (R$ / litro, R$ / m³, R$ / 13Kg), como a fonte publica; a grafia do GNV varia entre arquivos (R$ / m3 e R$ / m³). | — | — |
+| `nome_bandeira` | `Bandeira` | texto | Bandeira (distribuidora de que a revenda é vinculada) ou BRANCA, como a fonte publica. | — | — |
 
 ## No lake
 
 - Dataset `anp/shpc-glp`, particionado por `ano` e `semestre` (`S1`, `S2`); um Parquet por arquivo da fonte, no padrão `ano=<AAAA>/semestre=<S1|S2>/shpc-glp_<AAAA>-<S1|S2>.parquet`. Até novembro de 2026 o fetcher gravava o semestre no bruto como `-01`/`-02` (`shpc-glp_2004-01`); esses arquivos têm o mesmo conteúdo dos `-S1`/`-S2` e o conversor os trata como o mesmo semestre: um Parquet por semestre, sem linhas duplicadas.
-- Todas as 16 colunas da fonte são mantidas, com os mesmos nomes (inclusive espaços e maiúsculas); `Data da Coleta` vira data, `Valor de Venda` e `Valor de Compra` viram decimal (ponto decimal) e as demais ficam como texto. Os espaços sobrando antes do CNPJ na fonte (` 49.051.667/0001-02`) são removidos.
+- Todas as 16 colunas da fonte são mantidas, com os mesmos nomes (inclusive espaços e maiúsculas); `data_coleta` vira data, `valor_venda` e `valor_compra` viram decimal (ponto decimal) e as demais ficam como texto. Os espaços sobrando antes do CNPJ na fonte (` 49.051.667/0001-02`) são removidos.
 
 ## Cuidados de uso
 
 - **A pontuação do CNPJ muda no 2º semestre de 2025.** Até o 1º semestre de 2025 o CNPJ vem como `61.602.199/0240-54`; no 2º semestre de 2025, só com os dígitos. Normalize (remova `.`, `/` e `-`) antes de juntar semestres ou com os arquivos mensais.
-- **`Valor de Compra`.** Só aparece em arquivos antigos, de forma parcial (na amostra, 14.836 das 45.925 linhas de 2004, 84.821 das 199.939 de 2009, 53.198 das 213.453 de 2014 e 29.325 das 114.241 de 2020), e termina em 2020; em 2025 a coluna é vazia.
-- **`Bandeira` de uma só marca em 2004.** Na amostra de 2004 a coluna tem um único valor distinto; nas de 2020 e 2025, de 13 a 16 valores. Não compare participação por bandeira entre épocas sem checar a codificação.
+- **`valor_compra`.** Só aparece em arquivos antigos, de forma parcial (na amostra, 14.836 das 45.925 linhas de 2004, 84.821 das 199.939 de 2009, 53.198 das 213.453 de 2014 e 29.325 das 114.241 de 2020), e termina em 2020; em 2025 a coluna é vazia.
+- **`nome_bandeira` de uma só marca em 2004.** Na amostra de 2004 a coluna tem um único valor distinto; nas de 2020 e 2025, de 13 a 16 valores. Não compare participação por bandeira entre épocas sem checar a codificação.
 - **Sobreposição com `shpc-glp-mensal`.** De 2023 em diante os mesmos preços também estão nos arquivos mensais (em novembro de 2025 a amostra tem 9.872 linhas nos dois). Escolha uma série por período para não contar duas vezes. Conferido no lake convertido: de 2023-01 a 2026-06 são 42 meses nos dois lados, todos com a mesma contagem de linhas por mês.
 - **É uma pesquisa por amostra, não um censo de preços.** A ANP contrata uma empresa que coleta semanalmente os preços numa amostra de revendas; a mesma revenda não aparece em todas as semanas e o número de linhas por data varia muito (cai na sexta e no fim de semana, quando há pouca coleta). Não leia a contagem de linhas como número de postos.
 - **O preço é de botijão, não de quilo.** Divida por 13 para obter o preço por quilo.
-- **Dados pessoais.** As colunas `Revenda`, `CNPJ da Revenda` e as de endereço identificam o estabelecimento (pessoa jurídica) em que o preço foi coletado; em revendas individuais, a razão social pode conter o nome do titular. São dados públicos da ANP, mas evite divulgá-los de forma que exponha uma pessoa física.
+- **Dados pessoais.** As colunas `nome_revenda`, `cnpj` e as de endereço identificam o estabelecimento (pessoa jurídica) em que o preço foi coletado; em revendas individuais, a razão social pode conter o nome do titular. São dados públicos da ANP, mas evite divulgá-los de forma que exponha uma pessoa física.
 
 ## Exemplos
 

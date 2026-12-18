@@ -1,39 +1,39 @@
 {
   "fonte": "anp",
   "dataset": "sondas-operacao",
-  "gerado_em": "2026-12-14T22:00:41+00:00",
+  "gerado_em": "2026-12-18T08:51:50+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Sigla_da_sonda",
+      "nome": "sigla_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nome_da_sonda",
+      "nome": "nome_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Campo",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Operador_da_sonda",
+      "nome": "nome_operador_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"

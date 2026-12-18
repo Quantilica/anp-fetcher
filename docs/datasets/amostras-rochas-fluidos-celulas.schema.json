@@ -1,89 +1,89 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-celulas",
-  "gerado_em": "2026-12-14T22:00:05+00:00",
+  "gerado_em": "2026-12-18T08:51:41+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Bacia sedimentar",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Código do poço (API)",
+      "nome": "codigo_api_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Nome do poço (ANP)",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Profundidade da lâmina (m)",
+      "nome": "descricao_profundidade_lamina",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Tipo de amostra de origem",
+      "nome": "tipo_amostra_origem",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Quantidade de lâminas bioestratigráficas",
+      "nome": "quantidade_laminas_bioestratigraficas",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2020",
-      "periodo_fim": "2020"
-    },
-    {
-      "nome": "Data de conclusão do poço",
-      "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Município/Estado",
+      "nome": "descricao_data_conclusao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Depositária",
+      "nome": "descricao_municipio_estado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2020",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Quantidade de células bioestratigráficas",
+      "nome": "nome_depositaria",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2020",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "quantidade_celulas_bioestratigraficas",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2020",
       "periodo_fim": "2021"
     }
   ],

@@ -1,85 +1,85 @@
 {
   "fonte": "anp",
   "dataset": "plataformas-operacao",
-  "gerado_em": "2026-12-14T22:00:15+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "SIGLA DA INSTALAÇÃO",
+      "nome": "sigla_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NOME DA INSTALAÇÃO",
+      "nome": "nome_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CAMPOS",
+      "nome": "nome_campos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CLASSIFICAÇÃO",
+      "nome": "classificacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LÂMINA D'ÁGUA (m)",
+      "nome": "lamina_dagua",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "SISTEMA DE ESCOAMENTO",
+      "nome": "sistema_escoamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ANO DE INÍCIO DE OPERAÇÃO",
+      "nome": "ano_inicio_operacao",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "LATITUDE",
+      "nome": "latitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "LONGITUDE",
+      "nome": "longitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "CAPACIDADE DE PRODUÇÃO DE PETRÓLEO (bbl/d)",
+      "nome": "capacidade_producao_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "CAPACIDADE DE PRODUÇÃO DE GÁS NATURAL (Mil m³/d)",
+      "nome": "capacidade_producao_gas_natural",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

@@ -24,19 +24,19 @@ dataset:
     chave: []
     colunas: 14
   unidades_de_medida:
-    Profundidade topo (m): m (metros)
-    Profundidade base (m): m (metros)
-    Volume (L): L (litros)
+    descricao_profundidade_topo: m (metros)
+    descricao_profundidade_base: m (metros)
+    descricao_volume: L (litros)
   dados_pessoais: nenhum
   eras:
   - desde: '2017'
-    mudanca: 'consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos)'
+    mudanca: 'consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `tipo_container` (fluidos)'
   - desde: '2018'
-    mudanca: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços
+    mudanca: entram `Identificador da caixa` e `tipo_container`; cabeçalhos com espaços
   - desde: '2021'
-    mudanca: '`Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas'
+    mudanca: '`descricao_municipio_estado` passa a vir antes de `nome_depositaria`; `nome_tipo_fluido` e `descricao_quantidade_amostras` (singular) substituem `nome_tipo_fluido` e `descricao_quantidade_amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas'
   - desde: '2024'
-    mudanca: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas
+    mudanca: plugues com `Município` em vez de `descricao_municipio_estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -66,9 +66,9 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 14 |
-| Unidades de medida | `Profundidade topo (m)`: m (metros); `Profundidade base (m)`: m (metros); `Volume (L)`: L (litros) |
+| Unidades de medida | `descricao_profundidade_topo`: m (metros); `descricao_profundidade_base`: m (metros); `descricao_volume`: L (litros) |
 | Dados pessoais | nenhum |
-| Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
+| Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `tipo_container` (fluidos); 2018: entram `Identificador da caixa` e `tipo_container`; cabeçalhos com espaços; 2021: `descricao_municipio_estado` passa a vir antes de `nome_depositaria`; `nome_tipo_fluido` e `descricao_quantidade_amostras` (singular) substituem `nome_tipo_fluido` e `descricao_quantidade_amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `descricao_municipio_estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -129,24 +129,24 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/amostras-rochas-fluidos-fluidos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`servico`, `detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. O lake guarda as tabelas de consolidação como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Bacia sedimentar` | `Bacia sedimentar` | texto | Bacia de onde a amostra foi coletada (em maiúsculas, por exemplo `ALAGOAS MAR`, `POTIGUAR`) | — | 2017 a 2025 |
-| `Código do poço (API)` | `Código do poço (API)` | texto | Cadastro do poço na ANP, conforme a Resolução ANP nº 699/2017 (texto de 9 a 13 dígitos, na maioria 11 ou 12) | — | 2017 a 2025 |
-| `Nome do poço (ANP)` | `Nome do poço (ANP)` | texto | Nome do poço na ANP, conforme a Resolução ANP nº 699/2017 (por exemplo, `1-ALS-10`) | — | 2017 a 2025 |
-| `Tipo fluido` | `Tipo fluido` | texto | Fase dominante da amostra de fluido (por exemplo, água, óleo, fluido de perfuração); nome da coluna nos arquivos de 2017 a 2019 | — | 2017 a 2019 |
-| `Profundidade topo (m)` | `Profundidade topo (m)` | texto | Profundidade medida de origem do topo da amostra (a mais rasa), em metros, em texto com vírgula decimal e, nos arquivos antigos, ponto de milhar (`2.445,00`) | — | 2017 a 2025 |
-| `Profundidade base (m)` | `Profundidade base (m)` | texto | Profundidade medida de origem da base da amostra (a mais funda), em metros, em texto | — | 2017 a 2025 |
-| `Quantidade de amostras` | `Quantidade de amostras` | texto | Número de amostras de fluido; nome da coluna nos arquivos de 2017 a 2019 | — | 2017 a 2019 |
-| `Volume (L)` | `Volume (L)` | texto | Volume da amostra de fluido, em litros, em texto (na amostra de 2025 aparecem valores como `Menos de 5L`) | — | 2017 a 2025 |
-| `Data de conclusão do poço` | `Data de conclusão do poço` | texto | Data em que terminaram as atividades diretamente ligadas à perfuração do poço (dd/mm/aaaa); vazia em parte das linhas | — | 2017 a 2025 |
-| `Depositária` | `Depositária` | texto | Nome fantasia da empresa ou instituição que guarda a amostra (fiel depositária) | — | 2017 a 2025 |
-| `Município/Estado` | `Município/Estado` | texto | Município e estado do depósito onde a amostra está guardada (não é o local do poço; por exemplo, `Aracaju/SE`, `DUQUE DE CAXIAS/RJ`) | — | 2017 a 2025 |
-| `Tipo de container` | `Tipo de container` | texto | Tipo de material do recipiente da amostra de fluido (em geral garrafa de vidro âmbar); ausente no arquivo de 2017 | — | 2018 a 2025 |
-| `Tipo de fluido` | `Tipo de fluido` | texto | Fase dominante da amostra de fluido (por exemplo, água, óleo, lama de perfuração); a coluna fica vazia em parte das linhas de 2025 | — | 2021 a 2025 |
-| `Quantidade de amostra` | `Quantidade de amostra` | texto | Número de amostras de fluido; nome da coluna nos arquivos de 2021 em diante | — | 2021 a 2025 |
+| `nome_bacia` | `Bacia sedimentar` | texto | Bacia sedimentar do poço, como a fonte publica (com o ambiente em parte das linhas: CAMPOS MAR, RECÔNCAVO TERRA). | — | 2017 a 2025 |
+| `codigo_api_poco` | `Código do poço (API)` | texto | Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada). | API | 2017 a 2025 |
+| `nome_poco_anp` | `Nome do poço (ANP)` | texto | Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS). | ANP | 2017 a 2025 |
+| `nome_tipo_fluido` | `Tipo fluido` / `Tipo de fluido` | texto | Tipo do fluido da amostra (água, óleo, gás, lama), como a fonte publica; a grafia varia (OLEO, Óleo). | — | 2017 a 2025 |
+| `descricao_profundidade_topo` | `Profundidade topo (m)` | texto | Profundidade do topo do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações). | m | 2017 a 2025 |
+| `descricao_profundidade_base` | `Profundidade base (m)` | texto | Profundidade da base do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações). | m | 2017 a 2025 |
+| `descricao_quantidade_amostras` | `Quantidade de amostras` / `Quantidade de amostra` | texto | Quantidade de amostras, em texto (um número ou um volume como 20L), como a fonte publica. | — | 2017 a 2025 |
+| `descricao_volume` | `Volume (L)` | texto | Volume da amostra, em litros, em texto (1, 1L, 500 ml), como a fonte publica. | L | 2017 a 2025 |
+| `descricao_data_conclusao_poco` | `Data de conclusão do poço` | texto | Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D). | — | 2017 a 2025 |
+| `nome_depositaria` | `Depositária` | texto | Empresa depositária das amostras, como a fonte publica. | — | 2017 a 2025 |
+| `descricao_municipio_estado` | `Município/Estado` | texto | Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica. | — | 2017 a 2025 |
+| `tipo_container` | `Tipo de container` | texto | Tipo de recipiente da amostra (frasco âmbar, isotubo...). | — | 2017 a 2025 |
 
 ## No lake
 
@@ -159,11 +159,11 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 ## Cuidados de uso
 
 - **Cada ano repete o acervo.** Cada consolidação é um retrato completo das declarações do ano; para o estado atual use o ano mais recente, e compare anos só para ver mudanças de declaração.
-- **`Município/Estado` é do depósito, não do poço.** A coluna diz onde as amostras estão guardadas; não use como localização geográfica do poço (use a bacia e o código do poço).
-- **Cabeçalhos variam entre anos.** Para empilhar anos, use `union_by_name` e junte as variantes (`Tipo fluido`/`Tipo de fluido`, `Quantidade de amostras`/`Quantidade de amostra`, `Município`/`Município/Estado`, `Profundidade base (m)`/`Profundidade bas (m)`; em 2017 sem espaços nos nomes).
-- **Números em texto, com formatos diferentes.** `2.445,00` (2019), `407,00` (2017), `2956` (2024) e `516,00` (2025); remova o ponto de milhar só quando ele existir e troque a vírgula por ponto. `Volume (L)` tem valores como `Menos de 5L`.
-- **Dados faltantes.** `Data de conclusão do poço` está vazia em parte das linhas (por exemplo, na amostra de 2019); `Tipo de fluido` vazia em parte de 2025.
-- **O código do poço não tem tamanho fixo.** `Código do poço (API)` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.
+- **`descricao_municipio_estado` é do depósito, não do poço.** A coluna diz onde as amostras estão guardadas; não use como localização geográfica do poço (use a bacia e o código do poço).
+- **Cabeçalhos variam entre anos.** Para empilhar anos, use `union_by_name` e junte as variantes (`nome_tipo_fluido`/`nome_tipo_fluido`, `descricao_quantidade_amostras`/`descricao_quantidade_amostras`, `Município`/`descricao_municipio_estado`, `descricao_profundidade_base`/`Profundidade bas (m)`; em 2017 sem espaços nos nomes).
+- **Números em texto, com formatos diferentes.** `2.445,00` (2019), `407,00` (2017), `2956` (2024) e `516,00` (2025); remova o ponto de milhar só quando ele existir e troque a vírgula por ponto. `descricao_volume` tem valores como `Menos de 5L`.
+- **Dados faltantes.** `descricao_data_conclusao_poco` está vazia em parte das linhas (por exemplo, na amostra de 2019); `nome_tipo_fluido` vazia em parte de 2025.
+- **O código do poço não tem tamanho fixo.** `codigo_api_poco` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.
 - **Colunas sem nome** nas tabelas de lâminas de 2024 (`coluna_11` e `coluna_12`) são artefatos do cabeçalho do CSV da fonte.
 - **Os formulários das depositárias têm leiautes diferentes na fonte.** O conversor os leva a um esquema só, mas as até três colunas de preço (`valor`, `valor_2`, `valor_3`) podem ter significados diferentes por empresa e ano (por exemplo, preço com e sem imposto); `membro` identifica a empresa e `valor_texto` guarda as células que não são número (`25 % valor serviços`, `na`). Para comparar preços é preciso conferir o que cada coluna de preço significa em cada formulário.
 - **Valores monetários em texto** (`R$ 901,00`, `R$ 72,21`), às vezes vazios para o serviço sem preço, e em dólares (`VALOR (USD)`) em uma tabela.

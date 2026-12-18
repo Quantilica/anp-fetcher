@@ -1,106 +1,98 @@
 {
   "fonte": "anp",
   "dataset": "declaracoes-comercialidade",
-  "gerado_em": "2026-12-14T22:00:11+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "CÓDIGO DO PAD",
+      "nome": "codigo_pad",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BLOCO",
+      "nome": "bloco",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-02",
-      "periodo_fim": "2023-11"
-    },
-    {
-      "nome": "BACIA",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "RODADA",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "DATA DECLARAÇÃO COMERCIALIDADE",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CAMPO/ ÁREA DE DESENVOLVIMENTO",
+      "nome": "data_declaracao_comercialidade",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2023-11"
-    },
-    {
-      "nome": "AMBIENTE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-07",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BLOCO(S)",
+      "nome": "nome_campo_area_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "ÁREA DE DESENVOLVIMENTO",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "REGIME CONTRATUAL",
+      "nome": "nome_area_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024-02",
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "OPERADOR_DC",
+      "nome": "regime_contratual",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2026-04",
+      "periodo_inicio": "2023-02",
+      "periodo_fim": "2026-07"
+    },
+    {
+      "nome": "nome_operador_declaracao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     }
   ],

@@ -1,163 +1,163 @@
 {
   "fonte": "anp",
   "dataset": "incidentes",
-  "gerado_em": "2026-11-16T03:15:22+00:00",
+  "gerado_em": "2026-12-18T08:51:43+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Numero",
+      "nome": "numero_incidente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Classificacao_do_incidente",
+      "nome": "classificacao_incidente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Tipo_de_Ferimento_barra_Fatalidade",
+      "nome": "tipo_ferimento_fatalidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Empresa",
+      "nome": "nome_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_de_criacao",
+      "nome": "data_criacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Autoridades_comunicadas",
+      "nome": "autoridades_comunicadas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Instalacao",
+      "nome": "nome_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_da_primeira_observacao",
+      "nome": "data_primeira_observacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Hora_da_primeira_observacao",
+      "nome": "hora_primeira_observacao",
       "tipos": [
-        "large_string"
+        "time64[us]"
       ]
     },
     {
-      "nome": "Latitude",
+      "nome": "latitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Longitude",
+      "nome": "longitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Endereco",
+      "nome": "descricao_localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Situacao_atual_descarga",
+      "nome": "situacao_descarga",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data_estimada_do_incidente",
+      "nome": "data_estimada_incidente",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Hora_do_incidente",
+      "nome": "hora_incidente",
       "tipos": [
-        "large_string"
+        "time64[us]"
       ]
     },
     {
-      "nome": "Numero_de_feridos_graves",
+      "nome": "quantidade_feridos_graves",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Numero_Fatalidades",
+      "nome": "quantidade_fatalidades",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Breve_Descricao_Incidente",
+      "nome": "descricao_incidente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Codigo",
+      "nome": "codigo_incidente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Numero_IMO",
+      "nome": "numero_imo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Substancias",
+      "nome": "nome_substancias",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Volume",
+      "nome": "volume",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Tipo_de_incidente",
+      "nome": "tipo_incidente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DSC_GRAVIDADE_TIPO",
+      "nome": "classificacao_gravidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DSC_QUASE_ACIDENTE_ACIDENTE",
+      "nome": "classificacao_quase_acidente_acidente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

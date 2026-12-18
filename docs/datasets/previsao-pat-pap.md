@@ -14,7 +14,7 @@ dataset:
   unidade: 'depende do arquivo: um tipo de atividade em uma bacia e ambiente, em um ano (`previsao-pat-pap-atividade-bacia`); um tipo de atividade em um ano (`previsao-pat-pap-investimento-atividade`); uma bacia e ambiente em um ano (`previsao-pat-pap-investimento-bacia` e `previsao-pat-pap-producao`)'
   granularidade:
     espacial: bacia sedimentar (17) e ambiente, terra ou mar (22 pares), exceto no arquivo de investimento por atividade, que não tem recorte espacial
-    temporal: ano previsto (2025 a 2029), na coluna `ANO`; sem partição no lake
+    temporal: ano previsto (2025 a 2029), na coluna `ano`; sem partição no lake
   formato_bruto: quatro CSV em UTF-8 com marca de ordem de bytes (BOM), separados por vírgula, com os decimais entre aspas
   lake:
     estado: convertido
@@ -22,28 +22,28 @@ dataset:
     chave: []
     colunas: 27
   unidades_de_medida:
-    ANO: ano civil (AAAA)
-    INVESTIMENTO R$: R$ (reais; texto, ponto de milhar e vírgula decimal)
-    INVESTIMENTO US$: US$ (dólares; texto, ponto de milhar e vírgula decimal)
-    QUANTIDADE ATIVIDADE: 'depende de `UNIDADE DA ATIVIDADE`: unidade, km ou km² (texto, vírgula decimal)'
-    PERCENTUAL INJEÇÃO TOTAL: '% (texto, vírgula decimal)'
-    PERCENTUAL INJEÇÃO SEM CO2: '% (texto, vírgula decimal)'
-    VOLUME PETRÓLEO: m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO PETRÓLEO: m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME GÁS: mil m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO GÁS: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME GÁS SEM CO2: mil m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO GÁS SEM CO2: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME PETRÓLEO EQUIVALENTE: m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO PETRÓLEO EQUIVALENTE: m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME INJEÇÃO ÁGUA: m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO INJEÇÃO ÁGUA: m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME INJEÇÃO GÁS: mil m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO INJEÇÃO GÁS: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME INJEÇÃO GÁS SEM CO2: mil m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO INJEÇAÕ GÁS SEM CO2: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    VOLUME QUEIMA: mil m³ (texto, ponto de milhar e vírgula decimal)
-    VAZÃO QUEIMA: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
+    ano: ano civil (AAAA)
+    valor_investimento_reais: R$ (reais; texto, ponto de milhar e vírgula decimal)
+    valor_investimento_dolares: US$ (dólares; texto, ponto de milhar e vírgula decimal)
+    quantidade_atividade: 'depende de `unidade_atividade`: unidade, km ou km² (texto, vírgula decimal)'
+    percentual_injecao_total: '% (texto, vírgula decimal)'
+    percentual_injecao_sem_co2: '% (texto, vírgula decimal)'
+    volume_petroleo: m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_petroleo: m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_gas: mil m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_gas: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_gas_sem_co2: mil m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_gas_sem_co2: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_petroleo_equivalente: m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_petroleo_equivalente: m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_injecao_agua: m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_injecao_agua: m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_injecao_gas: mil m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_injecao_gas: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_injecao_gas_sem_co2: mil m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_injecao_gas_sem_co2: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
+    volume_queima: mil m³ (texto, ponto de milhar e vírgula decimal)
+    vazao_queima: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
   dados_pessoais: nenhum
   eras:
   - desde: '2024'
@@ -73,13 +73,13 @@ Quatro arquivos da fase de desenvolvimento e produção da ANP com as previsões
 | Periodicidade | anual, segundo o metadado da ANP; cada arquivo é substituído a cada atualização do quinquênio |
 | Cobertura | 2025 a 2029 |
 | Unidade (uma linha) | depende do arquivo: um tipo de atividade em uma bacia e ambiente, em um ano (`previsao-pat-pap-atividade-bacia`); um tipo de atividade em um ano (`previsao-pat-pap-investimento-atividade`); uma bacia e ambiente em um ano (`previsao-pat-pap-investimento-bacia` e `previsao-pat-pap-producao`) |
-| Granularidade | espacial: bacia sedimentar (17) e ambiente, terra ou mar (22 pares), exceto no arquivo de investimento por atividade, que não tem recorte espacial; temporal: ano previsto (2025 a 2029), na coluna `ANO`; sem partição no lake |
+| Granularidade | espacial: bacia sedimentar (17) e ambiente, terra ou mar (22 pares), exceto no arquivo de investimento por atividade, que não tem recorte espacial; temporal: ano previsto (2025 a 2029), na coluna `ano`; sem partição no lake |
 | Formato bruto | quatro CSV em UTF-8 com marca de ordem de bytes (BOM), separados por vírgula, com os decimais entre aspas |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 27 |
-| Unidades de medida | `ANO`: ano civil (AAAA); `INVESTIMENTO R$`: R$ (reais; texto, ponto de milhar e vírgula decimal); `INVESTIMENTO US$`: US$ (dólares; texto, ponto de milhar e vírgula decimal); `QUANTIDADE ATIVIDADE`: depende de `UNIDADE DA ATIVIDADE`: unidade, km ou km² (texto, vírgula decimal); `PERCENTUAL INJEÇÃO TOTAL`: % (texto, vírgula decimal); `PERCENTUAL INJEÇÃO SEM CO2`: % (texto, vírgula decimal); `VOLUME PETRÓLEO`: m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO PETRÓLEO`: m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME GÁS`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO GÁS`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME GÁS SEM CO2`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO GÁS SEM CO2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME PETRÓLEO EQUIVALENTE`: m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO PETRÓLEO EQUIVALENTE`: m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME INJEÇÃO ÁGUA`: m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO INJEÇÃO ÁGUA`: m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME INJEÇÃO GÁS`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO INJEÇÃO GÁS`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME INJEÇÃO GÁS SEM CO2`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO INJEÇAÕ GÁS SEM CO2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `VOLUME QUEIMA`: mil m³ (texto, ponto de milhar e vírgula decimal); `VAZÃO QUEIMA`: mil m³ por dia (texto, ponto de milhar e vírgula decimal) |
+| Unidades de medida | `ano`: ano civil (AAAA); `valor_investimento_reais`: R$ (reais; texto, ponto de milhar e vírgula decimal); `valor_investimento_dolares`: US$ (dólares; texto, ponto de milhar e vírgula decimal); `quantidade_atividade`: depende de `unidade_atividade`: unidade, km ou km² (texto, vírgula decimal); `percentual_injecao_total`: % (texto, vírgula decimal); `percentual_injecao_sem_co2`: % (texto, vírgula decimal); `volume_petroleo`: m³ (texto, ponto de milhar e vírgula decimal); `vazao_petroleo`: m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_gas`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_gas`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_gas_sem_co2`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_gas_sem_co2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_petroleo_equivalente`: m³ (texto, ponto de milhar e vírgula decimal); `vazao_petroleo_equivalente`: m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_injecao_agua`: m³ (texto, ponto de milhar e vírgula decimal); `vazao_injecao_agua`: m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_injecao_gas`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_injecao_gas`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_injecao_gas_sem_co2`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_injecao_gas_sem_co2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_queima`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_queima`: mil m³ por dia (texto, ponto de milhar e vírgula decimal) |
 | Dados pessoais | nenhum |
 | Eras | 2024: a previsão de investimento por bacia e por atividade foi divulgada em um único arquivo, depois desdobrado em três (a página da ANP não informa a data da mudança); esse arquivo antigo não está no catálogo do fetcher; 2026: os quatro arquivos atuais e seus metadados foram criados em junho de 2026, com a previsão 2025-2029 coletada em 2026-11-15 |
 | Revisado em | 2026-12-14 |
@@ -102,52 +102,54 @@ Quatro arquivos da fase de desenvolvimento e produção da ANP com as previsões
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/previsao-pat-pap.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm dos metadados `.docx` da ANP de cada arquivo ("Atividades por Bacia", "Investimentos por Bacia", "Investimentos por Atividades" e "Previsão de Produção"); os valores observados vêm da amostra do lake (2026-11-15), que cobre os quatro arquivos inteiros. O metadado dá os valores como número, mas o lake os guarda como texto.
 A coluna *Arquivos* diz em quais arquivos a coluna aparece.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar a que se referem os dados da linha; 17 bacias nos arquivos de atividade e investimento por bacia e de produção (Campos, Santos, Potiguar, Recôncavo, Espírito Santo e outras); ausente no arquivo de investimento por atividade. | — | — | `previsao-pat-pap-atividade-bacia`, `previsao-pat-pap-investimento-bacia`, `previsao-pat-pap-producao` |
-| `AMBIENTE` | `AMBIENTE` | texto | Ambiente geográfico da bacia ou da produção: `MAR` ou `TERRA`; a mesma bacia pode ter linhas nos dois; ausente no arquivo de investimento por atividade. | — | — | `previsao-pat-pap-atividade-bacia`, `previsao-pat-pap-investimento-bacia`, `previsao-pat-pap-producao` |
-| `ANO` | `ANO` | texto | Ano da previsão (atividade, investimento ou produção prevista), de 2025 a 2029. | — | — | `previsao-pat-pap-atividade-bacia`, `previsao-pat-pap-investimento-atividade`, `previsao-pat-pap-investimento-bacia` e mais 1 |
-| `TIPO ATIVIDADE` | `TIPO ATIVIDADE` | texto | Tipo de atividade prevista, em texto (34 valores, como `Perfuração - produtor`, `Completação para produção` e `Coleta - linhas - lançamento (inclui risers)`); `Sem Atividade` (104 linhas, quantidade 0,00 e `sem unidade`) marca bacia e ano sem atividade prevista; só no arquivo `previsao-pat-pap-atividade-bacia`. | — | — | `previsao-pat-pap-atividade-bacia` |
-| `QUANTIDADE ATIVIDADE` | `QUANTIDADE ATIVIDADE` | texto | Quantidade relativa à atividade física prevista, em texto com vírgula decimal (`1,00`); a unidade está em `UNIDADE DA ATIVIDADE`; só no arquivo `previsao-pat-pap-atividade-bacia`. | — | — | `previsao-pat-pap-atividade-bacia` |
-| `UNIDADE DA ATIVIDADE` | `UNIDADE DA ATIVIDADE` | texto | Unidade física da quantidade prevista: `Unidade` (518 linhas), `Kilômetro` (95), `Kilômetro Quadrado` (47) ou `sem unidade` (104, linhas `Sem Atividade`); só no arquivo `previsao-pat-pap-atividade-bacia`. | — | — | `previsao-pat-pap-atividade-bacia` |
-| `ATIVIDADE` | `ATIVIDADE` | texto | Tipo de atividade a ser realizada, para a qual se prevê o investimento (34 tipos, os mesmos de `TIPO ATIVIDADE`); só no arquivo `previsao-pat-pap-investimento-atividade`. | — | — | `previsao-pat-pap-investimento-atividade` |
-| `INVESTIMENTO R$` | `INVESTIMENTO R$` | texto | Valor previsto a ser investido, em reais, na bacia (`previsao-pat-pap-investimento-bacia`) ou na atividade (`previsao-pat-pap-investimento-atividade`), como texto com ponto de milhar e vírgula decimal (`7.243.187.751,60`). | — | — | `previsao-pat-pap-investimento-atividade`, `previsao-pat-pap-investimento-bacia` |
-| `INVESTIMENTO US$` | `INVESTIMENTO US$` | texto | Valor previsto a ser investido, em dólares dos Estados Unidos, no mesmo formato de texto; o metadado da ANP grafa a coluna `INVESTIMENTO U$$`. | — | — | `previsao-pat-pap-investimento-atividade`, `previsao-pat-pap-investimento-bacia` |
-| `VOLUME PETRÓLEO` | `VOLUME PETRÓLEO` | texto | Volume de petróleo previsto para o ano, em m³ (texto com ponto de milhar e vírgula decimal); só no arquivo de produção. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO PETRÓLEO` | `VAZÃO PETRÓLEO` | texto | Vazão de petróleo prevista para o ano, em m³ por dia; aproximadamente o volume dividido por 365 (razão de 364,8 a 365,1 na amostra). | — | — | `previsao-pat-pap-producao` |
-| `VOLUME GÁS` | `VOLUME GÁS` | texto | Volume de gás previsto para o ano, em mil m³. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO GÁS` | `VAZÃO GÁS` | texto | Vazão de gás prevista para o ano, em mil m³ por dia. | — | — | `previsao-pat-pap-producao` |
-| `VOLUME GÁS SEM CO2` | `VOLUME GÁS SEM CO2` | texto | Volume de gás previsto para o ano, descontado o CO2, em mil m³. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO GÁS SEM CO2` | `VAZÃO GÁS SEM CO2` | texto | Vazão de gás prevista para o ano, descontado o CO2, em mil m³ por dia. | — | — | `previsao-pat-pap-producao` |
-| `VOLUME PETRÓLEO EQUIVALENTE` | `VOLUME PETRÓLEO EQUIVALENTE` | texto | Volume de petróleo equivalente previsto para o ano, em m³. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO PETRÓLEO EQUIVALENTE` | `VAZÃO PETRÓLEO EQUIVALENTE` | texto | Vazão de petróleo equivalente prevista para o ano, em m³ por dia. | — | — | `previsao-pat-pap-producao` |
-| `VOLUME INJEÇÃO ÁGUA` | `VOLUME INJEÇÃO ÁGUA` | texto | Volume de injeção de água previsto para o ano, em m³. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO INJEÇÃO ÁGUA` | `VAZÃO INJEÇÃO ÁGUA` | texto | Vazão de injeção de água prevista para o ano, em m³ por dia. | — | — | `previsao-pat-pap-producao` |
-| `VOLUME INJEÇÃO GÁS` | `VOLUME INJEÇÃO GÁS` | texto | Volume de injeção de gás previsto para o ano, em mil m³. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO INJEÇÃO GÁS` | `VAZÃO INJEÇÃO GÁS` | texto | Vazão de injeção de gás prevista para o ano, em mil m³ por dia. | — | — | `previsao-pat-pap-producao` |
-| `PERCENTUAL INJEÇÃO TOTAL` | `PERCENTUAL INJEÇÃO TOTAL` | texto | Percentual de injeção total de gás em relação à produção total de gás, em % (texto, vírgula decimal). | — | — | `previsao-pat-pap-producao` |
-| `VOLUME INJEÇÃO GÁS SEM CO2` | `VOLUME INJEÇÃO GÁS SEM CO2` | texto | Volume de injeção de gás previsto para o ano, descontado o CO2, em mil m³. | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO INJEÇAÕ GÁS SEM CO2` | `VAZÃO INJEÇAÕ GÁS SEM CO2` | texto | Vazão de injeção de gás prevista para o ano, descontado o CO2, em mil m³ por dia; o nome da coluna no CSV tem o erro de grafia `INJEÇAÕ` (o metadado traz `INJEÇÃO`). | — | — | `previsao-pat-pap-producao` |
-| `PERCENTUAL INJEÇÃO SEM CO2` | `PERCENTUAL INJEÇÃO SEM CO2` | texto | Percentual de injeção total de gás em relação à produção total de gás, descontado o CO2 de ambos os valores, em % (texto, vírgula decimal). | — | — | `previsao-pat-pap-producao` |
-| `VOLUME QUEIMA` | `VOLUME QUEIMA` | texto | Volume de queima previsto para o ano, em mil m³ (gás queimado). | — | — | `previsao-pat-pap-producao` |
-| `VAZÃO QUEIMA` | `VAZÃO QUEIMA` | texto | Vazão de queima prevista para o ano, em mil m³ por dia. | — | — | `previsao-pat-pap-producao` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
+| `ano` | `ANO` | inteiro | Ano de referência do registro. | — | — |
+| `nome_tipo_atividade` | `TIPO ATIVIDADE` | texto | Tipo da atividade prevista (perfuração, coleta sísmica, sem atividade...). | — | — |
+| `quantidade_atividade` | `QUANTIDADE ATIVIDADE` | número | Quantidade prevista da atividade, na unidade de unidade_atividade. | — | — |
+| `unidade_atividade` | `UNIDADE DA ATIVIDADE` | texto | Unidade em que se mede a quantidade da atividade. | — | — |
+| `nome_atividade` | `ATIVIDADE` | texto | Atividade prevista, como a fonte publica. | — | — |
+| `valor_investimento_reais` | `INVESTIMENTO R$` | decimal | Investimento previsto na atividade. | R$ | — |
+| `valor_investimento_dolares` | `INVESTIMENTO US$` | decimal | Investimento previsto na atividade. | US$ | — |
+| `volume_petroleo` | `VOLUME PETRÓLEO` | número | Volume de petróleo previsto no ano, na unidade da fonte (m³). | m³ | — |
+| `vazao_petroleo` | `VAZÃO PETRÓLEO` | número | Vazão de petróleo prevista, na unidade da fonte (m³ por dia). | m³/d | — |
+| `volume_gas` | `VOLUME GÁS` | número | Volume de gás natural previsto no ano, na unidade da fonte (mil m³). | mil m³ | — |
+| `vazao_gas` | `VAZÃO GÁS` | número | Vazão de gás natural prevista, na unidade da fonte (mil m³ por dia). | mil m³/d | — |
+| `volume_gas_sem_co2` | `VOLUME GÁS SEM CO2` | número | Volume de gás natural previsto no ano, sem o CO2 (mil m³). | mil m³ | — |
+| `vazao_gas_sem_co2` | `VAZÃO GÁS SEM CO2` | número | Vazão de gás natural prevista, sem o CO2 (mil m³ por dia). | mil m³/d | — |
+| `volume_petroleo_equivalente` | `VOLUME PETRÓLEO EQUIVALENTE` | número | Volume de petróleo equivalente previsto no ano (m³ de óleo equivalente). | m³ | — |
+| `vazao_petroleo_equivalente` | `VAZÃO PETRÓLEO EQUIVALENTE` | número | Vazão de petróleo equivalente prevista (m³ por dia). | m³/d | — |
+| `volume_injecao_agua` | `VOLUME INJEÇÃO ÁGUA` | número | Volume de água injetada previsto no ano (m³). | m³ | — |
+| `vazao_injecao_agua` | `VAZÃO INJEÇÃO ÁGUA` | número | Vazão de injeção de água prevista (m³ por dia). | m³/d | — |
+| `volume_injecao_gas` | `VOLUME INJEÇÃO GÁS` | número | Volume de gás injetado previsto no ano (mil m³). | mil m³ | — |
+| `vazao_injecao_gas` | `VAZÃO INJEÇÃO GÁS` | número | Vazão de injeção de gás prevista (mil m³ por dia). | mil m³/d | — |
+| `percentual_injecao_total` | `PERCENTUAL INJEÇÃO TOTAL` | número | Percentual do gás produzido que é reinjetado. | % | — |
+| `volume_injecao_gas_sem_co2` | `VOLUME INJEÇÃO GÁS SEM CO2` | número | Volume de gás injetado previsto no ano, sem o CO2 (mil m³). | mil m³ | — |
+| `vazao_injecao_gas_sem_co2` | `VAZÃO INJEÇAÕ GÁS SEM CO2` | número | Vazão de injeção de gás prevista, sem o CO2 (mil m³ por dia); o cabeçalho da fonte tem erro de grafia (INJEÇAÕ). | mil m³/d | — |
+| `percentual_injecao_sem_co2` | `PERCENTUAL INJEÇÃO SEM CO2` | número | Percentual do gás produzido, sem o CO2, que é reinjetado. | % | — |
+| `volume_queima` | `VOLUME QUEIMA` | número | Volume de gás queimado previsto no ano (mil m³). | mil m³ | — |
+| `vazao_queima` | `VAZÃO QUEIMA` | número | Vazão de queima de gás prevista (mil m³ por dia). | mil m³/d | — |
 
 ## No lake
 
 - Dataset `anp/previsao-pat-pap`, sem partição: um Parquet por arquivo, `previsao-pat-pap-atividade-bacia.parquet`, `previsao-pat-pap-investimento-atividade.parquet`, `previsao-pat-pap-investimento-bacia.parquet` e `previsao-pat-pap-producao.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte, inclusive o erro de grafia `VAZÃO INJEÇAÕ GÁS SEM CO2`. O conversor remove a marca de ordem de bytes.
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
 - **Números em texto.** Quantidades, volumes, vazões, percentuais e valores vêm como `1.045,68` ou `7.243.187.751,60`; tire o ponto de milhar, troque a vírgula por ponto e converta (`replace(replace(col, '.', ''), ',', '.')::DOUBLE`).
 - **Unidades diferentes.** Petróleo e petróleo equivalente em m³; gás, gás sem CO2, injeção de gás e queima em mil m³; vazões em m³/dia ou mil m³/dia; não some petróleo e gás sem converter. O petróleo equivalente é uma conversão da própria fonte; a regra de conversão não é informada nos metadados.
-- **Nome de coluna com erro.** O CSV traz `VAZÃO INJEÇAÕ GÁS SEM CO2`; o metadado da ANP grafa `VAZÃO INJEÇÃO GÁS SEM CO2`. O lake preserva a grafia do CSV.
-- **Empilhar mistura tabelas.** Ler os quatro Parquet com `union_by_name` deixa nulos nas colunas dos outros arquivos (por exemplo, `BACIA` e `AMBIENTE` nulos no investimento por atividade). Leia cada arquivo separadamente ou una por (`BACIA`, `AMBIENTE`, `ANO`).
+- **Nome de coluna com erro.** O CSV traz `vazao_injecao_gas_sem_co2`; o metadado da ANP grafa `VAZÃO INJEÇÃO GÁS SEM CO2`. O lake preserva a grafia do CSV.
+- **Empilhar mistura tabelas.** Ler os quatro Parquet com `union_by_name` deixa nulos nas colunas dos outros arquivos (por exemplo, `nome_bacia` e `ambiente` nulos no investimento por atividade). Leia cada arquivo separadamente ou una por (`nome_bacia`, `ambiente`, `ano`).
 - **Investimento por bacia e por atividade repete o total.** Somar os dois arquivos conta cada real duas vezes.
-- **`Sem Atividade`.** É um valor de `TIPO ATIVIDADE` com quantidade zero, não um tipo de atividade real; exclua ao contar tipos de atividade.
+- **`Sem Atividade`.** É um valor de `nome_tipo_atividade` com quantidade zero, não um tipo de atividade real; exclua ao contar tipos de atividade.
 - **Horizonte móvel.** A previsão é de cinco anos e é substituída a cada atualização anual (a edição anterior sai da página); a coleta de 2026-11-15 cobre 2025-2029. Para comparar edições diferentes, use as coletas datadas guardadas no bruto.
 - **Detalhe restrito.** Por decisão da ANP, o investimento não é divulgado ao mesmo tempo por bacia e atividade.
 - **Sem dados pessoais.** Não há nomes de pessoas nem de empresas.

@@ -1,781 +1,697 @@
 {
   "fonte": "anp",
   "dataset": "acervo-dados-tecnicos",
-  "gerado_em": "2026-11-16T01:41:26+00:00",
+  "gerado_em": "2026-12-18T08:51:41+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Poço",
+      "nome": "nome_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Extensão do Arquivo",
+      "nome": "extensao_arquivo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Fonte dos Dados",
+      "nome": "nome_fonte_dados",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Tipo de Geoquímica",
+      "nome": "tipo_geoquimica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Topo (m)",
+      "nome": "profundidade_topo",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Base (m)",
+      "nome": "profundidade_base",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Cromatografia Gasosa",
+      "nome": "cromatografia_gasosa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Cromatografia Líquida",
+      "nome": "cromatografia_liquida",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Relatório",
+      "nome": "relatorio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Análise de Óleo",
+      "nome": "analise_de_oleo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Análise de Gás",
+      "nome": "analise_de_gas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Análise de Fluidos",
+      "nome": "analise_de_fluidos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Análise de Água",
+      "nome": "analise_de_agua",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Biomarcadores",
+      "nome": "biomarcadores",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Aromáticos",
+      "nome": "aromaticos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Saturados",
+      "nome": "saturados",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Isótopos",
+      "nome": "isotopos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Espectrometria de Massas",
+      "nome": "espectrometria_de_massas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Diamantoides",
+      "nome": "diamantoides",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Carbono Orgânico Total",
+      "nome": "carbono_organico_total",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Pirólise",
+      "nome": "pirolise",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Inclusões Fluidas",
+      "nome": "inclusoes_fluidas",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Sumário de Óleo Cru",
+      "nome": "sumario_de_oleo_cru",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PVT",
+      "nome": "pvt",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Re/Os de Asfaltenos",
+      "nome": "re_os_de_asfaltenos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Litogeoquímica",
+      "nome": "litogeoquimica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Reflectância de Vitrinita",
+      "nome": "reflectancia_de_vitrinita",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Viscosidade",
+      "nome": "viscosidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CADASTRO",
+      "nome": "codigo_cadastro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ESTADO",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CAMPO",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TITULARIDADE",
+      "nome": "titularidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LATITUDE",
+      "nome": "latitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "LONGITUDE",
+      "nome": "longitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "DATUM",
+      "nome": "datum",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DIRECAO",
+      "nome": "direcao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NOME DO ESTUDO",
+      "nome": "nome_estudo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ESTUDO",
+      "nome": "tipo_estudo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMPRESA",
+      "nome": "nome_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NATUREZA DA AQUISIÇÃO",
+      "nome": "natureza_aquisicao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATA CONCLUSÃO",
+      "nome": "descricao_conclusao_estudo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome",
+      "nome": "nome_levantamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "natureza_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Natureza da atividade",
+      "nome": "data_inicio_aquisicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Início Aquisição",
+      "nome": "data_termino_aquisicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Término Aquisição",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Ambiente",
+      "nome": "confidencialidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Confidencialidade",
+      "nome": "possui_shape",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "Shape",
+      "nome": "nome_poco_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "POCO",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "POCO_OPERADOR",
+      "nome": "sigla_campo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BLOCO",
+      "nome": "poco_pos_anp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SIG_CAMPO",
+      "nome": "tipo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TERRA_MAR",
+      "nome": "categoria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "POCO_POS_ANP",
+      "nome": "reclassificacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TIPO",
+      "nome": "situacao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CATEGORIA",
+      "nome": "data_hora_inicio",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ]
     },
     {
-      "nome": "RECLASSIFICACAO",
+      "nome": "data_hora_termino",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ]
     },
     {
-      "nome": "SITUACAO",
+      "nome": "data_hora_conclusao",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ]
     },
     {
-      "nome": "INICIO",
+      "nome": "latitude_base_graus_minutos_segundos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TERMINO",
+      "nome": "longitude_base_graus_minutos_segundos",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CONCLUSAO",
+      "nome": "latitude_base",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "LATITUDE_BASE_4C",
+      "nome": "longitude_base",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "LONGITUDE_BASE_4C",
+      "nome": "datum_horizontal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LATITUDE_BASE_DD",
+      "nome": "tipo_coordenada_base",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LONGITUDE_BASE_DD",
+      "nome": "profundidade_vertical",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "DATUM_HORIZONTAL",
+      "nome": "profundidade_sondador",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "TIPO_DE_COORDENADA_DE_BASE",
+      "nome": "profundidade_medida",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "PROFUNDIDADE_VERTICAL_M",
+      "nome": "referencia_profundidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PROFUNDIDADE_SONDADOR_M",
+      "nome": "altura_mesa_rotativa",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "PROFUNDIDADE_MEDIDA_M",
+      "nome": "cota_altimetrica",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "REFERENCIA_DE_PROFUNDIDADE",
+      "nome": "lamina_dagua",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "MESA_ROTATIVA",
+      "nome": "datum_vertical",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "COTA_ALTIMETRICA_M",
+      "nome": "unidade_estratigrafica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LAMINA_D_AGUA_M",
+      "nome": "nome_grupo_geologico_final",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DATUM_VERTICAL",
+      "nome": "nome_formacao_geologica_final",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UNIDADE_ESTRATIGRAFICA",
+      "nome": "nome_membro_geologico_final",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "GEOLOGIA_GRUPO_FINAL",
+      "nome": "cdpe",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "GEOLOGIA_FORMACAO_FINAL",
+      "nome": "agp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "GEOLOGIA_MEMBRO_FINAL",
+      "nome": "pc",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CDPE",
+      "nome": "pag",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "AGP",
+      "nome": "perfis_convencionais",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PC",
+      "nome": "durante_perfuracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PAG",
+      "nome": "perfis_digitais",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PERFIS_CONVENCIONAIS",
+      "nome": "perfis_processados",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DURANTE_PERFURACAO",
+      "nome": "perfis_especiais",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PERFIS_DIGITAIS",
+      "nome": "amostra_lateral",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PERFIS_PROCESSADOS",
+      "nome": "sismica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PERFIS_ESPECIAIS",
+      "nome": "tabela_tempo_profundidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "AMOSTRA_LATERAL",
+      "nome": "dados_direcionais",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SISMICA",
+      "nome": "teste_a_cabo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TABELA_TEMPO_PROFUNDIDADE",
+      "nome": "teste_de_formacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DADOS_DIRECIONAIS",
+      "nome": "canhoneio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TESTE_A_CABO",
+      "nome": "testemunho",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TESTE_DE_FORMACAO",
+      "nome": "geoquimica",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CANHONEIO",
+      "nome": "sigla_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TESTEMUNHO",
+      "nome": "nome_sonda",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "GEOQUIMICA",
+      "nome": "data_hora_atualizacao",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ]
     },
     {
-      "nome": "SIG_SONDA",
+      "nome": "atingiu_pre_sal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "NOM_SONDA",
+      "nome": "numero_autorizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DHA_ATUALIZACAO",
+      "nome": "data_termino_real",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "ATINGIU_PRESAL",
+      "nome": "data_publico_em",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Categoria",
+      "nome": "ato_normativo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Tipo",
+      "nome": "tecnologia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Autorização",
+      "nome": "nome_empresa_aquisicao_dados",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Inicio",
+      "nome": "nome_operadora",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Término Real",
+      "nome": "tamanho",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Público em",
+      "nome": "data_geracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Ato Normativo",
+      "nome": "descricao_volume",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Tecnologia",
+      "nome": "nome_projeto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bloco",
+      "nome": "tipo_processamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Campo",
+      "nome": "nome_levantamento_sismico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "E.A.D",
+      "nome": "nome_programa_sismico",
       "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Operadora",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "NOME",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "TAMANHO (GB)",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "DT_GERACAO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "VOLUME",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "PROJETO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "TIPO_PROCESSAMENTO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CONFIDENCIALIDADE",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "LEVANTAMENTO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "TIPO_PROC",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "PROGRAMA SÍSMICO",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "PÚBLICO EM",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CONF",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "LEVANT",
-      "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

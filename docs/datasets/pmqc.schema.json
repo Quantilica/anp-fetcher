@@ -1,160 +1,160 @@
 {
   "fonte": "anp",
   "dataset": "pmqc",
-  "gerado_em": "2026-12-14T22:00:18+00:00",
+  "gerado_em": "2026-12-18T08:51:46+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "DataColeta",
+      "nome": "data_hora_coleta",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "IdNumeric",
+      "nome": "codigo_amostra",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "GrupoProduto",
+      "nome": "nome_grupo_produto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Produto",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "RazaoSocialPosto",
+      "nome": "razao_social_posto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "CnpjPosto",
+      "nome": "cnpj_posto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Distribuidora",
+      "nome": "nome_distribuidora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Endereço",
+      "nome": "endereco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Complemento",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Bairro",
+      "nome": "nome_bairro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Município",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Latitude",
+      "nome": "latitude",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Longitude",
+      "nome": "longitude",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Uf",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "RegiaoPolitica",
+      "nome": "nome_regiao_politica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Ensaio",
+      "nome": "nome_ensaio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Resultado",
+      "nome": "resultado_ensaio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "UnidadeEnsaio",
+      "nome": "unidade_ensaio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"
     },
     {
-      "nome": "Conforme",
+      "nome": "conforme",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016-01",
       "periodo_fim": "2026-09"

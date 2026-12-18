@@ -1,43 +1,43 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-lubrificante-anexo-h",
-  "gerado_em": "2026-12-14T22:00:12+00:00",
+  "gerado_em": "2026-12-18T08:51:44+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Código do Regulado - ANP",
+      "nome": "codigo_agente_regulado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Coletor",
+      "nome": "nome_coletor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF do certificado",
+      "nome": "sigla_uf_certificado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Volume(L)",
+      "nome": "volume",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

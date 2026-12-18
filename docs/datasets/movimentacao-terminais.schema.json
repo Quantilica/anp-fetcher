@@ -1,85 +1,85 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-terminais",
-  "gerado_em": "2026-11-16T01:43:08+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "mes_de_referencia",
+      "nome": "competencia",
       "tipos": [
         "date32[day]"
       ]
     },
     {
-      "nome": "codigo_anp_do_terminal",
+      "nome": "codigo_terminal",
       "tipos": [
-        "int64"
+        "string"
       ]
     },
     {
-      "nome": "nome_do_terminal",
+      "nome": "nome_terminal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "municipio_do_terminal",
+      "nome": "nome_municipio_terminal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "sentido_da_operacao",
+      "nome": "codigo_sentido_operacao",
       "tipos": [
-        "int64"
+        "string"
       ]
     },
     {
-      "nome": "tipo_da_operacao",
+      "nome": "codigo_tipo_operacao",
       "tipos": [
-        "int64"
+        "string"
       ]
     },
     {
-      "nome": "modo_de_transporte",
+      "nome": "codigo_modo_transporte",
       "tipos": [
-        "int64"
+        "string"
       ]
     },
     {
-      "nome": "codigo_anp_do_produto",
+      "nome": "codigo_produto",
       "tipos": [
-        "int64"
+        "string"
       ]
     },
     {
-      "nome": "descricao_do_produto",
+      "nome": "descricao_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "sentido_modal",
+      "nome": "descricao_sentido_modal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "volume_m3",
+      "nome": "volume",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "nome_da_instalacao",
+      "nome": "nome_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

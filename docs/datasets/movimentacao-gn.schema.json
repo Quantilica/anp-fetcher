@@ -1,104 +1,104 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-gn",
-  "gerado_em": "2026-12-14T22:00:14+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "Código da Instalação de Transporte",
+      "nome": "codigo_instalacao_transporte",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome da Instalação de Transporte",
+      "nome": "nome_instalacao_transporte",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome da Instalação de Gasoduto",
+      "nome": "nome_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Código da Instalação de Gasoduto",
+      "nome": "codigo_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Tipo da instalação de Gasoduto",
+      "nome": "tipo_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome do Município da Instalação de Gasoduto",
+      "nome": "nome_municipio_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome da UF da Instalação de Gasoduto",
+      "nome": "sigla_uf_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome do Operador da instalação de Gasoduto",
+      "nome": "nome_operador_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Código do Operador da Instalação de Gasoduto",
+      "nome": "codigo_operador_instalacao_gasoduto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome do Carregador que usa a Instalação de Gasoduto",
+      "nome": "nome_carregador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Código do Carregador que usa a Instalação de Gasoduto",
+      "nome": "codigo_carregador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "Nome do Contrato da Instalação de Gasoduto",
+      "nome": "nome_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
@@ -106,7 +106,7 @@
     {
       "nome": "variavel",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
@@ -114,15 +114,15 @@
     {
       "nome": "unidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"
     },
     {
-      "nome": "variavel_fonte",
+      "nome": "nome_variavel_fonte",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
       "periodo_fim": "2026-06"

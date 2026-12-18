@@ -1,80 +1,80 @@
 {
   "fonte": "anp",
   "dataset": "processos-sancionadores",
-  "gerado_em": "2026-12-15T12:03:03+00:00",
+  "gerado_em": "2026-12-18T08:51:47+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "EMPRESA",
+      "nome": "nome_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CNPJ/CPF",
+      "nome": "cnpj_cpf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "Nº PROCESSO",
+      "nome": "numero_processo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "Nº DF",
+      "nome": "numero_df",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "DATA DO AUTO",
+      "nome": "data_auto",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "MOTIVO",
+      "nome": "motivo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "SITUAÇÃO PROCESSUAL",
+      "nome": "situacao_processual",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "MULTA APLICADA",
+      "nome": "valor_multa_aplicada",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "RECURSO",
+      "nome": "recurso",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-02",
       "periodo_fim": "2026-07"

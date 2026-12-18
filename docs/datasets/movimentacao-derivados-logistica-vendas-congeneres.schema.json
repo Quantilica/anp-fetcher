@@ -1,49 +1,49 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-logistica-vendas-congeneres",
-  "gerado_em": "2026-12-15T13:52:00+00:00",
+  "gerado_em": "2026-12-18T08:51:44+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Período",
+      "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Produto",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF Origem",
+      "nome": "sigla_uf_origem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF Destino",
+      "nome": "sigla_uf_destino",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Vendedor",
+      "nome": "nome_vendedor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Comprador",
+      "nome": "nome_comprador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Qtd Produto Líquido",
+      "nome": "quantidade_produto_liquido",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

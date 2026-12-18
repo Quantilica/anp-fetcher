@@ -13,8 +13,8 @@ dataset:
     fim: em-curso
   unidade: uma marca comercial de lubrificante com seu registro e uma variante de classificação de viscosidade (SAE, ISO ou NLGI)
   granularidade:
-    espacial: nacional (sem localização; só o país do produto em `ORIGEM`)
-    temporal: ano de publicação do registro (`ANO`, de 2008 a 2026) sobre um retrato dos registros ativos
+    espacial: nacional (sem localização; só o país do produto em `origem`)
+    temporal: ano de publicação do registro (`ano`, de 2008 a 2026) sobre um retrato dos registros ativos
   formato_bruto: CSV com separador `;`, UTF-8 com BOM e CRLF, com campos de texto entre aspas quando contêm `;`
   lake:
     estado: convertido
@@ -22,15 +22,15 @@ dataset:
     chave: []
     colunas: 20
   dados_pessoais:
-  - coluna: DETENTOR
+  - coluna: nome_detentor
     categoria: razão social de pessoa jurídica
-  - coluna: PRODUTOR
+  - coluna: nome_produtor
     categoria: razão social de pessoa jurídica
-  - coluna: CNPJ_DETENTOR
+  - coluna: cnpj_detentor
     categoria: CNPJ de pessoa jurídica
   eras:
   - desde: '2008'
-    mudanca: primeiro `ANO` de registro da amostra; o arquivo é um retrato dos registros ativos em 2026, não um histórico (todas as linhas têm `SITUACAO` `ATIVO`)
+    mudanca: primeiro `ano` de registro da amostra; o arquivo é um retrato dos registros ativos em 2026, não um histórico (todas as linhas têm `situacao` `ATIVO`)
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -54,15 +54,15 @@ Relação dos registros de óleos e graxas lubrificantes concedidos pela ANP seg
 | Periodicidade | semanal, segundo a página oficial (atualizada em 23/10/2026 e metadados de 15/06/2026); um único arquivo reescrito a cada atualização |
 | Cobertura | 2008 a em-curso |
 | Unidade (uma linha) | uma marca comercial de lubrificante com seu registro e uma variante de classificação de viscosidade (SAE, ISO ou NLGI) |
-| Granularidade | espacial: nacional (sem localização; só o país do produto em `ORIGEM`); temporal: ano de publicação do registro (`ANO`, de 2008 a 2026) sobre um retrato dos registros ativos |
+| Granularidade | espacial: nacional (sem localização; só o país do produto em `origem`); temporal: ano de publicação do registro (`ano`, de 2008 a 2026) sobre um retrato dos registros ativos |
 | Formato bruto | CSV com separador `;`, UTF-8 com BOM e CRLF, com campos de texto entre aspas quando contêm `;` |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 20 |
 | Unidades de medida | — |
-| Dados pessoais | `DETENTOR` (razão social de pessoa jurídica); `PRODUTOR` (razão social de pessoa jurídica); `CNPJ_DETENTOR` (CNPJ de pessoa jurídica) |
-| Eras | 2008: primeiro `ANO` de registro da amostra; o arquivo é um retrato dos registros ativos em 2026, não um histórico (todas as linhas têm `SITUACAO` `ATIVO`) |
+| Dados pessoais | `nome_detentor` (razão social de pessoa jurídica); `nome_produtor` (razão social de pessoa jurídica); `cnpj_detentor` (CNPJ de pessoa jurídica) |
+| Eras | 2008: primeiro `ano` de registro da amostra; o arquivo é um retrato dos registros ativos em 2026, não um histórico (todas as linhas têm `situacao` `ATIVO`) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -74,10 +74,10 @@ Relação dos registros de óleos e graxas lubrificantes concedidos pela ANP seg
 
 ## Conteúdo
 
-- **15.369 linhas, 8.395 registros (`REG`) e 311 CNPJ de detentores.** Um registro tem em média quase duas linhas, porque as variantes de viscosidade (`SAE`, `ISO`, `NLGI`) geram linhas separadas (por exemplo, `REG` 6808, `DEITON EXTRA GEAR`, aparece com os graus 85W140 e 140, entre outros); não há chave simples.
-- **Produtos.** 14.989 óleos lubrificantes e 380 graxas; por `FINALIDADE`, predominam o inciso I (cárter de motor, 8.272 linhas) e o inciso II (transmissões automotivas, 4.182).
-- **Detentores.** `TIPO_EMPRESA`: 9.377 linhas de PRODUTOR, 3.301 de TERCEIRIZADOR e 2.691 de IMPORTADOR; `ORIGEM`: 12.578 NACIONAL e 2.791 IMPORTADO; `COMPOSICAO`: 7.222 MINERAL, 5.705 SINTÉTICO e 2.442 SEMISSINTÉTICO.
-- **Ano do registro.** `ANO` vai de 2008 a 2026; os anos com mais linhas são 2025 (1.960), 2024 (1.513) e 2026 (1.196, parcial).
+- **15.369 linhas, 8.395 registros (`numero_registro`) e 311 CNPJ de detentores.** Um registro tem em média quase duas linhas, porque as variantes de viscosidade (`grau_sae`, `grau_iso`, `grau_nlgi`) geram linhas separadas (por exemplo, `numero_registro` 6808, `DEITON EXTRA GEAR`, aparece com os graus 85W140 e 140, entre outros); não há chave simples.
+- **Produtos.** 14.989 óleos lubrificantes e 380 graxas; por `finalidade`, predominam o inciso I (cárter de motor, 8.272 linhas) e o inciso II (transmissões automotivas, 4.182).
+- **Detentores.** `tipo_empresa`: 9.377 linhas de PRODUTOR, 3.301 de TERCEIRIZADOR e 2.691 de IMPORTADOR; `origem`: 12.578 NACIONAL e 2.791 IMPORTADO; `composicao`: 7.222 MINERAL, 5.705 SINTÉTICO e 2.442 SEMISSINTÉTICO.
+- **Ano do registro.** `ano` vai de 2008 a 2026; os anos com mais linhas são 2025 (1.960), 2024 (1.513) e 2026 (1.196, parcial).
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -87,31 +87,33 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm do documento de metadados da ANP (documento Word com 20 colunas). Os nomes das colunas do lake são os do cabeçalho do arquivo; o metadado chama `ACONDICIONAMENTO` de `ACOND.`, enquanto o arquivo traz o nome por extenso.
-Todas as colunas são texto. As colunas `ISO` e `NLGI` ficam vazias nas linhas de outro tipo de produto (`ISO` só tem valor em 1.399 linhas e `NLGI` em 390).
+O Parquet é tipado pelo contrato de colunas (`contratos/registro-lubrificantes.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm do documento de metadados da ANP (documento Word com 20 colunas). Os nomes das colunas do lake são os do cabeçalho do arquivo; o metadado chama `acondicionamento` de `ACOND.`, enquanto o arquivo traz o nome por extenso.
+Todas as colunas são texto. As colunas `grau_iso` e `grau_nlgi` ficam vazias nas linhas de outro tipo de produto (`grau_iso` só tem valor em 1.399 linhas e `grau_nlgi` em 390).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `REG` | `REG` | texto | Número de registro do produto na ANP. Cada marca comercial está vinculada a um único número de registro, mas um registro pode aparecer em várias linhas (uma por grau de viscosidade ou outra variante) | — | — |
-| `SITUACAO` | `SITUACAO` | texto | Situação do registro; na amostra só tem o valor `ATIVO` | — | — |
-| `PROCESSO` | `PROCESSO` | texto | Processo ANP que aprovou e publicou o registro | — | — |
-| `ANO` | `ANO` | texto | Ano de publicação do registro (2008 a 2026 na amostra) | — | — |
-| `MARCA_COMERCIAL` | `MARCA_COMERCIAL` | texto | Identificação do produto, indicada no Anexo II e no rótulo | — | — |
-| `DETENTOR` | `DETENTOR` | texto | Pessoa jurídica vinculada ao registro, responsável legal por todas as atualizações e alterações cadastrais da empresa e do registro perante a ANP | — | — |
-| `CNPJ_DETENTOR` | `CNPJ_DETENTOR` | texto | Número do Cadastro Nacional da Pessoa Jurídica (CNPJ) do detentor, no formato `00.000.000/0000-00` | — | — |
-| `TIPO_EMPRESA` | `TIPO_EMPRESA` | texto | Natureza do detentor | PRODUTOR = produtor; IMPORTADOR = importador; TERCEIRIZADOR = terceirizador | — |
-| `TIPO_PRODUTO` | `TIPO_PRODUTO` | texto | Descrição do tipo de produto | ÓLEO LUBRIFICANTE = óleo lubrificante; GRAXA LUBRIFICANTE = graxa lubrificante | — |
-| `FINALIDADE` | `FINALIDADE` | texto | Campo de aplicação conforme os incisos do art. 2º da Resolução ANP nº 804/2019 (I cárter de motor, II transmissões automotivas, III multifuncionais, IV aeronaves, V náuticos e marítimos, VI motores 2T, VII direção hidráulica, VIII biodegradáveis, IX contato alimentar incidental) | — | — |
-| `APLICACAO` | `APLICACAO` | texto | Campo de aplicação, conforme a descrição apresentada pelo detentor no Anexo II (28 valores na amostra, como `CICLO OTTO`, `MOTOCICLETAS 4T` e `CICLO DIESEL`) | — | — |
-| `PRODUTOR` | `PRODUTOR` | texto | Pessoa jurídica autorizada pela ANP para produção do lubrificante; em alguns registros lista dois produtores numerados (`[1] ... OU [2] ...`) | — | — |
-| `ORIGEM` | `ORIGEM` | texto | Local de produção | NACIONAL = produzido no país; IMPORTADO = importado | — |
-| `SAE` | `SAE` | texto | Classificação de viscosidade de óleos lubrificantes (SAE), conforme definições adotadas globalmente; `N.A.` quando não se aplica | — | — |
-| `ISO` | `ISO` | texto | Classificação de viscosidade ISO de óleos lubrificantes; vazio ou `N.A.` quando não se aplica | — | — |
-| `NLGI` | `NLGI` | texto | Classificação de penetração de graxas lubrificantes (grau NLGI); vazio ou `N.A.` quando não se aplica | — | — |
-| `ND` | `ND` | texto | Nível de desempenho do produto; a Resolução ANP nº 804/2019 fixa como mínimos API SL e ACEA vigente (ciclo Otto) e API CH-4 e ACEA vigente (ciclo Diesel); aceita várias especificações separadas por ponto e vírgula | — | — |
-| `COMPOSICAO` | `COMPOSICAO` | texto | Tipo de óleos básicos usados na formulação | MINERAL = mineral; SINTÉTICO = sintético; SEMISSINTÉTICO = semissintético | — |
-| `ACONDICIONAMENTO` | `ACONDICIONAMENTO` | texto | Volumes em que os produtos são comercializados (lista separada por ponto e vírgula, com unidade, como `1 L; 20 L; 200 L`) | — | — |
-| `OBS.` | `OBS.` | texto | Informações gerais não apresentadas em outros campos, como histórico de alterações do registro; `SEM OBSERVAÇÕES` quando não há | — | — |
+| `numero_registro` | `REG` | texto | Número do registro do lubrificante na ANP. | — | — |
+| `situacao` | `SITUACAO` | texto | Situação do registro (ativo). | — | — |
+| `numero_processo` | `PROCESSO` | texto | Número do processo administrativo do registro. | — | — |
+| `ano` | `ANO` | inteiro | Ano de referência do registro. | — | — |
+| `nome_marca_comercial` | `MARCA_COMERCIAL` | texto | Marca comercial do lubrificante. | — | — |
+| `nome_detentor` | `DETENTOR` | texto | Detentor do registro. | — | — |
+| `cnpj_detentor` | `CNPJ_DETENTOR` | texto | CNPJ do detentor, como a fonte publica (com máscara). | — | — |
+| `tipo_empresa` | `TIPO_EMPRESA` | texto | Tipo da empresa detentora (produtor, importador, terceirizador). | — | — |
+| `tipo_produto` | `TIPO_PRODUTO` | texto | Tipo do produto (óleo lubrificante, graxa lubrificante). | — | — |
+| `finalidade` | `FINALIDADE` | texto | Finalidade do produto, com o inciso do art. 2º da resolução, como a fonte publica. | — | — |
+| `aplicacao` | `APLICACAO` | texto | Aplicação do produto (motores marítimos, transmissões...). | — | — |
+| `nome_produtor` | `PRODUTOR` | texto | Produtor do lubrificante. | — | — |
+| `origem` | `ORIGEM` | texto | Origem do produto: nacional ou importado. | — | — |
+| `grau_sae` | `SAE` | texto | Grau de viscosidade SAE (N.A. quando não se aplica). | — | — |
+| `grau_iso` | `ISO` | texto | Grau de viscosidade ISO (N.A. quando não se aplica). | — | — |
+| `grau_nlgi` | `NLGI` | texto | Grau de consistência NLGI das graxas (N.A. quando não se aplica). | — | — |
+| `nivel_desempenho` | `ND` | texto | Nível de desempenho (API, ACEA, outros), como a fonte publica. | — | — |
+| `composicao` | `COMPOSICAO` | texto | Composição: mineral, sintético ou semissintético. | — | — |
+| `acondicionamento` | `ACONDICIONAMENTO` | texto | Embalagens em que o produto é vendido, separadas por ponto e vírgula. | — | — |
+| `observacao` | `OBS.` | texto | Observação do registro. | — | — |
 
 ## No lake
 
@@ -120,11 +122,11 @@ Todas as colunas são texto. As colunas `ISO` e `NLGI` ficam vazias nas linhas d
 
 ## Cuidados de uso
 
-- **Retrato dos registros ativos.** `SITUACAO` é `ATIVO` em todas as linhas; o arquivo só traz registros ativos, de modo que não serve para estudar o histórico de registros nem a saída de produtos do mercado.
-- **`REG` repete.** Conte registros com `count(DISTINCT REG)` (8.395) e marcas com `count(DISTINCT MARCA_COMERCIAL)` (8.339); contar linhas superestima os produtos.
-- **Valores `N.A.` e vazios.** `SAE` é `N.A.` em 2.343 linhas (graxas e outros produtos sem classificação SAE), `ISO` é `N.A.` em 641 e vazio em 13.970, `NLGI` é `N.A.` em 74 e vazio em 14.979. Trate `N.A.` e vazio como ausência.
-- **Campos compostos.** `ND`, `ACONDICIONAMENTO` e `PRODUTOR` podem listar vários valores no mesmo campo (`;` ou `OU`); 347 linhas têm em `PRODUTOR` a forma `[1] ... OU [2] ...`. Divida antes de agrupar.
-- **Texto de rótulo livre.** `MARCA_COMERCIAL`, `APLICACAO` e `OBS.` são digitados pelos detentores e mudam de grafia entre registros.
+- **Retrato dos registros ativos.** `situacao` é `ATIVO` em todas as linhas; o arquivo só traz registros ativos, de modo que não serve para estudar o histórico de registros nem a saída de produtos do mercado.
+- **`numero_registro` repete.** Conte registros com `count(DISTINCT REG)` (8.395) e marcas com `count(DISTINCT MARCA_COMERCIAL)` (8.339); contar linhas superestima os produtos.
+- **Valores `N.A.` e vazios.** `grau_sae` é `N.A.` em 2.343 linhas (graxas e outros produtos sem classificação SAE), `grau_iso` é `N.A.` em 641 e vazio em 13.970, `grau_nlgi` é `N.A.` em 74 e vazio em 14.979. Trate `N.A.` e vazio como ausência.
+- **Campos compostos.** `nivel_desempenho`, `acondicionamento` e `nome_produtor` podem listar vários valores no mesmo campo (`;` ou `OU`); 347 linhas têm em `nome_produtor` a forma `[1] ... OU [2] ...`. Divida antes de agrupar.
+- **Texto de rótulo livre.** `nome_marca_comercial`, `aplicacao` e `observacao` são digitados pelos detentores e mudam de grafia entre registros.
 - **Dados pessoais.** O arquivo trata de pessoas jurídicas (detentores e produtores, com CNPJ); em empresas individuais a razão social pode trazer o nome do titular.
 
 ## Exemplos

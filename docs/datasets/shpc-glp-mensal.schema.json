@@ -1,102 +1,102 @@
 {
   "fonte": "anp",
   "dataset": "shpc-glp-mensal",
-  "gerado_em": "2026-12-14T22:00:41+00:00",
+  "gerado_em": "2026-12-18T08:51:50+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "Regiao - Sigla",
+      "nome": "sigla_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Estado - Sigla",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Municipio",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Revenda",
+      "nome": "nome_revenda",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CNPJ da Revenda",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Nome da Rua",
+      "nome": "nome_rua",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Numero Rua",
+      "nome": "numero_rua",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Complemento",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Bairro",
+      "nome": "nome_bairro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Cep",
+      "nome": "cep",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Produto",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Data da Coleta",
+      "nome": "data_coleta",
       "tipos": [
         "date32[day]"
       ],
@@ -104,33 +104,33 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Valor de Venda",
+      "nome": "valor_venda",
       "tipos": [
-        "double"
+        "decimal128(12, 4)"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Valor de Compra",
+      "nome": "valor_compra",
       "tipos": [
-        "double"
+        "decimal128(12, 5)"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Unidade de Medida",
+      "nome": "unidade_medida",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "Bandeira",
+      "nome": "nome_bandeira",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-01",
       "periodo_fim": "2026-11"

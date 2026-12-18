@@ -1,170 +1,106 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-laminas",
-  "gerado_em": "2026-12-14T22:00:09+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Baciasedimentar",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Códigodopoço(API)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Nomedopoço(ANP)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Profundidadedalâmina(m)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Tipodeamostradeorigem",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Quantidadedelâminasdelgadas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Quantidadedelâminasbioestratigráficas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Datadeconclusãodopoço",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Depositária",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Município/Estado",
+      "nome": "codigo_api_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Bacia sedimentar",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Código do poço (API)",
+      "nome": "descricao_profundidade_lamina",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nome do poço (ANP)",
+      "nome": "tipo_amostra_origem",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Profundidade da lâmina (m)",
+      "nome": "descricao_quantidade_laminas_delgadas",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Tipo de amostra de origem",
+      "nome": "descricao_quantidade_laminas_bioestratigraficas",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Quantidade de lâminas delgadas",
+      "nome": "descricao_data_conclusao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Quantidade de lâminas bioestratigráficas",
+      "nome": "nome_depositaria",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Data de conclusão do poço",
+      "nome": "descricao_municipio_estado",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "coluna_11",
+      "nome": "coluna_sem_titulo_11",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
     },
     {
-      "nome": "coluna_12",
+      "nome": "coluna_sem_titulo_12",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
     }
   ],
   "arquivos": 8

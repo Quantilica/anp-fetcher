@@ -1,47 +1,47 @@
 {
   "fonte": "anp",
   "dataset": "pb-abertos",
-  "gerado_em": "2026-11-16T03:19:44+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "MÊS",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "GRANDE REGIÃO",
+      "nome": "nome_grande_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UNIDADE DA FEDERAÇÃO",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUTOR",
+      "nome": "nome_produtor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUTO",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PRODUÇÃO",
+      "nome": "producao",
       "tipos": [
         "double"
       ]

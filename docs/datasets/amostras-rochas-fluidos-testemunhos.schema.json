@@ -1,105 +1,89 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-testemunhos",
-  "gerado_em": "2026-12-14T22:00:09+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Bacia sedimentar",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Código do poço (API)",
+      "nome": "codigo_api_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nomedopoço(ANP)",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "Número do testemunho",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Total de caixas",
+      "nome": "numero_testemunho",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Profundidade topo (m)",
+      "nome": "descricao_total_caixas",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Profundidade base (m)",
+      "nome": "descricao_profundidade_topo",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Data de conclusão do poço",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Depositária",
+      "nome": "descricao_profundidade_base",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Município/Estado",
+      "nome": "descricao_data_conclusao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nome do poço (ANP)",
+      "nome": "nome_depositaria",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Profundidade bas (m)",
+      "nome": "descricao_municipio_estado",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     }
   ],

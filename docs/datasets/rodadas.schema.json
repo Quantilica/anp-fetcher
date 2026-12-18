@@ -1,187 +1,187 @@
 {
   "fonte": "anp",
   "dataset": "rodadas",
-  "gerado_em": "2026-12-15T13:52:00+00:00",
+  "gerado_em": "2026-12-18T08:51:49+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Rodada de Licitações",
+      "nome": "nome_rodada_licitacoes",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Setor",
+      "nome": "nome_setor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bloco",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Habilitação Mínima",
+      "nome": "habilitacao_minima",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bonus Mínimo",
+      "nome": "valor_bonus_minimo",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Localização",
+      "nome": "descricao_localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bloco arrematado",
+      "nome": "foi_arrematado",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "Tipo de solicitação ¹",
+      "nome": "tipo_solicitacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data do requerimento",
+      "nome": "data_requerimento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Entrega da documentação completa",
+      "nome": "data_entrega_documentacao_completa",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Processo de cessão",
+      "nome": "numero_processo_cessao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Rodada",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Contrato",
+      "nome": "descricao_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Ambiente operacional",
+      "nome": "ambiente_operacional",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Antes da cessão",
+      "nome": "descricao_consorcio_antes_cessao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Cedente",
+      "nome": "nome_cedente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Cessionária",
+      "nome": "nome_cessionaria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Após efetivação da cessão",
+      "nome": "descricao_consorcio_apos_cessao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Decisão de Diretoria nº",
+      "nome": "numero_decisao_diretoria",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data da aprovação",
+      "nome": "descricao_data_aprovacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Assinatura do Termo Aditivo",
+      "nome": "descricao_assinatura_termo_aditivo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Prazo (dias) ²",
+      "nome": "quantidade_dias_prazo",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Empresa/Consórcio(*operador)",
+      "nome": "descricao_empresa_consorcio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bônus",
+      "nome": "valor_bonus",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Conteúlo Local - Exploração",
+      "nome": "descricao_conteudo_local_exploracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Conteúdo Local Médio - Desenvolvimento",
+      "nome": "descricao_conteudo_local_medio_desenvolvimento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PEM (UT)",
+      "nome": "quantidade_pem_unidades_trabalho",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "PEM (R$)",
+      "nome": "valor_pem",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Pontos",
+      "nome": "pontos",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

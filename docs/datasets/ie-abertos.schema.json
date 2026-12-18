@@ -1,53 +1,53 @@
 {
   "fonte": "anp",
   "dataset": "ie-abertos",
-  "gerado_em": "2026-11-16T03:13:32+00:00",
+  "gerado_em": "2026-12-18T08:51:43+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "MÊS",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "PRODUTO",
+      "nome": "nome_produto",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "OPERAÇÃO COMERCIAL",
+      "nome": "operacao_comercial",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "IMPORTADO / EXPORTADO",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "DISPÊNDIO / RECEITA",
+      "nome": "volume_importado_exportado",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "IMPORTADO",
+      "nome": "valor_dispendio_receita",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "DISPÊNDIO",
+      "nome": "volume_importado",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "valor_dispendio",
       "tipos": [
         "double"
       ]

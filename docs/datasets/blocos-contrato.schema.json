@@ -1,186 +1,186 @@
 {
   "fonte": "anp",
   "dataset": "blocos-contrato",
-  "gerado_em": "2026-12-14T22:00:10+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "BLOCO",
+      "nome": "nome_bloco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CONTRATO",
+      "nome": "numero_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "OPERADOR",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "CONTRATADOS",
+      "nome": "descricao_contratados",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "AMBIENTE",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "ÁREA (MIL km²)",
+      "nome": "area",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "RODADA",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "PERÍODO",
+      "nome": "nome_periodo_exploratorio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "PRESENÇA PAD",
+      "nome": "possui_pad",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "DATA ASSINATURA CONTRATO",
+      "nome": "data_assinatura_contrato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "DATA INÍCIO SUSPENSÃO",
+      "nome": "data_inicio_suspensao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "1º PE VENCIMENTO",
+      "nome": "data_vencimento_1o_periodo_exploratorio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "2º PE VENCIMENTO",
+      "nome": "data_vencimento_2o_periodo_exploratorio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "3º PE VENCIMENTO",
+      "nome": "data_vencimento_3o_periodo_exploratorio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "ÚLTIMO PAD VENCIMENTO",
+      "nome": "data_vencimento_ultimo_pad",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "FASE EXPLORATÓRIA VENCIMENTO",
+      "nome": "data_vencimento_fase_exploratoria",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "UTs COMPROMISSADAS",
+      "nome": "quantidade_uts_compromissadas",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "QTD POÇOS PERFURADOS",
+      "nome": "quantidade_pocos_perfurados",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "POÇOS PERFURADOS",
+      "nome": "nomes_pocos_perfurados",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "BACIAS AGRUPADAS",
+      "nome": "nome_bacias_agrupadas",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024-01",
+      "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     },
     {
-      "nome": "REGIME CONTRATUAL",
+      "nome": "regime_contratual",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2024-01",
+      "periodo_inicio": "2023-04",
       "periodo_fim": "2026-07"
     }
   ],

@@ -14,7 +14,7 @@ dataset:
   unidade: 'depende da tabela: um mês de um bloco de série nacional por ano (colunas `ANO <aaaa>`, em `ppg-historico`); um poço em um mês (`ppg` e `ppg-presal`); um campo em um mês (`ppg`, planilhas de campo)'
   granularidade:
     espacial: Brasil (total nacional, nas séries; os filtros por estado e localização da planilha ficam em `(Tudo)`); poço, com campo, bacia e estado (por poço); campo, bacia e estado (por campo)
-    temporal: 'mês: coluna `Mês` e uma coluna por ano (séries nacionais); `Período` AAAA/MM (por poço e por campo, 2009)'
+    temporal: 'mês: coluna `nome_mes` e uma coluna por ano (séries nacionais); `Período` AAAA/MM (por poço e por campo, 2009)'
   formato_bruto: XLSX (as séries nacionais, com extensão `.xls`, e as planilhas por campo, `.xls` em 2009 e `.xlsx` em 2016) e ZIP anual de XLSX por ambiente (por poço)
   lake:
     estado: convertido
@@ -22,34 +22,34 @@ dataset:
     chave: []
     colunas: 33
   unidades_de_medida:
-    VARIAÇÃO DO ACUMULADO NO ANO (%): '%'
-    ANO 2000: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2001: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2002: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2003: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2004: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2005: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2006: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2007: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2008: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2009: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2010: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2011: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2012: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2013: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2014: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2015: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2016: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2017: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2018: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2019: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2020: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2021: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2022: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2023: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2024: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2025: m³, barris ou mil m³ (conforme `tabela`)
-    ANO 2026: m³, barris ou mil m³ (conforme `tabela`)
+    percentual_variacao_acumulado_ano: '%'
+    valor_ano_2000: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2001: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2002: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2003: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2004: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2005: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2006: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2007: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2008: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2009: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2010: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2011: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2012: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2013: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2014: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2015: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2016: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2017: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2018: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2019: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2020: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2021: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2022: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2023: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2024: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2025: m³, barris ou mil m³ (conforme `nome_tabela`)
+    valor_ano_2026: m³, barris ou mil m³ (conforme `nome_tabela`)
   dados_pessoais:
   - coluna: Operador
     categoria: nome fantasia de empresa operadora (pessoa jurídica)
@@ -85,13 +85,13 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 | Periodicidade | mensal para as séries nacionais (atualizadas até 29/10/2026 na coleta); anual (ZIP por ano) para poços; as planilhas por campo cobrem 2009 a 2016 e não são mais atualizadas |
 | Cobertura | 2000 a em-curso |
 | Unidade (uma linha) | depende da tabela: um mês de um bloco de série nacional por ano (colunas `ANO <aaaa>`, em `ppg-historico`); um poço em um mês (`ppg` e `ppg-presal`); um campo em um mês (`ppg`, planilhas de campo) |
-| Granularidade | espacial: Brasil (total nacional, nas séries; os filtros por estado e localização da planilha ficam em `(Tudo)`); poço, com campo, bacia e estado (por poço); campo, bacia e estado (por campo); temporal: mês: coluna `Mês` e uma coluna por ano (séries nacionais); `Período` AAAA/MM (por poço e por campo, 2009) |
+| Granularidade | espacial: Brasil (total nacional, nas séries; os filtros por estado e localização da planilha ficam em `(Tudo)`); poço, com campo, bacia e estado (por poço); campo, bacia e estado (por campo); temporal: mês: coluna `nome_mes` e uma coluna por ano (séries nacionais); `Período` AAAA/MM (por poço e por campo, 2009) |
 | Formato bruto | XLSX (as séries nacionais, com extensão `.xls`, e as planilhas por campo, `.xls` em 2009 e `.xlsx` em 2016) e ZIP anual de XLSX por ambiente (por poço) |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 33 |
-| Unidades de medida | `VARIAÇÃO DO ACUMULADO NO ANO (%)`: %; `ANO 2000`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2001`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2002`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2003`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2004`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2005`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2006`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2007`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2008`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2009`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2010`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2011`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2012`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2013`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2014`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2015`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2016`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2017`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2018`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2019`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2020`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2021`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2022`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2023`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2024`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2025`: m³, barris ou mil m³ (conforme `tabela`); `ANO 2026`: m³, barris ou mil m³ (conforme `tabela`) |
+| Unidades de medida | `percentual_variacao_acumulado_ano`: %; `valor_ano_2000`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2001`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2002`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2003`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2004`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2005`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2006`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2007`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2008`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2009`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2010`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2011`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2012`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2013`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2014`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2015`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2016`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2017`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2018`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2019`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2020`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2021`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2022`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2023`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2024`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2025`: m³, barris ou mil m³ (conforme `nome_tabela`); `valor_ano_2026`: m³, barris ou mil m³ (conforme `nome_tabela`) |
 | Dados pessoais | `Operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2000: séries nacionais: uma coluna por ano de 2000 a 2026 e variação do acumulado do ano; cada planilha empilha vários blocos (petróleo e LGN; no gás, produção, reinjeção, queima e perda, consumo próprio e disponível); 2005: produção por poço em ZIP anual de XLSX (2005 a 2023): o de 2009 tem mar e terra; o de 2017 acrescenta pré-sal; `Instalação Destino` vazia em terra em 2009; 2009: produção por campo: planilha de 2009 com `Estado`, `Bacia`, `Campo`, `Operador`, `Número do Contrato`, `Período`, petróleo em bbl/dia e gás total em Mm³/dia; 2016: produção por campo: cabeçalho em caixa alta e volumes em m³ (`NOM_BACIA`, `NOM_CAMPO`, `PERIODO`, `OLEO_M3`, ...) |
 | Revisado em | 2026-12-14 |
@@ -107,7 +107,7 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 
 ## Conteúdo
 
-- **Séries nacionais (dataset `ppg-historico`, sem partição).** Cada planilha vira uma tabela larga: `planilha`, `tabela`, `tabela_fonte`, `Mês` e uma coluna `ANO <aaaa>` por ano (2000 a 2026), mais `VARIAÇÃO DO ACUMULADO NO ANO (%)`. Cada bloco tem 13 linhas (12 meses e `Total do Ano`): a amostra de petróleo tem 26 linhas por planilha (petróleo e LGN). Os blocos de gás natural, lidos à parte, têm cinco tabelas (produção, reinjeção, queima e perda, consumo próprio e disponível), 13 linhas cada. Os valores são o total do Brasil (filtros `(Tudo)` da planilha).
+- **Séries nacionais (dataset `ppg-historico`, sem partição).** Cada planilha vira uma tabela larga: `nome_planilha`, `nome_tabela`, `nome_tabela_fonte`, `nome_mes` e uma coluna `ANO <aaaa>` por ano (2000 a 2026), mais `percentual_variacao_acumulado_ano`. Cada bloco tem 13 linhas (12 meses e `Total do Ano`): a amostra de petróleo tem 26 linhas por planilha (petróleo e LGN). Os blocos de gás natural, lidos à parte, têm cinco tabelas (produção, reinjeção, queima e perda, consumo próprio e disponível), 13 linhas cada. Os valores são o total do Brasil (filtros `(Tudo)` da planilha).
 - **Por poço (dataset `ppg`, partição `ano`).** Um Parquet por ambiente e ano (`producao-poco_<ano>__<ano>_producao_mar|terra.parquet`) com 20 colunas: `Estado`, `Bacia`, `Nome Poço ANP`, `Nome Poço Operador`, `Campo`, `Operador`, `Número do Contrato`, `Período`, `Óleo`, `Condensado`, `Petróleo`, `Gás Natural` (associado, não associado e total), `Volume Gás Royalties`, `Água`, `Instalação Destino`, `Tipo Instalação`, `Tempo de Produção (hs por mês)` e `ambiente`. Amostra: 2009 (mar 9.821 linhas; terra 93.773) e 2017 (mar 16.448; terra 132.668). O pré-sal de 2017 (986 linhas na amostra) fica em `ppg-presal`, partição `ano`.
 - **Por campo (dataset `ppg`, partição `ano`).** Um Parquet por planilha: 2009 (3.804 linhas, 8 colunas) e 2016 (3.574 linhas, 8 colunas com outro cabeçalho).
 
@@ -121,43 +121,45 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/ppg-historico.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições das colunas por poço vêm do metadado "Dados de Produção por Poço (2005-2017)" da ANP; as das planilhas nacionais, das notas da própria planilha; as de campo, dos valores observados e dos nomes das colunas (a ANP não publica metadado para elas), quando indicado "deduzida" ou "não informada". As três famílias compartilham colunas só em parte: veja a coluna *Arquivos*.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `planilha` | `planilha` | texto | Nome da planilha de origem, sem extensão: `producao-petroleo-m3`, `producao-petroleo-b` ou `producao-gas-natural-m3` (coluna acrescentada pelo conversor). | — | — |
-| `tabela` | `tabela` | texto | Título do bloco de dados dentro da planilha, com a unidade (por exemplo, `Produção nacional de LGN por Unidade da Federação (m³)`); a unidade dos valores de `ANO <aaaa>` é a do título (coluna do conversor). | — | — |
-| `tabela_fonte` | `tabela_fonte` | texto | Título completo do bloco no cabeçalho da planilha, com o período, como `... - 2000-2026 (m³)` (coluna do conversor). | — | — |
-| `unidade` | `unidade` | texto | Unidade de medida dos valores do bloco, tirada do título da tabela na planilha (por exemplo `m³`, `barris` ou `mil m³`); vazia quando o título não a traz. Coluna criada pelo conversor. | — | — |
-| `Mês` | `Mês` | texto | Mês por extenso (`Janeiro` a `Dezembro`) ou `Total do Ano`; a linha de total convive com as de mês na mesma coluna. | — | — |
-| `ANO 2000` | `ANO 2000` | decimal | Volume nacional do mês no ano 2000, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2001` | `ANO 2001` | decimal | Volume nacional do mês no ano 2001, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2002` | `ANO 2002` | decimal | Volume nacional do mês no ano 2002, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2003` | `ANO 2003` | decimal | Volume nacional do mês no ano 2003, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2004` | `ANO 2004` | decimal | Volume nacional do mês no ano 2004, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2005` | `ANO 2005` | decimal | Volume nacional do mês no ano 2005, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2006` | `ANO 2006` | decimal | Volume nacional do mês no ano 2006, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2007` | `ANO 2007` | decimal | Volume nacional do mês no ano 2007, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2008` | `ANO 2008` | decimal | Volume nacional do mês no ano 2008, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2009` | `ANO 2009` | decimal | Volume nacional do mês no ano 2009, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2010` | `ANO 2010` | decimal | Volume nacional do mês no ano 2010, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2011` | `ANO 2011` | decimal | Volume nacional do mês no ano 2011, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2012` | `ANO 2012` | decimal | Volume nacional do mês no ano 2012, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2013` | `ANO 2013` | decimal | Volume nacional do mês no ano 2013, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2014` | `ANO 2014` | decimal | Volume nacional do mês no ano 2014, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2015` | `ANO 2015` | decimal | Volume nacional do mês no ano 2015, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2016` | `ANO 2016` | decimal | Volume nacional do mês no ano 2016, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2017` | `ANO 2017` | decimal | Volume nacional do mês no ano 2017, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2018` | `ANO 2018` | decimal | Volume nacional do mês no ano 2018, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2019` | `ANO 2019` | decimal | Volume nacional do mês no ano 2019, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2020` | `ANO 2020` | decimal | Volume nacional do mês no ano 2020, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2021` | `ANO 2021` | decimal | Volume nacional do mês no ano 2021, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2022` | `ANO 2022` | decimal | Volume nacional do mês no ano 2022, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2023` | `ANO 2023` | decimal | Volume nacional do mês no ano 2023, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2024` | `ANO 2024` | decimal | Volume nacional do mês no ano 2024, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2025` | `ANO 2025` | decimal | Volume nacional do mês no ano 2025, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `ANO 2026` | `ANO 2026` | decimal | Volume nacional do mês no ano 2026, na unidade do título de `tabela` (m³, barris ou mil m³); vazio nos meses ainda não publicados. | — | — |
-| `VARIAÇÃO DO ACUMULADO NO ANO (%)` | `VARIAÇÃO DO ACUMULADO NO ANO (%)` | decimal | Variação percentual do somatório de janeiro até o mês no ano corrente (2026) em relação ao mesmo período do ano anterior (nota 1 da planilha); vazia nas linhas de total. | — | — |
+| `nome_planilha` | `planilha` | texto | Identificador da planilha de origem, vindo do nome do arquivo (por exemplo ie-b, ie-m3). | — | — |
+| `nome_tabela` | `tabela` | texto | Título da tabela dentro da planilha, sem o período, com a unidade ao fim (por exemplo Importação de petróleo (b)). | — | — |
+| `nome_tabela_fonte` | `tabela_fonte` | texto | Título da tabela como a planilha o escreve, com o período coberto e as notas de rodapé. | — | — |
+| `unidade` | `unidade` | texto | Unidade das linhas da tabela (b, m³, 10³ m³, bep, US$ FOB...), tirada do título da tabela. | — | — |
+| `nome_mes` | `Mês` | texto | Linha da tabela: nome do mês (Janeiro a Dezembro) ou Total do Ano. | — | — |
+| `valor_ano_2000` | `ANO 2000` | número | Valor da linha em 2000, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2001` | `ANO 2001` | número | Valor da linha em 2001, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2002` | `ANO 2002` | número | Valor da linha em 2002, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2003` | `ANO 2003` | número | Valor da linha em 2003, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2004` | `ANO 2004` | número | Valor da linha em 2004, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2005` | `ANO 2005` | número | Valor da linha em 2005, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2006` | `ANO 2006` | número | Valor da linha em 2006, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2007` | `ANO 2007` | número | Valor da linha em 2007, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2008` | `ANO 2008` | número | Valor da linha em 2008, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2009` | `ANO 2009` | número | Valor da linha em 2009, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2010` | `ANO 2010` | número | Valor da linha em 2010, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2011` | `ANO 2011` | número | Valor da linha em 2011, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2012` | `ANO 2012` | número | Valor da linha em 2012, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2013` | `ANO 2013` | número | Valor da linha em 2013, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2014` | `ANO 2014` | número | Valor da linha em 2014, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2015` | `ANO 2015` | número | Valor da linha em 2015, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2016` | `ANO 2016` | número | Valor da linha em 2016, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2017` | `ANO 2017` | número | Valor da linha em 2017, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2018` | `ANO 2018` | número | Valor da linha em 2018, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2019` | `ANO 2019` | número | Valor da linha em 2019, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2020` | `ANO 2020` | número | Valor da linha em 2020, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2021` | `ANO 2021` | número | Valor da linha em 2021, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2022` | `ANO 2022` | número | Valor da linha em 2022, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2023` | `ANO 2023` | número | Valor da linha em 2023, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2024` | `ANO 2024` | número | Valor da linha em 2024, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2025` | `ANO 2025` | número | Valor da linha em 2025, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `valor_ano_2026` | `ANO 2026` | número | Valor da linha em 2026, na unidade da coluna unidade; nulo onde a tabela não cobre o ano ou o mês. | — | — |
+| `percentual_variacao_acumulado_ano` | `VARIAÇÃO DO ACUMULADO NO ANO (%)` | número | Variação do acumulado do ano em relação ao ano anterior. | % | — |
 
 ## No lake
 
@@ -167,7 +169,7 @@ As descrições das colunas por poço vêm do metadado "Dados de Produção por 
 
 ## Cuidados de uso
 
-- **Três famílias, três esquemas.** As séries nacionais são largas (uma coluna por ano) e empilham blocos de tabelas e de unidades diferentes na mesma tabela; sempre filtre por `tabela` e remova `Total do Ano` antes de somar meses. Poços e campos são longos (uma linha por poço ou campo e mês).
+- **Três famílias, três esquemas.** As séries nacionais são largas (uma coluna por ano) e empilham blocos de tabelas e de unidades diferentes na mesma tabela; sempre filtre por `nome_tabela` e remova `Total do Ano` antes de somar meses. Poços e campos são longos (uma linha por poço ou campo e mês).
 - **Ponto decimal, não vírgula.** Nas planilhas por poço e por campo os números vêm em texto com ponto decimal (`811.3496`, em 101.172 das 132.668 linhas de petróleo de 2017 da amostra), ao contrário dos CSV de `producao-poco-abertos` (vírgula e ponto de milhar).
 - **Unidade muda entre as eras de campo.** Em 2009, petróleo em bbl/dia e gás total em Mm³/dia (valores diários); em 2016, `OLEO_M3`, `CONDENSADO_M3`, `GAS_*_M3` e `AGUA_M3` em m³, sem dizer se o período é mês ou dia, e sem dizer a unidade do gás. Não compare as duas eras diretamente.
 - **Mais de uma linha por poço e mês.** Em 2017, terra tem 132.668 linhas e 130.465 pares `(Nome Poço ANP, Período)` distintos; a chave do dataset fica vazia.

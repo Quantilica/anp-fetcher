@@ -22,7 +22,7 @@ dataset:
     chave: []
     colunas: 24
   dados_pessoais:
-  - coluna: Operador_atual
+  - coluna: nome_operador_atual
     categoria: nome fantasia de empresa operadora (pessoa jurídica)
   eras:
   - desde: '2026'
@@ -57,7 +57,7 @@ Relação dos poços já perfurados em território nacional, com a situação at
 | Chave | — |
 | Colunas | 24 |
 | Unidades de medida | — |
-| Dados pessoais | `Operador_atual` (nome fantasia de empresa operadora (pessoa jurídica)) |
+| Dados pessoais | `nome_operador_atual` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2026: layout da coleta de 2026-11-15 (24 colunas), o mesmo descrito no metadado de junho de 2026; só a versão corrente do arquivo é guardada |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -82,48 +82,50 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/situacao-pocos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm do metadado "Situação Poços" da ANP (DOCX, criado em junho de 2026); as contagens e os formatos vêm da amostra do lake. O metadado diz que a coluna de latitude e longitude está em "grau, minuto e segundo" e lista as datas como `Data (DD/MM/AAAA)` ou `Data (MM/AAAA)`; no lake tudo é texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Nome_poço_anp` | `Nome_poço_anp` | texto | Nome do poço atribuído conforme a Resolução ANP nº 699/2017; vazio em 109 linhas da amostra, de campos como `CEXIS` e `DOM JOÃO` (sem poço cadastrado). | — | — |
-| `Campo` | `Campo` | texto | Nome do campo de que o poço faz parte; poços sem campo trazem `ÁREA DO <sigla>` ou outro nome de área. | — | — |
-| `Bacia` | `Bacia` | texto | Nome da bacia sedimentar onde o poço foi perfurado (maiúsculas). | — | — |
-| `Operador_atual` | `Operador_atual` | texto | Empresa operadora do poço atualmente (nome fantasia). | — | — |
-| `Data_início_perfuração` | `Data_início_perfuração` | texto | Data de início da perfuração (DD/MM/AAAA, texto; vazia em 108 linhas). | — | — |
-| `Data_término_perfuração` | `Data_término_perfuração` | texto | Data de término da perfuração, segundo a definição da Resolução ANP nº 699/2017 (DD/MM/AAAA). | — | — |
-| `Data_conclusão_poço` | `Data_conclusão_poço` | texto | Data da conclusão do poço, segundo a definição da Resolução ANP nº 699/2017 (DD/MM/AAAA). | — | — |
-| `Data_início_operação_(mês/ano)` | `Data_início_operação_(mês/ano)` | texto | Mês e ano do início da operação (produção ou injeção) do poço (MM/AAAA). | — | — |
-| `Data_última_operação_(mês/ano)` | `Data_última_operação_(mês/ano)` | texto | Mês e ano da última operação (produção ou injeção) do poço (MM/AAAA). | — | — |
-| `Data_início_produção_(mês/ano)` | `Data_início_produção_(mês/ano)` | texto | Mês e ano do início da produção do poço (MM/AAAA). | — | — |
-| `Data_última_produçaõ_(mês/ano)` | `Data_última_produçaõ_(mês/ano)` | texto | Mês e ano da última produção do poço (MM/AAAA); o nome da coluna traz o erro de grafia `produçaõ`, do arquivo da ANP (o metadado escreve `produção`). | — | — |
-| `Data_início_injeção_(mês/ano)` | `Data_início_injeção_(mês/ano)` | texto | Mês e ano do início da injeção do poço (MM/AAAA). | — | — |
-| `Data_última_injeção_(mês/ano)` | `Data_última_injeção_(mês/ano)` | texto | Mês e ano da última injeção do poço (MM/AAAA). | — | — |
-| `Em_operação_(produção_ou_injeção)` | `Em_operação_(produção_ou_injeção)` | texto | Indicador de que o poço está em operação (`SIM` ou `NÃO`). | — | — |
-| `Ambiente` | `Ambiente` | texto | Ambiente geográfico onde o poço se localiza: `TERRA` ou `MAR`. | — | — |
-| `Latitude_da_base` | `Latitude_da_base` | texto | Latitude da base do poço, em graus, minutos e segundos no formato `-GG:MM:SS,SSS` (texto, com sinal `+` ou `-`; vazia em 140 linhas). | — | — |
-| `Longitude_da_base` | `Longitude_da_base` | texto | Longitude da base do poço, no mesmo formato da latitude. | — | — |
-| `Estado` | `Estado` | texto | Estado da Federação onde o poço se localiza (nome por extenso, em maiúsculas). | — | — |
-| `Data_de_referência_situação` | `Data_de_referência_situação` | texto | Data de referência da situação do poço (DD/MM/AAAA). | — | — |
-| `Data_atualização_da_situação` | `Data_atualização_da_situação` | texto | Data da atualização da situação do poço (DD/MM/AAAA). | — | — |
-| `Situação_do_poço` | `Situação_do_poço` | texto | Situação do poço, segundo o domínio da Resolução ANP nº 699/2017: `FECHADO`, `PRODUZINDO`, `ABANDONADO TEMPORARIAMENTE COM MONITORAMENTO`, `ABANDONADO PERMANENTEMENTE`, `ARRASADO`, `INJETANDO`, `DEVOLVIDO` e outros 15 valores; vazia em 152 linhas. | — | — |
-| `Método_de_elevação` | `Método_de_elevação` | texto | Método de elevação atual do poço, como `SEM MÉTODO DE ELEVAÇÃO`, `BOMBEIO MECÂNICO`, `SURGENTE`, `BOMBEIO CENTRÍFUGO SUBMERSO` e `GAS LIFT CONTÍNUO` (15 valores). | — | — |
-| `Última_intervenção` | `Última_intervenção` | texto | Natureza da última intervenção no poço: `Restauração`, `Completação`, `Abandono`, `Perfuração` ou `Avaliação`; vazia na maioria das linhas (24.808). | — | — |
-| `Data_última_intervenção` | `Data_última_intervenção` | texto | Data de término da última intervenção no poço (DD/MM/AAAA). | — | — |
+| `nome_poco_anp` | `Nome_poço_anp` | texto | Nome do poço na ANP. | — | — |
+| `nome_campo` | `Campo` | texto | Nome do campo de produção, como a fonte publica. | — | — |
+| `nome_bacia` | `Bacia` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `nome_operador_atual` | `Operador_atual` | texto | Operador atual do poço. | — | — |
+| `data_inicio_perfuracao` | `Data_início_perfuração` | data | Data de início da perfuração. | — | — |
+| `data_termino_perfuracao` | `Data_término_perfuração` | data | Data de término da perfuração. | — | — |
+| `data_conclusao_poco` | `Data_conclusão_poço` | data | Data de conclusão do poço. | — | — |
+| `competencia_inicio_operacao` | `Data_início_operação_(mês/ano)` | data | Mês de início da operação do poço (primeiro dia do mês). | — | — |
+| `competencia_ultima_operacao` | `Data_última_operação_(mês/ano)` | data | Mês da última operação do poço (primeiro dia do mês). | — | — |
+| `competencia_inicio_producao` | `Data_início_produção_(mês/ano)` | data | Mês de início da produção do poço (primeiro dia do mês). | — | — |
+| `competencia_ultima_producao` | `Data_última_produçaõ_(mês/ano)` | data | Mês da última produção do poço (primeiro dia do mês); o cabeçalho da fonte tem erro de grafia (produçaõ). | — | — |
+| `competencia_inicio_injecao` | `Data_início_injeção_(mês/ano)` | data | Mês de início da injeção no poço (primeiro dia do mês). | — | — |
+| `competencia_ultima_injecao` | `Data_última_injeção_(mês/ano)` | data | Mês da última injeção no poço (primeiro dia do mês). | — | — |
+| `em_operacao` | `Em_operação_(produção_ou_injeção)` | lógico | Se o poço está em operação (produzindo ou injetando). | — | — |
+| `ambiente` | `Ambiente` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
+| `latitude_base` | `Latitude_da_base` | texto | Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica. | — | — |
+| `longitude_base` | `Longitude_da_base` | texto | Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica. | — | — |
+| `nome_uf` | `Estado` | texto | Nome da unidade da federação, como a fonte publica. | — | — |
+| `data_referencia_situacao` | `Data_de_referência_situação` | data | Data de referência da situação do poço. | — | — |
+| `data_atualizacao_situacao` | `Data_atualização_da_situação` | data | Data de atualização da situação do poço. | — | — |
+| `situacao_poco` | `Situação_do_poço` | texto | Situação do poço (produzindo, fechado, abandonado temporariamente...). | — | — |
+| `metodo_elevacao` | `Método_de_elevação` | texto | Método de elevação do poço (surgente, bombeio mecânico...). | — | — |
+| `tipo_ultima_intervencao` | `Última_intervenção` | texto | Tipo da última intervenção no poço (restauração, completação...). | — | — |
+| `data_ultima_intervencao` | `Data_última_intervenção` | data | Data da última intervenção no poço. | — | — |
 
 ## No lake
 
 - Dataset `anp/situacao-pocos`, sem partição: um Parquet, `situacao-pocos.parquet`.
-- Todas as colunas são texto. Valores faltantes vêm como texto vazio (`''`), não como nulo, exceto em `Nome_poço_anp`, `Operador_atual` e nas coordenadas, que vêm nulos. Os nomes das colunas são os da fonte (acentos, parênteses e `_`).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
 - **Vazio como texto.** Datas e situação ausentes são `''` (por exemplo, 108 linhas sem data de início de perfuração e 152 sem situação); converta com `NULLIF(col, '')` antes de aplicar `strptime`.
 - **Dois formatos de data.** `DD/MM/AAAA` nas datas de perfuração, conclusão, referência e intervenção, e `MM/AAAA` nas de operação, produção e injeção; o ano mais recente nas colunas `(mês/ano)` ordenadas como texto engana (`09/2026` vem antes de `12/2025`), então converta antes de ordenar.
-- **Nome do poço ausente.** 109 linhas não têm `Nome_poço_anp` (nulo); entre as demais, o nome é único (27.225 nomes distintos), mas a chave do dataset fica vazia por causa das linhas sem nome.
+- **Nome do poço ausente.** 109 linhas não têm `nome_poco_anp` (nulo); entre as demais, o nome é único (27.225 nomes distintos), mas a chave do dataset fica vazia por causa das linhas sem nome.
 - **Coordenadas em texto, nem sempre presentes.** `-18:22:40,186` (graus:minutos:segundos, vírgula decimal nos segundos); 140 linhas sem coordenada e 15 com latitude positiva.
 - **`Em_operação` e situação não coincidem sempre.** 738 poços `FECHADO` estão com `Em_operação` igual a `SIM`, e 32 `PRODUZINDO`, com `NÃO`: os dois campos vêm de datas e eventos diferentes.
-- **Nome de coluna com erro.** A coluna da última produção se chama `Data_última_produçaõ_(mês/ano)` no arquivo e no lake (o metadado escreve `produção`).
+- **Nome de coluna com erro.** A coluna da última produção se chama `competencia_ultima_producao` no arquivo e no lake (o metadado escreve `produção`).
 - **Retrato sem histórico.** Cada coleta substitui a anterior; mudanças de situação ao longo do tempo só podem ser reconstruídas guardando coletas sucessivas do bruto.
 - **Dados pessoais.** Não há: poços, campos e operadoras.
 

@@ -1,159 +1,159 @@
 {
   "fonte": "anp",
   "dataset": "ppg-presal",
-  "gerado_em": "2026-12-14T22:00:22+00:00",
+  "gerado_em": "2026-12-18T08:51:47+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Estado",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Nome Poço ANP",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Nome Poço Operador",
+      "nome": "nome_poco_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Campo",
+      "nome": "nome_campo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Operador",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Número do Contrato",
+      "nome": "numero_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Período",
+      "nome": "competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Óleo (bbl/dia)",
+      "nome": "vazao_oleo",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Condensado (bbl/dia)",
+      "nome": "vazao_condensado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Petróleo (bbl/dia)",
+      "nome": "vazao_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Gás Natural (Mm³/dia) Associado",
+      "nome": "vazao_gas_natural_associado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Gás Natural (Mm³/dia) Não Associado",
+      "nome": "vazao_gas_natural_nao_associado",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Gás Natural (Mm³/dia) Gás Total",
+      "nome": "vazao_gas_natural_total",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Volume Gás Royalties (Mm³/dia)",
+      "nome": "vazao_gas_royalties",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Água (bbl/dia)",
+      "nome": "vazao_agua",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Instalação Destino",
+      "nome": "nome_instalacao_destino",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Tipo Instalação",
+      "nome": "tipo_instalacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Tempo de Produção (hs por mês)",
+      "nome": "quantidade_horas_producao",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
@@ -161,577 +161,281 @@
     {
       "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Período da Carga",
+      "nome": "competencia_carga",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Corrente",
+      "nome": "nome_corrente",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Grau API",
+      "nome": "grau_api",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados Leves Corte",
+      "nome": "faixa_corte_destilados_leves",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados Leves Volume",
+      "nome": "fracao_volume_destilados_leves",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados Médios Corte",
+      "nome": "faixa_corte_destilados_medios",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados Médios Volume",
+      "nome": "fracao_volume_destilados_medios",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados Pesados Corte",
+      "nome": "faixa_corte_destilados_pesados",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados Pesados Volume",
+      "nome": "fracao_volume_destilados_pesados",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Metano",
+      "nome": "percentual_volume_metano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Etano",
+      "nome": "percentual_volume_etano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Propano",
+      "nome": "percentual_volume_propano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Iso-Butano",
+      "nome": "percentual_volume_iso_butano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Butano",
+      "nome": "percentual_volume_butano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Iso-Pentano",
+      "nome": "percentual_volume_iso_pentano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes n-Pentano",
+      "nome": "percentual_volume_n_pentano",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Hexanos",
+      "nome": "percentual_volume_hexanos",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Heptanos",
+      "nome": "percentual_volume_heptanos",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Octanos",
+      "nome": "percentual_volume_octanos",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Nonanos",
+      "nome": "percentual_volume_nonanos",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Decanos",
+      "nome": "percentual_volume_decanos",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Undecanos",
+      "nome": "percentual_volume_undecanos",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Oxigênio",
+      "nome": "percentual_volume_oxigenio",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Nitrogênio",
+      "nome": "percentual_volume_nitrogenio",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "% em Volumes Gás Carbônico",
+      "nome": "percentual_volume_gas_carbonico",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Densidade GLP Gás",
+      "nome": "densidade_glp_gas",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Densidade GLP Líquido",
+      "nome": "densidade_glp_liquido",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "PCS GP (kJ/m³)",
+      "nome": "poder_calorifico_superior",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "ANP",
+      "nome": "anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Site_PreSal_Fev.Campo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Operadora",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Associado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Não Associado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Gás Total",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Fr_Coef122018.Campo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "FrDestLEvC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "FrDestLEvV",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "FrDestMedC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "FrDestMedV",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "FrDestPesC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "FrDestPesV",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Fr_Volum122018.Campo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Metano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Etano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Propano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Iso-Butano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Butano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Iso-Pentano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "n-Pentano",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Hexanos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Heptanos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Octanos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Nonanos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Decanos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Undecanos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Oxigênio",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Nitrogênio",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Gás Carbônico",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "PCS GP",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Data de atualização",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2020",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Gás Natural (Mm³/dia) Assoc",
+      "nome": "operadora",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Gás Natural (Mm³/dia) N Assoc",
+      "nome": "nome_campo_coeficiente_fracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Gás Natural (Mm³/dia) Total",
+      "nome": "nome_campo_volume_fracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Volume Gás Royalties (m³/mês)",
+      "nome": "data_hora_atualizacao",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
-      "nome": "Fração de Destilados|Lev|Cort",
+      "nome": "volume_gas_royalties_mes",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Fração de Destilados|Lev|Vol",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Fração de Destilados|Méd|Corte",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Fração de Destilados|Méd|Vol",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Fração de Destilados|Pes|Corte",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Fração de Destilados|Pes|Vol",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "PCS GP(kJ/m³)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     }
   ],

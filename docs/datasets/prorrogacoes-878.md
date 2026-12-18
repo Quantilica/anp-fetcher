@@ -14,7 +14,7 @@ dataset:
   unidade: um bloco com prorrogação do período exploratório, no mês de referência (uma linha por bloco em cada arquivo mensal)
   granularidade:
     espacial: bloco exploratório (sem bacia nem coordenadas neste conjunto)
-    temporal: mês do arquivo (fotografia); `Efetivação da Prorrogação`/`Data de Adesão à Resolução` é a data do evento
+    temporal: mês do arquivo (fotografia); `data_efetivacao_prorrogacao`/`data_adesao_resolucao` é a data do evento
   formato_bruto: CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho
   lake:
     estado: convertido
@@ -24,16 +24,16 @@ dataset:
     chave:
     - ano
     - mes
-    - Bloco
+    - nome_bloco
     colunas: 6
   dados_pessoais:
-  - coluna: Operador
+  - coluna: nome_operador
     categoria: nome de empresas (pessoas jurídicas) operadoras
   eras:
   - desde: 2023-02
-    mudanca: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados)
+    mudanca: colunas `nome_bloco`, `nome_contrato`, `nome_operador`, `nome_etapa_prorrogada` e `data_efetivacao_prorrogacao`; a amostra tem 2 linhas de rodapé (ver Cuidados)
   - desde: 2026-07
-    mudanca: '`Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido'
+    mudanca: '`data_efetivacao_prorrogacao` passa a se chamar `data_adesao_resolucao`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -57,15 +57,15 @@ Fotografia mensal dos contratos de exploração e produção de petróleo e gás
 | Periodicidade | mensal (metadados da ANP); o lake guarda uma fotografia por mês |
 | Cobertura | 2023-02 a em-curso |
 | Unidade (uma linha) | um bloco com prorrogação do período exploratório, no mês de referência (uma linha por bloco em cada arquivo mensal) |
-| Granularidade | espacial: bloco exploratório (sem bacia nem coordenadas neste conjunto); temporal: mês do arquivo (fotografia); `Efetivação da Prorrogação`/`Data de Adesão à Resolução` é a data do evento |
+| Granularidade | espacial: bloco exploratório (sem bacia nem coordenadas neste conjunto); temporal: mês do arquivo (fotografia); `data_efetivacao_prorrogacao`/`data_adesao_resolucao` é a data do evento |
 | Formato bruto | CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
-| Chave | `ano`, `mes`, `Bloco` |
+| Chave | `ano`, `mes`, `nome_bloco` |
 | Colunas | 6 |
 | Unidades de medida | — |
-| Dados pessoais | `Operador` (nome de empresas (pessoas jurídicas) operadoras) |
-| Eras | 2023-02: colunas `Bloco`, `Contrato`, `Operador`, `Etapa Prorrogada` e `Efetivação da Prorrogação`; a amostra tem 2 linhas de rodapé (ver Cuidados); 2026-07: `Efetivação da Prorrogação` passa a se chamar `Data de Adesão à Resolução`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido |
+| Dados pessoais | `nome_operador` (nome de empresas (pessoas jurídicas) operadoras) |
+| Eras | 2023-02: colunas `nome_bloco`, `nome_contrato`, `nome_operador`, `nome_etapa_prorrogada` e `data_efetivacao_prorrogacao`; a amostra tem 2 linhas de rodapé (ver Cuidados); 2026-07: `data_efetivacao_prorrogacao` passa a se chamar `data_adesao_resolucao`, que é o nome do dicionário da ANP; a amostra não tem os meses entre 2025-09 e 2026-07, então o mês exato da mudança não foi conferido |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -80,7 +80,7 @@ Fotografia mensal dos contratos de exploração e produção de petróleo e gás
 
 ## Conteúdo
 
-- **O que é uma linha:** um bloco cujo período exploratório foi prorrogado pela Resolução ANP nº 878/2022. O conjunto cresce: de 62 linhas de dados em 2023-02 a 119 em 2026-07 na amostra (sem as linhas de rodapé). Na amostra, `Bloco` é único em cada arquivo.
+- **O que é uma linha:** um bloco cujo período exploratório foi prorrogado pela Resolução ANP nº 878/2022. O conjunto cresce: de 62 linhas de dados em 2023-02 a 119 em 2026-07 na amostra (sem as linhas de rodapé). Na amostra, `nome_bloco` é único em cada arquivo.
 - **Etapa prorrogada:** `Período Único` (297 linhas somadas da amostra, com U maiúsculo), `1º e 2º PE` (128), `2º PE` (62) e `PAD` (52).
 - **Operadores:** de 15 operadores distintos em 2023-02 a 23 em 2026-07.
 
@@ -95,21 +95,23 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/prorrogacoes-878.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm dos metadados da ANP para a Resolução nº 878/2022 (o documento específico da 878 não está acessível, ver Cuidados; as colunas e os valores são os mesmos dos de 708 e 815, e a descrição vem do dicionário dessas). O lake guarda tudo como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Bloco` | `Bloco` | texto | Nome do bloco exploratório com o período exploratório prorrogado (em casos de vários blocos, o nome vem composto, por exemplo `SOL-T-191 e SOL-T-192`) | — | todo |
-| `Contrato` | `Contrato` | texto | Nome fantasia do contrato de E&P (por exemplo, bloco e rodada, como `TUC-T-174_R11`); o dicionário da ANP mistura «nome fantasia» e «código do contrato», mas os valores observados são nomes, não o número do processo | — | todo |
-| `Operador` | `Operador` | texto | Empresa que opera o contrato de E&P (nome fantasia) | — | todo |
-| `Etapa Prorrogada` | `Etapa Prorrogada` | texto | Etapa do período exploratório que foi prorrogada: período único, 1º e 2º PE, 2º PE ou PAD (a grafia varia: `Período único` e `Período Único`) | — | todo |
-| `Efetivação da Prorrogação` | `Efetivação da Prorrogação` | texto | Data de efetivação da prorrogação (dd/mm/aaaa); nome da coluna até pelo menos o arquivo de 2025 da amostra, depois chamada `Data de Adesão à Resolução` | — | 2023-02 a 2025-08 |
-| `Data de Adesão à Resolução` | `Data de Adesão à Resolução` | texto | Data em que o contrato aderiu à resolução, isto é, em que a prorrogação foi efetivada (dd/mm/aaaa) | — | 2026-07 |
+| `nome_bloco` | `Bloco` | texto | Nome (código) do bloco. | — | 2023-02 a 2026-07 |
+| `nome_contrato` | `Contrato` | texto | Nome do contrato (identificação curta), como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_operador` | `Operador` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_etapa_prorrogada` | `Etapa Prorrogada` | texto | Etapa do contrato prorrogada (1º período exploratório, PAD, período único...). | — | 2023-02 a 2026-07 |
+| `data_efetivacao_prorrogacao` | `Efetivação da Prorrogação` | data | Data de efetivação da prorrogação. | — | 2023-02 a 2026-07 |
+| `data_adesao_resolucao` | `Data de Adesão à Resolução` | data | Data de adesão do contrato à resolução que prorroga os prazos. | — | 2023-02 a 2026-07 |
 
 ## No lake
 
 - Dataset `anp/prorrogacoes-878`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `prorrogacoes-878_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços). Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
 
 ## Cuidados de uso

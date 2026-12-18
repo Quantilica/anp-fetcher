@@ -24,20 +24,20 @@ dataset:
     chave:
     - ano
     - mes
-    - CÓDIGO DO PAD
+    - codigo_pad
     colunas: 12
   dados_pessoais:
-  - coluna: OPERADOR
+  - coluna: nome_operador
     categoria: nome de empresas (pessoas jurídicas) operadoras e contratadas
-  - coluna: CONTRATADOS
+  - coluna: descricao_contratados
     categoria: nome de empresas (pessoas jurídicas) operadoras e contratadas
   eras:
   - desde: 2023-02
-    mudanca: '8 colunas: `CÓDIGO DO PAD`, `BLOCO`, `BACIA`, `OPERADOR`, `RODADA`, `SITUAÇÃO`, `INÍCIO EFETIVO`, `TÉRMINO PREVISTO`; o arquivo de 2023-02 traz as datas como `aaaa-mm-dd hh:mm:ss`'
+    mudanca: '8 colunas: `codigo_pad`, `nome_bloco`, `nome_bacia`, `nome_operador`, `nome_rodada`, `situacao`, `data_hora_inicio_efetivo`, `data_hora_termino_previsto`; o arquivo de 2023-02 traz as datas como `aaaa-mm-dd hh:mm:ss`'
   - desde: 2024-01
-    mudanca: '11 colunas: entram `BACIAS AGRUPADAS`, `AMBIENTE` e `CONTRATADOS`; a amostra não tem os meses entre 2023-03 e 2024-01'
+    mudanca: '11 colunas: entram `nome_bacias_agrupadas`, `ambiente` e `descricao_contratados`; a amostra não tem os meses entre 2023-03 e 2024-01'
   - desde: 2024-11
-    mudanca: '12 colunas: entra `REGIME CONTRATUAL`'
+    mudanca: '12 colunas: entra `regime_contratual`'
   - desde: 2026-07
     mudanca: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM
   revisado_em: '2026-12-14'
@@ -67,11 +67,11 @@ Fotografia mensal dos planos de avaliação de descobertas (PADs) em andamento. 
 | Formato bruto | CSV mensal, separador ponto e vírgula, ISO-8859-1 ou UTF-8 com BOM, uma linha de cabeçalho |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
-| Chave | `ano`, `mes`, `CÓDIGO DO PAD` |
+| Chave | `ano`, `mes`, `codigo_pad` |
 | Colunas | 12 |
 | Unidades de medida | — |
-| Dados pessoais | `OPERADOR` (nome de empresas (pessoas jurídicas) operadoras e contratadas); `CONTRATADOS` (nome de empresas (pessoas jurídicas) operadoras e contratadas) |
-| Eras | 2023-02: 8 colunas: `CÓDIGO DO PAD`, `BLOCO`, `BACIA`, `OPERADOR`, `RODADA`, `SITUAÇÃO`, `INÍCIO EFETIVO`, `TÉRMINO PREVISTO`; o arquivo de 2023-02 traz as datas como `aaaa-mm-dd hh:mm:ss`; 2024-01: 11 colunas: entram `BACIAS AGRUPADAS`, `AMBIENTE` e `CONTRATADOS`; a amostra não tem os meses entre 2023-03 e 2024-01; 2024-11: 12 colunas: entra `REGIME CONTRATUAL`; 2026-07: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM |
+| Dados pessoais | `nome_operador` (nome de empresas (pessoas jurídicas) operadoras e contratadas); `descricao_contratados` (nome de empresas (pessoas jurídicas) operadoras e contratadas) |
+| Eras | 2023-02: 8 colunas: `codigo_pad`, `nome_bloco`, `nome_bacia`, `nome_operador`, `nome_rodada`, `situacao`, `data_hora_inicio_efetivo`, `data_hora_termino_previsto`; o arquivo de 2023-02 traz as datas como `aaaa-mm-dd hh:mm:ss`; 2024-01: 11 colunas: entram `nome_bacias_agrupadas`, `ambiente` e `descricao_contratados`; a amostra não tem os meses entre 2023-03 e 2024-01; 2024-11: 12 colunas: entra `regime_contratual`; 2026-07: as datas passam a vir com hora, `dd/mm/aaaa hh:mm`, e o arquivo é UTF-8 com BOM |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -85,7 +85,7 @@ Fotografia mensal dos planos de avaliação de descobertas (PADs) em andamento. 
 
 ## Conteúdo
 
-- **O que é uma linha:** um PAD em andamento. Na amostra, `CÓDIGO DO PAD` é único dentro de cada arquivo (33 linhas em 2023-02, 34 em 2023-03, 32 em 2024-01, 30 em 2024-11, 28 em 2025-09 e 23 em 2026-07, sem as linhas de rodapé).
+- **O que é uma linha:** um PAD em andamento. Na amostra, `codigo_pad` é único dentro de cada arquivo (33 linhas em 2023-02, 34 em 2023-03, 32 em 2024-01, 30 em 2024-11, 28 em 2025-09 e 23 em 2026-07, sem as linhas de rodapé).
 - **Quando um PAD sai:** ele deixa de aparecer em `pads-andamento` quando é concluído e passa a `pads-concluidos`; o total em andamento cai de 33 (2023-02) para 23 (2026-07) na amostra.
 - **Situação:** os valores observados são `Ativo`, `Suspenso`, `Postergacao Declaracao de Comercialidade` (sem acentos) e, em 2024-01, `Prorrogado Cautelarmente` (2 PADs); em 2026-07 são 6 ativos, 10 suspensos e 7 com postergação.
 
@@ -100,27 +100,29 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP (documento «PADs em andamento na fase de exploração», seção Colunas). O dicionário troca as descrições de `SITUAÇÃO` e `TÉRMINO PREVISTO` (a situação é descrita como «Data do término previsto do PAD» e o término previsto como «Data do término efetivo do PAD»); as descrições abaixo seguem o conteúdo observado. O lake guarda tudo como texto.
+O Parquet é tipado pelo contrato de colunas (`contratos/pads-andamento.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm dos metadados da ANP (documento «PADs em andamento na fase de exploração», seção Colunas). O dicionário troca as descrições de `situacao` e `data_hora_termino_previsto` (a situação é descrita como «Data do término previsto do PAD» e o término previsto como «Data do término efetivo do PAD»); as descrições abaixo seguem o conteúdo observado. O lake guarda tudo como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CÓDIGO DO PAD` | `CÓDIGO DO PAD` | texto | Código do PAD (Plano de Avaliação de Descobertas), que corresponde ao nome da acumulação principal da área do PAD | — | todo |
-| `BLOCO` | `BLOCO` | texto | Nome do bloco exploratório: parte de uma bacia sedimentar, de superfície poligonal, onde se fazem atividades de exploração ou produção de petróleo e gás natural | — | todo |
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar onde está o bloco | — | todo |
-| `OPERADOR` | `OPERADOR` | texto | Empresa designada pelos consorciados para conduzir as operações na área sob contrato (nome fantasia) | — | todo |
-| `RODADA` | `RODADA` | texto | Rodada de licitação (ou ciclo de oferta permanente) de origem do bloco; pode listar mais de uma, separadas por vírgula, quando a linha reúne blocos de rodadas diferentes | — | todo |
-| `SITUAÇÃO` | `SITUAÇÃO` | texto | Situação do PAD no mês do arquivo (por exemplo, Ativo, Suspenso, Postergação da Declaração de Comercialidade); a descrição do dicionário da ANP para esta coluna está trocada com a de TÉRMINO PREVISTO | — | todo |
-| `INÍCIO EFETIVO` | `INÍCIO EFETIVO` | texto | Data do início efetivo do PAD | — | todo |
-| `TÉRMINO PREVISTO` | `TÉRMINO PREVISTO` | texto | Data prevista para o término do PAD (a descrição do dicionário da ANP para esta coluna, «Data do término efetivo do PAD», está trocada com a de SITUAÇÃO) | — | todo |
-| `AMBIENTE` | `AMBIENTE` | texto | Localização do bloco por ambiente: terra ou mar (a caixa do texto varia entre os arquivos: TERRA, Terra, MAR, Mar) | — | 2024-01 a 2026-07 |
-| `CONTRATADOS` | `CONTRATADOS` | texto | Empresas contratadas e sua participação percentual no contrato; o operador vem marcado com asterisco (observado nos valores) | — | 2024-01 a 2026-07 |
-| `BACIAS AGRUPADAS` | `BACIAS AGRUPADAS` | texto | Agrupamento das bacias sedimentares: Margem Equatorial, Margem Leste, Maduras (terrestres) e Nova Fronteira (terrestres); o dicionário da ANP lista as bacias de cada grupo | — | 2024-01 a 2026-07 |
-| `REGIME CONTRATUAL` | `REGIME CONTRATUAL` | texto | Modalidade do regime contratual da área: Concessão ou Partilha | — | 2024-11 a 2026-07 |
+| `codigo_pad` | `CÓDIGO DO PAD` | texto | Código do Programa de Avaliação de Descoberta (PAD). | — | 2023-02 a 2026-07 |
+| `nome_bloco` | `BLOCO` | texto | Nome (código) do bloco. | — | 2023-02 a 2026-07 |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `situacao` | `SITUAÇÃO` | texto | Situação do PAD (ativo, suspenso, postergação de declaração...). | — | 2023-02 a 2026-07 |
+| `data_hora_inicio_efetivo` | `INÍCIO EFETIVO` | data e hora | Instante de início efetivo do PAD; a fonte só informa a data (a hora é sempre meia-noite). | — | 2023-02 a 2026-07 |
+| `data_hora_termino_previsto` | `TÉRMINO PREVISTO` | data e hora | Instante previsto de término do PAD; a fonte só informa a data (a hora é sempre meia-noite). | — | 2023-02 a 2026-07 |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-02 a 2026-07 |
+| `descricao_contratados` | `CONTRATADOS` | texto | Empresas contratadas e suas participações (o operador vem marcado com asterisco). | — | 2023-02 a 2026-07 |
+| `nome_bacias_agrupadas` | `BACIAS AGRUPADAS` | texto | Grupo de bacias do bloco (maduras, nova fronteira, margem leste...). | — | 2023-02 a 2026-07 |
+| `regime_contratual` | `REGIME CONTRATUAL` | texto | Regime contratual: concessão, partilha ou ambos. | — | 2023-02 a 2026-07 |
 
 ## No lake
 
 - Dataset `anp/pads-andamento`, particionado por `ano` e `mes` (mês do arquivo no catálogo); um Parquet por arquivo, `pads-andamento_AAAA-MM.parquet`.
-- Todas as colunas são texto e mantêm o cabeçalho da fonte (maiúsculas, acentos e espaços). Datas, números e percentuais ficam como vêm no CSV (vírgula decimal, datas dd/mm/aaaa).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - O conversor não descarta as linhas em branco nem a linha de rodapé do painel (ver Cuidados).
 
 ## Cuidados de uso
@@ -129,9 +131,9 @@ As descrições vêm dos metadados da ANP (documento «PADs em andamento na fase
 - **Linhas de rodapé e linhas vazias viram dados.** Os arquivos do painel trazem, depois dos dados, uma linha em branco e uma linha de texto com os filtros do painel (por exemplo, «Nenhum filtro aplicado» ou «Filtros aplicados: ...»), que o conversor grava como duas linhas quase totalmente nulas, uma delas com o texto na primeira coluna. Na amostra, os rodapés estão nos arquivos de 2023-03, 2024-01 e 2024-11 e não estão nos de 2023-02, 2025-09 e 2026-07. Descarte as linhas em que a coluna de identificação seja nula ou comece por «Filtro»/«Nenhum filtro».
 - **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). Normalize antes de converter para data.
 - **Colunas entram e saem com o tempo** (ver as eras); ao empilhar meses use `union_by_name` e espere nulos nas colunas novas.
-- **Dicionário com descrições trocadas.** Ver a nota acima sobre `SITUAÇÃO` e `TÉRMINO PREVISTO`; use os valores observados.
-- **`SITUAÇÃO` sem acentos** (`Postergacao Declaracao de Comercialidade`), como vem na fonte.
-- **Nome do PAD sem padrão.** `CÓDIGO DO PAD` mistura formatos (`PA-1BRSA559ARJS_BM-S-24`, `PA_1BRSA1063SPS_S-M-623`, `PA ACAJA-BURIZINHO BT-REC-10`); não há como extrair bloco ou poço do código de forma confiável.
+- **Dicionário com descrições trocadas.** Ver a nota acima sobre `situacao` e `data_hora_termino_previsto`; use os valores observados.
+- **`situacao` sem acentos** (`Postergacao Declaracao de Comercialidade`), como vem na fonte.
+- **Nome do PAD sem padrão.** `codigo_pad` mistura formatos (`PA-1BRSA559ARJS_BM-S-24`, `PA_1BRSA1063SPS_S-M-623`, `PA ACAJA-BURIZINHO BT-REC-10`); não há como extrair bloco ou poço do código de forma confiável.
 
 ## Exemplos
 

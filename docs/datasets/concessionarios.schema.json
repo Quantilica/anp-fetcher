@@ -1,79 +1,79 @@
 {
   "fonte": "anp",
   "dataset": "concessionarios",
-  "gerado_em": "2026-11-16T01:35:33+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Nome Fantasia",
+      "nome": "nome_fantasia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Razão Social",
+      "nome": "razao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Grupo",
+      "nome": "nome_grupo_economico",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "País",
+      "nome": "nome_pais",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BID",
+      "nome": "nome_rodada",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Número Contrato",
+      "nome": "numero_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Fase",
+      "nome": "fase_contrato",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Bacia",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Nome",
+      "nome": "nome_participante",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "% Participação",
+      "nome": "percentual_participacao",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Ambiente",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

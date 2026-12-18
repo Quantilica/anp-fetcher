@@ -14,7 +14,7 @@ dataset:
   unidade: uma plataforma (instalação) de produção em operação
   granularidade:
     espacial: plataforma, com bacia, campos atendidos e coordenadas (graus decimais, SIRGAS2000)
-    temporal: 'sem série temporal: `ANO DE INÍCIO DE OPERAÇÃO` (de 1966 a 2026)'
+    temporal: 'sem série temporal: `ano_inicio_operacao` (de 1966 a 2026)'
   formato_bruto: CSV em UTF-8 com BOM, separado por vírgula; os nomes das colunas vêm entre colchetes
   lake:
     estado: convertido
@@ -50,7 +50,7 @@ Relação das plataformas em atividade no território nacional, com os campos qu
 | Periodicidade | mensal, segundo o metadado da ANP; cada arquivo é um retrato do cadastro, sem histórico |
 | Cobertura | 1966 a em-curso |
 | Unidade (uma linha) | uma plataforma (instalação) de produção em operação |
-| Granularidade | espacial: plataforma, com bacia, campos atendidos e coordenadas (graus decimais, SIRGAS2000); temporal: sem série temporal: `ANO DE INÍCIO DE OPERAÇÃO` (de 1966 a 2026) |
+| Granularidade | espacial: plataforma, com bacia, campos atendidos e coordenadas (graus decimais, SIRGAS2000); temporal: sem série temporal: `ano_inicio_operacao` (de 1966 a 2026) |
 | Formato bruto | CSV em UTF-8 com BOM, separado por vírgula; os nomes das colunas vêm entre colchetes |
 | Estado no lake | convertido |
 | Partições | — |
@@ -81,32 +81,34 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/plataformas-operacao.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 As descrições vêm do metadado "Plataformas em Operação" (DOCX da ANP, criado em junho de 2026). Os nomes das colunas no lake são os do cabeçalho do CSV sem os colchetes (o conversor os tira desde a versão 2.14.0); a coluna *Na fonte* traz o nome com colchetes, como a fonte o escreve.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `SIGLA DA INSTALAÇÃO` | `[SIGLA DA INSTALAÇÃO]` | texto | Sigla da plataforma. | — | — |
-| `NOME DA INSTALAÇÃO` | `[NOME DA INSTALAÇÃO]` | texto | Nome da plataforma. | — | — |
-| `CAMPOS` | `[CAMPOS]` | texto | Campos atendidos pela plataforma (texto com `/` entre os nomes quando há mais de um). | — | — |
-| `BACIA` | `[BACIA]` | texto | Bacia em que está localizada a plataforma. | — | — |
-| `OPERADOR` | `[OPERADOR]` | texto | Operador do campo integrante da plataforma (razão social). | — | — |
-| `CLASSIFICAÇÃO` | `[CLASSIFICAÇÃO]` | texto | Tipo da instalação (FPSO, FSO, fixa, semissubmersível, TLP), por extenso, como `Floating Production Storage Offloading - FPSO` e `Plataforma Fixa - Jaqueta`. | — | — |
-| `LÂMINA D'ÁGUA (m)` | `[LÂMINA D'ÁGUA (m)]` | texto | Lâmina d'água aproximada na locação da plataforma, em metros (texto; `0` em instalações fixas rasas). | — | — |
-| `SISTEMA DE ESCOAMENTO` | `[SISTEMA DE ESCOAMENTO]` | texto | Forma pela qual a plataforma escoa a produção de óleo: `Duto`, `Navio Aliviador` ou `Navio Aliviador e Duto`. | — | — |
-| `ANO DE INÍCIO DE OPERAÇÃO` | `[ANO DE INÍCIO DE OPERAÇÃO]` | texto | Ano em que a plataforma iniciou sua operação (AAAA). | — | — |
-| `LATITUDE` | `[LATITUDE]` | texto | Latitude da plataforma em graus decimais, com vírgula decimal (`-24,59253250`); o metadado diz `-GG:MM:SS,SSS`, mas o arquivo traz graus decimais. Datum SIRGAS2000. | — | — |
-| `LONGITUDE` | `[LONGITUDE]` | texto | Longitude da plataforma em graus decimais, com vírgula decimal. Datum SIRGAS2000. | — | — |
-| `CAPACIDADE DE PRODUÇÃO DE PETRÓLEO (bbl/d)` | `[CAPACIDADE DE PRODUÇÃO DE PETRÓLEO (bbl/d)]` | texto | Capacidade de processamento de petróleo da plataforma, em barris por dia (vazia em 16 plataformas). | — | — |
-| `CAPACIDADE DE PRODUÇÃO DE GÁS NATURAL (Mil m³/d)` | `[CAPACIDADE DE PRODUÇÃO DE GÁS NATURAL (Mil m³/d)]` | texto | Capacidade de processamento de gás natural da plataforma, em mil m³ por dia (vazia em 15 plataformas). | — | — |
+| `sigla_instalacao` | `SIGLA DA INSTALAÇÃO` | texto | Sigla da instalação (plataforma). | — | — |
+| `nome_instalacao` | `NOME DA INSTALAÇÃO` | texto | Nome da instalação (plataforma). | — | — |
+| `nome_campos` | `CAMPOS` | texto | Campos atendidos pela instalação, separados por barra. | — | — |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | — |
+| `classificacao` | `CLASSIFICAÇÃO` | texto | Tipo da unidade (FPSO, plataforma fixa, semissubmersível...). | — | — |
+| `lamina_dagua` | `LÂMINA D'ÁGUA (m)` | número | Lâmina d'água no local da instalação. | m | — |
+| `sistema_escoamento` | `SISTEMA DE ESCOAMENTO` | texto | Sistema de escoamento da produção (navio aliviador, duto ou ambos). | — | — |
+| `ano_inicio_operacao` | `ANO DE INÍCIO DE OPERAÇÃO` | inteiro | Ano de início de operação da instalação. | — | — |
+| `latitude` | `LATITUDE` | número | Latitude da instalação, em graus decimais. | graus | — |
+| `longitude` | `LONGITUDE` | número | Longitude da instalação, em graus decimais. | graus | — |
+| `capacidade_producao_petroleo` | `CAPACIDADE DE PRODUÇÃO DE PETRÓLEO (bbl/d)` | número | Capacidade de produção de petróleo da instalação. | bbl/d | — |
+| `capacidade_producao_gas_natural` | `CAPACIDADE DE PRODUÇÃO DE GÁS NATURAL (Mil m³/d)` | número | Capacidade de produção de gás natural da instalação. | mil m³/d | — |
 
 ## No lake
 
 - Dataset `anp/plataformas-operacao`, sem partição: um Parquet, `plataformas-operacao.parquet`.
-- Todas as colunas são texto; os colchetes do cabeçalho da fonte são tirados (`[SIGLA DA INSTALAÇÃO]` vira `SIGLA DA INSTALAÇÃO`).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
-- **Colchetes na fonte.** O CSV traz os 13 nomes entre colchetes (`[BACIA]`, `[LATITUDE]`, ...); o conversor os tira desde a versão 2.14.0, e o lake tem `BACIA`, `LATITUDE`... Um lake construído com uma versão anterior mantém os colchetes (e as aspas duplas do SQL passam a ser necessárias: `"BACIA"`).
+- **Colchetes na fonte.** O CSV traz os 13 nomes entre colchetes (`[BACIA]`, `[LATITUDE]`, ...); o conversor os tira desde a versão 2.14.0, e o lake tem `nome_bacia`, `latitude`... Um lake construído com uma versão anterior mantém os colchetes (e as aspas duplas do SQL passam a ser necessárias: `"BACIA"`).
 - **Coordenadas em graus decimais com vírgula.** O metadado diz `-GG:MM:SS,SSS`, mas o arquivo traz graus decimais com vírgula (`-24,59253250`); troque a vírgula por ponto antes do cast.
 - **Capacidade em branco.** 16 plataformas sem capacidade de petróleo e 15 sem capacidade de gás natural: ausente não é zero.
 - **Nome longo de campo.** `[CAMPOS]` junta campos com `/` e inclui áreas de campos (`AnC_...`); para ligar a `campos-producao`, separe a lista.

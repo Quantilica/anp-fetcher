@@ -22,16 +22,16 @@ dataset:
     chave: []
     colunas: 13
   unidades_de_medida:
-    volume_m3: m³ a 20 ºC
-    codigo_anp_do_terminal: código (adimensional)
-    sentido_da_operacao: código (adimensional)
-    tipo_da_operacao: código (adimensional)
-    modo_de_transporte: código (adimensional)
-    codigo_anp_do_produto: código (adimensional)
+    volume: m³ a 20 ºC
+    codigo_terminal: código (adimensional)
+    codigo_sentido_operacao: código (adimensional)
+    codigo_tipo_operacao: código (adimensional)
+    codigo_modo_transporte: código (adimensional)
+    codigo_produto: código (adimensional)
   dados_pessoais:
-  - coluna: nome_do_terminal
+  - coluna: nome_terminal
     categoria: nome de terminal ou empresa operadora (pessoa jurídica)
-  - coluna: nome_da_instalacao
+  - coluna: nome_instalacao
     categoria: nome de terminal ou empresa operadora (pessoa jurídica)
   eras:
   - desde: '2013'
@@ -69,8 +69,8 @@ Movimentação mensal dos terminais aquaviários autorizados pela ANP, compilada
 | Partições | — |
 | Chave | — |
 | Colunas | 13 |
-| Unidades de medida | `volume_m3`: m³ a 20 ºC; `codigo_anp_do_terminal`: código (adimensional); `sentido_da_operacao`: código (adimensional); `tipo_da_operacao`: código (adimensional); `modo_de_transporte`: código (adimensional); `codigo_anp_do_produto`: código (adimensional) |
-| Dados pessoais | `nome_do_terminal` (nome de terminal ou empresa operadora (pessoa jurídica)); `nome_da_instalacao` (nome de terminal ou empresa operadora (pessoa jurídica)) |
+| Unidades de medida | `volume`: m³ a 20 ºC; `codigo_terminal`: código (adimensional); `codigo_sentido_operacao`: código (adimensional); `codigo_tipo_operacao`: código (adimensional); `codigo_modo_transporte`: código (adimensional); `codigo_produto`: código (adimensional) |
+| Dados pessoais | `nome_terminal` (nome de terminal ou empresa operadora (pessoa jurídica)); `nome_instalacao` (nome de terminal ou empresa operadora (pessoa jurídica)) |
 | Eras | 2013: primeiros meses do arquivo: 8.137 linhas em 2013 (22 terminais), 7.300 a 9.100 linhas por ano até 2020; os metadados não explicam esses meses, anteriores à obrigação de publicidade; 2022: a partir de setembro de 2022, primeiro mês de referência com obrigação de publicidade no formato padronizado pela ANP (Resolução ANP nº 881/2022): o arquivo passa a ter 22.000 a 26.700 linhas por ano e 65 a 70 terminais; 2026: 2026 (até setembro) tem 125 terminais distintos na amostra, contra 65 a 70 por ano em 2022 a 2025 |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -85,10 +85,10 @@ Movimentação mensal dos terminais aquaviários autorizados pela ANP, compilada
 ## Conteúdo
 
 - **190.944 linhas de 165 meses (2013-01 a 2026-09), 130 códigos de terminal e 70 nomes de terminal.** Antes de setembro de 2022 há 75.767 linhas (22 a 33 terminais por ano); de setembro de 2022 em diante, 115.177.
-- **Operações.** Por `sentido_modal`: Recepção - Aquaviário (43.686 linhas), Entrega - Rodoviário (43.379), Entrega - Aquaviário (27.860), Entrega - Dutoviário (27.047), Recepção - Dutoviário (23.417) e Recepção - Rodoviário (17.936), mais ferroviário e outros; `tipo_da_operacao` 1 (com armazenagem) responde por 142.564 linhas.
+- **Operações.** Por `descricao_sentido_modal`: Recepção - Aquaviário (43.686 linhas), Entrega - Rodoviário (43.379), Entrega - Aquaviário (27.860), Entrega - Dutoviário (27.047), Recepção - Dutoviário (23.417) e Recepção - Rodoviário (17.936), mais ferroviário e outros; `codigo_tipo_operacao` 1 (com armazenagem) responde por 142.564 linhas.
 - **Produtos.** 233 códigos ANP de produto e 476 descrições distintas (74 códigos têm mais de uma descrição); os mais frequentes são óleo diesel A S10, gasolina A comum, óleo diesel A S500, etanol anidro e biodiesel B100.
 - **Terminais mais frequentes.** `ULTRACARGO ITAQUI` (24.538 linhas), `VOPAK BRASIL S/A - ALEMOA` (11.251), `TA ILHA DAGUA` (10.957) e `TA S.SEBASTIAO` (10.897).
-- **Volume.** `volume_m3` vai de 0 a 4.297.656,614 m³ por linha; 2.079 linhas valem zero e uma linha é nula (um recebimento de querosene de aviação em maio de 2025 no terminal PANDENOR IPOJUCA).
+- **Volume.** `volume` vai de 0 a 4.297.656,614 m³ por linha; 2.079 linhas valem zero e uma linha é nula (um recebimento de querosene de aviação em maio de 2025 no terminal PANDENOR IPOJUCA).
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -98,39 +98,41 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições e os códigos vêm do documento de metadados da ANP (versão de 12/06/2026). Os nomes das colunas do lake são os do arquivo, em minúsculas com sublinhado (o metadado `MesReferencia` é `mes_de_referencia`); `sentido_modal` e `nome_da_instalacao` não constam nos metadados.
-Os códigos de `sentido_da_operacao`, `tipo_da_operacao` e `modo_de_transporte` são os da tabela do metadado; os códigos de terminal e de produto vêm das tabelas de apoio T008 e T012 do SIMP, que não estão na fonte do arquivo.
+O Parquet é tipado pelo contrato de colunas (`contratos/movimentacao-terminais.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições e os códigos vêm do documento de metadados da ANP (versão de 12/06/2026). Os nomes das colunas do lake são os do arquivo, em minúsculas com sublinhado (o metadado `MesReferencia` é `competencia`); `descricao_sentido_modal` e `nome_instalacao` não constam nos metadados.
+Os códigos de `codigo_sentido_operacao`, `codigo_tipo_operacao` e `codigo_modo_transporte` são os da tabela do metadado; os códigos de terminal e de produto vêm das tabelas de apoio T008 e T012 do SIMP, que não estão na fonte do arquivo.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `mes_de_referencia` | `MesReferencia` | date32[day] | Mês de referência, como data do primeiro dia do mês. Os metadados dizem formato `AAAA-MM`, mas o arquivo traz data completa | — | — |
-| `codigo_anp_do_terminal` | `codigo_anp_do_terminal` | inteiro | Sequência numérica de sete algarismos que identifica cada estabelecimento junto à ANP (código de instalação i-SIMP), conforme a tabela de apoio T008 do SIMP | — | — |
-| `nome_do_terminal` | `nome_do_terminal` | texto | Nome reduzido atribuído pela ANP ao terminal (por exemplo, `ABI SANTARÉM`) | — | — |
-| `municipio_do_terminal` | `municipio_do_terminal` | texto | Nome do município onde está estabelecida a instalação autorizada a operar; a grafia varia (`SANTOS`, `Rio de Janeiro`, `Vila Velha`) | — | — |
-| `uf` | `uf` | texto | Sigla da unidade da federação onde está estabelecida a instalação; uma linha traz o texto `SP+E460:F500`, resíduo de fórmula da planilha | — | — |
-| `sentido_da_operacao` | `sentido_da_operacao` | inteiro | Indica se o produto está entrando (1) ou saindo (2) do terminal | 1 = Recepção; 2 = Entrega | — |
-| `tipo_da_operacao` | `tipo_da_operacao` | inteiro | Detalha a operação realizada pelo terminal | 1 = com armazenagem: produto bombeado a partir de, ou para, tanque do próprio terminal; 2 = sem armazenagem: produto bombeado a partir de, ou para, tanque de outra instalação; 3 = transbordo: transferência direta de produtos de uma embarcação para outra; … (lista completa no dicionário da fonte) | — |
-| `modo_de_transporte` | `modo_de_transporte` | inteiro | Modo de transporte usado na movimentação do produto | 1 = rodoviário; 2 = ferroviário; 4 = aquaviário; 5 = dutoviário; 9 = outros | — |
-| `codigo_anp_do_produto` | `codigo_anp_do_produto` | inteiro | Código ANP do produto movimentado, conforme a tabela de apoio T012 do SIMP (códigos de produtos), com 9 dígitos | — | — |
-| `descricao_do_produto` | `descricao_do_produto` | texto | Nome do produto conforme a tabela T012 do SIMP, ou a denominação própria do produto quando ele não consta na tabela; em parte das linhas o texto vem com acentos corrompidos (`Ã“LEO DIESEL A S10`) | — | — |
-| `sentido_modal` | `sentido_modal` | texto | Combinação de sentido e modo de transporte em texto (`Recepção - Aquaviário`, `Entrega - Rodoviário` etc.); coluna do arquivo que não consta nos metadados | — | — |
-| `volume_m3` | `volume_m3` | decimal | Quantidade de produto movimentada convertida para metros cúbicos (m³) a 20 ºC, com três casas decimais | — | — |
-| `nome_da_instalacao` | `nome_da_instalacao` | texto | Nome da instalação (terminal) com o nome da empresa e do local (por exemplo, `TRANSPETRO SÃO SEBASTIÃO`); coluna do arquivo que não consta nos metadados e fica vazia em 12.109 linhas | — | — |
+| `competencia` | `mes_de_referencia` | data | Mês de referência da movimentação (primeiro dia do mês). | — | — |
+| `codigo_terminal` | `codigo_anp_do_terminal` | texto | Código do terminal na ANP. | — | — |
+| `nome_terminal` | `nome_do_terminal` | texto | Nome do terminal. | — | — |
+| `nome_municipio_terminal` | `municipio_do_terminal` | texto | Município do terminal. | — | — |
+| `sigla_uf` | `uf` | texto | Sigla da UF do terminal. | — | — |
+| `codigo_sentido_operacao` | `sentido_da_operacao` | texto | Código do sentido da operação (1 = recepção; 2 = entrega). | — | — |
+| `codigo_tipo_operacao` | `tipo_da_operacao` | texto | Código do tipo da operação. | — | — |
+| `codigo_modo_transporte` | `modo_de_transporte` | texto | Código do modo de transporte. | — | — |
+| `codigo_produto` | `codigo_anp_do_produto` | texto | Código do produto na ANP. | — | — |
+| `descricao_produto` | `descricao_do_produto` | texto | Descrição do produto; em parte das linhas a fonte traz o texto com acentos corrompidos (Ã“LEO), que não é corrigido. | — | — |
+| `descricao_sentido_modal` | `sentido_modal` | texto | Sentido da operação e modal de transporte (recepção - aquaviário, entrega - rodoviário...). | — | — |
+| `volume` | `volume_m3` | número | Volume movimentado no mês. | m³ | — |
+| `nome_instalacao` | `nome_da_instalacao` | texto | Nome da instalação do terminal. | — | — |
 
 ## No lake
 
-- Dataset `anp/movimentacao-terminais`, sem partições: um Parquet, `movterm.parquet`, com as 13 colunas da planilha; `mes_de_referencia` fica como data, os códigos como inteiros e `volume_m3` como decimal.
+- Dataset `anp/movimentacao-terminais`, sem partições: um Parquet, `movterm.parquet`, com as 13 colunas da planilha; `competencia` fica como data, os códigos como inteiros e `volume` como decimal.
 - O conversor lê a planilha mesmo com a extensão `.csv`; o texto corrompido e o resíduo de fórmula da planilha de origem vêm intactos para o lake.
 
 ## Cuidados de uso
 
 - **Série de 2013 a 2022 não é a série padronizada.** A ANP diz que a série histórica inicia em 2022-09; o arquivo traz 75.767 linhas de 2013-01 a 2022-08 (22 a 33 terminais), com cobertura bem menor (cerca de 7.300 a 9.100 linhas por ano contra 22.000 a 26.700 depois). Não compare totais entre os dois períodos sem checar os terminais incluídos.
-- **Texto corrompido em `descricao_do_produto`.** 27.760 linhas (15 descrições distintas, de setembro de 2022 em diante) trazem acentos mal codificados na própria planilha (`Ã“LEO DIESEL A S10` em vez de `ÓLEO DIESEL A S10`), de modo que o mesmo produto aparece com duas grafias. Agrupe pelo `codigo_anp_do_produto` e não pela descrição.
-- **Resíduo de fórmula em `uf`.** Uma linha tem `uf` igual a `SP+E460:F500` (terminal ADONAI QUIMICA, dezembro de 2024); trate como `SP`.
+- **Texto corrompido em `descricao_produto`.** 27.760 linhas (15 descrições distintas, de setembro de 2022 em diante) trazem acentos mal codificados na própria planilha (`Ã“LEO DIESEL A S10` em vez de `ÓLEO DIESEL A S10`), de modo que o mesmo produto aparece com duas grafias. Agrupe pelo `codigo_produto` e não pela descrição.
+- **Resíduo de fórmula em `sigla_uf`.** Uma linha tem `sigla_uf` igual a `SP+E460:F500` (terminal ADONAI QUIMICA, dezembro de 2024); trate como `SP`.
 - **Grafia do município.** Dois municípios aparecem com capitalização diferente das demais linhas (`Rio de Janeiro`, 14.121 linhas, e `Vila Velha`, 3.385); use `upper()` ao agrupar.
 - **Códigos e descrições de produto não são 1 para 1.** 74 códigos de produto têm mais de uma descrição (grafias e formas corrompidas); o inverso (um nome para vários códigos) não foi verificado.
 - **Linhas repetidas sem chave.** Com mês, terminal, sentido, tipo, modo e produto, só 128.024 combinações aparecem em 190.944 linhas, porque a mesma combinação se repete em várias linhas (a causa não foi verificada); agregue (`sum(volume_m3)`) antes de comparar.
-- **Volume é movimentação, não estoque.** `volume_m3` é a quantidade movimentada no mês, em m³ a 20 ºC; somar recepção e entrega mistura os dois sentidos e pode contar duas vezes o mesmo volume (recebido e depois entregue).
+- **Volume é movimentação, não estoque.** `volume` é a quantidade movimentada no mês, em m³ a 20 ºC; somar recepção e entrega mistura os dois sentidos e pode contar duas vezes o mesmo volume (recebido e depois entregue).
 - **Dados pessoais.** Só há nomes de terminais e operadores (pessoas jurídicas).
 
 ## Exemplos

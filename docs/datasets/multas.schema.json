@@ -1,103 +1,91 @@
 {
   "fonte": "anp",
   "dataset": "multas",
-  "gerado_em": "2026-12-15T13:52:00+00:00",
+  "gerado_em": "2026-12-18T08:51:45+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Status Processo",
+      "nome": "situacao_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Superintendência",
+      "nome": "sigla_superintendencia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Número do Processo",
+      "nome": "numero_processo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Auto de Infração",
+      "nome": "numero_auto_infracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ/CPF",
+      "nome": "cnpj_cpf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Razão Social",
+      "nome": "razao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Data Transito Julgado",
+      "nome": "data_transito_julgado",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Vencimento",
+      "nome": "data_vencimento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "Valor da Multa Aplicada",
+      "nome": "valor_multa_aplicada",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Valor Total Pago (*) (**)",
+      "nome": "valor_total_pago",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Número do DUF",
+      "nome": "numero_duf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Valor da Multa",
+      "nome": "valor_multa",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "Valor Total Pago",
+      "nome": "coluna_sem_titulo_10",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Vencimento da Multa",
+      "nome": "data_vencimento_grm",
       "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "coluna_10",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Vencimento GRM",
-      "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     }
   ],

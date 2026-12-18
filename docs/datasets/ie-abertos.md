@@ -14,22 +14,22 @@ dataset:
   unidade: um produto numa operação comercial (importação ou exportação) num mês
   granularidade:
     espacial: Brasil (sem recorte por UF, porto ou país)
-    temporal: mês (`ANO` e `MÊS`)
+    temporal: mês (`ano` e `mes`)
   formato_bruto: CSV com separador `;`, vírgula decimal, UTF-8 com BOM e fim de linha CRLF; quatro arquivos
   lake:
     estado: convertido
     particoes: []
     chave:
-    - ANO
-    - MÊS
-    - PRODUTO
-    - OPERAÇÃO COMERCIAL
+    - ano
+    - mes
+    - nome_produto
+    - operacao_comercial
     colunas: 8
   unidades_de_medida:
-    IMPORTADO / EXPORTADO: m³
-    DISPÊNDIO / RECEITA: US$ FOB
-    IMPORTADO: mil m³
-    DISPÊNDIO: US$ FOB
+    volume_importado_exportado: m³
+    valor_dispendio_receita: US$ FOB
+    volume_importado: mil m³
+    valor_dispendio: US$ FOB
   dados_pessoais: nenhum
   eras:
   - desde: '2000'
@@ -59,13 +59,13 @@ Séries mensais do comércio exterior brasileiro de petróleo, gás natural, der
 | Periodicidade | mensal; a página da ANP informa atualização até o último dia do mês seguinte ao de referência (arquivos atualizados em 29/10/2026 com dados até setembro de 2026) |
 | Cobertura | 2000-01 a 2026-09 |
 | Unidade (uma linha) | um produto numa operação comercial (importação ou exportação) num mês |
-| Granularidade | espacial: Brasil (sem recorte por UF, porto ou país); temporal: mês (`ANO` e `MÊS`) |
+| Granularidade | espacial: Brasil (sem recorte por UF, porto ou país); temporal: mês (`ano` e `mes`) |
 | Formato bruto | CSV com separador `;`, vírgula decimal, UTF-8 com BOM e fim de linha CRLF; quatro arquivos |
 | Estado no lake | convertido |
 | Partições | — |
-| Chave | `ANO`, `MÊS`, `PRODUTO`, `OPERAÇÃO COMERCIAL` |
+| Chave | `ano`, `mes`, `nome_produto`, `operacao_comercial` |
 | Colunas | 8 |
-| Unidades de medida | `IMPORTADO / EXPORTADO`: m³; `DISPÊNDIO / RECEITA`: US$ FOB; `IMPORTADO`: mil m³; `DISPÊNDIO`: US$ FOB |
+| Unidades de medida | `volume_importado_exportado`: m³; `valor_dispendio_receita`: US$ FOB; `volume_importado`: mil m³; `valor_dispendio`: US$ FOB |
 | Dados pessoais | nenhum |
 | Eras | 2000: petróleo, gás natural e derivados desde janeiro de 2000; o arquivo de etanol começa em janeiro de 2012; 2006: segundo a nota da planilha de dados estatísticos, a partir de novembro de 2006 a série de exportações de derivados passou a incluir `COMBUSTÍVEIS PARA AERONAVES` e `COMBUSTÍVEIS PARA NAVIOS`, e toda a série desde janeiro de 2000 foi revisada; no CSV os dois produtos têm linhas de exportação desde 2000 |
 | Revisado em | 2026-12-14 |
@@ -81,28 +81,30 @@ Séries mensais do comércio exterior brasileiro de petróleo, gás natural, der
 ## Conteúdo
 
 - **Quatro arquivos, uma estrutura.** O lake tem um Parquet por arquivo: `iea-petroleo` (642 linhas), `iea-gas-natural` (321), `iea-derivados` (9.630) e `iea-etanol` (708), num total de 11.301 linhas.
-- **Petróleo.** `PRODUTO` = `PETRÓLEO`, com importação e exportação, de 2000-01 a 2026-09 (321 meses, 2 linhas por mês).
-- **Gás natural.** `PRODUTO` = `GÁS NATURAL`, só `IMPORTAÇÃO`, de 2000-01 a 2026-09. É o único arquivo que usa as colunas `IMPORTADO` e `DISPÊNDIO` (e não `IMPORTADO / EXPORTADO` e `DISPÊNDIO / RECEITA`), e o volume está em mil m³, não em m³.
+- **Petróleo.** `nome_produto` = `PETRÓLEO`, com importação e exportação, de 2000-01 a 2026-09 (321 meses, 2 linhas por mês).
+- **Gás natural.** `nome_produto` = `GÁS NATURAL`, só `IMPORTAÇÃO`, de 2000-01 a 2026-09. É o único arquivo que usa as colunas `volume_importado` e `valor_dispendio` (e não `volume_importado_exportado` e `valor_dispendio_receita`), e o volume está em mil m³, não em m³.
 - **Derivados.** 16 produtos: `ASFALTO`, `COMBUSTÍVEIS PARA AERONAVES` e `COMBUSTÍVEIS PARA NAVIOS` (só exportação), `COQUE`, `GASOLINA A`, `GASOLINA DE AVIAÇÃO`, `GLP`, `LUBRIFICANTE`, `NAFTA`, `OUTROS NÃO ENERGÉTICOS`, `PARAFINA`, `QUEROSENE DE AVIAÇÃO`, `QUEROSENE ILUMINANTE`, `SOLVENTE`, `ÓLEO COMBUSTÍVEL` e `ÓLEO DIESEL`; 30 pares produto-operação, de 2000-01 a 2026-09, sempre completos (321 meses cada).
 - **Etanol.** `ETANOL ANIDRO` e `ETANOL HIDRATADO`, importação e exportação, de 2012-01 a 2026-09 (177 meses, 4 linhas por mês).
-- **Chave.** `ANO`, `MÊS`, `PRODUTO` e `OPERAÇÃO COMERCIAL` não se repetem nas 11.301 linhas dos quatro arquivos juntos.
+- **Chave.** `ano`, `mes`, `nome_produto` e `operacao_comercial` não se repetem nas 11.301 linhas dos quatro arquivos juntos.
 - **Zeros.** 1.798 linhas têm volume zero (o produto não foi movimentado no mês) e 4 linhas de derivados têm volume positivo e valor zero.
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP (um PDF por arquivo). `ANO` e `MÊS` são texto; `MÊS` vem abreviado (`JAN` a `DEZ`). Os volumes e valores são decimais (a vírgula decimal do CSV é convertida).
-`IMPORTADO` e `DISPÊNDIO` existem só no arquivo de gás natural; as outras colunas numéricas, só nos outros três arquivos (por isso ficam vazias nas linhas do arquivo que não as usa).
+O Parquet é tipado pelo contrato de colunas (`contratos/ie-abertos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `ANO` | `ANO` | texto | Ano de referência, com quatro dígitos | — | — | `iea-derivados`, `iea-etanol`, `iea-gas-natural` e mais 1 |
-| `MÊS` | `MÊS` | texto | Mês de referência, abreviado em três letras maiúsculas | JAN = janeiro; FEV = fevereiro; MAR = março; ABR = abril; MAI = maio; JUN = junho; JUL = julho; AGO = agosto; SET = setembro; OUT = outubro; NOV = novembro; DEZ = dezembro | — | `iea-derivados`, `iea-etanol`, `iea-gas-natural` e mais 1 |
-| `PRODUTO` | `PRODUTO` | texto | Nome do produto: petróleo, gás natural, um dos 16 derivados de petróleo (por exemplo `ÓLEO DIESEL`, `GLP`, `NAFTA`) ou o tipo de etanol (`ETANOL ANIDRO`, `ETANOL HIDRATADO`), conforme o arquivo | — | — | `iea-derivados`, `iea-etanol`, `iea-gas-natural` e mais 1 |
-| `OPERAÇÃO COMERCIAL` | `OPERAÇÃO COMERCIAL` | texto | Tipo de operação comercial | IMPORTAÇÃO = importação; EXPORTAÇÃO = exportação | — | `iea-derivados`, `iea-etanol`, `iea-gas-natural` e mais 1 |
-| `IMPORTADO / EXPORTADO` | `IMPORTADO / EXPORTADO` | decimal | Volume importado ou exportado no mês, em m³ (petróleo, derivados e etanol) | — | — | `iea-derivados`, `iea-etanol`, `iea-petroleo` |
-| `DISPÊNDIO / RECEITA` | `DISPÊNDIO / RECEITA` | decimal | Dispêndio (importação) ou receita (exportação) do mês, em US$ FOB (valor corrente, sem frete) | — | — | `iea-derivados`, `iea-etanol`, `iea-petroleo` |
-| `IMPORTADO` | `IMPORTADO` | decimal | Volume de gás natural importado no mês, em mil m³ (1.000 m³); inclui o GNL em volume na forma gasosa | — | — | `iea-gas-natural` |
-| `DISPÊNDIO` | `DISPÊNDIO` | decimal | Dispêndio com a importação de gás natural no mês, em US$ FOB | — | — | `iea-gas-natural` |
+As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são texto; `mes` vem abreviado (`JAN` a `DEZ`). Os volumes e valores são decimais (a vírgula decimal do CSV é convertida).
+`volume_importado` e `valor_dispendio` existem só no arquivo de gás natural; as outras colunas numéricas, só nos outros três arquivos (por isso ficam vazias nas linhas do arquivo que não as usa).
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `ANO` | inteiro | Ano de referência do registro. | — | — |
+| `mes` | `MÊS` | inteiro | Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número. | — | — |
+| `nome_produto` | `PRODUTO` | texto | Produto, como a fonte publica. | — | — |
+| `operacao_comercial` | `OPERAÇÃO COMERCIAL` | texto | Operação comercial: importação ou exportação. | — | — |
+| `volume_importado_exportado` | `IMPORTADO / EXPORTADO` | número | Volume importado ou exportado do produto, com sinal quando a fonte o dá (saldo); unidade conforme o produto na fonte. | m³ | — |
+| `valor_dispendio_receita` | `DISPÊNDIO / RECEITA` | número | Dispêndio (importação) ou receita (exportação) com o produto, com sinal quando a fonte o dá (saldo). | US$ | — |
+| `volume_importado` | `IMPORTADO` | número | Volume importado do produto, conforme a unidade da fonte. | m³ | — |
+| `valor_dispendio` | `DISPÊNDIO` | número | Dispêndio com a importação do produto. | US$ | — |
 
 ## No lake
 
@@ -111,10 +113,10 @@ As descrições vêm dos metadados da ANP (um PDF por arquivo). `ANO` e `MÊS` s
 
 ## Cuidados de uso
 
-- **Unidades diferentes no mesmo dataset.** Petróleo, derivados e etanol estão em m³; o gás natural está em mil m³. Não some `IMPORTADO / EXPORTADO` com `IMPORTADO` sem converter.
-- **Nome do arquivo defasado.** A URL dos arquivos diz `2000-2025` (e `2012-2025` no etanol), mas o conteúdo vai até setembro de 2026; use `ANO` e `MÊS`, não o nome do arquivo, para saber a cobertura.
-- **Mês abreviado.** Para ordenar no tempo, converta `MÊS` (`JAN` a `DEZ`) em número.
-- **Valores correntes.** `DISPÊNDIO / RECEITA` é em dólares correntes (US$ FOB), sem deflacionar.
+- **Unidades diferentes no mesmo dataset.** Petróleo, derivados e etanol estão em m³; o gás natural está em mil m³. Não some `volume_importado_exportado` com `volume_importado` sem converter.
+- **Nome do arquivo defasado.** A URL dos arquivos diz `2000-2025` (e `2012-2025` no etanol), mas o conteúdo vai até setembro de 2026; use `ano` e `mes`, não o nome do arquivo, para saber a cobertura.
+- **Mês abreviado.** Para ordenar no tempo, converta `mes` (`JAN` a `DEZ`) em número.
+- **Valores correntes.** `valor_dispendio_receita` é em dólares correntes (US$ FOB), sem deflacionar.
 - **Dado preliminar.** Os últimos meses podem ser revistos nas atualizações seguintes; a ANP não marca quais.
 - **Dados pessoais.** Nenhum: são totais nacionais por produto.
 

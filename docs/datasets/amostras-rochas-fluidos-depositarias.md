@@ -24,9 +24,9 @@ dataset:
     chave: []
     colunas: 13
   unidades_de_medida:
-    valor: moeda de `moeda` (BRL, USD ou EUR) por unidade do serviço
-    valor_2: moeda de `moeda_2` (BRL, USD ou EUR) por unidade do serviço
-    valor_3: moeda de `moeda_3` (BRL, USD ou EUR) por unidade do serviço
+    valor: moeda de `codigo_moeda` (BRL, USD ou EUR) por unidade do serviço
+    valor_2: moeda de `codigo_moeda_2` (BRL, USD ou EUR) por unidade do serviço
+    valor_3: moeda de `codigo_moeda_3` (BRL, USD ou EUR) por unidade do serviço
   dados_pessoais: nenhum
   eras:
   - desde: '2017'
@@ -66,7 +66,7 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 13 |
-| Unidades de medida | `valor`: moeda de `moeda` (BRL, USD ou EUR) por unidade do serviço; `valor_2`: moeda de `moeda_2` (BRL, USD ou EUR) por unidade do serviço; `valor_3`: moeda de `moeda_3` (BRL, USD ou EUR) por unidade do serviço |
+| Unidades de medida | `valor`: moeda de `codigo_moeda` (BRL, USD ou EUR) por unidade do serviço; `valor_2`: moeda de `codigo_moeda_2` (BRL, USD ou EUR) por unidade do serviço; `valor_3`: moeda de `codigo_moeda_3` (BRL, USD ou EUR) por unidade do serviço |
 | Dados pessoais | nenhum |
 | Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `Município/Estado` passa a vir antes de `Depositária`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
 | Revisado em | 2026-12-14 |
@@ -129,31 +129,33 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`servico`, `detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. O lake guarda as tabelas de consolidação como texto.
+O Parquet é tipado pelo contrato de colunas (`contratos/amostras-rochas-fluidos-depositarias.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`nome_servico`, `descricao_detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. O lake guarda as tabelas de consolidação como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `servico` | `servico` | texto | Serviço oferecido pela depositária, como a fonte escreve, com o número do item à frente quando ele vem em coluna própria (`1.1 Processamento e documentação de processo`). Coluna do esquema fixo do conversor, que une os 12 leiautes dos formulários. | — | — |
-| `detalhes` | `detalhes` | texto | Detalhes do serviço: a coluna `Detalhes` ou o texto entre colchetes no fim de `SERVIÇO [Detalhes]`; vazio quando o formulário não os traz. | — | — |
-| `unidade` | `unidade` | texto | Forma de contabilização do serviço (caixa, unidade, por metro, SAA etc.), da coluna `UNIDADE` do formulário. | — | — |
-| `valor` | `valor` | decimal | 1ª coluna de preço do formulário, em número (o texto `R$ 118,67`, `96,60` ou `1.234,56` vira 118.67, 96.6 e 1234.56; em dólar vale primeiro o formato americano, `1,300` é 1300). Vazio quando a célula não é número (ver `valor_texto`) ou o formulário tem menos colunas de preço. | — | — |
-| `valor_texto` | `valor_texto` | texto | Célula da 1ª coluna de preço como veio quando não é número (`25 % valor serviços`, `na`, `sem ISS`); vazio quando o valor foi lido. | — | — |
-| `moeda` | `moeda` | texto | Moeda do preço de `valor`: `BRL`, `USD` ou `EUR`, tirada do parêntese do rótulo da coluna (`VALOR (R$)`), do prefixo da célula (`R$ 118,67`) ou, numa coluna sem rótulo, da coluna de preço anterior. Vazia quando o valor não é número ou nada diz a moeda. | — | — |
-| `valor_2` | `valor_2` | decimal | 2ª coluna de preço do formulário, em número (o texto `R$ 118,67`, `96,60` ou `1.234,56` vira 118.67, 96.6 e 1234.56; em dólar vale primeiro o formato americano, `1,300` é 1300). Vazio quando a célula não é número (ver `valor_2_texto`) ou o formulário tem menos colunas de preço. | — | — |
-| `valor_2_texto` | `valor_2_texto` | texto | Célula da 2ª coluna de preço como veio quando não é número (`25 % valor serviços`, `na`, `sem ISS`); vazio quando o valor foi lido. | — | — |
-| `moeda_2` | `moeda_2` | texto | Moeda do preço de `valor_2`: `BRL`, `USD` ou `EUR`, tirada do parêntese do rótulo da coluna (`VALOR (R$)`), do prefixo da célula (`R$ 118,67`) ou, numa coluna sem rótulo, da coluna de preço anterior. Vazia quando o valor não é número ou nada diz a moeda. | — | — |
-| `valor_3` | `valor_3` | decimal | 3ª coluna de preço do formulário, em número (o texto `R$ 118,67`, `96,60` ou `1.234,56` vira 118.67, 96.6 e 1234.56; em dólar vale primeiro o formato americano, `1,300` é 1300). Vazio quando a célula não é número (ver `valor_3_texto`) ou o formulário tem menos colunas de preço. | — | — |
-| `valor_3_texto` | `valor_3_texto` | texto | Célula da 3ª coluna de preço como veio quando não é número (`25 % valor serviços`, `na`, `sem ISS`); vazio quando o valor foi lido. | — | — |
-| `moeda_3` | `moeda_3` | texto | Moeda do preço de `valor_3`: `BRL`, `USD` ou `EUR`, tirada do parêntese do rótulo da coluna (`VALOR (R$)`), do prefixo da célula (`R$ 118,67`) ou, numa coluna sem rótulo, da coluna de preço anterior. Vazia quando o valor não é número ou nada diz a moeda. | — | — |
-| `membro` | `membro` | texto | Nome do arquivo de cada depositária dentro do ZIP anual (por exemplo, `ALVOPETRO_2019`), acrescentado pelo conversor; identifica a depositária da tabela | — | todo |
+| `nome_servico` | `servico` | texto | Serviço cobrado pela depositária (amostra de calha, confecção de lâmina...), como o formulário o escreve. | — | 2016 a 2026 |
+| `descricao_detalhes` | `detalhes` | texto | Detalhes do serviço, como o formulário os escreve. | — | 2016 a 2026 |
+| `unidade` | `unidade` | texto | Unidade de cobrança do serviço (unidade, amostra, caixa). | — | 2016 a 2026 |
+| `valor` | `valor` | decimal | Preço do serviço na moeda de codigo_moeda (primeira faixa de preço do formulário). | R$ | 2016 a 2026 |
+| `descricao_valor` | `valor_texto` | texto | Texto que a depositária escreve no lugar do preço (Não se aplica...), na primeira faixa. | — | 2016 a 2026 |
+| `codigo_moeda` | `moeda` | texto | Moeda do preço (BRL ou USD), na primeira faixa. | — | 2016 a 2026 |
+| `valor_2` | `valor_2` | decimal | Preço do serviço na moeda de codigo_moeda_2 (segunda faixa de preço do formulário). | R$ | 2016 a 2026 |
+| `descricao_valor_2` | `valor_2_texto` | texto | Texto que a depositária escreve no lugar do preço, na segunda faixa (com ISS, R$ -...). | — | 2016 a 2026 |
+| `codigo_moeda_2` | `moeda_2` | texto | Moeda do preço, na segunda faixa. | — | 2016 a 2026 |
+| `valor_3` | `valor_3` | decimal | Preço do serviço na moeda de codigo_moeda_3 (terceira faixa de preço do formulário). | R$ | 2016 a 2026 |
+| `descricao_valor_3` | `valor_3_texto` | texto | Texto que a depositária escreve no lugar do preço, na terceira faixa. | — | 2016 a 2026 |
+| `codigo_moeda_3` | `moeda_3` | texto | Moeda do preço, na terceira faixa. | — | 2016 a 2026 |
+| `nome_membro` | `membro` | texto | Nome do arquivo (formulário) da depositária no ZIP, sem a extensão; identifica a empresa. | — | 2016 a 2026 |
 
 ## No lake
 
 - **Este dataset.** `anp/amostras-rochas-fluidos-depositarias` é uma variante do grupo `amostras-rochas-fluidos` (página [`amostras-rochas-fluidos`](amostras-rochas-fluidos.md)), que reúne 9 tabelas no lake: `amostras-rochas-fluidos`, `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-fluidos`, `amostras-rochas-fluidos-laminas`, `amostras-rochas-fluidos-laterais`, `amostras-rochas-fluidos-plugues`, `amostras-rochas-fluidos-testemunhos`. O lake tem 274 arquivo(s) Parquet neste dataset, com 13 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
 - Dataset `anp/amostras-rochas-fluidos` e oito datasets finos irmãos (`-calha`, `-celulas`, `-depositarias`, `-fluidos`, `-laminas`, `-laterais`, `-plugues` e `-testemunhos`); os de consolidação são particionados por `ano`, e as DAAs de 2015 e 2016 não têm partição.
-- Um Parquet por CSV: o nome é `<arquivo do ZIP>__<csv>.parquet` (por exemplo, `arf-consolidacao-2019__consolidacao_calha_2019.parquet`); nas depositárias, um por depositária e ano (274), com a coluna `membro`.
+- Um Parquet por CSV: o nome é `<arquivo do ZIP>__<csv>.parquet` (por exemplo, `arf-consolidacao-2019__consolidacao_calha_2019.parquet`); nas depositárias, um por depositária e ano (274), com a coluna `nome_membro`.
 - As colunas das tabelas de consolidação são texto. Nas depositárias, `valor`, `valor_2` e `valor_3` são números (lidos de `R$ 118,67`, `96,60`, `1.234,56`) e o resto é texto.
-- Os cabeçalhos das depositárias mudam muito entre anos e entre empresas (cabeçalho em duas linhas, colunas sem nome, `z`). Desde a versão 2.14.0 o conversor leva todos ao mesmo esquema fixo: `servico`, `detalhes`, `unidade`, até três conjuntos `valor`/`valor_texto`/`moeda` e `membro`.
+- Os cabeçalhos das depositárias mudam muito entre anos e entre empresas (cabeçalho em duas linhas, colunas sem nome, `z`). Desde a versão 2.14.0 o conversor leva todos ao mesmo esquema fixo: `nome_servico`, `descricao_detalhes`, `unidade`, até três conjuntos `valor`/`descricao_valor`/`codigo_moeda` e `nome_membro`.
 
 ## Cuidados de uso
 
@@ -164,7 +166,7 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 - **Dados faltantes.** `Data de conclusão do poço` está vazia em parte das linhas (por exemplo, na amostra de 2019); `Tipo de fluido` vazia em parte de 2025.
 - **O código do poço não tem tamanho fixo.** `Código do poço (API)` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.
 - **Colunas sem nome** nas tabelas de lâminas de 2024 (`coluna_11` e `coluna_12`) são artefatos do cabeçalho do CSV da fonte.
-- **Os formulários das depositárias têm leiautes diferentes na fonte.** O conversor os leva a um esquema só, mas as até três colunas de preço (`valor`, `valor_2`, `valor_3`) podem ter significados diferentes por empresa e ano (por exemplo, preço com e sem imposto); `membro` identifica a empresa e `valor_texto` guarda as células que não são número (`25 % valor serviços`, `na`). Para comparar preços é preciso conferir o que cada coluna de preço significa em cada formulário.
+- **Os formulários das depositárias têm leiautes diferentes na fonte.** O conversor os leva a um esquema só, mas as até três colunas de preço (`valor`, `valor_2`, `valor_3`) podem ter significados diferentes por empresa e ano (por exemplo, preço com e sem imposto); `nome_membro` identifica a empresa e `descricao_valor` guarda as células que não são número (`25 % valor serviços`, `na`). Para comparar preços é preciso conferir o que cada coluna de preço significa em cada formulário.
 - **Valores monetários em texto** (`R$ 901,00`, `R$ 72,21`), às vezes vazios para o serviço sem preço, e em dólares (`VALOR (USD)`) em uma tabela.
 - **Anos que faltam na tabela acima.** A consolidação de 2020 e a de 2022 existem no catálogo, mas não foram lidas; o lake desta documentação não as tem.
 - **Dados identificáveis.** Depositárias, empresas e poços; não há dados de pessoas físicas.

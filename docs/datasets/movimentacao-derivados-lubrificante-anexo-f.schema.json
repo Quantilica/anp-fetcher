@@ -1,55 +1,55 @@
 {
   "fonte": "anp",
   "dataset": "movimentacao-derivados-lubrificante-anexo-f",
-  "gerado_em": "2026-12-14T22:00:12+00:00",
+  "gerado_em": "2026-12-18T08:51:44+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Mês",
+      "nome": "mes",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "Região da coleta",
+      "nome": "sigla_regiao_coleta",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF da coleta",
+      "nome": "sigla_uf_coleta",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Código do Município - ANP",
+      "nome": "codigo_municipio_anp",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Código do Município - IBGE",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Município da coleta",
+      "nome": "nome_municipio_coleta",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Volume coletado(L)",
+      "nome": "volume_coletado",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

@@ -22,14 +22,14 @@ dataset:
     chave: []
     colunas: 23
   unidades_de_medida:
-    PARTICIPACAO (%): '% (texto, vírgula decimal)'
-    NUM_VERTICE: adimensional (ordem do vértice)
+    percentual_participacao: '% (texto, vírgula decimal)'
+    numero_vertice: adimensional (ordem do vértice)
   dados_pessoais:
-  - coluna: RAZAO_SOCIAL/CONCESSIONARIO
+  - coluna: razao_social_concessionario
     categoria: razão social e CNPJ de pessoa jurídica (empresa concessionária)
-  - coluna: CNPJ
+  - coluna: cnpj
     categoria: razão social e CNPJ de pessoa jurídica (empresa concessionária)
-  - coluna: OPERADOR
+  - coluna: nome_operador
     categoria: nome de empresa operadora (pessoa jurídica) ou indicador de operador
   eras:
   - desde: '2026'
@@ -42,7 +42,7 @@ dataset:
 
 ## Resumo
 
-Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pela ANP: a relação dos campos (contrato, operador, situação e datas), os concessionários de cada campo com a participação no contrato, os campos devolvidos à ANP e as coordenadas dos vértices que delimitam as áreas dos campos. Cada tabela é um retrato do momento da coleta, não uma série histórica: o arquivo é substituído a cada atualização (mensal, segundo a ANP). Os dados vêm do SIGEP e do sistema Do Poço ao Posto, e as quatro tabelas se ligam por `CODIGO_CAMPO`.
+Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pela ANP: a relação dos campos (contrato, operador, situação e datas), os concessionários de cada campo com a participação no contrato, os campos devolvidos à ANP e as coordenadas dos vértices que delimitam as áreas dos campos. Cada tabela é um retrato do momento da coleta, não uma série histórica: o arquivo é substituído a cada atualização (mensal, segundo a ANP). Os dados vêm do SIGEP e do sistema Do Poço ao Posto, e as quatro tabelas se ligam por `codigo_campo`.
 
 ## Ficha técnica
 
@@ -63,8 +63,8 @@ Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pel
 | Partições | — |
 | Chave | — |
 | Colunas | 23 |
-| Unidades de medida | `PARTICIPACAO (%)`: % (texto, vírgula decimal); `NUM_VERTICE`: adimensional (ordem do vértice) |
-| Dados pessoais | `RAZAO_SOCIAL/CONCESSIONARIO` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `CNPJ` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `OPERADOR` (nome de empresa operadora (pessoa jurídica) ou indicador de operador) |
+| Unidades de medida | `percentual_participacao`: % (texto, vírgula decimal); `numero_vertice`: adimensional (ordem do vértice) |
+| Dados pessoais | `razao_social_concessionario` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `cnpj` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `nome_operador` (nome de empresa operadora (pessoa jurídica) ou indicador de operador) |
 | Eras | 2026: layout dos quatro CSV na coleta de 2026-11-15; o metadado da ANP (criado em junho de 2026) descreve as mesmas colunas, e o fetcher só guarda a versão corrente de cada arquivo |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
@@ -90,50 +90,52 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-As descrições vêm dos metadados `.docx` da ANP de cada tabela (títulos "Campos", "Campos Devolvidos", "Campos por Concessionários" e "Lista de coordenadas de vértices de áreas na fase de produção"); as observações sobre o conteúdo observado vêm da amostra do lake (2026-11-15). Os metadados dão `CODIGO_CAMPO`, `NUMERO_CONTRATO` e `CNPJ` como número, mas o lake os guarda como texto.
+O Parquet é tipado pelo contrato de colunas (`contratos/campos-producao.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
+As descrições vêm dos metadados `.docx` da ANP de cada tabela (títulos "Campos", "Campos Devolvidos", "Campos por Concessionários" e "Lista de coordenadas de vértices de áreas na fase de produção"); as observações sobre o conteúdo observado vêm da amostra do lake (2026-11-15). Os metadados dão `codigo_campo`, `numero_contrato` e `cnpj` como número, mas o lake os guarda como texto.
 A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `CODIGO_CAMPO` | `CODIGO_CAMPO` | texto | Código do campo cadastrado no SIGEP (Sistema de Informações Gerenciais de Exploração e Produção) da ANP. | — | — | `campos-producao`, `campos-producao-concessionarios`, `campos-producao-devolvidos` e mais 1 |
-| `CAMPO` | `CAMPO` | texto | Nome do campo. | — | — | `campos-producao`, `campos-producao-concessionarios`, `campos-producao-devolvidos` e mais 1 |
-| `BACIA` | `BACIA` | texto | Nome da bacia sedimentar do campo. | — | — | `campos-producao`, `campos-producao-concessionarios`, `campos-producao-devolvidos` e mais 1 |
-| `AMBIENTE` | `AMBIENTE` | texto | Ambiente geográfico da produção: terra ou mar (`Mar`/`Terra` nos cadastros de campos e concessionários; `MAR`/`TERRA` nos devolvidos e nos vértices). | — | — | `campos-producao`, `campos-producao-concessionarios`, `campos-producao-devolvidos` e mais 1 |
-| `ESTADO` | `ESTADO` | texto | Estado da Federação (nome por extenso) em que o campo se localiza; vazio em alguns campos (3 de 444 na amostra de `campos-producao`). | — | — | `campos-producao`, `campos-producao-concessionarios` |
-| `RODADA` | `RODADA` | texto | Rodada de licitação (ou processo) de origem do contrato do campo, em código, como `BID0` (252 campos; 251 com contrato assinado em 06/08/1998, a Rodada Zero), `BID9`, `AM1`, `OP1_BE` e `Xisto_2022`. | — | — | `campos-producao`, `campos-producao-concessionarios` |
-| `SITUACAO` | `SITUACAO` | texto | Situação operacional do campo (em `campos-producao-devolvidos`: `Devolvido` ou `Em Devolução`; em `campos-producao-concessionarios`: `Produção`, `Desenvolvimento`, `Em Devolução` ou `Em devolução, licitado`). | — | — | `campos-producao-concessionarios`, `campos-producao-devolvidos` |
-| `RAZAO_SOCIAL/CONCESSIONARIO` | `RAZAO_SOCIAL/CONCESSIONARIO` | texto | Razão social da empresa concessionária do campo. | — | — | `campos-producao-concessionarios` |
-| `CNPJ` | `CNPJ` | texto | CNPJ da empresa concessionária, só dígitos (14). | — | — | `campos-producao-concessionarios` |
-| `PARTICIPACAO (%)` | `PARTICIPACAO (%)` | texto | Participação percentual da empresa no contrato do campo (texto com vírgula decimal, como `05,00` ou `100,00`). | — | — | `campos-producao-concessionarios` |
-| `OPERADOR` | `OPERADOR` | texto | Empresa operadora do campo (em `campos-producao-concessionarios`, indicador `S`/`N` de que o concessionário da linha é o operador; em `campos-producao-vertices`, razão social do operador, vazia em parte das linhas). | — | — | `campos-producao`, `campos-producao-concessionarios`, `campos-producao-vertices` |
-| `ULTIMO_MES_PRODUCAO` | `ULTIMO_MES_PRODUCAO` | texto | Mês do último Boletim Mensal de Produção enviado do campo (MM/AAAA, texto); vazio em 51 dos 150 campos da amostra. | — | — | `campos-producao-devolvidos` |
-| `NUM_VERTICE` | `NUM_VERTICE` | texto | Número sequencial do vértice na lista de vértices do campo. | — | — | `campos-producao-vertices` |
-| `LATITUDE` | `LATITUDE` | texto | Latitude do vértice, em graus, minutos e segundos no formato `-GG:MM:SS,SSS` (texto). | — | — | `campos-producao-vertices` |
-| `LONGITUDE` | `LONGITUDE` | texto | Longitude do vértice, em graus, minutos e segundos no formato `-GG:MM:SS,SSS` (texto). | — | — | `campos-producao-vertices` |
-| `SIGLA_CAMPO` | `SIGLA_CAMPO` | texto | Sigla do campo na ANP. | — | — | `campos-producao` |
-| `NOME_CONTRATO` | `NOME_CONTRATO` | texto | Nome fantasia do contrato de E&P ao qual o campo pertence. | — | — | `campos-producao` |
-| `NUMERO_CONTRATO` | `NUMERO_CONTRATO` | texto | Número (código) do contrato de E&P ao qual o campo pertence. | — | — | `campos-producao` |
-| `SITUACAO_CAMPO` | `SITUACAO_CAMPO` | texto | Situação operacional do campo: `Produção`, `Desenvolvimento`, `Em Devolução` ou `Em devolução, licitado`. | — | — | `campos-producao` |
-| `DATA_ASSINATURA` | `DATA_ASSINATURA` | texto | Data de assinatura do contrato (DD/MM/AAAA, texto). | — | — | `campos-producao` |
-| `TERMINO_FASE` | `TERMINO_FASE` | texto | Data do término do contrato, segundo o metadado da ANP (DD/MM/AAAA, texto); vazia em 5 campos da amostra. | — | — | `campos-producao` |
-| `DATA_INICIO_PRODUCAO` | `DATA_INICIO_PRODUCAO` | texto | Data de início da produção do campo (DD/MM/AAAA, texto); vazia nos campos ainda sem produção. | — | — | `campos-producao` |
-| `DATA_TERMINO_PRODUCAO` | `DATA_TERMINO_PRODUCAO` | texto | Previsão de término da produção do campo; apesar de o metadado dizer "data", o arquivo traz só o ano (AAAA). | — | — | `campos-producao` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `codigo_campo` | `CODIGO_CAMPO` | texto | Código do campo na ANP. | — | — |
+| `nome_campo` | `CAMPO` | texto | Nome do campo de produção, como a fonte publica. | — | — |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | — |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
+| `nome_uf` | `ESTADO` | texto | Nome da unidade da federação, como a fonte publica. | — | — |
+| `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | — |
+| `situacao` | `SITUACAO` | texto | Situação do campo (produção, em devolução, devolvido, desenvolvimento). | — | — |
+| `razao_social_concessionario` | `RAZAO_SOCIAL/CONCESSIONARIO` | texto | Razão social do concessionário. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida). | — | — |
+| `percentual_participacao` | `PARTICIPACAO (%)` | número | Participação do concessionário no campo. | % | — |
+| `nome_operador` | `OPERADOR` | texto | Operador do campo: nome da empresa operadora (no arquivo de campos); na tabela de concessionários a coluna traz S para o concessionário que é o operador. | — | — |
+| `ultimo_mes_producao` | `ULTIMO_MES_PRODUCAO` | data | Último mês com produção do campo (primeiro dia do mês). | — | — |
+| `numero_vertice` | `NUM_VERTICE` | inteiro | Número do vértice do polígono do campo; cada campo tem uma linha por vértice e por concessionário. | — | — |
+| `latitude_graus_minutos_segundos` | `LATITUDE` | texto | Latitude do vértice, em graus, minutos e segundos (-21:20:01,787), como a fonte publica. | — | — |
+| `longitude_graus_minutos_segundos` | `LONGITUDE` | texto | Longitude do vértice, em graus, minutos e segundos (-39:37:22,012), como a fonte publica. | — | — |
+| `sigla_campo` | `SIGLA_CAMPO` | texto | Sigla do campo. | — | — |
+| `nome_contrato` | `NOME_CONTRATO` | texto | Nome do contrato (identificação curta, por exemplo BC-60). | — | — |
+| `numero_contrato` | `NUMERO_CONTRATO` | texto | Número do contrato, como a fonte publica. | — | — |
+| `situacao_campo` | `SITUACAO_CAMPO` | texto | Situação do campo (produção, desenvolvimento, em devolução...). | — | — |
+| `data_assinatura` | `DATA_ASSINATURA` | data | Data de assinatura do contrato. | — | — |
+| `data_termino_fase` | `TERMINO_FASE` | data | Data de término da fase do contrato. | — | — |
+| `data_inicio_producao` | `DATA_INICIO_PRODUCAO` | data | Data de início da produção do campo. | — | — |
+| `ano_termino_producao` | `DATA_TERMINO_PRODUCAO` | inteiro | Ano de término da produção previsto no contrato; a fonte grava só o ano, sob o nome DATA_TERMINO_PRODUCAO. | — | — |
 
 ## No lake
 
 - Dataset `anp/campos-producao`, sem partição: um Parquet por tabela, `campos-producao.parquet`, `campos-producao-concessionarios.parquet`, `campos-producao-devolvidos.parquet` e `campos-producao-vertices.parquet`.
-- Todas as colunas são texto. O conversor remove a marca de ordem de bytes e mantém os nomes do cabeçalho da fonte (maiúsculas, `_` e espaços, como `PARTICIPACAO (%)`).
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 
 ## Cuidados de uso
 
 - **Retrato, não histórico.** Cada arquivo substitui o anterior; um campo que sai da lista (devolvido, por exemplo) deixa de aparecer em `campos-producao`. Para a evolução, compare as coletas guardadas no bruto.
-- **`ESTADO` vazio.** Aparece vazio em 3 campos de `campos-producao` e em 3 linhas de concessionários da amostra (campos em terra novos, como `URUBU-REI LESTE`).
-- **`DATA_TERMINO_PRODUCAO` é só o ano.** O metadado fala em "data da previsão de término", mas os valores vão de 2006 a 2072, sem dia e mês; `TERMINO_FASE` e as demais datas vêm como `DD/MM/AAAA`. Todas são texto: converta com `strptime`.
-- **Grafias diferentes entre tabelas.** `AMBIENTE` é `Mar`/`Terra` em campos e concessionários e `MAR`/`TERRA` em devolvidos e vértices; padronize com `upper()` antes de juntar. Os nomes de campo se repetem (429 nomes para 444 códigos): ligue as tabelas por `CODIGO_CAMPO`, nunca por `CAMPO`.
-- **Campos devolvidos sem produção informada.** `ULTIMO_MES_PRODUCAO` está vazio em 51 dos 150 devolvidos; ao ordenar como texto, `01/1984` vem antes de `09/1960`, então converta antes de calcular mínimos e máximos.
-- **Participação em texto.** `PARTICIPACAO (%)` vem como `05,00`, com vírgula decimal. A soma por campo não foi conferida contra 100.
-- **Operador em vértices.** `OPERADOR` está vazio em parte dos vértices (146 de 9.765), em geral de áreas com nome técnico (`AnC_...`) ou campos sem operador cadastrado.
-- **Unicidade (conferida na amostra).** `CODIGO_CAMPO` é único em `campos-producao` e em `campos-producao-devolvidos`; `(CODIGO_CAMPO, CNPJ)` é único nos concessionários e `(CODIGO_CAMPO, NUM_VERTICE)` nos vértices. Por serem quatro tabelas, a chave do dataset fica vazia.
+- **`nome_uf` vazio.** Aparece vazio em 3 campos de `campos-producao` e em 3 linhas de concessionários da amostra (campos em terra novos, como `URUBU-REI LESTE`).
+- **`ano_termino_producao` é só o ano.** O metadado fala em "data da previsão de término", mas os valores vão de 2006 a 2072, sem dia e mês; `data_termino_fase` e as demais datas vêm como `DD/MM/AAAA`. Todas são texto: converta com `strptime`.
+- **Grafias diferentes entre tabelas.** `ambiente` é `Mar`/`Terra` em campos e concessionários e `MAR`/`TERRA` em devolvidos e vértices; padronize com `upper()` antes de juntar. Os nomes de campo se repetem (429 nomes para 444 códigos): ligue as tabelas por `codigo_campo`, nunca por `nome_campo`.
+- **Campos devolvidos sem produção informada.** `ultimo_mes_producao` está vazio em 51 dos 150 devolvidos; ao ordenar como texto, `01/1984` vem antes de `09/1960`, então converta antes de calcular mínimos e máximos.
+- **Participação em texto.** `percentual_participacao` vem como `05,00`, com vírgula decimal. A soma por campo não foi conferida contra 100.
+- **Operador em vértices.** `nome_operador` está vazio em parte dos vértices (146 de 9.765), em geral de áreas com nome técnico (`AnC_...`) ou campos sem operador cadastrado.
+- **Unicidade (conferida na amostra).** `codigo_campo` é único em `campos-producao` e em `campos-producao-devolvidos`; `(CODIGO_CAMPO, CNPJ)` é único nos concessionários e `(CODIGO_CAMPO, NUM_VERTICE)` nos vértices. Por serem quatro tabelas, a chave do dataset fica vazia.
 - **Dados pessoais.** Razão social e CNPJ de empresas concessionárias são dados de pessoas jurídicas, públicos; não há pessoa física.
 
 ## Exemplos

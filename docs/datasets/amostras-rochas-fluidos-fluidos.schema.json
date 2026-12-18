@@ -1,121 +1,105 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-fluidos",
-  "gerado_em": "2026-12-14T22:00:08+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Bacia sedimentar",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Código do poço (API)",
+      "nome": "codigo_api_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nome do poço (ANP)",
+      "nome": "nome_poco_anp",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Tipo fluido",
+      "nome": "nome_tipo_fluido",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Profundidade topo (m)",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Profundidade base (m)",
+      "nome": "descricao_profundidade_topo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Quantidade de amostras",
+      "nome": "descricao_profundidade_base",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2019"
-    },
-    {
-      "nome": "Volume (L)",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Data de conclusão do poço",
+      "nome": "descricao_quantidade_amostras",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Depositária",
+      "nome": "descricao_volume",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Município/Estado",
+      "nome": "descricao_data_conclusao_poco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Tipo de container",
+      "nome": "nome_depositaria",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Tipo de fluido",
+      "nome": "descricao_municipio_estado",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2020",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Quantidade de amostra",
+      "nome": "tipo_container",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2020",
+      "periodo_inicio": "2017",
       "periodo_fim": "2025"
     }
   ],

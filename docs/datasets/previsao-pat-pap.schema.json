@@ -1,169 +1,169 @@
 {
   "fonte": "anp",
   "dataset": "previsao-pat-pap",
-  "gerado_em": "2026-11-16T03:12:28+00:00",
+  "gerado_em": "2026-12-18T08:51:47+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "BACIA",
+      "nome": "nome_bacia",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "AMBIENTE",
+      "nome": "ambiente",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ANO",
+      "nome": "ano",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "TIPO ATIVIDADE",
+      "nome": "nome_tipo_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "QUANTIDADE ATIVIDADE",
+      "nome": "quantidade_atividade",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "UNIDADE DA ATIVIDADE",
+      "nome": "unidade_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ATIVIDADE",
+      "nome": "nome_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "INVESTIMENTO R$",
+      "nome": "valor_investimento_reais",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "INVESTIMENTO US$",
+      "nome": "valor_investimento_dolares",
       "tipos": [
-        "large_string"
+        "decimal128(20, 2)"
       ]
     },
     {
-      "nome": "VOLUME PETRÓLEO",
+      "nome": "volume_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO PETRÓLEO",
+      "nome": "vazao_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME GÁS",
+      "nome": "volume_gas",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO GÁS",
+      "nome": "vazao_gas",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME GÁS SEM CO2",
+      "nome": "volume_gas_sem_co2",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO GÁS SEM CO2",
+      "nome": "vazao_gas_sem_co2",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME PETRÓLEO EQUIVALENTE",
+      "nome": "volume_petroleo_equivalente",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO PETRÓLEO EQUIVALENTE",
+      "nome": "vazao_petroleo_equivalente",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME INJEÇÃO ÁGUA",
+      "nome": "volume_injecao_agua",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO INJEÇÃO ÁGUA",
+      "nome": "vazao_injecao_agua",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME INJEÇÃO GÁS",
+      "nome": "volume_injecao_gas",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO INJEÇÃO GÁS",
+      "nome": "vazao_injecao_gas",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "PERCENTUAL INJEÇÃO TOTAL",
+      "nome": "percentual_injecao_total",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME INJEÇÃO GÁS SEM CO2",
+      "nome": "volume_injecao_gas_sem_co2",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO INJEÇAÕ GÁS SEM CO2",
+      "nome": "vazao_injecao_gas_sem_co2",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "PERCENTUAL INJEÇÃO SEM CO2",
+      "nome": "percentual_injecao_sem_co2",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VOLUME QUEIMA",
+      "nome": "volume_queima",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "VAZÃO QUEIMA",
+      "nome": "vazao_queima",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

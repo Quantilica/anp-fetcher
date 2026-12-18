@@ -15,7 +15,7 @@ dataset:
   unidade: 'depende da tabela: um agente (distribuidor, TRR, produtor, fornecedor ou coletor), um produto e um par origem-destino (região, UF ou localidade) num mês; ou, nas tabelas por UF, um produto e um par de UF num mês; ou, nos anexos de lubrificantes, um recorte próprio (veja a tabela em Conteúdo)'
   granularidade:
     espacial: agente regulado, região, UF ou município, conforme a tabela
-    temporal: mês (`Ano` e `Mês`, ou `Período`)
+    temporal: mês (`ano` e `mes`, ou `Período`)
   formato_bruto: ZIP com CSV (`;` e vírgula decimal, codificação ISO-8859, não UTF-8); sete ZIP de tabelas, um de fornecedores de etanol e um de logística; o ZIP de lubrificantes inclui `INDICE_ANEXOS.xlsx`
   lake:
     estado: convertido
@@ -23,11 +23,11 @@ dataset:
     chave: []
     colunas: 11
   unidades_de_medida:
-    Quantidade de produto (mil m³): mil m³
+    quantidade_produto: mil m³
   dados_pessoais:
   - coluna: Agente Regulado
     categoria: razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular
-  - coluna: Distribuidor
+  - coluna: nome_distribuidor
     categoria: razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular
   - coluna: Fornecedor
     categoria: razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular
@@ -49,7 +49,7 @@ dataset:
   - desde: '2007'
     mudanca: tabelas históricas de vendas e entregas de líquidos, GLP, asfalto e solventes a partir de janeiro de 2007 (aviação, em outubro de 2007; importação por distribuidores, em fevereiro de 2009; vendas de TRR, em abril de 2009; solventes de produtores, em abril de 2010; lubrificantes, em outubro de 2015, com o anexo I desde julho de 2007 e o C desde janeiro de 2015; fornecedores de etanol, em novembro de 2021)
   - desde: '2018'
-    mudanca: no arquivo histórico de vendas de combustíveis líquidos, o recorte de 2018 a 2023 passa a ter `Descrição do Produto`, que não existe no de 2007 a 2017
+    mudanca: no arquivo histórico de vendas de combustíveis líquidos, o recorte de 2018 a 2023 passa a ter `descricao_produto`, que não existe no de 2007 a 2017
   - desde: '2022'
     mudanca: tabelas de logística do abastecimento nacional, «a partir de novembro de 2022» segundo o metadado (no lake os períodos vão de 2022-01 a 2026-09)
   - desde: '2024'
@@ -77,15 +77,15 @@ Nove pacotes da ANP, cada um com várias tabelas CSV de movimentação de deriva
 | Periodicidade | mensal; a página informa as atualizações dos pacotes em 03/11/2026 e 13/11/2026 (combustíveis líquidos), com dados até setembro de 2026 |
 | Cobertura | 2009-02 a 2026-09 |
 | Unidade (uma linha) | depende da tabela: um agente (distribuidor, TRR, produtor, fornecedor ou coletor), um produto e um par origem-destino (região, UF ou localidade) num mês; ou, nas tabelas por UF, um produto e um par de UF num mês; ou, nos anexos de lubrificantes, um recorte próprio (veja a tabela em Conteúdo) |
-| Granularidade | espacial: agente regulado, região, UF ou município, conforme a tabela; temporal: mês (`Ano` e `Mês`, ou `Período`) |
+| Granularidade | espacial: agente regulado, região, UF ou município, conforme a tabela; temporal: mês (`ano` e `mes`, ou `Período`) |
 | Formato bruto | ZIP com CSV (`;` e vírgula decimal, codificação ISO-8859, não UTF-8); sete ZIP de tabelas, um de fornecedores de etanol e um de logística; o ZIP de lubrificantes inclui `INDICE_ANEXOS.xlsx` |
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
 | Colunas | 11 |
-| Unidades de medida | `Quantidade de produto (mil m³)`: mil m³ |
-| Dados pessoais | `Agente Regulado` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Distribuidor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Fornecedor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Fornecedor Destino` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Distribuidor Origem` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Vendedor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Comprador` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Coletor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Código Agente Regulado` (código ANP de agente regulado (pessoa jurídica)); `Código do Regulado - ANP` (código ANP de agente regulado (pessoa jurídica)) |
-| Eras | 2007: tabelas históricas de vendas e entregas de líquidos, GLP, asfalto e solventes a partir de janeiro de 2007 (aviação, em outubro de 2007; importação por distribuidores, em fevereiro de 2009; vendas de TRR, em abril de 2009; solventes de produtores, em abril de 2010; lubrificantes, em outubro de 2015, com o anexo I desde julho de 2007 e o C desde janeiro de 2015; fornecedores de etanol, em novembro de 2021); 2018: no arquivo histórico de vendas de combustíveis líquidos, o recorte de 2018 a 2023 passa a ter `Descrição do Produto`, que não existe no de 2007 a 2017; 2022: tabelas de logística do abastecimento nacional, «a partir de novembro de 2022» segundo o metadado (no lake os períodos vão de 2022-01 a 2026-09); 2024: tabelas `atual`, de janeiro de 2024 em diante, sucedem as `historico` (até dezembro de 2023); as `atual` não têm UF por agente e vêm também em versões só por UF, sem agente |
+| Unidades de medida | `quantidade_produto`: mil m³ |
+| Dados pessoais | `Agente Regulado` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `nome_distribuidor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Fornecedor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Fornecedor Destino` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Distribuidor Origem` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Vendedor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Comprador` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Coletor` (razão social de pessoa jurídica; em empresas individuais pode trazer o nome do titular); `Código Agente Regulado` (código ANP de agente regulado (pessoa jurídica)); `Código do Regulado - ANP` (código ANP de agente regulado (pessoa jurídica)) |
+| Eras | 2007: tabelas históricas de vendas e entregas de líquidos, GLP, asfalto e solventes a partir de janeiro de 2007 (aviação, em outubro de 2007; importação por distribuidores, em fevereiro de 2009; vendas de TRR, em abril de 2009; solventes de produtores, em abril de 2010; lubrificantes, em outubro de 2015, com o anexo I desde julho de 2007 e o C desde janeiro de 2015; fornecedores de etanol, em novembro de 2021); 2018: no arquivo histórico de vendas de combustíveis líquidos, o recorte de 2018 a 2023 passa a ter `descricao_produto`, que não existe no de 2007 a 2017; 2022: tabelas de logística do abastecimento nacional, «a partir de novembro de 2022» segundo o metadado (no lake os períodos vão de 2022-01 a 2026-09); 2024: tabelas `atual`, de janeiro de 2024 em diante, sucedem as `historico` (até dezembro de 2023); as `atual` não têm UF por agente e vêm também em versões só por UF, sem agente |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -157,28 +157,30 @@ Nove pacotes da ANP, cada um com várias tabelas CSV de movimentação de deriva
 
 ## Variáveis
 
+O Parquet é tipado pelo contrato de colunas (`contratos/movimentacao-derivados-liquidos-importacao-distribuidores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
+
 Os metadados dos segmentos não puderam ser lidos (veja Origem e coleta); as descrições são deduzidas do nome e dos valores observados, exceto as das colunas da logística (metadado unificado em PDF) e as que citam os títulos do `INDICE_ANEXOS.xlsx` de lubrificantes.
-A mesma coluna aparece com nomes parecidos em tabelas diferentes (por exemplo `Região Origem`, `Região de Origem`, `UF Origem`, `UF de Origem`, `Quantidade de Produto (mil m³)`, `Quantidade de Produto(mil ton)`): cada grafia é uma linha do dicionário. Em quatro tabelas o cabeçalho da fonte traz ` Ano`, com espaço no início; o conversor tira o espaço, e o lake guarda `Ano` em todas as tabelas.
+A mesma coluna aparece com nomes parecidos em tabelas diferentes (por exemplo `sigla_regiao_origem`, `Região de Origem`, `sigla_uf_origem`, `UF de Origem`, `Quantidade de Produto (mil m³)`, `Quantidade de Produto(mil ton)`): cada grafia é uma linha do dicionário. Em quatro tabelas o cabeçalho da fonte traz ` Ano`, com espaço no início; o conversor tira o espaço, e o lake guarda `ano` em todas as tabelas.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Ano` | `Ano` | texto | Ano de referência, com quatro dígitos; em quatro tabelas o cabeçalho da fonte traz um espaço no início do nome (` Ano`), que o conversor tira (deduzida do nome e dos valores observados) | — | — |
-| `Mês` | `Mês` | texto | Mês de referência, como número em texto: `1` a `12` na maioria das tabelas e `01` a `12` nas tabelas por UF e na de importação; a tabela histórica de vendas aos TRR mistura as duas grafias (deduzida do nome e dos valores observados) | — | — |
-| `Distribuidor` | `Distribuidor` | texto | Razão social do distribuidor (tabelas de entregas e de importação) (deduzida do nome e dos valores observados) | — | — |
-| `Região` | `Região` | texto | Grande região do Brasil, em sigla (entregas e anexo J e importação) (deduzida do nome e dos valores observados) | CO = Centro-Oeste; N = Norte; NE = Nordeste; S = Sul; SE = Sudeste; NI = região não informada | — |
-| `UF` | `UF` | texto | Sigla da UF do distribuidor, só na tabela de importação (deduzida do nome e dos valores observados) | — | — |
-| `Código do Produto` | `Código do Produto` | texto | Código ANP do produto, com 9 dígitos (por exemplo `320101001`) (deduzida do nome e dos valores observados) | — | — |
-| `Nome do Produto` | `Nome do Produto` | texto | Nome do produto: nos líquidos, `Diesel A`, `Diesel B`, `Gasolina A`, `Gasolina C`, `EAC`, `EHC`, `Etanol Hidratado`, `OC` (óleo combustível) e `Querosene Iluminante`; nos de aviação, `GAV` e `QAV`; no GLP, `GLP`, `PROPANO`, `BUTANO` e as versões especiais; no asfalto, quatro grupos; nos TRR, nove grupos de produto; nos solventes, de 13 a 17 solventes (deduzida do nome e dos valores observados) | — | — |
-| `Descrição do Produto` | `Descrição do Produto` | texto | Descrição detalhada do produto: nos líquidos, o tipo e a especificação (por exemplo `ÓLEO DIESEL A S10`); nos lubrificantes, o grupo ou tipo de óleo (`CICLO OTTO`, `ÓLEOS BÁSICOS - GRUPO I`, `BS 150`) (deduzida do nome e dos valores observados) | — | — |
-| `Região Origem` | `Região Origem` | texto | Grande região de origem da movimentação, em sigla (deduzida do nome e dos valores observados) | CO = Centro-Oeste; N = Norte; NE = Nordeste; S = Sul; SE = Sudeste; NI = região não informada | — |
-| `UF Origem` | `UF Origem` | texto | Sigla da UF de origem (deduzida do nome e dos valores observados) | — | — |
-| `Quantidade de produto (mil m³)` | `Quantidade de produto (mil m³)` | texto | Quantidade de produto importada no mês, em mil m³, em texto com vírgula decimal; só na tabela de importação (deduzida do nome e dos valores observados) | — | — |
+| `ano` | `Ano` | inteiro | Ano de referência da movimentação. | — | — |
+| `mes` | `Mês` | inteiro | Mês de referência da movimentação (1 a 12). | — | — |
+| `nome_distribuidor` | `Distribuidor` | texto | Nome do distribuidor, como a fonte publica. | — | — |
+| `sigla_regiao` | `Região` | texto | Sigla da região (CO, N, NE, S ou SE). | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | — |
+| `codigo_produto` | `Código do Produto` | texto | Código ANP do produto. | — | — |
+| `nome_produto` | `Nome do Produto` | texto | Nome do produto, como a fonte publica. | — | — |
+| `descricao_produto` | `Descrição do Produto` | texto | Descrição do produto, como a fonte publica. | — | — |
+| `sigla_regiao_origem` | `Região Origem` | texto | Sigla da região de origem do produto (CO, N, NE, S ou SE). | — | — |
+| `sigla_uf_origem` | `UF Origem` | texto | Sigla da unidade da federação de origem do produto. | — | — |
+| `quantidade_produto` | `Quantidade de produto (mil m³)` | número | Quantidade de produto movimentada, em mil m³; pode ser negativa (ajuste). | mil m³ | — |
 
 ## No lake
 
 - **Este dataset.** `anp/movimentacao-derivados-liquidos-importacao-distribuidores` é uma variante do grupo `movimentacao-derivados` (página [`movimentacao-derivados`](movimentacao-derivados.md)), que reúne 47 tabelas no lake: `movimentacao-derivados`, `movimentacao-derivados-asfalto-vendas-distribuidor-atual`, `movimentacao-derivados-asfalto-vendas-distribuidor-historico`, `movimentacao-derivados-asfalto-vendas-distribuidor-uf-atual`, `movimentacao-derivados-aviacao-entregas-distribuidor-atual`, `movimentacao-derivados-aviacao-entregas-fornecedor-atual`, `movimentacao-derivados-aviacao-entregas-historico`, `movimentacao-derivados-aviacao-vendas-atual`, `movimentacao-derivados-aviacao-vendas-historico`, `movimentacao-derivados-aviacao-vendas-uf-atual`, `movimentacao-derivados-glp-entregas-distribuidor-atual`, `movimentacao-derivados-glp-entregas-fornecedor-atual`, `movimentacao-derivados-glp-entregas-historico`, `movimentacao-derivados-glp-vendas-atual`, `movimentacao-derivados-glp-vendas-historico`, `movimentacao-derivados-glp-vendas-uf-atual`, `movimentacao-derivados-liquidos-entregas-distribuidor-atual`, `movimentacao-derivados-liquidos-entregas-fornecedor-atual`, `movimentacao-derivados-liquidos-entregas-historico`, `movimentacao-derivados-liquidos-vendas-atual`, `movimentacao-derivados-liquidos-vendas-historico`, `movimentacao-derivados-logistica-abastecimento-nacional`, `movimentacao-derivados-logistica-vendas-congeneres`, `movimentacao-derivados-logistica-vendas-mercado`, `movimentacao-derivados-lubrificante-anexo-a`, `movimentacao-derivados-lubrificante-anexo-b`, `movimentacao-derivados-lubrificante-anexo-c`, `movimentacao-derivados-lubrificante-anexo-d`, `movimentacao-derivados-lubrificante-anexo-e`, `movimentacao-derivados-lubrificante-anexo-f`, `movimentacao-derivados-lubrificante-anexo-g`, `movimentacao-derivados-lubrificante-anexo-h`, `movimentacao-derivados-lubrificante-anexo-i`, `movimentacao-derivados-lubrificante-anexo-j`, `movimentacao-derivados-solvente-vendas-distribuidor-atual`, `movimentacao-derivados-solvente-vendas-distribuidor-historico`, `movimentacao-derivados-solvente-vendas-distribuidor-uf-atual`, `movimentacao-derivados-solvente-vendas-produtor-atual`, `movimentacao-derivados-solvente-vendas-produtor-historico`, `movimentacao-derivados-solvente-vendas-produtor-uf-atual`, `movimentacao-derivados-trr-vendas-distribuidor-atual`, `movimentacao-derivados-trr-vendas-distribuidor-historico`, `movimentacao-derivados-trr-vendas-distribuidor-uf-atual`, `movimentacao-derivados-trr-vendas-trr-atual`, `movimentacao-derivados-trr-vendas-trr-historico`, `movimentacao-derivados-trr-vendas-trr-uf-atual`. O lake tem 1 arquivo(s) Parquet neste dataset, com 11 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
 - 47 datasets sem partições, um por CSV da fonte: `anp/movimentacao-derivados-<segmento>-<tabela>/mdpg-<pacote>__<arquivo>.parquet` (por exemplo `mdpg-trr__trr_vendas_dist_historico.parquet`) e `anp/movimentacao-derivados/mdpg-fornecedores.parquet`; o histórico de vendas de líquidos tem dois Parquet (2007 a 2017 e 2018 a 2023) no mesmo dataset.
-- Todas as colunas são texto, inclusive ano, mês e quantidades. Os nomes das colunas são os do cabeçalho do CSV, com acentos e espaços entre as palavras, sem os espaços do início e do fim; em quatro tabelas (`aviacao-vendas-uf-atual`, `lubrificante-anexo-b`, `solvente-vendas-distribuidor-uf-atual`, `trr-vendas-distribuidor-uf-atual`) o cabeçalho da fonte traz ` Ano`, com espaço no início, e o lake guarda `Ano`.
+- Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - O conversor decodifica os CSV de ISO-8859 para UTF-8 e não altera os valores.
 
 ## Cuidados de uso
@@ -189,10 +191,10 @@ A mesma coluna aparece com nomes parecidos em tabelas diferentes (por exemplo `R
 - **Rótulos trocados em `trr-vendas-trr-atual`.** O cabeçalho do CSV traz `UF de Origem`, `Região de Origem`, `UF de Destino`, `Região de Destino`, mas os valores vêm na ordem região, UF, região, UF (`SE`, `SP`, `SE`, `SP`): `UF de Origem` guarda a região e `Região de Origem` guarda a UF, e o mesmo vale para o destino. As tabelas `trr-vendas-trr-uf-atual` e `trr-vendas-trr-historico` não têm o problema.
 - **Estouro de planilha.** No histórico de vendas de asfalto, duas linhas (2007 e 2008, de um distribuidor com destino `NI`) trazem `#############` em lugar da quantidade, marca do Excel para número que não coube na coluna.
 - **Mês com grafias diferentes.** `1` a `12` na maioria das tabelas e `01` a `12` nas tabelas por UF e na de importação; em `trr-vendas-distribuidor-historico` as duas grafias aparecem na mesma coluna. Converta com `Mês::INT`.
-- **Coluna de ano.** Em quatro tabelas o cabeçalho da fonte traz ` Ano`, com espaço no início; o conversor o tira, e `Ano` é a mesma coluna em todas as tabelas.
+- **Coluna de ano.** Em quatro tabelas o cabeçalho da fonte traz ` Ano`, com espaço no início; o conversor o tira, e `ano` é a mesma coluna em todas as tabelas.
 - **Mercado com listas.** Nas tabelas de solventes de produtores, `Mercado Destinatário` traz listas de mercados concatenadas (`:AGENTE DE COMÉRCIO EXTERIOR:,:CONSUMIDOR INDUSTRIAL:`), em 12 combinações distintas na tabela atual e 29 na histórica.
 - **Embalagem de GLP com dois códigos.** `Código de Embalagem GLP` (`P 13`, `A Granel`) nas tabelas de vendas e de entregas e `Código da Embalagem` (números de 1 a 43) na de vendas por UF; a fonte não traz a tabela de correspondência.
-- **Valores ausentes sem marca.** `Região do Destinatário` é `-` em parte do anexo I e `UF do Destinatário` e `UF do certificado` ficam vazias em 16 linhas; `UF de Origem` do anexo A fica vazia em 83 linhas; `Região Origem` aparece como `NÃO INFORMADA` nos anexos A e B.
+- **Valores ausentes sem marca.** `Região do Destinatário` é `-` em parte do anexo I e `UF do Destinatário` e `UF do certificado` ficam vazias em 16 linhas; `UF de Origem` do anexo A fica vazia em 83 linhas; `sigla_regiao_origem` aparece como `NÃO INFORMADA` nos anexos A e B.
 - **Nomes de agentes mudam.** Razões sociais variam de grafia entre tabelas e anos (`PETROBAHIA S/A`, `AIR BP PETROBAHIA LTDA.`); não foi verificada a unicidade.
 - **Dados pessoais.** Razão social e código ANP de agentes regulados (pessoas jurídicas, dado público); em empresas individuais a razão social pode ser o nome do titular.
 

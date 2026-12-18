@@ -1,55 +1,55 @@
 {
   "fonte": "anp",
   "dataset": "armazenagem-terminais",
-  "gerado_em": "2026-11-16T01:35:58+00:00",
+  "gerado_em": "2026-12-18T08:51:42+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Tipo",
+      "nome": "tipo_terminal",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Municipio",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Operador",
+      "nome": "nome_operador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "Numero_de_tanques",
+      "nome": "quantidade_tanques",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Capacidade_nominal_petroleo",
+      "nome": "capacidade_nominal_petroleo",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Capacidade_nominal_derivados_biocombustiveis",
+      "nome": "capacidade_nominal_derivados_biocombustiveis",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "Capacidade_nominal_GLP",
+      "nome": "capacidade_nominal_glp",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],
