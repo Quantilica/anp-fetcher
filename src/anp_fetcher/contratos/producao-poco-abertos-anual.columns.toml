@@ -361,3 +361,15 @@ nome_na_fonte = ["Data de atualização"]
 tipo = "timestamp"
 formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
 descricao = "Data e hora da atualização do registro na fonte (os arquivos antigos só têm a data)."
+
+[[coluna]]
+nome = "nome_campo_coeficiente_fracao"
+nome_na_fonte = ["Fr_Coef122018.Campo"]
+tipo = "string"
+descricao = "Nome do campo a que se refere o coeficiente da fração de destilados, como a fonte publica (só em arquivos de 2019)."
+
+[[coluna]]
+nome = "nome_campo_volume_fracao"
+nome_na_fonte = ["Fr_Volum122018.Campo"]
+tipo = "string"
+descricao = "Nome do campo a que se refere o volume da fração de destilados, como a fonte publica (só em arquivos de 2019)."

@@ -421,3 +421,15 @@ tipo = "float64"
 separador_decimal = "."
 descricao = "Volume do gás sujeito a royalties do poço no mês, em m³ por mês (cabeçalho de parte dos arquivos; os demais dão a vazão em Mm³ por dia)."
 unidade = "m³/mês"
+
+[[coluna]]
+nome = "nome_campo_coeficiente_fracao"
+nome_na_fonte = ["Fr_Coef122018.Campo"]
+tipo = "string"
+descricao = "Nome do campo a que se refere o coeficiente da fração de destilados, como a fonte publica (só em arquivos de 2019)."
+
+[[coluna]]
+nome = "nome_campo_volume_fracao"
+nome_na_fonte = ["Fr_Volum122018.Campo"]
+tipo = "string"
+descricao = "Nome do campo a que se refere o volume da fração de destilados, como a fonte publica (só em arquivos de 2019)."

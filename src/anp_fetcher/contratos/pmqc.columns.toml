@@ -6,11 +6,11 @@ contract_version = 2
 colunas_extras = "erro"
 
 [[coluna]]
-nome = "data_coleta"
+nome = "data_hora_coleta"
 nome_na_fonte = ["DataColeta"]
-tipo = "date"
-formato = ["ymd_zero", "dmy_zero"]
-descricao = "Data da coleta da amostra no posto."
+tipo = "timestamp"
+formato = ["ymd_opt_hms", "dmy_opt_hms", "dmy_hms"]
+descricao = "Instante da coleta da amostra no posto; os arquivos de 2022 em diante trazem a hora em parte das linhas, os demais só a data (meia-noite)."
 
 [[coluna]]
 nome = "codigo_amostra"

@@ -153,6 +153,10 @@ As páginas dos datasets de um mesmo grupo compartilham o texto de Origem e cole
 
 Dois cuidados de uso valem para vários grupos. Um arquivo que cobre uma faixa de anos (`producao-fdp-terra_1974` é o 1970-1974; o nome do bruto traz só o último ano) vai para o dataset `-historico` do grupo, sem partição e com a coluna `Ano`, nunca para `ano=<último ano>`. E há séries publicadas em dois grupos, com o mesmo conteúdo: `producao-terra` e `producao-fdp-terra` (80 arquivos em comum), `producao-mar` e `producao-fdp-mar`, e os SHPC semestrais (`shpc-ca`, `shpc-glp`) contra os mensais (`shpc-gasolina-etanol`, `shpc-diesel-gnv`, `shpc-glp-mensal`) de 2023 em diante. O lake guarda as duas cópias: escolha uma série por período antes de somar.
 
+## Contrato de colunas
+
+O Parquet do lake é tipado por um contrato de colunas por dataset (`contratos/<dataset>.columns.toml`, empacotado com o fetcher). A tabela *Variáveis* de cada página deriva do contrato: *Coluna no lake* é o nome no Parquet, *Na fonte* lista os cabeçalhos de cada era da fonte (o casamento ignora caixa, acento, espaço e pontuação), e o tipo, a descrição e a unidade são os do contrato. Os nomes que as versões anteriores do conversor gravavam (o cabeçalho da fonte como vinha) estão em *Na fonte*, de modo que o mapa antigo para novo de cada dataset sai dessa tabela.
+
 ## Esquemas de referência
 
-Os esquemas (`*.schema.json`) são gerados do lake construído com o conversor 2.14.0: leem os rodapés dos arquivos Parquet de cada dataset e juntam colunas e tipos de todos os arquivos, com o primeiro e o último período em que cada coluna aparece. Nomes de coluna com espaço nas pontas (` Ano`, ` Valor da Multa `) constam exatamente como estão no lake, e o dicionário de cada página os escreve entre crases, com os espaços. Páginas escritas contra versões anteriores do conversor foram conferidas contra esse lake; onde a versão atual do conversor grava de outro modo, a página diz.
+Os esquemas (`*.schema.json`) são gerados do lake construído com o conversor com contrato de colunas: leem os rodapés dos arquivos Parquet de cada dataset e juntam colunas e tipos de todos os arquivos, com o primeiro e o último período em que cada coluna aparece. Os nomes das colunas são os do contrato (`snake_case` sem acento), e o tipo de cada coluna é o do contrato, sem texto onde há número, data ou lógico.
