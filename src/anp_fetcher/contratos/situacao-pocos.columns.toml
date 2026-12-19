@@ -111,13 +111,13 @@ descricao = "Ambiente (mar ou terra), como a fonte publica."
 nome = "latitude_base"
 nome_na_fonte = ["Latitude_da_base"]
 tipo = "string"
-descricao = "Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica."
+descricao = "Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' \" ou espaços, não com dois-pontos."
 
 [[coluna]]
 nome = "longitude_base"
 nome_na_fonte = ["Longitude_da_base"]
 tipo = "string"
-descricao = "Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica."
+descricao = "Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' \" ou espaços, não com dois-pontos."
 
 [[coluna]]
 nome = "nome_uf"

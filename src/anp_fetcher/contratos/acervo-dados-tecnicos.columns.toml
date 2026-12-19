@@ -394,13 +394,13 @@ descricao = "Conclusão do poço; a fonte grava a data com a hora em parte das l
 nome = "latitude_base_graus_minutos_segundos"
 nome_na_fonte = ["LATITUDE_BASE_4C"]
 tipo = "string"
-descricao = "Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica."
+descricao = "Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' \" ou espaços, não com dois-pontos."
 
 [[coluna]]
 nome = "longitude_base_graus_minutos_segundos"
 nome_na_fonte = ["LONGITUDE_BASE_4C"]
 tipo = "string"
-descricao = "Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica."
+descricao = "Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' \" ou espaços, não com dois-pontos."
 
 [[coluna]]
 nome = "latitude_base"
