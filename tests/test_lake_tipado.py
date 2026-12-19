@@ -54,6 +54,26 @@ EXEMPLO_INSTANTE = {
 }
 EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 
+#: Contratos que subiram para a versão 3 ao ganhar parsers do motor novo (percentual
+#: com ``%``, ano de dois dígitos, contagens e volume com marcador); os demais
+#: seguem em 2.
+VERSAO_DO_CONTRATO = {
+    "acervo-dados-tecnicos": 3,
+    "amostras-rochas-fluidos-calha": 3,
+    "amostras-rochas-fluidos-celulas": 3,
+    "amostras-rochas-fluidos-laminas": 3,
+    "amostras-rochas-fluidos-laterais": 3,
+    "amostras-rochas-fluidos-plugues": 3,
+    "amostras-rochas-fluidos-testemunhos": 3,
+    "pml": 3,
+    "ppg": 3,
+    "ppg-presal": 3,
+    "producao-poco-abertos": 3,
+    "producao-poco-abertos-anual": 3,
+    "producao-poco-abertos-anual-presal": 3,
+    "producao-poco-abertos-presal": 3,
+}
+
 
 def _primeiro(formato: Any) -> str:
     return formato if isinstance(formato, str) else formato[0]
@@ -112,7 +132,7 @@ def test_todo_dataset_tem_contrato_empacotado_e_nenhum_sobra() -> None:
 def test_contrato_valido_com_descricao_e_nomes_do_lake(dataset_id: str) -> None:
     contract = contrato(dataset_id)
     assert contract.dataset_id == dataset_id
-    assert contract.version == 2
+    assert contract.version == VERSAO_DO_CONTRATO.get(dataset_id, 2)
     assert contract.colunas_extras == "erro"
     contract.check_definition()
     for campo in contract.fields:
@@ -304,3 +324,207 @@ def test_contrato_tem_o_mesmo_objeto_em_cache() -> None:
     assert contrato("shpc-ca") is contrato("shpc-ca")
     assert isinstance(contrato("shpc-ca"), DataContract)
     assert lake_mod.contrato is contrato
+
+
+def _linhas(dataset_id: str, **colunas: list[str]) -> pl.DataFrame:
+    """Um quadro do dataset com o exemplo de cada coluna e as dadas por nome do lake."""
+    contract = contrato(dataset_id)
+    n = len(next(iter(colunas.values())))
+    dados: dict[str, list[str]] = {}
+    for campo in contract.fields:
+        valores = colunas.get(campo.name)
+        dados[campo.nome_na_fonte[0]] = (
+            valores if valores is not None else [_exemplo(campo)] * n
+        )
+    return pl.DataFrame(dados)
+
+
+def _cast_nulls(destino: Path) -> dict[str, int]:
+    arquivo = next(destino.rglob("*.parquet"))
+    meta = pq.ParquetFile(arquivo).metadata.metadata
+    return json.loads(meta.get(b"quantilica.cast_nulls", b"{}"))
+
+
+DESTILADOS = [
+    "ppg",
+    "ppg-presal",
+    "producao-poco-abertos",
+    "producao-poco-abertos-presal",
+    "producao-poco-abertos-anual",
+    "producao-poco-abertos-anual-presal",
+]
+
+
+@pytest.mark.parametrize("dataset_id", DESTILADOS)
+def test_fracao_de_destilados_tira_o_simbolo_percentual(
+    dataset_id: str, tmp_path: Path
+) -> None:
+    """O ``%`` sai; ``20.1%`` e ``20,1%`` valem igual e o ``%`` solto é nulo."""
+    textos = ["20.1%", "20,1%", ".46%", "100%", "%", "0%"]
+    nomes = ("leves", "medios", "pesados")
+    quadro = _linhas(
+        dataset_id, **{f"fracao_volume_destilados_{n}": textos for n in nomes}
+    )
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    tabela = scan_dataset(destino).collect()
+    for n in nomes:
+        coluna = tabela[f"fracao_volume_destilados_{n}"]
+        assert coluna.dtype == pl.Float64
+        assert coluna.to_list() == [20.1, 20.1, 0.46, 100.0, None, 0.0]
+    assert _cast_nulls(destino) == {}
+    campo = next(
+        f
+        for f in contrato(dataset_id).fields
+        if f.name == "fracao_volume_destilados_leves"
+    )
+    assert (tuple(campo.remover_sufixo), campo.unidade) == (("%",), "%")
+
+
+def test_fracao_de_destilados_recusa_texto_que_nao_e_numero(tmp_path: Path) -> None:
+    quadro = _linhas("ppg", fracao_volume_destilados_leves=["20,1%", "muito"])
+    with pytest.raises(LakeError, match="fracao_volume_destilados_leves") as erro:
+        _escrever(tmp_path, "ppg", quadro)
+    assert "muito" in str(erro.value)
+
+
+def test_data_de_fabricacao_do_pml_com_ano_de_dois_digitos(tmp_path: Path) -> None:
+    """``dd/mm/aa`` com pivô 50, ``dd/mm/aaaa`` e o marcador de data desconhecida."""
+    quadro = _linhas(
+        "pml",
+        data_fabricacao=["26/07/12", "30/04/2021", "15/03/85", "NÃO IDENTIFICADO"],
+    )
+    destino = _escrever(tmp_path, "pml", quadro)
+    datas = scan_dataset(destino).collect()["data_fabricacao"]
+    assert datas.dtype == pl.Date
+    assert [d.isoformat() if d else None for d in datas] == [
+        "2012-07-26",
+        "2021-04-30",
+        "1985-03-15",
+        None,
+    ]
+    assert _cast_nulls(destino) == {}
+
+
+DATAS_DE_AMOSTRAS = [
+    "amostras-rochas-fluidos-calha",
+    "amostras-rochas-fluidos-celulas",
+    "amostras-rochas-fluidos-laminas",
+    "amostras-rochas-fluidos-laterais",
+    "amostras-rochas-fluidos-plugues",
+    "amostras-rochas-fluidos-testemunhos",
+]
+
+
+@pytest.mark.parametrize("dataset_id", DATAS_DE_AMOSTRAS)
+def test_data_de_conclusao_do_poco_aceita_as_grafias_da_planilha(
+    dataset_id: str, tmp_path: Path
+) -> None:
+    textos = [
+        "11/05/1982",
+        "12/9/2006",
+        "27/12/09",
+        "27/12/84",
+        "14-nov-10",
+        "6-ago-08",
+        "40645",
+        "Sem data",
+        "#N/D",
+        "#REF!",
+        "00/01/1900",
+    ]
+    quadro = _linhas(dataset_id, data_conclusao_poco=textos)
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    datas = scan_dataset(destino).collect()["data_conclusao_poco"]
+    assert datas.dtype == pl.Date
+    assert [d.isoformat() if d else None for d in datas] == [
+        "1982-05-11",
+        "2006-09-12",
+        "2009-12-27",
+        "1984-12-27",
+        "2010-11-14",
+        "2008-08-06",
+        "2011-04-12",
+        None,
+        None,
+        None,
+        None,
+    ]
+    assert _cast_nulls(destino) == {}
+
+
+def test_data_de_conclusao_com_mes_e_dia_trocados_falha(tmp_path: Path) -> None:
+    quadro = _linhas("amostras-rochas-fluidos-calha", data_conclusao_poco=["1/21/2020"])
+    with pytest.raises(LakeError, match="data_conclusao_poco") as erro:
+        _escrever(tmp_path, "amostras-rochas-fluidos-calha", quadro)
+    assert "1/21/2020" in str(erro.value)
+
+
+def test_contagens_das_laminas_e_caixas_da_calha(tmp_path: Path) -> None:
+    quadro = _linhas(
+        "amostras-rochas-fluidos-laminas",
+        quantidade_laminas_delgadas=["1", "-", "Não informado", "16"],
+        quantidade_laminas_bioestratigraficas=["0", "-", "Não Informado", "243"],
+    )
+    destino = _escrever(tmp_path, "amostras-rochas-fluidos-laminas", quadro)
+    tabela = scan_dataset(destino).collect()
+    assert tabela["quantidade_laminas_delgadas"].to_list() == [1, None, None, 16]
+    assert tabela["quantidade_laminas_bioestratigraficas"].dtype == pl.Int32
+    assert tabela["quantidade_laminas_bioestratigraficas"].to_list() == [
+        0,
+        None,
+        None,
+        243,
+    ]
+    assert _cast_nulls(destino) == {}
+
+    quadro = _linhas(
+        "amostras-rochas-fluidos-calha", quantidade_caixas=["18", "#REF!", "7"]
+    )
+    (tmp_path / "c").mkdir()
+    destino = _escrever(tmp_path / "c", "amostras-rochas-fluidos-calha", quadro)
+    caixas = scan_dataset(destino).collect()["quantidade_caixas"]
+    assert caixas.to_list() == [18, None, 7]
+
+
+def test_volume_do_acervo_e_numero_com_virgula(tmp_path: Path) -> None:
+    quadro = _linhas(
+        "acervo-dados-tecnicos",
+        volume_dados=[
+            "0",
+            "520,7065",
+            "42051,0372",
+            "Não informado",
+            "(não informado)",
+        ],
+    )
+    destino = _escrever(tmp_path, "acervo-dados-tecnicos", quadro)
+    volume = scan_dataset(destino).collect()["volume_dados"]
+    assert volume.dtype == pl.Float64
+    assert volume.to_list() == [0.0, 520.7065, 42051.0372, None, None]
+    assert _cast_nulls(destino) == {}
+
+
+#: Colunas que ainda não têm parser no motor (ou cujo valor real é misto demais) e
+#: seguem texto, com o motivo na descrição do contrato: uma mudança aqui é decisão.
+SEGUEM_TEXTO = [
+    ("fiscalizacao-conteudo-local", "compromisso_cl_area_1"),  # * é legenda com sentido
+    ("rodadas", "descricao_conteudo_local_exploracao"),  # Definido no edital
+    ("rodadas", "descricao_data_aprovacao"),  # mais de uma data na célula
+    ("pdi", "descricao_data_publicacao"),  # mais de uma data na célula
+    ("amostras-rochas-fluidos-fluidos", "descricao_data_conclusao_poco"),  # aaaa de 4
+    ("amostras-rochas-fluidos-calha", "descricao_profundidade_topo"),  # milhar: espaço
+    ("amostras-rochas-fluidos-plugues", "descricao_profundidade_plugue"),  # 2,963.26
+    ("acervo-dados-tecnicos", "latitude_base_graus_minutos_segundos"),  # -12:29:43,653
+    ("campos-producao", "latitude_graus_minutos_segundos"),
+    ("situacao-pocos", "latitude_base"),
+    ("pmqc", "resultado_ensaio"),  # número e texto na mesma coluna
+]
+
+
+@pytest.mark.parametrize(("dataset_id", "coluna"), SEGUEM_TEXTO)
+def test_coluna_sem_parser_segue_texto_e_diz_o_motivo(
+    dataset_id: str, coluna: str
+) -> None:
+    campo = next(f for f in contrato(dataset_id).fields if f.name == coluna)
+    assert campo.tipo == "string"
+    assert campo.description and len(campo.description) > 20

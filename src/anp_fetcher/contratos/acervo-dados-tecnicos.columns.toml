@@ -2,7 +2,7 @@
 
 [dataset]
 id = "acervo-dados-tecnicos"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -709,10 +709,13 @@ sentinelas = ["(não informado)", "Não informado", "Não Informado"]
 descricao = "Data de geração do registro."
 
 [[coluna]]
-nome = "descricao_volume"
+nome = "volume_dados"
 nome_na_fonte = ["VOLUME"]
-tipo = "string"
-descricao = "Volume do dado, em texto como a fonte publica (0 ou um número com vírgula)."
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["(não informado)", "Não informado", "Não Informado"]
+descricao = "Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo."
+unidade = "GB"
 
 [[coluna]]
 nome = "nome_projeto"

@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-testemunhos"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -42,21 +42,25 @@ descricao = "Total de caixas do testemunho, em texto como a fonte publica (núme
 nome = "descricao_profundidade_topo"
 nome_na_fonte = ["Profundidade topo (m)"]
 tipo = "string"
-descricao = "Profundidade do topo do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações)."
+descricao = "Profundidade do topo do intervalo, em metros, em texto: a fonte mistura 1.008,00, 1.008,00 m, 3409.4 e 2 154,00 (espaço como separador de milhar, que o motor ainda não lê, em 0,4% das linhas); fica texto para não perder nenhum valor."
 unidade = "m"
 
 [[coluna]]
 nome = "descricao_profundidade_base"
 nome_na_fonte = ["Profundidade base (m)", "Profundidade bas (m)"]
 tipo = "string"
-descricao = "Profundidade da base do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações)."
+descricao = "Profundidade da base do intervalo, em metros, em texto: a fonte mistura 1.008,00, 1.008,00 m, 3410.3 e 2 154,00 (espaço como separador de milhar, que o motor ainda não lê, em 0,4% das linhas); fica texto para não perder nenhum valor."
 unidade = "m"
 
 [[coluna]]
-nome = "descricao_data_conclusao_poco"
+nome = "data_conclusao_poco"
 nome_na_fonte = ["Data de conclusão do poço"]
-tipo = "string"
-descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D)."
+tipo = "date"
+formato = ["dmy", "dmy2", "dmy_mmm2", "serial_excel"]
+pivo_ano = 50
+max_invalid_frac = 0.005
+sentinelas = ["Sem data", "#N/D", "#REF!", "00/01/1900"]
+descricao = "Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), dd-mmm-aa (5-jul-10) ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 (a data zero do Excel) ficam nulos, e um valor que não é data (mês e dia trocados, observação junto da data, como 8/01/2011 (data de partida da sonda), que no arquivo de 2017 chega a 0,3% das linhas) fica nulo e conta em cast_nulls; o limite de falhas da coluna é 0,5%."
 
 [[coluna]]
 nome = "nome_depositaria"

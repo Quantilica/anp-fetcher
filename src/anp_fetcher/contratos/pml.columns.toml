@@ -2,7 +2,7 @@
 
 [dataset]
 id = "pml"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -55,10 +55,13 @@ tipo = "string"
 descricao = "Lote da amostra; NÃO IDENTIFICADO quando a fonte não traz."
 
 [[coluna]]
-nome = "descricao_data_fabricacao"
+nome = "data_fabricacao"
 nome_na_fonte = ["DATA_FABRICAÇÃO"]
-tipo = "string"
-descricao = "Data de fabricação do lote, em texto (dd/mm/aa, com ano de dois dígitos, ou NÃO IDENTIFICADO), como a fonte publica."
+tipo = "date"
+formato = ["dmy", "dmy2"]
+pivo_ano = 50
+sentinelas = ["NÃO IDENTIFICADO"]
+descricao = "Data de fabricação do lote; a fonte escreve dd/mm/aaaa ou dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049) e, em parte das linhas, NÃO IDENTIFICADO, que fica nulo."
 
 [[coluna]]
 nome = "resultado_final"

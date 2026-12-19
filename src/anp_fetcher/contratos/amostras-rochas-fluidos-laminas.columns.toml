@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-laminas"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -40,22 +40,29 @@ tipo = "string"
 descricao = "Tipo da amostra de origem da lâmina (calha, testemunho, lateral), em siglas ou por extenso."
 
 [[coluna]]
-nome = "descricao_quantidade_laminas_delgadas"
+nome = "quantidade_laminas_delgadas"
 nome_na_fonte = ["Quantidadedelâminasdelgadas", "Quantidade de lâminas delgadas"]
-tipo = "string"
-descricao = "Quantidade de lâminas delgadas, em texto como a fonte publica (número, hífen ou Não Informado)."
+tipo = "int32"
+separador_decimal = ","
+sentinelas = ["-", "Não informado", "Não Informado"]
+descricao = "Quantidade de lâminas delgadas da amostra; o hífen e Não informado, que a fonte escreve onde não há contagem, ficam nulos."
 
 [[coluna]]
-nome = "descricao_quantidade_laminas_bioestratigraficas"
+nome = "quantidade_laminas_bioestratigraficas"
 nome_na_fonte = ["Quantidadedelâminasbioestratigráficas", "Quantidade de lâminas bioestratigráficas"]
-tipo = "string"
-descricao = "Quantidade de lâminas bioestratigráficas, em texto como a fonte publica (número, hífen ou Não Informado)."
+tipo = "int32"
+separador_decimal = ","
+sentinelas = ["-", "Não informado", "Não Informado"]
+descricao = "Quantidade de lâminas bioestratigráficas da amostra; o hífen e Não informado, que a fonte escreve onde não há contagem, ficam nulos."
 
 [[coluna]]
-nome = "descricao_data_conclusao_poco"
+nome = "data_conclusao_poco"
 nome_na_fonte = ["Datadeconclusãodopoço", "Data de conclusão do poço"]
-tipo = "string"
-descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D)."
+tipo = "date"
+formato = ["dmy", "dmy2", "dmy_mmm2", "serial_excel"]
+pivo_ano = 50
+sentinelas = ["Sem data", "#N/D", "#REF!", "00/01/1900"]
+descricao = "Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), dd-mmm-aa (5-jul-10) ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 (a data zero do Excel) ficam nulos, e um valor que não é data (mês e dia trocados, observação junto da data) fica nulo e conta em cast_nulls."
 
 [[coluna]]
 nome = "nome_depositaria"

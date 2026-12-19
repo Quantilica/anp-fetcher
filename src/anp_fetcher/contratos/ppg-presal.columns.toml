@@ -2,7 +2,7 @@
 
 [dataset]
 id = "ppg-presal"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -176,8 +176,12 @@ descricao = "Faixa de temperatura de corte da fração de destilados leves (por 
 [[coluna]]
 nome = "fracao_volume_destilados_leves"
 nome_na_fonte = ["Fração de Destilados Leves Volume", "FrDestLEvV", "Fração de Destilados|Lev|Vol"]
-tipo = "string"
-descricao = "Fração em volume dos destilados leves, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica."
+tipo = "float64"
+separador_decimal = "ambos"
+remover_sufixo = ["%"]
+sentinelas = ["%"]
+descricao = "Fração em volume dos destilados leves, em percentual; a fonte escreve 20.1% ou 20,1% (o símbolo % é tirado) e, em parte das linhas, só %, que fica nulo."
+unidade = "%"
 
 [[coluna]]
 nome = "faixa_corte_destilados_medios"
@@ -188,8 +192,12 @@ descricao = "Faixa de temperatura de corte da fração de destilados medios (por
 [[coluna]]
 nome = "fracao_volume_destilados_medios"
 nome_na_fonte = ["Fração de Destilados Médios Volume", "FrDestMedV", "Fração de Destilados|Méd|Vol"]
-tipo = "string"
-descricao = "Fração em volume dos destilados medios, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica."
+tipo = "float64"
+separador_decimal = "ambos"
+remover_sufixo = ["%"]
+sentinelas = ["%"]
+descricao = "Fração em volume dos destilados médios, em percentual; a fonte escreve 20.1% ou 20,1% (o símbolo % é tirado) e, em parte das linhas, só %, que fica nulo."
+unidade = "%"
 
 [[coluna]]
 nome = "faixa_corte_destilados_pesados"
@@ -200,8 +208,12 @@ descricao = "Faixa de temperatura de corte da fração de destilados pesados (po
 [[coluna]]
 nome = "fracao_volume_destilados_pesados"
 nome_na_fonte = ["Fração de Destilados Pesados Volume", "FrDestPesV", "Fração de Destilados|Pes|Vol"]
-tipo = "string"
-descricao = "Fração em volume dos destilados pesados, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica."
+tipo = "float64"
+separador_decimal = "ambos"
+remover_sufixo = ["%"]
+sentinelas = ["%"]
+descricao = "Fração em volume dos destilados pesados, em percentual; a fonte escreve 20.1% ou 20,1% (o símbolo % é tirado) e, em parte das linhas, só %, que fica nulo."
+unidade = "%"
 
 [[coluna]]
 nome = "percentual_volume_metano"

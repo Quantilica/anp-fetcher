@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-plugues"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -36,7 +36,7 @@ descricao = "Número do testemunho de que o plugue saiu, em texto (7, B5259V, Te
 nome = "descricao_profundidade_plugue"
 nome_na_fonte = ["Profundidade do plugue (m)"]
 tipo = "string"
-descricao = "Profundidade do plugue, em metros, em texto livre (513,10, 2.706,10 m)."
+descricao = "Profundidade do plugue, em metros, em texto: a fonte mistura 2.706,10, 2.706,10 m, 2,963.26 (vírgula como milhar e ponto como decimal, que o motor não lê) e 4813.300 (três casas, que um separador decimal único não distingue de milhar), em 0,8% das linhas; fica texto para não perder nenhum valor."
 unidade = "m"
 
 [[coluna]]
@@ -53,10 +53,14 @@ tipo = "int32"
 descricao = "Total de caixas de plugues do poço."
 
 [[coluna]]
-nome = "descricao_data_conclusao_poco"
+nome = "data_conclusao_poco"
 nome_na_fonte = ["Data de conclusão do poço"]
-tipo = "string"
-descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D)."
+tipo = "date"
+formato = ["dmy", "dmy2", "dmy_mmm2", "serial_excel"]
+pivo_ano = 50
+max_invalid_frac = 0.005
+sentinelas = ["Sem data", "#N/D", "#REF!", "00/01/1900"]
+descricao = "Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), dd-mmm-aa (5-jul-10) ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 (a data zero do Excel) ficam nulos, e um valor que não é data (mês e dia trocados, observação junto da data, como 8/01/2011 (data de partida da sonda), que no arquivo de 2017 chega a 0,3% das linhas) fica nulo e conta em cast_nulls; o limite de falhas da coluna é 0,5%."
 
 [[coluna]]
 nome = "nome_depositaria"

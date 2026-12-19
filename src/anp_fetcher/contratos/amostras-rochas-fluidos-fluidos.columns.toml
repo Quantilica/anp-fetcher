@@ -36,14 +36,14 @@ descricao = "Tipo do fluido da amostra (água, óleo, gás, lama), como a fonte 
 nome = "descricao_profundidade_topo"
 nome_na_fonte = ["Profundidade topo (m)"]
 tipo = "string"
-descricao = "Profundidade do topo do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações)."
+descricao = "Profundidade do topo do intervalo, em metros, em texto: além dos números (1.008,00, 1510), a coluna traz linhas de rodapé (Total de caixas, em 0,5% das linhas); fica texto para não perder nenhum valor."
 unidade = "m"
 
 [[coluna]]
 nome = "descricao_profundidade_base"
 nome_na_fonte = ["Profundidade base (m)"]
 tipo = "string"
-descricao = "Profundidade da base do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações)."
+descricao = "Profundidade da base do intervalo, em metros, em texto: além dos números (1.008,00, 1111), a coluna traz observações (No Id); fica texto para não perder nenhum valor."
 unidade = "m"
 
 [[coluna]]
@@ -63,7 +63,7 @@ unidade = "L"
 nome = "descricao_data_conclusao_poco"
 nome_na_fonte = ["Data de conclusão do poço"]
 tipo = "string"
-descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D)."
+descricao = "Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa, dd/mm/aa, 14-Dez-2007 (dia, mês abreviado e ano de quatro dígitos, grafia que o motor ainda não lê, em 0,9% das linhas) e datas com mês e dia trocados; fica texto para não perder nenhum valor."
 
 [[coluna]]
 nome = "nome_depositaria"
