@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-testemunhos"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
@@ -60,7 +60,7 @@ formato = ["dmy", "dmy2", "dmy_mmm2", "serial_excel"]
 pivo_ano = 50
 max_invalid_frac = 0.005
 sentinelas = ["Sem data", "#N/D", "#REF!", "00/01/1900"]
-descricao = "Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), dd-mmm-aa (5-jul-10) ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 (a data zero do Excel) ficam nulos, e um valor que não é data (mês e dia trocados, observação junto da data, como 8/01/2011 (data de partida da sonda), que no arquivo de 2017 chega a 0,3% das linhas) fica nulo e conta em cast_nulls; o limite de falhas da coluna é 0,5%."
+descricao = "Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), dd-mmm-aa (5-jul-10) ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 (a data zero do Excel) ficam nulos, e um valor que não é data (observação junto da data, como 8/01/2011 (data de partida da sonda), que no arquivo de 2017 chega a 0,3% das linhas) fica nulo e conta em cast_nulls; o limite de falhas da coluna é 0,5%. A fonte mistura dd/mm/aaaa e mm/dd/aaaa no mesmo campo e o contrato lê tudo como dd/mm: só a data cujo segundo campo passa de 12 (1/21/2020) é detectada, fica nula e conta em cast_nulls; a data ambígua (04/09/2014, que pode ser 9 de abril) é lida como 4 de setembro, sem aviso. No bruto, 32 poços têm datas diferentes entre tabelas e anos por essa troca (1-PGN-1-MA: 09/04/2014 em calha e em laterais de 2020 a 2025, 04/09/2014 em laterais de 2018 e 2019); confira as outras tabelas antes de usar a data de um poço."
 
 [[coluna]]
 nome = "nome_depositaria"

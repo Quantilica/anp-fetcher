@@ -65,12 +65,12 @@ VERSAO_DO_CONTRATO = {
     "pmqc": 3,
     "reservas-nacionais": 3,
     "tancagem": 3,
-    "amostras-rochas-fluidos-calha": 3,
-    "amostras-rochas-fluidos-celulas": 3,
-    "amostras-rochas-fluidos-laminas": 3,
-    "amostras-rochas-fluidos-laterais": 3,
-    "amostras-rochas-fluidos-plugues": 3,
-    "amostras-rochas-fluidos-testemunhos": 3,
+    "amostras-rochas-fluidos-calha": 4,
+    "amostras-rochas-fluidos-celulas": 4,
+    "amostras-rochas-fluidos-laminas": 4,
+    "amostras-rochas-fluidos-laterais": 4,
+    "amostras-rochas-fluidos-plugues": 4,
+    "amostras-rochas-fluidos-testemunhos": 4,
     "pml": 3,
     "ppg": 3,
     "movimentacao-derivados-liquidos-vendas-historico": 3,
@@ -464,6 +464,25 @@ def test_data_de_conclusao_com_mes_e_dia_trocados_falha(tmp_path: Path) -> None:
     with pytest.raises(LakeError, match="data_conclusao_poco") as erro:
         _escrever(tmp_path, "amostras-rochas-fluidos-calha", quadro)
     assert "1/21/2020" in str(erro.value)
+
+
+@pytest.mark.parametrize("dataset_id", DATAS_DE_AMOSTRAS)
+def test_data_ambigua_e_lida_como_dia_mes_sem_aviso_e_a_descricao_diz(
+    dataset_id: str, tmp_path: Path
+) -> None:
+    # a fonte mistura dd/mm e mm/dd: 04/09/2014 pode ser 9 de abril, e o contrato lê
+    # 4 de setembro sem avisar; só o "mês" acima de 12 é detectado
+    quadro = _linhas(dataset_id, data_conclusao_poco=["04/09/2014", "09/04/2014"])
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    datas = scan_dataset(destino).collect()["data_conclusao_poco"]
+    assert [d.isoformat() for d in datas] == ["2014-09-04", "2014-04-09"]
+    assert _cast_nulls(destino) == {}
+    campo = next(
+        f for f in contrato(dataset_id).fields if f.name == "data_conclusao_poco"
+    )
+    assert "mm/dd/aaaa" in campo.description
+    assert "ambígua" in campo.description
+    assert "só a data cujo segundo campo passa de 12" in campo.description
 
 
 def test_contagens_das_laminas_e_caixas_da_calha(tmp_path: Path) -> None:
