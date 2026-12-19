@@ -2,7 +2,7 @@
 
 [dataset]
 id = "acervo-dados-tecnicos"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
@@ -714,8 +714,7 @@ nome_na_fonte = ["VOLUME"]
 tipo = "float64"
 separador_decimal = ","
 sentinelas = ["(não informado)", "Não informado", "Não Informado"]
-descricao = "Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo."
-unidade = "GB"
+descricao = "Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo. A fonte não publica a unidade (o cabeçalho é só VOLUME, diferente de TAMANHO (GB) em adt-promar). Hipótese, sem confirmação documental: os valores sugerem megabytes, não gigabytes (a mediana dos levantamentos 3D é 2.689 e o maior valor, 16.656.683,74, seria 16 petabytes em GB e 16 terabytes em MB; no PROMAR, em GB, a mediana 3D é 21 e o máximo 502)."
 
 [[coluna]]
 nome = "nome_projeto"

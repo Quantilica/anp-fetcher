@@ -58,7 +58,7 @@ EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 #: ano de dois dígitos, contagens e volume com marcador) ou pela correção do separador
 #: decimal e do milhar; os demais seguem em 2.
 VERSAO_DO_CONTRATO = {
-    "acervo-dados-tecnicos": 3,
+    "acervo-dados-tecnicos": 4,
     "blocos-contrato": 3,
     "distribuidores": 3,
     "incidentes": 3,
@@ -606,3 +606,12 @@ def test_coluna_so_com_ponto_decimal_declara_ponto(
     valores = scan_dataset(destino).collect()[coluna].to_list()
     assert valores == [float(v) for v in bruto]
     assert _cast_nulls(destino) == {}
+
+
+def test_volume_do_acervo_nao_declara_unidade_que_a_fonte_nao_publica() -> None:
+    campo = next(
+        f for f in contrato("acervo-dados-tecnicos").fields if f.name == "volume_dados"
+    )
+    assert campo.unidade is None
+    assert "não publica a unidade" in campo.description
+    assert "Hipótese" in campo.description  # megabytes é palpite rotulado, não fato

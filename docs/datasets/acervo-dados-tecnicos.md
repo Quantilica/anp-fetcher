@@ -26,7 +26,6 @@ dataset:
     profundidade_base: m (metros)
     latitude: graus decimais
     longitude: graus decimais
-    volume_dados: GB (gigabytes)
     tamanho: GB (gigabytes)
     latitude_base: graus decimais
     longitude_base: graus decimais
@@ -81,7 +80,7 @@ O acervo de dados técnicos da ANP, armazenado no BDEP (Banco de Dados de Explor
 | Partições | — |
 | Chave | — |
 | Colunas | 129 |
-| Unidades de medida | `profundidade_topo`: m (metros); `profundidade_base`: m (metros); `latitude`: graus decimais; `longitude`: graus decimais; `volume_dados`: GB (gigabytes); `tamanho`: GB (gigabytes); `latitude_base`: graus decimais; `longitude_base`: graus decimais; `profundidade_vertical`: m (metros); `profundidade_sondador`: m (metros); `profundidade_medida`: m (metros); `altura_mesa_rotativa`: m (metros); `cota_altimetrica`: m (metros); `lamina_dagua`: m (metros) |
+| Unidades de medida | `profundidade_topo`: m (metros); `profundidade_base`: m (metros); `latitude`: graus decimais; `longitude`: graus decimais; `tamanho`: GB (gigabytes); `latitude_base`: graus decimais; `longitude_base`: graus decimais; `profundidade_vertical`: m (metros); `profundidade_sondador`: m (metros); `profundidade_medida`: m (metros); `altura_mesa_rotativa`: m (metros); `cota_altimetrica`: m (metros); `lamina_dagua`: m (metros) |
 | Dados pessoais | `nome_operador` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa_aquisicao_dados` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_operadora` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo) |
 | Eras | 2019: listagens de poços públicos de 2019 a 2021 com `data_hora_inicio`, `data_hora_termino` e `data_hora_conclusao` com hora (`dd/mm/aaaa 00:00`) e `tipo` em texto; só o arquivo de 2019 tem `titularidade`; 2022: poços públicos de 2022 e 2023: datas sem hora; `tipo` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto; 2023: poços públicos de 2023: entra `atingiu_pre_sal`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas) |
 | Revisado em | 2026-12-14 |
@@ -238,7 +237,7 @@ As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nom
 | `nome_operadora` | `Operadora` | texto | Empresa operadora do levantamento. | — | — |
 | `tamanho` | `TAMANHO (GB)` | número | Tamanho dos dados do levantamento. | GB | — |
 | `data_geracao` | `DT_GERACAO` | data | Data de geração do registro. | — | — |
-| `volume_dados` | `VOLUME` | número | Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo. | GB | — |
+| `volume_dados` | `VOLUME` | número | Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo. A fonte não publica a unidade (o cabeçalho é só VOLUME, diferente de TAMANHO (GB) em adt-promar). Hipótese, sem confirmação documental: os valores sugerem megabytes, não gigabytes (a mediana dos levantamentos 3D é 2.689 e o maior valor, 16.656.683,74, seria 16 petabytes em GB e 16 terabytes em MB; no PROMAR, em GB, a mediana 3D é 21 e o máximo 502). | — | — |
 | `nome_projeto` | `PROJETO` | texto | Nome do projeto de aquisição sísmica. | — | — |
 | `tipo_processamento` | `TIPO_PROCESSAMENTO` / `TIPO_PROC` | texto | Tipo de processamento sísmico (PSTM, PSDM, dados de campo). | — | — |
 | `nome_levantamento_sismico` | `LEVANTAMENTO` / `LEVANT` | texto | Nome do levantamento sísmico. | — | — |
