@@ -2,7 +2,7 @@
 
 [dataset]
 id = "pmqc"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -77,7 +77,7 @@ descricao = "Nome do município, como a fonte publica."
 nome = "latitude"
 nome_na_fonte = ["Latitude"]
 tipo = "float64"
-separador_decimal = "ambos"
+separador_decimal = "."
 descricao = "Latitude do posto, em graus decimais."
 unidade = "graus"
 
@@ -85,7 +85,7 @@ unidade = "graus"
 nome = "longitude"
 nome_na_fonte = ["Longitude"]
 tipo = "float64"
-separador_decimal = "ambos"
+separador_decimal = "."
 descricao = "Longitude do posto, em graus decimais."
 unidade = "graus"
 

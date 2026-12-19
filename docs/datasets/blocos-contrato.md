@@ -116,7 +116,7 @@ O dicionário define o tipo como texto, data, número inteiro e número decimal,
 | `descricao_contratados` | `CONTRATADOS` | texto | Empresas contratadas e suas participações (o operador vem marcado com asterisco), como a fonte publica. | — | 2023-04 a 2026-07 |
 | `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-04 a 2026-07 |
 | `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-04 a 2026-07 |
-| `area` | `ÁREA (MIL km²)` | número | Área do bloco; os arquivos de 2023 em diante usam ponto decimal e os anteriores, vírgula. | mil km² | 2023-04 a 2026-07 |
+| `area` | `ÁREA (MIL km²)` | número | Área do bloco. A fonte usa vírgula decimal, exceto em três arquivos (2023-08, 2023-10 e 2024-07), que usam ponto (1.300193); a coluna lê as duas porque não há separador de milhar (a maior área é 4,4757 mil km²). | mil km² | 2023-04 a 2026-07 |
 | `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | 2023-04 a 2026-07 |
 | `nome_periodo_exploratorio` | `PERÍODO` | texto | Período exploratório em que o bloco está (1º PE, 2º PE, suspenso, prorrogado por PAD...). | — | 2023-04 a 2026-07 |
 | `possui_pad` | `PRESENÇA PAD` | lógico | Se há ou houve Programa de Avaliação de Descoberta (PAD) no bloco. | — | 2023-04 a 2026-07 |

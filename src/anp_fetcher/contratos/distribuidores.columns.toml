@@ -2,7 +2,7 @@
 
 [dataset]
 id = "distribuidores"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -83,144 +83,144 @@ descricao = "Data de término do contrato; a fonte traz datas impossíveis (31/1
 nome = "volume_contratado"
 nome_na_fonte = ["VOLUME (m³)"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume total contratado."
+separador_decimal = ","
+descricao = "Volume total contratado. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_gasolina_a"
 nome_na_fonte = ["Gasolina A"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de gasolina A."
+separador_decimal = ","
+descricao = "Volume contratado de gasolina A. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_gasolina_a_premium"
 nome_na_fonte = ["Gasolina A - Premium"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de gasolina A premium."
+separador_decimal = ","
+descricao = "Volume contratado de gasolina A premium. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_gasolina_c"
 nome_na_fonte = ["Gasolina C"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de gasolina C."
+separador_decimal = ","
+descricao = "Volume contratado de gasolina C. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_b100"
 nome_na_fonte = ["B100"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de biodiesel (B100)."
+separador_decimal = ","
+descricao = "Volume contratado de biodiesel (B100). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_eac"
 nome_na_fonte = ["EAC"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de etanol anidro combustível (EAC)."
+separador_decimal = ","
+descricao = "Volume contratado de etanol anidro combustível (EAC). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_ehc"
 nome_na_fonte = ["EHC"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de etanol hidratado combustível (EHC)."
+separador_decimal = ","
+descricao = "Volume contratado de etanol hidratado combustível (EHC). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_diesel_a_s500"
 nome_na_fonte = ["Óleo Diesel A S500"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo diesel A S500."
+separador_decimal = ","
+descricao = "Volume contratado de óleo diesel A S500. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_diesel_a_s10"
 nome_na_fonte = ["Óleo Diesel A S10"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo diesel A S10."
+separador_decimal = ","
+descricao = "Volume contratado de óleo diesel A S10. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_diesel_b_s500"
 nome_na_fonte = ["Óleo Diesel B S500"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo diesel B S500."
+separador_decimal = ","
+descricao = "Volume contratado de óleo diesel B S500. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_diesel_b_s10"
 nome_na_fonte = ["Óleo Diesel B S10"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo diesel B S10."
+separador_decimal = ","
+descricao = "Volume contratado de óleo diesel B S10. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_diesel_c_s10"
 nome_na_fonte = ["Diesel C S10"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo diesel C S10."
+separador_decimal = ","
+descricao = "Volume contratado de óleo diesel C S10. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_diesel_mar"
 nome_na_fonte = ["Óleo Diesel Mar"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo diesel marítimo."
+separador_decimal = ","
+descricao = "Volume contratado de óleo diesel marítimo. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_combustivel_1a"
 nome_na_fonte = ["OC - 1A"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo combustível 1A."
+separador_decimal = ","
+descricao = "Volume contratado de óleo combustível 1A. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_oleo_combustivel_1b"
 nome_na_fonte = ["OC - 1B"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de óleo combustível 1B."
+separador_decimal = ","
+descricao = "Volume contratado de óleo combustível 1B. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_gav"
 nome_na_fonte = ["GAV"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de gasolina de aviação (GAV)."
+separador_decimal = ","
+descricao = "Volume contratado de gasolina de aviação (GAV). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_qav"
 nome_na_fonte = ["QAV"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de querosene de aviação (QAV)."
+separador_decimal = ","
+descricao = "Volume contratado de querosene de aviação (QAV). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]
 nome = "volume_querosene_iluminante"
 nome_na_fonte = ["Querosene Iluminante"]
 tipo = "float64"
-separador_decimal = "ambos"
-descricao = "Volume contratado de querosene iluminante."
+separador_decimal = ","
+descricao = "Volume contratado de querosene iluminante. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500)."
 unidade = "m³"
 
 [[coluna]]

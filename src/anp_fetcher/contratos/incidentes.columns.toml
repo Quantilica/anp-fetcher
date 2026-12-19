@@ -2,7 +2,7 @@
 
 [dataset]
 id = "incidentes"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -73,7 +73,7 @@ descricao = "Hora da primeira observação do incidente."
 nome = "latitude"
 nome_na_fonte = ["Latitude"]
 tipo = "float64"
-separador_decimal = "ambos"
+separador_decimal = "."
 descricao = "Latitude do incidente, em graus decimais."
 unidade = "graus"
 
@@ -81,7 +81,7 @@ unidade = "graus"
 nome = "longitude"
 nome_na_fonte = ["Longitude"]
 tipo = "float64"
-separador_decimal = "ambos"
+separador_decimal = "."
 descricao = "Longitude do incidente, em graus decimais."
 unidade = "graus"
 

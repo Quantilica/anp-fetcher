@@ -2,7 +2,7 @@
 
 [dataset]
 id = "tancagem"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -77,6 +77,6 @@ descricao = "Grupo de produtos armazenados (derivados e biocombustíveis, GLP, o
 nome = "capacidade_tancagem"
 nome_na_fonte = ["TancagemM3"]
 tipo = "float64"
-separador_decimal = "ambos"
+separador_decimal = "."
 descricao = "Capacidade de tancagem da unidade."
 unidade = "m³"

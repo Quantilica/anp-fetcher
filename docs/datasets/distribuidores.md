@@ -147,24 +147,24 @@ Todas as colunas são texto. As siglas dos produtos do contrato (EAC, EHC, GAV, 
 | `descricao_ato_homologacao_inicio_contrato` | `INÍCIO CONTRATO (ATO DE HOMOLOGAÇÃO)` | texto | Ato de homologação que marca o início do contrato (ofício e data), como a fonte publica. | — | — |
 | `numero_processo` | `PROCESSO` | texto | Número do processo administrativo, como a fonte publica. | — | — |
 | `data_termino_contrato` | `TÉRMINO CONTRATO` | data | Data de término do contrato; a fonte traz datas impossíveis (31/11/2027) em poucas linhas, que ficam nulas. | — | — |
-| `volume_contratado` | `VOLUME (m³)` | número | Volume total contratado. | m³ | — |
-| `volume_gasolina_a` | `Gasolina A` | número | Volume contratado de gasolina A. | m³ | — |
-| `volume_gasolina_a_premium` | `Gasolina A - Premium` | número | Volume contratado de gasolina A premium. | m³ | — |
-| `volume_gasolina_c` | `Gasolina C` | número | Volume contratado de gasolina C. | m³ | — |
-| `volume_b100` | `B100` | número | Volume contratado de biodiesel (B100). | m³ | — |
-| `volume_eac` | `EAC` | número | Volume contratado de etanol anidro combustível (EAC). | m³ | — |
-| `volume_ehc` | `EHC` | número | Volume contratado de etanol hidratado combustível (EHC). | m³ | — |
-| `volume_oleo_diesel_a_s500` | `Óleo Diesel A S500` | número | Volume contratado de óleo diesel A S500. | m³ | — |
-| `volume_oleo_diesel_a_s10` | `Óleo Diesel A S10` | número | Volume contratado de óleo diesel A S10. | m³ | — |
-| `volume_oleo_diesel_b_s500` | `Óleo Diesel B S500` | número | Volume contratado de óleo diesel B S500. | m³ | — |
-| `volume_oleo_diesel_b_s10` | `Óleo Diesel B S10` | número | Volume contratado de óleo diesel B S10. | m³ | — |
-| `volume_oleo_diesel_c_s10` | `Diesel C S10` | número | Volume contratado de óleo diesel C S10. | m³ | — |
-| `volume_oleo_diesel_mar` | `Óleo Diesel Mar` | número | Volume contratado de óleo diesel marítimo. | m³ | — |
-| `volume_oleo_combustivel_1a` | `OC - 1A` | número | Volume contratado de óleo combustível 1A. | m³ | — |
-| `volume_oleo_combustivel_1b` | `OC - 1B` | número | Volume contratado de óleo combustível 1B. | m³ | — |
-| `volume_gav` | `GAV` | número | Volume contratado de gasolina de aviação (GAV). | m³ | — |
-| `volume_qav` | `QAV` | número | Volume contratado de querosene de aviação (QAV). | m³ | — |
-| `volume_querosene_iluminante` | `Querosene Iluminante` | número | Volume contratado de querosene iluminante. | m³ | — |
+| `volume_contratado` | `VOLUME (m³)` | número | Volume total contratado. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_gasolina_a` | `Gasolina A` | número | Volume contratado de gasolina A. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_gasolina_a_premium` | `Gasolina A - Premium` | número | Volume contratado de gasolina A premium. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_gasolina_c` | `Gasolina C` | número | Volume contratado de gasolina C. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_b100` | `B100` | número | Volume contratado de biodiesel (B100). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_eac` | `EAC` | número | Volume contratado de etanol anidro combustível (EAC). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_ehc` | `EHC` | número | Volume contratado de etanol hidratado combustível (EHC). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_diesel_a_s500` | `Óleo Diesel A S500` | número | Volume contratado de óleo diesel A S500. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_diesel_a_s10` | `Óleo Diesel A S10` | número | Volume contratado de óleo diesel A S10. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_diesel_b_s500` | `Óleo Diesel B S500` | número | Volume contratado de óleo diesel B S500. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_diesel_b_s10` | `Óleo Diesel B S10` | número | Volume contratado de óleo diesel B S10. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_diesel_c_s10` | `Diesel C S10` | número | Volume contratado de óleo diesel C S10. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_diesel_mar` | `Óleo Diesel Mar` | número | Volume contratado de óleo diesel marítimo. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_combustivel_1a` | `OC - 1A` | número | Volume contratado de óleo combustível 1A. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_oleo_combustivel_1b` | `OC - 1B` | número | Volume contratado de óleo combustível 1B. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_gav` | `GAV` | número | Volume contratado de gasolina de aviação (GAV). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_qav` | `QAV` | número | Volume contratado de querosene de aviação (QAV). A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
+| `volume_querosene_iluminante` | `Querosene Iluminante` | número | Volume contratado de querosene iluminante. A fonte escreve vírgula decimal (96,459) e, em raros valores, ponto de milhar (10.500 é 10500). | m³ | — |
 | `codigo_agente` | `Código Agente` | texto | Código do agente (distribuidor) na ANP. | — | — |
 | `codigo_agente_isimp` | `Código Agente i-SIMP` | texto | Código do agente no sistema i-SIMP da ANP. | — | — |
 | `cnpj` | `CNPJ` | texto | CNPJ, como a fonte publica (com ou sem máscara conforme o arquivo; a máscara não é removida). | — | — |
@@ -195,7 +195,7 @@ Todas as colunas são texto. As siglas dos produtos do contrato (EAC, EHC, GAV, 
 - **Chaves não são únicas.** `codigo_agente` se repete em dois CNPJs (por exemplo, o código 1288 da TIC TRANSPORTES LTDA., matriz e filial) e `codigo_agente_isimp` falta em 36 linhas; em `distribuidores-cessao-espaco`, `numero_processo` tem 12 repetições. Use `cnpj` em `distribuidores-filiais`.
 - **`data_termino_contrato` não é data legível.** Quase todas as linhas trazem o número de série de data do Excel (data = 30/12/1899 mais o número de dias; em DuckDB, `date '1899-12-30' + n`); `31/11/2026` e `31/09/2027` são datas inexistentes e `413194` e `413256` equivalem ao ano 3031, provável erro de digitação.
 - **`descricao_ato_homologacao_inicio_contrato` é texto livre**, no formato `Ofício SDL <número> de <data>`; extraia a data com expressão regular (duas linhas trazem `Oficío`).
-- **Volumes são texto, com vírgula decimal em 37 linhas.** Troque a vírgula por ponto antes de converter (`replace(..., ',', '.')`); a coluna `volume_contratado` é o total declarado e pode diferir da soma dos produtos em contratos com fração. Os produtos EAC, EHC, GAV e QAV usam siglas não expandidas nos metadados.
+- **Volumes com vírgula decimal e, raramente, ponto de milhar.** A fonte escreve `96,459` e `1688,75` (cerca de 150 valores) e, em dois valores do arquivo de dezembro de 2026, o ponto de milhar (`10.500` é 10500 m³ e `30.307` é 30307 m³, conferidos pela soma dos produtos igual ao `VOLUME`); o contrato lê a coluna com vírgula decimal e ponto de milhar, sem conversão a fazer. A coluna `volume_contratado` é o total declarado e pode diferir da soma dos produtos em contratos com fração. Os produtos EAC, EHC, GAV e QAV usam siglas não expandidas nos metadados.
 - **Metadados desatualizados.** Os metadados de 2021 listam colunas que o arquivo atual não tem (`Processo Relacionado` e `Óleo Diesel Não Rodoviário`, nos contratos; `Código Instalação i-SIMP`, `Nome da Instalação` e `Número` nos inutilizadores) e o arquivo de contratos traz `volume_oleo_diesel_c_s10`, que não consta nos metadados.
 - **Dados pessoais.** Só há razões sociais e CNPJ de empresas (distribuidores, cedentes, cessionárias, requalificadoras) e o endereço da matriz; em empresas individuais a razão social pode trazer o nome do titular.
 

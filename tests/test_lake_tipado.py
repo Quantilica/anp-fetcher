@@ -54,11 +54,17 @@ EXEMPLO_INSTANTE = {
 }
 EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 
-#: Contratos que subiram para a versão 3 ao ganhar parsers do motor novo (percentual
-#: com ``%``, ano de dois dígitos, contagens e volume com marcador); os demais
-#: seguem em 2.
+#: Contratos acima da versão 2: a 3 pelos parsers do motor novo (percentual com ``%``,
+#: ano de dois dígitos, contagens e volume com marcador) ou pela correção do separador
+#: decimal e do milhar; os demais seguem em 2.
 VERSAO_DO_CONTRATO = {
     "acervo-dados-tecnicos": 3,
+    "blocos-contrato": 3,
+    "distribuidores": 3,
+    "incidentes": 3,
+    "pmqc": 3,
+    "reservas-nacionais": 3,
+    "tancagem": 3,
     "amostras-rochas-fluidos-calha": 3,
     "amostras-rochas-fluidos-celulas": 3,
     "amostras-rochas-fluidos-laminas": 3,
@@ -529,3 +535,74 @@ def test_coluna_sem_parser_segue_texto_e_diz_o_motivo(
     campo = next(f for f in contrato(dataset_id).fields if f.name == coluna)
     assert campo.tipo == "string"
     assert campo.description and len(campo.description) > 20
+
+
+#: Colunas em que a fonte mistura vírgula e ponto como decimal (``separador_decimal =
+#: "ambos"``): uma mudança aqui é decisão, com evidência no bruto. As demais declaram
+#: o único separador que o dado real usa (a vírgula com ponto de milhar raro, ou o
+#: ponto).
+SEPARADOR_AMBOS = {
+    # três CSV com ponto decimal (2023-08, 2023-10, 2024-07); os outros, vírgula
+    ("blocos-contrato", "area"),
+    # 2017 usa ponto com seis casas e os demais anos, vírgula
+    ("movimentacao-derivados-liquidos-vendas-historico", "quantidade_produto"),
+    # frações de destilados: 20.1% e 20,1% na mesma coluna (336.868 com ponto e 392.463
+    # com vírgula em ``ppg``); nenhuma tem milhar
+    *{
+        (dataset_id, f"fracao_volume_destilados_{faixa}")
+        for dataset_id in DESTILADOS
+        for faixa in ("leves", "medios", "pesados")
+    },
+}
+
+
+def test_separador_ambos_so_onde_a_fonte_mistura() -> None:
+    achados = {
+        (dataset_id, campo.name)
+        for dataset_id in DATASETS
+        for campo in contrato(dataset_id).fields
+        if campo.separador_decimal == "ambos"
+    }
+    assert achados == SEPARADOR_AMBOS
+
+
+def test_volume_de_distribuidores_le_milhar_com_ponto_e_decimal_com_virgula(
+    tmp_path: Path,
+) -> None:
+    # Ofício SDL 3700: Gasolina A escrita 10.500 (dez mil e quinhentos m³, igual ao
+    # VOLUME 10500); outras linhas escrevem 96,459 e 1688,75
+    quadro = _linhas(
+        "distribuidores",
+        volume_contratado=["10500", "96,459", "1688,75"],
+        volume_gasolina_a=["10.500", "0", "1688,75"],
+        volume_oleo_diesel_a_s10=["0", "96,459", "30.307"],
+    )
+    destino = _escrever(tmp_path, "distribuidores", quadro)
+    tabela = scan_dataset(destino).collect()
+    assert tabela["volume_contratado"].to_list() == [10500.0, 96.459, 1688.75]
+    assert tabela["volume_gasolina_a"].to_list() == [10500.0, 0.0, 1688.75]
+    assert tabela["volume_oleo_diesel_a_s10"].to_list() == [0.0, 96.459, 30307.0]
+    assert _cast_nulls(destino) == {}
+
+
+@pytest.mark.parametrize(
+    ("dataset_id", "coluna", "bruto"),
+    [
+        ("incidentes", "latitude", ["-25.877", "-24.150622222222218", "1.0E-9"]),
+        ("pmqc", "longitude", ["-47.611", "-49.23004834", "-34"]),
+        ("tancagem", "capacidade_tancagem", ["518.576", "5144.2", "30"]),
+    ],
+)
+def test_coluna_so_com_ponto_decimal_declara_ponto(
+    dataset_id: str,
+    coluna: str,
+    bruto: list[str],
+    tmp_path: Path,
+) -> None:
+    campo = next(f for f in contrato(dataset_id).fields if f.name == coluna)
+    assert campo.separador_decimal == "."
+    quadro = _linhas(dataset_id, **{coluna: bruto})
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    valores = scan_dataset(destino).collect()[coluna].to_list()
+    assert valores == [float(v) for v in bruto]
+    assert _cast_nulls(destino) == {}
