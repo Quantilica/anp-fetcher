@@ -145,11 +145,11 @@ As descrições vêm do metadado "Dados de Produção por Poço" (PDF da ANP, at
 | `nome_corrente` | `Corrente` | texto | Corrente (tipo) de petróleo do campo, como a fonte publica. | — | 2014 a 2020 |
 | `grau_api` | `Grau API` | número | Grau API do petróleo da corrente. | °API | 2014 a 2020 |
 | `faixa_corte_destilados_leves` | `Fração de Destilados Leves Corte` | texto | Faixa de temperatura de corte da fração de destilados leves (por exemplo < 290ºC), como a fonte publica. | — | 2014 a 2020 |
-| `fracao_volume_destilados_leves` | `Fração de Destilados Leves Volume` | texto | Fração em volume dos destilados leves, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica. | — | 2014 a 2020 |
+| `fracao_volume_destilados_leves` | `Fração de Destilados Leves Volume` | número | Fração em volume dos destilados leves, em percentual; a fonte escreve 20.1% ou 20,1% (o símbolo % é tirado) e, em parte das linhas, só %, que fica nulo. | % | 2014 a 2020 |
 | `faixa_corte_destilados_medios` | `Fração de Destilados Médios Corte` | texto | Faixa de temperatura de corte da fração de destilados medios (por exemplo < 290ºC), como a fonte publica. | — | 2014 a 2020 |
-| `fracao_volume_destilados_medios` | `Fração de Destilados Médios Volume` | texto | Fração em volume dos destilados medios, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica. | — | 2014 a 2020 |
+| `fracao_volume_destilados_medios` | `Fração de Destilados Médios Volume` | número | Fração em volume dos destilados médios, em percentual; a fonte escreve 20.1% ou 20,1% (o símbolo % é tirado) e, em parte das linhas, só %, que fica nulo. | % | 2014 a 2020 |
 | `faixa_corte_destilados_pesados` | `Fração de Destilados Pesados Corte` | texto | Faixa de temperatura de corte da fração de destilados pesados (por exemplo < 290ºC), como a fonte publica. | — | 2014 a 2020 |
-| `fracao_volume_destilados_pesados` | `Fração de Destilados Pesados Volume` | texto | Fração em volume dos destilados pesados, em texto com o símbolo % (20.1% ou 20,1%), como a fonte publica. | — | 2014 a 2020 |
+| `fracao_volume_destilados_pesados` | `Fração de Destilados Pesados Volume` | número | Fração em volume dos destilados pesados, em percentual; a fonte escreve 20.1% ou 20,1% (o símbolo % é tirado) e, em parte das linhas, só %, que fica nulo. | % | 2014 a 2020 |
 | `percentual_volume_metano` | `% em Volumes Metano` | número | Composição do gás natural: percentual em volume de metano. | % | 2014 a 2020 |
 | `percentual_volume_etano` | `% em Volumes Etano` | número | Composição do gás natural: percentual em volume de etano. | % | 2014 a 2020 |
 | `percentual_volume_propano` | `% em Volumes Propano` | número | Composição do gás natural: percentual em volume de propano. | % | 2014 a 2020 |

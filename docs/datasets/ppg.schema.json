@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "ppg",
-  "gerado_em": "2026-12-18T08:51:46+00:00",
+  "gerado_em": "2026-12-19T02:02:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -241,7 +241,7 @@
     {
       "nome": "fracao_volume_destilados_leves",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2005",
       "periodo_fim": "2023"
@@ -257,7 +257,7 @@
     {
       "nome": "fracao_volume_destilados_medios",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2005",
       "periodo_fim": "2023"
@@ -273,7 +273,7 @@
     {
       "nome": "fracao_volume_destilados_pesados",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2005",
       "periodo_fim": "2023"

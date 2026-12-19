@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-laminas",
-  "gerado_em": "2026-12-18T08:51:42+00:00",
+  "gerado_em": "2026-12-19T02:02:41+00:00",
   "particoes": [
     "ano"
   ],
@@ -47,25 +47,25 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "descricao_quantidade_laminas_delgadas",
+      "nome": "quantidade_laminas_delgadas",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "descricao_quantidade_laminas_bioestratigraficas",
+      "nome": "quantidade_laminas_bioestratigraficas",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"
     },
     {
-      "nome": "descricao_data_conclusao_poco",
+      "nome": "data_conclusao_poco",
       "tipos": [
-        "string"
+        "date32[day]"
       ],
       "periodo_inicio": "2017",
       "periodo_fim": "2025"

@@ -103,8 +103,8 @@ As descrições vêm do metadado "Situação Poços" da ANP (DOCX, criado em jun
 | `competencia_ultima_injecao` | `Data_última_injeção_(mês/ano)` | data | Mês da última injeção no poço (primeiro dia do mês). | — | — |
 | `em_operacao` | `Em_operação_(produção_ou_injeção)` | lógico | Se o poço está em operação (produzindo ou injetando). | — | — |
 | `ambiente` | `Ambiente` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
-| `latitude_base` | `Latitude_da_base` | texto | Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica. | — | — |
-| `longitude_base` | `Longitude_da_base` | texto | Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica. | — | — |
+| `latitude_base` | `Latitude_da_base` | texto | Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
+| `longitude_base` | `Longitude_da_base` | texto | Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
 | `nome_uf` | `Estado` | texto | Nome da unidade da federação, como a fonte publica. | — | — |
 | `data_referencia_situacao` | `Data_de_referência_situação` | data | Data de referência da situação do poço. | — | — |
 | `data_atualizacao_situacao` | `Data_atualização_da_situação` | data | Data de atualização da situação do poço. | — | — |

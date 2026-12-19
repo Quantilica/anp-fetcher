@@ -139,11 +139,11 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 | `codigo_api_poco` | `Código do poço (API)` | texto | Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada). | API | 2017 a 2025 |
 | `nome_poco_anp` | `Nome do poço (ANP)` | texto | Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS). | ANP | 2017 a 2025 |
 | `nome_tipo_fluido` | `Tipo fluido` / `Tipo de fluido` | texto | Tipo do fluido da amostra (água, óleo, gás, lama), como a fonte publica; a grafia varia (OLEO, Óleo). | — | 2017 a 2025 |
-| `descricao_profundidade_topo` | `Profundidade topo (m)` | texto | Profundidade do topo do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações). | m | 2017 a 2025 |
-| `descricao_profundidade_base` | `Profundidade base (m)` | texto | Profundidade da base do intervalo, em metros, em texto livre (a fonte mistura 1.008,00, 1.008,00 m e observações). | m | 2017 a 2025 |
+| `descricao_profundidade_topo` | `Profundidade topo (m)` | texto | Profundidade do topo do intervalo, em metros, em texto: além dos números (1.008,00, 1510), a coluna traz linhas de rodapé (Total de caixas, em 0,5% das linhas); fica texto para não perder nenhum valor. | m | 2017 a 2025 |
+| `descricao_profundidade_base` | `Profundidade base (m)` | texto | Profundidade da base do intervalo, em metros, em texto: além dos números (1.008,00, 1111), a coluna traz observações (No Id); fica texto para não perder nenhum valor. | m | 2017 a 2025 |
 | `descricao_quantidade_amostras` | `Quantidade de amostras` / `Quantidade de amostra` | texto | Quantidade de amostras, em texto (um número ou um volume como 20L), como a fonte publica. | — | 2017 a 2025 |
 | `descricao_volume` | `Volume (L)` | texto | Volume da amostra, em litros, em texto (1, 1L, 500 ml), como a fonte publica. | L | 2017 a 2025 |
-| `descricao_data_conclusao_poco` | `Data de conclusão do poço` | texto | Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa em parte das linhas e formas livres nas demais (5-jul-10, 3/5/06, Sem data, #N/D). | — | 2017 a 2025 |
+| `descricao_data_conclusao_poco` | `Data de conclusão do poço` | texto | Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa, dd/mm/aa, 14-Dez-2007 (dia, mês abreviado e ano de quatro dígitos, grafia que o motor ainda não lê, em 0,9% das linhas) e datas com mês e dia trocados; fica texto para não perder nenhum valor. | — | 2017 a 2025 |
 | `nome_depositaria` | `Depositária` | texto | Empresa depositária das amostras, como a fonte publica. | — | 2017 a 2025 |
 | `descricao_municipio_estado` | `Município/Estado` | texto | Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica. | — | 2017 a 2025 |
 | `tipo_container` | `Tipo de container` | texto | Tipo de recipiente da amostra (frasco âmbar, isotubo...). | — | 2017 a 2025 |

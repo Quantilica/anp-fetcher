@@ -26,7 +26,7 @@ dataset:
     profundidade_base: m (metros)
     latitude: graus decimais
     longitude: graus decimais
-    descricao_volume: GB (gigabytes)
+    volume_dados: GB (gigabytes)
     tamanho: GB (gigabytes)
     latitude_base: graus decimais
     longitude_base: graus decimais
@@ -81,7 +81,7 @@ O acervo de dados técnicos da ANP, armazenado no BDEP (Banco de Dados de Explor
 | Partições | — |
 | Chave | — |
 | Colunas | 129 |
-| Unidades de medida | `profundidade_topo`: m (metros); `profundidade_base`: m (metros); `latitude`: graus decimais; `longitude`: graus decimais; `descricao_volume`: GB (gigabytes); `tamanho`: GB (gigabytes); `latitude_base`: graus decimais; `longitude_base`: graus decimais; `profundidade_vertical`: m (metros); `profundidade_sondador`: m (metros); `profundidade_medida`: m (metros); `altura_mesa_rotativa`: m (metros); `cota_altimetrica`: m (metros); `lamina_dagua`: m (metros) |
+| Unidades de medida | `profundidade_topo`: m (metros); `profundidade_base`: m (metros); `latitude`: graus decimais; `longitude`: graus decimais; `volume_dados`: GB (gigabytes); `tamanho`: GB (gigabytes); `latitude_base`: graus decimais; `longitude_base`: graus decimais; `profundidade_vertical`: m (metros); `profundidade_sondador`: m (metros); `profundidade_medida`: m (metros); `altura_mesa_rotativa`: m (metros); `cota_altimetrica`: m (metros); `lamina_dagua`: m (metros) |
 | Dados pessoais | `nome_operador` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa_aquisicao_dados` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_operadora` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo) |
 | Eras | 2019: listagens de poços públicos de 2019 a 2021 com `data_hora_inicio`, `data_hora_termino` e `data_hora_conclusao` com hora (`dd/mm/aaaa 00:00`) e `tipo` em texto; só o arquivo de 2019 tem `titularidade`; 2022: poços públicos de 2022 e 2023: datas sem hora; `tipo` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto; 2023: poços públicos de 2023: entra `atingiu_pre_sal`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas) |
 | Revisado em | 2026-12-14 |
@@ -189,8 +189,8 @@ As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nom
 | `data_hora_inicio` | `INICIO` / `Inicio` | data e hora | Início da perfuração do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
 | `data_hora_termino` | `TERMINO` | data e hora | Término da perfuração do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
 | `data_hora_conclusao` | `CONCLUSAO` | data e hora | Conclusão do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
-| `latitude_base_graus_minutos_segundos` | `LATITUDE_BASE_4C` | texto | Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica. | — | — |
-| `longitude_base_graus_minutos_segundos` | `LONGITUDE_BASE_4C` | texto | Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica. | — | — |
+| `latitude_base_graus_minutos_segundos` | `LATITUDE_BASE_4C` | texto | Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
+| `longitude_base_graus_minutos_segundos` | `LONGITUDE_BASE_4C` | texto | Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
 | `latitude_base` | `LATITUDE_BASE_DD` | número | Latitude da base do poço, em graus decimais. | graus | — |
 | `longitude_base` | `LONGITUDE_BASE_DD` | número | Longitude da base do poço, em graus decimais. | graus | — |
 | `datum_horizontal` | `DATUM_HORIZONTAL` | texto | Datum horizontal das coordenadas da base do poço. | — | — |
@@ -238,7 +238,7 @@ As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nom
 | `nome_operadora` | `Operadora` | texto | Empresa operadora do levantamento. | — | — |
 | `tamanho` | `TAMANHO (GB)` | número | Tamanho dos dados do levantamento. | GB | — |
 | `data_geracao` | `DT_GERACAO` | data | Data de geração do registro. | — | — |
-| `descricao_volume` | `VOLUME` | texto | Volume do dado, em texto como a fonte publica (0 ou um número com vírgula). | — | — |
+| `volume_dados` | `VOLUME` | número | Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo. | GB | — |
 | `nome_projeto` | `PROJETO` | texto | Nome do projeto de aquisição sísmica. | — | — |
 | `tipo_processamento` | `TIPO_PROCESSAMENTO` / `TIPO_PROC` | texto | Tipo de processamento sísmico (PSTM, PSDM, dados de campo). | — | — |
 | `nome_levantamento_sismico` | `LEVANTAMENTO` / `LEVANT` | texto | Nome do levantamento sísmico. | — | — |

@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "pml",
-  "gerado_em": "2026-12-18T08:51:45+00:00",
+  "gerado_em": "2026-12-19T02:02:40+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -53,9 +53,9 @@
       ]
     },
     {
-      "nome": "descricao_data_fabricacao",
+      "nome": "data_fabricacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

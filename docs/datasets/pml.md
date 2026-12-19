@@ -100,7 +100,7 @@ As descrições das 18 colunas vêm do metadado `metadados-pml.pdf` da ANP ("Inf
 | `numero_registro` | `REGISTRO` | texto | Número do registro do lubrificante na ANP. | — | — |
 | `nivel_desempenho` | `NÍVEL_DESEMPENHO` | texto | Nível de desempenho do lubrificante (SL, SN, CI-4...). | — | — |
 | `lote` | `LOTE` | texto | Lote da amostra; NÃO IDENTIFICADO quando a fonte não traz. | — | — |
-| `descricao_data_fabricacao` | `DATA_FABRICAÇÃO` | texto | Data de fabricação do lote, em texto (dd/mm/aa, com ano de dois dígitos, ou NÃO IDENTIFICADO), como a fonte publica. | — | — |
+| `data_fabricacao` | `DATA_FABRICAÇÃO` | data | Data de fabricação do lote; a fonte escreve dd/mm/aaaa ou dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049) e, em parte das linhas, NÃO IDENTIFICADO, que fica nulo. | — | — |
 | `resultado_final` | `RESULTADO_FINAL` | texto | Resultado final da avaliação da amostra (conforme ou não conforme). | — | — |
 | `resultado_registro` | `RESULTADO_REGISTRO` | texto | Resultado da avaliação do registro (conforme ou não conforme). | — | — |
 | `resultado_qualidade` | `RESULTADO_QUALIDADE` | texto | Resultado da avaliação da qualidade (conforme, não conforme ou sem avaliação). | — | — |
@@ -119,7 +119,7 @@ As descrições das 18 colunas vêm do metadado `metadados-pml.pdf` da ANP ("Inf
 ## Cuidados de uso
 
 - **Duas grafias nos resultados (maiúsculas desde 2025).** `resultado_final`, `resultado_registro` e `resultado_qualidade` misturam `Conforme`/`Não Conforme` e `CONFORME`/`NÃO CONFORME` (e `Sem Avaliação`/`SEM AVALIAÇÃO`); use `upper()` antes de contar.
-- **Formatos que mudam com o tempo.** `descricao_data_fabricacao` vem em `DD/MM/AA` (até 2022), `DD/MM/AAAA` (de 2022 em diante) ou `NÃO IDENTIFICADO` (774); `cnpj_detentor` vem formatado, só com dígitos (332, de 2025 em diante) ou como `N.A` (141); `descricao_municipio` vem com `, UF, Brasil` até 2022 e só com o nome depois, com erros dentro do texto (`PARÁRÁ`). Normalize antes de agrupar por município ou por data.
+- **Formatos que mudam com o tempo.** `data_fabricacao` vem em `DD/MM/AA` (até 2022), `DD/MM/AAAA` (de 2022 em diante) ou `NÃO IDENTIFICADO` (774, que ficam nulos); o contrato lê as duas grafias como data (ano de dois dígitos: 00 a 49 é 2000 a 2049); `cnpj_detentor` vem formatado, só com dígitos (332, de 2025 em diante) ou como `N.A` (141); `descricao_municipio` vem com `, UF, Brasil` até 2022 e só com o nome depois, com erros dentro do texto (`PARÁRÁ`). Normalize antes de agrupar por município ou por data.
 - **UF por extenso, com erro.** `TOCATINS` (21 linhas) é grafia errada; não há sigla nem código IBGE.
 - **Amostras repetidas.** 29 códigos de `codigo_amostra` aparecem duas vezes, 8 com todas as colunas iguais; remova duplicatas exatas antes de contar amostras.
 - **Resultados dependem da época.** Em 975 linhas a `observacao` diz que o produto foi avaliado conforme a norma vigente na data da coleta (por exemplo, `API SJ` e `API CG-4` hoje estão obsoletos, conforme a Resolução ANP nº 804/2019); não compare conformidade entre anos sem considerar a mudança de norma.

@@ -110,8 +110,8 @@ A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 | `nome_operador` | `OPERADOR` | texto | Operador do campo: nome da empresa operadora (no arquivo de campos); na tabela de concessionários a coluna traz S para o concessionário que é o operador. | — | — |
 | `ultimo_mes_producao` | `ULTIMO_MES_PRODUCAO` | data | Último mês com produção do campo (primeiro dia do mês). | — | — |
 | `numero_vertice` | `NUM_VERTICE` | inteiro | Número do vértice do polígono do campo; cada campo tem uma linha por vértice e por concessionário. | — | — |
-| `latitude_graus_minutos_segundos` | `LATITUDE` | texto | Latitude do vértice, em graus, minutos e segundos (-21:20:01,787), como a fonte publica. | — | — |
-| `longitude_graus_minutos_segundos` | `LONGITUDE` | texto | Longitude do vértice, em graus, minutos e segundos (-39:37:22,012), como a fonte publica. | — | — |
+| `latitude_graus_minutos_segundos` | `LATITUDE` | texto | Latitude do vértice, em graus, minutos e segundos (-21:20:01,787), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
+| `longitude_graus_minutos_segundos` | `LONGITUDE` | texto | Longitude do vértice, em graus, minutos e segundos (-39:37:22,012), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
 | `sigla_campo` | `SIGLA_CAMPO` | texto | Sigla do campo. | — | — |
 | `nome_contrato` | `NOME_CONTRATO` | texto | Nome do contrato (identificação curta, por exemplo BC-60). | — | — |
 | `numero_contrato` | `NUMERO_CONTRATO` | texto | Número do contrato, como a fonte publica. | — | — |
