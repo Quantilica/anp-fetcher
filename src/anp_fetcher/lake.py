@@ -62,6 +62,7 @@ except ImportError as exc:
 
 from anp_fetcher import __version__
 from anp_fetcher.catalog import ALL_GROUP_KEYS, GROUPS, resolve_group
+from anp_fetcher.preparo import corrigir_milhar_vendas_2017
 from anp_fetcher.reader import (
     collect_notes,
     csv_lacks_header,
@@ -2109,7 +2110,11 @@ class LakeConverter:
             contract = contrato(item.dataset_id)
             norm = _mes_em_numero(
                 _sem_prefixo_moeda(
-                    _texto_aparado(_cabecalho_da_era(group, frame)), contract
+                    corrigir_milhar_vendas_2017(
+                        item.dataset_id,
+                        _texto_aparado(_cabecalho_da_era(group, frame)),
+                    ),
+                    contract,
                 ),
                 contract,
             )

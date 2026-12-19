@@ -174,7 +174,7 @@ A mesma coluna aparece com nomes parecidos em tabelas diferentes (por exemplo `s
 | `sigla_regiao_destino` | `Região Destinatário` | texto | Sigla da região do destinatário (CO, N, NE, S ou SE). | — | — |
 | `sigla_uf_destino` | `UF Destino` | texto | Sigla da unidade da federação do destinatário. | — | — |
 | `nome_mercado_destinatario` | `Mercado Destinatário` | texto | Mercado (segmento) do destinatário da venda, como a fonte publica. | — | — |
-| `quantidade_produto` | `Quantidade de Produto (mil m³)` | número | Quantidade de produto movimentada, em mil m³; pode ser negativa (ajuste). O arquivo histórico de 2007 a 2017 usa ponto decimal e os demais usam vírgula; em 2017 parte dos valores acima de 1 vem com um ponto a mais (15.625.000), que não é número válido e fica nulo (cerca de 2% das linhas, contado em quantilica.cast_nulls). | mil m³ | — |
+| `quantidade_produto` | `Quantidade de Produto (mil m³)` | número | Quantidade de produto movimentada, em mil m³; pode ser negativa (ajuste). A fonte usa vírgula decimal, exceto em 2017, que usa ponto com seis casas (0.015000). Em 2017 os valores a partir de 1 mil m³ vêm como o inteiro valor×10⁶ com ponto a cada três dígitos (15.625.000 é 15,625; 169.258.381 é 169,258381): o conversor devolve o ponto decimal a eles antes do contrato, sem perda, comparado ao total anual dos anos vizinhos. | mil m³ | — |
 | `descricao_produto` | `Descrição do Produto` | texto | Descrição do produto, como a fonte publica. | — | — |
 
 ## No lake

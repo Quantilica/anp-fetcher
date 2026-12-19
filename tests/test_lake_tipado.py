@@ -67,6 +67,7 @@ VERSAO_DO_CONTRATO = {
     "amostras-rochas-fluidos-testemunhos": 3,
     "pml": 3,
     "ppg": 3,
+    "movimentacao-derivados-liquidos-vendas-historico": 3,
     "ppg-presal": 3,
     "producao-poco-abertos": 3,
     "producao-poco-abertos-anual": 3,

@@ -2,7 +2,7 @@
 
 [dataset]
 id = "movimentacao-derivados-liquidos-vendas-historico"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -70,8 +70,7 @@ nome = "quantidade_produto"
 nome_na_fonte = ["Quantidade de Produto (mil m³)"]
 tipo = "float64"
 separador_decimal = "ambos"
-max_invalid_frac = 0.03
-descricao = "Quantidade de produto movimentada, em mil m³; pode ser negativa (ajuste). O arquivo histórico de 2007 a 2017 usa ponto decimal e os demais usam vírgula; em 2017 parte dos valores acima de 1 vem com um ponto a mais (15.625.000), que não é número válido e fica nulo (cerca de 2% das linhas, contado em quantilica.cast_nulls)."
+descricao = "Quantidade de produto movimentada, em mil m³; pode ser negativa (ajuste). A fonte usa vírgula decimal, exceto em 2017, que usa ponto com seis casas (0.015000). Em 2017 os valores a partir de 1 mil m³ vêm como o inteiro valor×10⁶ com ponto a cada três dígitos (15.625.000 é 15,625; 169.258.381 é 169,258381): o conversor devolve o ponto decimal a eles antes do contrato, sem perda, comparado ao total anual dos anos vizinhos."
 unidade = "mil m³"
 
 [[coluna]]
