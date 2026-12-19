@@ -33,7 +33,8 @@ analysis = [
     # PENDENTE (release): o conversor usa o contrato de colunas tipado
     # (DataContract.from_toml, conform_polars e write_polars com contrato), que ainda não
     # está numa versão publicada do quantilica-analytics; subir este piso (e o do
-    # quantilica-core, por SCHEMA_VERSION) para a versão que o trouxer.
+    # quantilica-core, por SCHEMA_VERSION) para a versão que o trouxer. Os contratos de
+    # 14 datasets também usam remover_sufixo e dmy2 com pivo_ano, posteriores ao 0.23.0.
     "quantilica-analytics>=0.21.0",
     "fastexcel>=0.12.0",
     "openpyxl>=3.1.5",
