@@ -8,6 +8,7 @@ pl = pytest.importorskip("polars")
 pytest.importorskip("fastexcel")
 
 from anp_fetcher.reader import MAX_COLUMN_NAME, read_csv, read_file  # noqa: E402
+from anp_fetcher.wrangling import spec_for  # noqa: E402
 
 
 def _valid(names: list[str]) -> bool:
@@ -332,8 +333,6 @@ def _planilha(path: Path, rows: list[list[object]]) -> Path:
 
 
 def test_planilha_de_producao_acha_o_cabecalho_de_dois_niveis(tmp_path: Path) -> None:
-    from anp_fetcher.wrangling import spec_for
-
     cab = ["Estado", "Bacia", "Nome Poço", None, "Período", "Gás Natural (Mm³/dia)"]
     sub = [None, None, "ANP", "Operador", None, "Associado", "Total"]
     cab += [None]
@@ -364,6 +363,42 @@ def test_planilha_de_producao_acha_o_cabecalho_de_dois_niveis(tmp_path: Path) ->
     assert df.height == 2
     assert df["Estado"].to_list() == ["BA", "SE"]
     assert _valid(df.columns)
+
+
+def test_cabecalho_plano_de_outra_era_repetido_depois_dos_niveis_nao_vira_dado(
+    tmp_path: Path,
+) -> None:
+    # produção por poço de 2020-06: depois do cabeçalho de três níveis vem o plano de
+    # 2019 (``Site_Mar_Jun_Campo``, ``Operadora``), que a fonte não tirou
+    nivel1 = ["Estado", "Bacia", "Nome Poço", None, "Campo", "Operador", "Período"]
+    nivel2 = [None, None, "ANP", "Operador", None, None, None, "Associado"]
+    plano = [
+        "Estado",
+        "Bacia",
+        "ANP",
+        "Operador",
+        "Site_Mar_Jun_Campo",
+        "Operadora",
+        "Período",
+        "Associado",
+    ]
+    nivel1 += [None]
+    path = _planilha(
+        tmp_path / "2020_06_producao_mar.xlsx",
+        [
+            ["ANP - Agência Nacional do Petróleo"],
+            [],
+            nivel1,
+            nivel2,
+            plano,
+            ["RJ", "Santos", "1-BRSA-1116-RJS", "1RJS704", "ITAPU", "Petrobras"]
+            + ["2020/06", 1.5],
+        ],
+    )
+    df = read_file(path, spec_for("ppg"))
+    assert df.height == 1
+    assert df["Estado"].to_list() == ["RJ"]
+    assert "Estado" not in df["Bacia"].to_list()
 
 
 def test_planilha_sem_cabecalho_de_producao_nao_muda(tmp_path: Path) -> None:

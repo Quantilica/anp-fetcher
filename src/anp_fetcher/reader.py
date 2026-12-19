@@ -464,6 +464,8 @@ def _promote_header(df: pl.DataFrame) -> pl.DataFrame:
 _DATE_LIKE = re.compile(r"\d{1,4}[/.-]\d{1,2}([/.-]\d{1,4})?([ T]\d.*)?")
 _HEADER_SCAN = 15  # linhas do topo em que se procura o cabeçalho
 _MAX_SUBHEADERS = 3
+_MIN_REPETIDAS = 3  # células iguais ao cabeçalho para a linha ser uma repetição
+_FRACAO_REPETIDA = 0.6  # e a fração das células preenchidas que elas são
 _MIN_FALLBACK_WIDTH = 8  # folhas estreitas (formulários de preço) só pelo âncora
 
 
@@ -911,9 +913,17 @@ def _real_header(
     def is_repeat(row: tuple[Any, ...]) -> bool:
         cells = [_cell(v).casefold() for v in row]
         used = [c for c in cells if c]
-        return bool(used) and any(
-            all(not c or c == lv[j] for j, c in enumerate(cells)) for lv in repeats
+        if not used:
+            return False
+        if any(all(not c or c == lv[j] for j, c in enumerate(cells)) for lv in repeats):
+            return True
+        # cabeçalho plano com outros rótulos no meio dos níveis (a produção por poço de
+        # 2020-06 repete a linha de 2019, ``Site_Mar_Jun_Campo``, ``Operadora``):
+        # quase todas as células são o rótulo de algum nível naquela posição
+        achados = sum(
+            1 for j, c in enumerate(cells) if c and any(c == lv[j] for lv in repeats)
         )
+        return achados >= _MIN_REPETIDAS and achados >= _FRACAO_REPETIDA * len(used)
 
     drop_blank = bool(options.get("drop_blank"))
     keep = [
