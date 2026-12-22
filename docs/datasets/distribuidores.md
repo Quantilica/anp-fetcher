@@ -207,23 +207,23 @@ Situação dos distribuidores de combustíveis líquidos por UF, mostrando só o
 import duckdb
 
 duckdb.sql("""
-    SELECT UF, count(*) AS distribuidores
+    SELECT sigla_uf, count(*) AS distribuidores
     FROM read_parquet('lake/anp/distribuidores/distribuidores-filiais.parquet')
-    WHERE "Situação" IN ('AUTORIZADA', 'AUTORIZADA POR DECISÃO JUDICIAL')
-    GROUP BY UF
+    WHERE situacao IN ('AUTORIZADA', 'AUTORIZADA POR DECISÃO JUDICIAL')
+    GROUP BY sigla_uf
     ORDER BY distribuidores DESC
     LIMIT 10
 """).show()
 ```
 
-Volume contratado de cessão de espaço por cedente (m³), com a vírgula decimal tratada:
+Volume contratado de cessão de espaço por cedente (m³):
 
 ```python
 import duckdb
 
 duckdb.sql("""
-    SELECT "RAZÃO SOCIAL DA CEDENTE" AS cedente, count(*) AS contratos,
-           round(sum(try_cast(replace("VOLUME (m³)", ',', '.') AS DOUBLE))) AS volume_m3
+    SELECT razao_social_cedente AS cedente, count(*) AS contratos,
+           round(sum(volume_contratado)) AS volume_m3
     FROM read_parquet('lake/anp/distribuidores/distribuidores-cessao-espaco.parquet')
     GROUP BY ALL
     ORDER BY volume_m3 DESC
