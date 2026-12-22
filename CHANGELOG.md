@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-22
+
 ### Adicionado
 
 - **Contrato de colunas** (`src/anp_fetcher/contratos/<dataset>.columns.toml`, 134 arquivos empacotados com o fetcher e lidos por `anp_fetcher.lake.contrato()`): nome do lake, nome na fonte (por era), tipo, formato, sentinelas, descrição e unidade de cada uma das 2.337 colunas. A tabela Variáveis de cada página em `docs/datasets/` passa a derivar deles.
