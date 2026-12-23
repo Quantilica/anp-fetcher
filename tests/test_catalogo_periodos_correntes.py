@@ -1,7 +1,8 @@
 """Catálogos de período corrente seguem a data de hoje, sem ano nem mês fixos.
 
-Cobre ``movimentacao-gn`` e ``producao-fdp-mar``: o ano novo aparece sem mexer no
-código e o período ainda não publicado entra como ``pending_publication``. Sem rede.
+Cobre a fase de exploração (gerada por regra depois do último literal),
+``movimentacao-gn`` e ``producao-fdp-mar``: o ano novo aparece sem mexer no código e o
+período ainda não publicado entra como ``pending_publication``. Sem rede.
 """
 
 from __future__ import annotations
@@ -9,10 +10,33 @@ from __future__ import annotations
 import datetime as dt
 
 from anp_fetcher import catalog_dados_abertos as cda
+from anp_fetcher import catalog_fase_exploracao as cfe
 
 D = dt.date
 
 _MOV_GN = "arquivos-movimentacao-de-gas-natural-em-gasodutos-de-transporte"
+_PAINEL = "painel-dinamico-da-fase-de-exploracao"
+_PRORROGACAO = "prorrogacao-prazos-fase-exploracao"
+
+# Nomes que a ANP publicou de agosto a novembro de 2026, lidos da página do tema.
+_PAGINA_2026 = {
+    "blocos-contrato": f"{_PAINEL}/bsc/2026/blocos-sob-contrato-{{m}}.csv",
+    "declaracoes-comercialidade": (
+        f"{_PAINEL}/dcfe/2026/declaracoes-comercialidade-fase-exploracao-{{m}}.csv"
+    ),
+    "pads-andamento": f"{_PAINEL}/pads-andamento/2026/pads-andamento-{{m}}.csv",
+    "pads-concluidos": f"{_PAINEL}/pads-concluidos/2026/pads-concluidos-{{m}}.csv",
+    "pocos-exploratorios": (
+        f"{_PAINEL}/pocos-exploratorios/2026/pocos-exploratorios-{{m}}.csv"
+    ),
+    "processos-sancionadores": (
+        "processos-sancionadores/2026/processos-sancionadores-{m}.csv"
+    ),
+    "prorrogacoes-708": f"{_PRORROGACAO}/ranp-708-2017/2026/ranp-708-2017-{{m}}.csv",
+    "prorrogacoes-815": f"{_PRORROGACAO}/ranp-815-2020/2026/ranp-815-2020-{{m}}.csv",
+    "prorrogacoes-878": f"{_PRORROGACAO}/ranp-878-2022/2026/ranp-878-2022-{{m}}.csv",
+}
+_ABREVIACAO = {8: "ago", 9: "set", 10: "out", 11: "nov", 12: "dez"}
 
 
 def _periodos(entries):
@@ -72,3 +96,66 @@ def test_producao_fdp_mar_em_dezembro_de_2026_vai_ate_2026() -> None:
     anuais = [e["year"] for e in entries if e["id"].count("-") == 3]
     assert max(anuais) == 2026
     assert len(entries) == 18
+
+
+# --- fase de exploração -----------------------------------------------------
+
+
+def test_fase_exploracao_em_agosto_de_2026_so_tem_os_literais() -> None:
+    grupos = cfe._build_groups(D(2026, 8, 29))
+    assert sum(len(v) for v in grupos.values()) == len(cfe._URLS)
+    assert not any(e.get("pending_publication") for v in grupos.values() for e in v)
+
+
+def test_fase_exploracao_cobre_agosto_a_novembro_de_2026_pelos_nomes_da_pagina() -> (
+    None
+):
+    grupos = cfe._build_groups(D(2026, 12, 23))
+    assert set(grupos) == set(_PAGINA_2026)
+    for grupo, entries in grupos.items():
+        assert _periodos(entries)[-4:] == [(2026, m) for m in (8, 9, 10, 11)], grupo
+        assert _pendentes(entries) == [(2026, 11)], grupo
+        for e in entries[-4:]:
+            m = e["month"]
+            # o único mês fora da regra: agosto dos processos sancionadores
+            sufixo = (
+                "sep-ago"
+                if (grupo, m)
+                == (
+                    "processos-sancionadores",
+                    8,
+                )
+                else _ABREVIACAO[m]
+            )
+            esperado = _PAGINA_2026[grupo].format(m=sufixo)
+            assert e["url"] == f"{cfe._BASE}/{esperado}", e["id"]
+            assert e["id"] == f"{grupo}-2026-{m:02d}"
+
+
+def test_fase_exploracao_literais_e_irregularidades_antigas_ficam_como_estavam() -> (
+    None
+):
+    grupos = cfe._build_groups(D(2026, 12, 23))
+    por_id = {e["id"]: e["url"] for v in grupos.values() for e in v}
+    for (grupo, ano, mes), caminho in cfe._URLS.items():
+        assert por_id[f"{grupo}-{ano}-{mes:02d}"] == f"{cfe._BASE}/{caminho}"
+    # lacunas deliberadas continuam lacunas
+    assert "pads-concluidos-2025-09" not in por_id
+    assert "pocos-exploratorios-2023-02" not in por_id
+
+
+def test_fase_exploracao_ano_novo_aparece_sem_mexer_no_codigo() -> None:
+    grupos = cfe._build_groups(D(2027, 2, 10))
+    for grupo, entries in grupos.items():
+        assert _periodos(entries)[-2:] == [(2026, 12), (2027, 1)], grupo
+        assert _pendentes(entries) == [(2027, 1)], grupo
+    por_id = {e["id"]: e["url"] for e in grupos["blocos-contrato"]}
+    assert por_id["blocos-contrato-2026-12"].endswith(
+        "/bsc/2026/blocos-sob-contrato-dez.csv"
+    )
+    assert por_id["blocos-contrato-2027-01"].endswith(
+        "/bsc/2027/blocos-sob-contrato-jan.csv"
+    )
+    # em janeiro de 2027 o ano novo ainda não tem mês esperado
+    grupos = cfe._build_groups(D(2027, 1, 5))
+    assert all(_periodos(v)[-1] == (2026, 12) for v in grupos.values())

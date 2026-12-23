@@ -10,6 +10,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Corrigido
 
 - `movimentacao-gn` e `producao-fdp-mar` deixam de ter ano e mês de corte fixos (junho/2026 e 2026): o catálogo vai até o mês corrente menos a defasagem de publicação (um mês) e ganha o ano novo sozinho, e o último período esperado leva `pending_publication`. Com isso, julho a novembro de 2026 de `movimentacao-gn` passam a ser coletados.
+- Fase de exploração: agosto a novembro de 2026 passam a ser coletados nos nove grupos. Depois do último mês literal de cada grupo, os meses vêm de uma regra (`<prefixo do grupo>-<mês abreviado>.csv`, nomes lidos da página da ANP, com a exceção de agosto dos processos sancionadores), até o mês corrente menos um mês; o último mês esperado leva `pending_publication`, e o ano novo aparece sem mexer no código.
 
 ## [2.18.0] - 2026-12-22
 

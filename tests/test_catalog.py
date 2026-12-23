@@ -16,6 +16,7 @@ from anp_fetcher.catalog_dados_abertos import (
     _mov_gn_entries_list,
     _pmqc_entries_list,
 )
+from anp_fetcher.catalog_fase_exploracao import _build_groups as _build_fase_exploracao
 from anp_fetcher.catalog_fase_producao import (
     _intervencoes_lista,
     _producao_mar_anuais,
@@ -760,8 +761,11 @@ def test_fase_exploracao_counts():
         "prorrogacoes-878": 41,
         "processos-sancionadores": 42,
     }
+    # só os meses literais (a data de 29/08/2026); o resto vem da regra
+    grupos = _build_fase_exploracao(dt.date(2026, 8, 29))
     for gid, count in expected.items():
-        assert len(GROUPS[gid]["entries"]) == count, gid
+        assert len(grupos[gid]) == count, gid
+        assert len(GROUPS[gid]["entries"]) >= count, gid
 
 
 def test_fase_exploracao_monthly_partition():
