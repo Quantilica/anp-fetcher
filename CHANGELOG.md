@@ -5,16 +5,16 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [2.19.0] - 2026-12-23
+
+### Adicionado
+
+- `anp discover` passa a relatar (`accumulated_differs` no `--json`, linhas `ACUMULADO` no texto) os arquivos acumulados dos dados abertos de vendas, processamento, biocombustíveis e importação/exportação cujo nome na página da ANP traz outro intervalo de anos que o do catálogo (`...-1990-2025.csv` republicado como `...-1990-2026.csv`). É só relatório: o `sync` segue baixando o nome do catálogo, e a diferença não entra em `has_changes`. Se a página de um grupo não puder ser lida, o motivo vai para `accumulated_errors` no `--json` (linha `Não consegui ler a página de <grupo>` no texto), sem derrubar o `discover`.
 
 ### Corrigido
 
 - `movimentacao-gn` e `producao-fdp-mar` deixam de ter ano e mês de corte fixos (junho/2026 e 2026): o catálogo vai até o mês corrente menos a defasagem de publicação (um mês) e ganha o ano novo sozinho, e o último período esperado leva `pending_publication`. Com isso, julho a novembro de 2026 de `movimentacao-gn` passam a ser coletados.
 - Fase de exploração: agosto a novembro de 2026 passam a ser coletados nos nove grupos. Depois do último mês literal de cada grupo, os meses vêm de uma regra (`<prefixo do grupo>-<mês abreviado>.csv`, nomes lidos da página da ANP, com a exceção de agosto dos processos sancionadores), até o mês corrente menos um mês; o último mês esperado leva `pending_publication`, e o ano novo aparece sem mexer no código.
-
-### Adicionado
-
-- `anp discover` passa a relatar (`accumulated_differs` no `--json`, linhas `ACUMULADO` no texto) os arquivos acumulados dos dados abertos de vendas, processamento, biocombustíveis e importação/exportação cujo nome na página da ANP traz outro intervalo de anos que o do catálogo (`...-1990-2025.csv` republicado como `...-1990-2026.csv`). É só relatório: o `sync` segue baixando o nome do catálogo, e a diferença não entra em `has_changes`.
 
 ## [2.18.0] - 2026-12-22
 
