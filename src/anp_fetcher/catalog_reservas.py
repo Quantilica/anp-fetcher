@@ -31,17 +31,23 @@ def _reserva_entry(year: int, filename: str) -> DatasetEntry:
     )
 
 
-def _reservas_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
-    """Boletim de cada ano de 2021 até o ano anterior ao corrente.
+# O BAR de um ano sai ao longo do ano seguinte: até o fim do mês de corte (estimativa,
+# não medida) o do ano anterior leva ``pending_publication`` e o 404 vira "ainda não
+# publicado". Passado o corte, o 404 volta a ser erro.
+_BAR_PUBLICATION_CUTOFF_MONTH = 8
 
-    O BAR de um ano sai no ano seguinte; o ainda não publicado dá 404, tratado
-    como pulado no sync.
-    """
+
+def _reservas_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    """Boletim de cada ano de 2021 até o ano anterior ao corrente."""
     today = today or dt.date.today()
     entries = [
         _reserva_entry(year, f"tabela-dados-bar-{year}.xlsx")
         for year in range(2021, max(2021, today.year - 1) + 1)
     ]
+    if today.month <= _BAR_PUBLICATION_CUTOFF_MONTH:
+        for entry in entries:
+            if entry["year"] == today.year - 1:
+                entry["pending_publication"] = True
     entries.append(_reserva_entry(2020, "tabela-de-dados-bar-2020.xlsx"))
     return entries
 

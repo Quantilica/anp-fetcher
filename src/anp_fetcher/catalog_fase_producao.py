@@ -12,6 +12,7 @@ listas literais verificadas no HTML do portal.
 import datetime as dt
 
 from ._catalog_base import (
+    PREVIOUS_YEAR_PENDING_CUTOFF_MONTH,
     DatasetEntry,
     GroupInfo,
     _annual,
@@ -46,20 +47,23 @@ _PM = f"{_PROD}/pm"
 def _producao_mar_anuais(today: dt.date | None = None) -> list[DatasetEntry]:
     """Um arquivo por ano de 2019 até o corrente (2024 tem nome próprio).
 
-    O ano corrente aparece desde janeiro; antes de a ANP publicá-lo dá 404,
-    tratado como pulado no sync.
+    O ano corrente aparece desde janeiro; antes de a ANP publicá-lo dá 404, que a
+    marca ``pending_publication`` da entrada trata como "ainda não publicado".
     """
     today = today or dt.date.today()
-    entries = [
-        _csv(
+    entries = []
+    for year in range(2019, max(2025, today.year) + 1):
+        if year == 2024:
+            continue
+        entry = _csv(
             "producao-mar",
             f"producao-mar-{year}",
             f"Produção em Mar — {year}",
             f"{_PM}/producao-mar-{year}.csv",
         )
-        for year in range(2019, max(2025, today.year) + 1)
-        if year != 2024
-    ]
+        if year == today.year:
+            entry["pending_publication"] = True
+        entries.append(entry)
     entries.append(
         _csv(
             "producao-mar",
@@ -99,6 +103,10 @@ for y1, y2 in (
 # ---------------------------------------------------------------------------
 _PT = f"{_PROD}/pt"
 
+# Trimestres encerrados mais recentes que ainda podem não estar publicados
+# (estimativa: a ANP publica o trimestre depois do fechamento, sem prazo fixo).
+_TERRA_PENDING_QUARTERS = 2
+
 
 def _terra_entry(year: int, quarter: int | None, filename: str) -> DatasetEntry:
     part = f"-{quarter:02d}" if quarter is not None else ""
@@ -120,8 +128,8 @@ def _terra_entry(year: int, quarter: int | None, filename: str) -> DatasetEntry:
 def _terra_entries(today: dt.date | None = None) -> list[DatasetEntry]:
     entries: list[DatasetEntry] = []
     # 2025 em diante: producao_por_poco_terra_{YYYY}_{N}_trim.csv. O ano
-    # corrente vai até o último trimestre encerrado; o que a ANP ainda não
-    # publicou dá 404, tratado como pulado no sync.
+    # corrente vai até o último trimestre encerrado; os dois últimos levam
+    # ``pending_publication``, porque a ANP pode ainda não os ter publicado.
     today = today or dt.date.today()
     for year in range(2025, max(2025, today.year) + 1):
         for quarter in range(1, _quarters_ended(today, year) + 1):
@@ -130,6 +138,8 @@ def _terra_entries(today: dt.date | None = None) -> list[DatasetEntry]:
                     year, quarter, f"producao_por_poco_terra_{year}_{quarter}_trim.csv"
                 )
             )
+    for entry in entries[-_TERRA_PENDING_QUARTERS:]:
+        entry["pending_publication"] = True
     # 2024: Q4 producao_por_poco_terra_trim_4.csv; Q1–Q3
     # producao-por-poco-terra-trim-{N}.csv
     entries.append(_terra_entry(2024, 4, "producao_por_poco_terra_trim_4.csv"))
@@ -337,29 +347,53 @@ def _situacao_pocos_lista(today: dt.date | None = None) -> list[DatasetEntry]:
 
 _situacao_pocos_entries = _situacao_pocos_lista()
 
-_sondas_entries = _annual(
-    "sondas-operacao",
-    _SOURCE,
-    "sondas-operacao",
-    "Sondas em Operação",
-    f"{_BASE}/informacoes-sobre-pocos/sondas_em_operacao_por_periodo_{{year}}.csv",
-    list(range(2013, max(2026, dt.date.today().year))),
-    "csv",
-)
+
+def _sondas_lista(today: dt.date | None = None) -> list[DatasetEntry]:
+    """Um arquivo por ano de 2013 até o ano anterior ao corrente.
+
+    O arquivo de um ano sai depois do fim dele: o do ano anterior leva
+    ``pending_publication`` (404 é "ainda não publicado") até o mês de corte;
+    depois, e nos mais antigos, o 404 é erro.
+    """
+    today = today or dt.date.today()
+    entries = _annual(
+        "sondas-operacao",
+        _SOURCE,
+        "sondas-operacao",
+        "Sondas em Operação",
+        f"{_BASE}/informacoes-sobre-pocos/sondas_em_operacao_por_periodo_{{year}}.csv",
+        list(range(2013, max(2026, today.year))),
+        "csv",
+    )
+    if today.month <= PREVIOUS_YEAR_PENDING_CUTOFF_MONTH:
+        for entry in entries:
+            if entry["year"] == today.year - 1:
+                entry["pending_publication"] = True
+    return entries
+
+
+_sondas_entries = _sondas_lista()
 
 
 def _intervencoes_lista(today: dt.date | None = None) -> list[DatasetEntry]:
-    """Um arquivo por biênio ímpar-par (2013-2014, 2015-2016, ...) até o corrente."""
+    """Um arquivo por biênio ímpar-par (2013-2014, 2015-2016, ...) até o corrente.
+
+    O biênio que começa no ano corrente leva ``pending_publication``: a ANP pode
+    ainda não ter aberto o arquivo.
+    """
     today = today or dt.date.today()
-    return [
-        _csv(
+    entries = []
+    for y1 in range(2013, max(2025, today.year) + 1, 2):
+        entry = _csv(
             "intervencoes-pocos",
             f"intervencoes-pocos-{y1}-{y1 + 1}",
             f"Intervenções em Poços — {y1} a {y1 + 1}",
             f"{_BASE}/informacoes-sobre-pocos/intervencao_em_pocos_{y1}-{y1 + 1}.csv",
         )
-        for y1 in range(2013, max(2025, today.year) + 1, 2)
-    ]
+        if y1 == today.year:
+            entry["pending_publication"] = True
+        entries.append(entry)
+    return entries
 
 
 _intervencoes_entries = _intervencoes_lista()

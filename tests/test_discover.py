@@ -432,14 +432,17 @@ def test_comando_discover_fail_on_change_e_atraso(monkeypatch, html):
 
 
 def test_comando_discover_mes_novo_no_texto(monkeypatch, html):
-    novo = f'<a href="{BASE}/2026/12-surpresa-glp.csv">x</a>'
+    # o mês corrente está fora do catálogo (a ANP o publica no mês seguinte)
+    hoje = dt.date.today()
+    novo = f'<a href="{BASE}/{hoje.year}/{hoje.month:02d}-surpresa-glp.csv">x</a>'
     monkeypatch.setattr(
         d, "_download_page", lambda client, url: html.replace("</ul>", novo + "</ul>")
     )
     r = CliRunner().invoke(plugin.app, ["discover"])
     assert r.exit_code == 0
     assert (
-        f"NOVO     shpc-glp-mensal 2026-12: {BASE}/2026/12-surpresa-glp.csv" in r.output
+        f"NOVO     shpc-glp-mensal {hoje.year}-{hoje.month:02d}: "
+        f"{BASE}/{hoje.year}/{hoje.month:02d}-surpresa-glp.csv" in r.output
     )
 
 

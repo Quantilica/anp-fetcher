@@ -4,6 +4,7 @@ import datetime as dt
 
 import pytest
 
+from anp_fetcher._catalog_base import _quarters_ended
 from anp_fetcher.catalog import (
     ALL_GROUP_KEYS,
     GROUPS,
@@ -12,6 +13,7 @@ from anp_fetcher.catalog import (
     resolve_group,
 )
 from anp_fetcher.catalog_dados_abertos import (
+    _fdp_mar_entries_list,
     _monthly_dates,
     _mov_gn_entries_list,
     _pmqc_entries_list,
@@ -22,6 +24,7 @@ from anp_fetcher.catalog_fase_producao import (
     _producao_mar_anuais,
     _producao_zona_entries,
     _situacao_pocos_lista,
+    _sondas_lista,
     _terra_entries,
 )
 from anp_fetcher.catalog_reservas import _reservas_entries_list
@@ -717,14 +720,19 @@ def test_producao_poco_abertos_catalog():
 
 
 def test_producao_fdp_mar_catalog():
-    entries = GROUPS["producao-fdp-mar"]["entries"]
+    # contagem do catálogo de 23/12/2026; o relógio entra por argumento
+    entries = _fdp_mar_entries_list(dt.date(2026, 12, 23))
     assert len(entries) == 18
     assert all(e["ext"] == "csv" for e in entries)
+    assert GROUPS["producao-fdp-mar"]["entries"][0]["group"] == "producao-fdp-mar"
 
 
 def test_producao_fdp_terra_catalog():
     entries = GROUPS["producao-fdp-terra"]["entries"]
-    assert len(entries) == 107
+    # 106 até 2025 e consolidados; de 2026 em diante, um por trimestre encerrado
+    hoje = dt.date.today()
+    recentes = sum(_quarters_ended(hoje, y) for y in range(2026, hoje.year + 1))
+    assert len(entries) == 106 + recentes
     assert all(e["ext"] == "csv" for e in entries)
 
 
@@ -740,7 +748,11 @@ def test_expansao_groups_catalog():
     assert len(GROUPS["fiscalizacao-conteudo-local"]["entries"]) == 7
     assert len(GROUPS["aditamento-conteudo-local"]["entries"]) == 1
     assert len(GROUPS["acervo-dados-tecnicos"]["entries"]) == 15
-    assert len(GROUPS["amostras-rochas-fluidos"]["entries"]) == 24
+    # 24 em 2026; o catálogo ganha um depositárias e um consolidação por ano novo
+    hoje = dt.date.today()
+    assert len(GROUPS["amostras-rochas-fluidos"]["entries"]) == 24 + 2 * max(
+        0, hoje.year - 2026
+    )
     assert len(GROUPS["pdi"]["entries"]) == 5
 
 
@@ -985,8 +997,9 @@ def test_fase_producao_snapshots():
     assert len(GROUPS["plataformas-operacao"]["entries"]) == 1
     assert len(GROUPS["campos-producao"]["entries"]) == 4
     assert len(GROUPS["situacao-pocos"]["entries"]) == 1
-    assert len(GROUPS["sondas-operacao"]["entries"]) == 13
-    assert len(GROUPS["intervencoes-pocos"]["entries"]) == 7
+    # contagem de 23/12/2026; o relógio entra por argumento
+    assert len(_sondas_lista(dt.date(2026, 12, 23))) == 13
+    assert len(_intervencoes_lista(dt.date(2026, 12, 23))) == 7
     assert len(GROUPS["previsao-pat-pap"]["entries"]) == 4
     assert len(GROUPS["atividades-investimentos"]["entries"]) == 2
     for gid in (
@@ -1001,8 +1014,12 @@ def test_fase_producao_snapshots():
 
 
 def test_sondas_operacao_annual():
-    years = {e["year"] for e in GROUPS["sondas-operacao"]["entries"]}
+    years = {e["year"] for e in _sondas_lista(dt.date(2026, 12, 23))}
     assert years == set(range(2013, 2026))
+    # o ano anterior ao corrente entra sozinho, sem editar o catálogo
+    assert {e["year"] for e in _sondas_lista(dt.date(2027, 1, 15))} == set(
+        range(2013, 2027)
+    )
 
 
 def test_intervencoes_biennial_names():

@@ -8,7 +8,8 @@ import pytest
 from quantilica.core.http import HttpStatusError
 from typer.testing import CliRunner
 
-from anp_fetcher import alerts, plugin
+from anp_fetcher import alerts, catalog, plugin
+from anp_fetcher.catalog_reservas import _reservas_entries_list
 
 
 def _item(group, action, reason, year=None):
@@ -135,6 +136,12 @@ def test_sync_grupo_morto_pode_ficar_so_no_aviso(tmp_path, monkeypatch):
 
 def test_sync_completo_detecta_grupo_inteiro_em_404(tmp_path, monkeypatch):
     monkeypatch.delenv("ANP_DEAD_GROUP_EXIT", raising=False)
+    # catálogo de dezembro de 2026, sem entrada pendente (o relógio real não decide)
+    monkeypatch.setitem(
+        catalog.GROUPS["reservas-nacionais"],
+        "entries",
+        _reservas_entries_list(dt.date(2026, 12, 23)),
+    )
 
     def fake_download(self, entry, output_dir, **kwargs):
         raise HttpStatusError(entry["url"], 404)

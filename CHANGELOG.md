@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Corrigido
+
+- **Catálogos sem ano final fixo, para a virada para 2027 e as seguintes.** `producao-fdp-terra` passa a gerar por regra os trimestres encerrados de 2026 em diante (parava no 1º trimestre de 2026; o id e a URL dele não mudam). Arquivos que a ANP publica depois do fim do período entram como `pending_publication` (o 404 vira "ainda não publicado" e não derruba a coleta): `producao-mar` do ano corrente, os dois últimos trimestres de `producao-terra`, `sondas-operacao` do ano anterior até junho, o biênio novo de `intervencoes-pocos`, o BAR de `reservas-nacionais` do ano anterior até agosto. `arf-depositarias` e `arf-consolidacao` passam a incluir o ano novo sem editar o catálogo.
+- **Acumulados com o intervalo de anos no nome** (`...-1990-2025.csv`) ganham como reserva (`fallback_urls`) os nomes com o ano final mais novo, até o ano corrente: se a ANP republicar o arquivo como `...-1990-2026.csv` e o nome antigo der 404, o `sync` baixa o novo, no mesmo arquivo do acervo e com o mesmo id. O nome confirmado segue sendo o principal, e `anp discover` continua relatando a diferença.
+- Um teste passa a recusar ano final literal em `catalog*.py`, e os testes de contagem deixam de depender do ano do relógio.
+
 ## [2.19.0] - 2026-12-23
 
 ### Adicionado

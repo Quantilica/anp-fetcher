@@ -118,3 +118,9 @@ def _quarters_ended(today: dt.date, year: int) -> int:
     if year > today.year:
         return 0
     return (today.month - 1) // 3
+
+
+# Arquivos anuais que a ANP publica depois do fim do ano: o do ano anterior leva
+# ``pending_publication`` até o fim deste mês (estimativa, não medida); passado o
+# corte, o 404 nele volta a ser erro.
+PREVIOUS_YEAR_PENDING_CUTOFF_MONTH = 6
