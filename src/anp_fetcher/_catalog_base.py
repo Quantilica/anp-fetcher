@@ -101,6 +101,16 @@ def _last_published_month(today: dt.date, year: int, *, lag_months: int) -> int:
     return max(0, today.month - lag_months)
 
 
+def _last_expected_period(today: dt.date, *, lag_months: int) -> tuple[int, int]:
+    """(ano, mês) do último período mensal que deveria estar publicado em ``today``.
+
+    É o mês de ``today`` menos ``lag_months``; passa para dezembro do ano anterior
+    quando a conta cruza a virada.
+    """
+    index = today.year * 12 + (today.month - 1) - lag_months
+    return index // 12, index % 12 + 1
+
+
 def _quarters_ended(today: dt.date, year: int) -> int:
     """Trimestres (0-4) de ``year`` que já terminaram em ``today``."""
     if year < today.year:

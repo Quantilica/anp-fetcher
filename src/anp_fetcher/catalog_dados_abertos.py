@@ -6,7 +6,13 @@ Covers all datasets published under "dados abertos" at the ANP website.
 import datetime as dt
 from collections.abc import Callable
 
-from ._catalog_base import DatasetEntry, GroupInfo, _last_published_month, _static
+from ._catalog_base import (
+    DatasetEntry,
+    GroupInfo,
+    _last_expected_period,
+    _last_published_month,
+    _static,
+)
 
 _SOURCE = "dados-abertos"
 _BASE = "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos"
@@ -1155,8 +1161,8 @@ _MOV_GN_BASE = (
 
 def _mov_gn_url(year: int, month: int) -> str:
     m_name = _PT_LOWER[month]
-    if year == 2026:
-        return f"{_MOV_GN_BASE}/2026/gn_{m_name}_2026.csv"
+    if year >= 2026:
+        return f"{_MOV_GN_BASE}/{year}/gn_{m_name}_{year}.csv"
     elif year == 2025:
         if month in (1, 2):
             return f"{_MOV_GN_BASE}/2025/gn-{m_name}.csv"
@@ -1177,21 +1183,38 @@ def _mov_gn_url(year: int, month: int) -> str:
         return f"{_MOV_GN_BASE}/2021/gn-{m_name}-2021.csv"
 
 
-_mov_gn_entries: list[DatasetEntry] = []
-for _y in range(2021, 2027):
-    _max_m = 6 if _y == 2026 else 12
-    for _m in range(1, _max_m + 1):
-        _mov_gn_entries.append(
-            _mon_entry(
+_MOV_GN_PUBLICATION_LAG_MONTHS = 1  # nov/2026 estava publicado em 23/12/2026
+
+
+def _mov_gn_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    """Meses de 2021 até ``hoje - defasagem``; o último leva ``pending_publication``.
+
+    O mês ainda não publicado dá 404, que o sync trata como "ainda não publicado".
+    """
+    today = today or dt.date.today()
+    pending = _last_expected_period(today, lag_months=_MOV_GN_PUBLICATION_LAG_MONTHS)
+    entries: list[DatasetEntry] = []
+    for year in range(2021, today.year + 1):
+        last = _last_published_month(
+            today, year, lag_months=_MOV_GN_PUBLICATION_LAG_MONTHS
+        )
+        for month in range(1, last + 1):
+            entry = _mon_entry(
                 "movimentacao-gn",
                 "movimentacao-gn",
                 "Movimentação de gás natural em gasodutos",
-                _y,
-                _m,
-                _mov_gn_url(_y, _m),
+                year,
+                month,
+                _mov_gn_url(year, month),
                 "csv",
             )
-        )
+            if (year, month) == pending:
+                entry["pending_publication"] = True
+            entries.append(entry)
+    return entries
+
+
+_mov_gn_entries: list[DatasetEntry] = _mov_gn_entries_list()
 
 # ---------------------------------------------------------------------------
 # tancagem — Tancagem do Abastecimento Nacional de Combustíveis
@@ -1725,28 +1748,35 @@ _FDP_BASE = (
 _FDP_MAR_BASE = f"{_FDP_BASE}/pm"
 
 
-def _fdp_mar_entries_list() -> list[DatasetEntry]:
+_FDP_MAR_FIRST_YEAR = 2019
+_FDP_MAR_MIN_LAST_YEAR = 2026  # último ano do histórico fixo do catálogo
+
+
+def _fdp_mar_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    today = today or dt.date.today()
     entries = []
-    # 2026-2019: anual
-    for y in range(2019, 2027):
+    # 2019 até o ano corrente: anual. O do ano corrente pode ainda não existir
+    # (``pending_publication``: o 404 vira "ainda não publicado").
+    for y in range(_FDP_MAR_FIRST_YEAR, max(_FDP_MAR_MIN_LAST_YEAR, today.year) + 1):
         if y == 2024:
             url = f"{_FDP_MAR_BASE}/producao_por_poco_2024.csv"
         else:
             url = f"{_FDP_MAR_BASE}/producao-mar-{y}.csv"
-        entries.append(
-            DatasetEntry(
-                id=f"producao-fdp-mar-{y}",
-                base_id="producao-fdp-mar",
-                name=f"Produção em mar — {y}",
-                url=url,
-                ext="csv",
-                group="producao-fdp-mar",
-                source=_SOURCE,
-                year=y,
-                semester=None,
-                month=None,
-            )
+        entry = DatasetEntry(
+            id=f"producao-fdp-mar-{y}",
+            base_id="producao-fdp-mar",
+            name=f"Produção em mar — {y}",
+            url=url,
+            ext="csv",
+            group="producao-fdp-mar",
+            source=_SOURCE,
+            year=y,
+            semester=None,
+            month=None,
         )
+        if y == today.year:
+            entry["pending_publication"] = True
+        entries.append(entry)
 
     # Consolidated ranges
     consolidations = [

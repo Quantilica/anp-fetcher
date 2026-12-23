@@ -11,7 +11,11 @@ from anp_fetcher.catalog import (
     list_datasets,
     resolve_group,
 )
-from anp_fetcher.catalog_dados_abertos import _monthly_dates, _pmqc_entries_list
+from anp_fetcher.catalog_dados_abertos import (
+    _monthly_dates,
+    _mov_gn_entries_list,
+    _pmqc_entries_list,
+)
 from anp_fetcher.catalog_fase_producao import (
     _intervencoes_lista,
     _producao_mar_anuais,
@@ -640,8 +644,9 @@ def test_no_duplicate_ids():
 
 
 def test_movimentacao_gn_catalog():
-    entries = GROUPS["movimentacao-gn"]["entries"]
+    entries = _mov_gn_entries_list(dt.date(2026, 7, 14))
     assert len(entries) == 66  # 12 * 5 + 6
+    assert len(GROUPS["movimentacao-gn"]["entries"]) >= 66
     assert all(e["ext"] == "csv" for e in entries)
     assert all(e["month"] is not None for e in entries)
 
