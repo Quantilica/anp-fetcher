@@ -37,7 +37,7 @@ import datetime as dt
 import logging
 import re
 import time
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from html.parser import HTMLParser
@@ -586,7 +586,7 @@ def _accumulated_key(url: str) -> tuple[str, str, str, int] | None:
 
 
 def accumulated_differs(
-    pages: dict[str, Iterable[str]], catalog: Iterable[DatasetEntry]
+    pages: Mapping[str, Iterable[str]], catalog: Iterable[DatasetEntry]
 ) -> list[dict[str, Any]]:
     """Arquivos acumulados do catálogo que a página lista com outro intervalo no nome.
 
@@ -639,7 +639,7 @@ def discover(
     catalog: Iterable[DatasetEntry] | None = None,
     today: dt.date | None = None,
     client: Any | None = None,
-    accumulated_pages: dict[str, Iterable[str]] | None = None,
+    accumulated_pages: Mapping[str, Iterable[str]] | None = None,
 ) -> DiscoverReport:
     """Compara os links da página com o catálogo estático do SHPC mensal.
 
