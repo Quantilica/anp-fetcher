@@ -284,6 +284,13 @@ def discover_cmd(
                 "presumido pelo catálogo (o sync usa o nome da página; detalhes em "
                 "--json)."
             )
+        for item in report.accumulated_differs:
+            _out(
+                f"ACUMULADO {item['group']} {item['id']}: catálogo "
+                f"{item['catalogo']} / página {item['pagina']}"
+            )
+        for group, motivo in report.accumulated_errors.items():
+            _out(f"Não consegui ler a página de {group}: {motivo}")
         if not report.has_changes:
             _out("Sem novidades em relação ao catálogo.")
     if fail_on_change and report.has_changes:

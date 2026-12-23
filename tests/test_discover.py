@@ -683,3 +683,141 @@ def test_discovery_disabled_so_vale_dentro_do_bloco(monkeypatch, html):
     with d.discovery_disabled():
         assert d.entries_for_group("shpc-glp-mensal", entries) == entries
     assert d.entries_for_group("shpc-glp-mensal", entries) != entries
+
+
+# --- arquivos acumulados (intervalo de anos no nome) ------------------------
+
+_DA = "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos"
+_VDPB = f"{_DA}/arquivos-vendas-de-derivados-de-petroleo-e-biocombustiveis"
+
+
+def _pagina(*nomes, pasta=_VDPB):
+    return "<ul>" + "".join(f'<li><a href="{pasta}/{n}">x</a></li>' for n in nomes)
+
+
+def _catalogo_acumulado():
+    return [e for e in list_datasets("vdpb-abertos") if "-1990-2025." in e["url"]]
+
+
+def test_acumulado_com_o_nome_do_catalogo_na_pagina_nao_difere():
+    entrada = _catalogo_acumulado()[0]
+    pagina = d.extract_hrefs(_pagina(entrada["url"].rsplit("/", 1)[1]), base_url=_VDPB)
+    assert d.accumulated_differs({"vdpb-abertos": pagina}, [entrada]) == []
+
+
+def test_acumulado_republicado_com_o_ano_novo_aparece_como_diferenca():
+    entrada = _catalogo_acumulado()[0]
+    pasta, _, nome = entrada["url"].rpartition("/")
+    novo = nome.replace("-1990-2025.", "-1990-2026.")
+    pagina = d.extract_hrefs(_pagina(novo, pasta=pasta), base_url=_VDPB)
+    achado = d.accumulated_differs({"vdpb-abertos": pagina}, [entrada])
+    assert achado == [
+        {
+            "group": "vdpb-abertos",
+            "id": entrada["id"],
+            "catalogo": entrada["url"],
+            "pagina": f"{pasta}/{novo}",
+        }
+    ]
+
+
+def test_acumulado_ausente_da_pagina_sem_irmao_nao_e_diferenca():
+    # outro arquivo, de outro prefixo: não é renomeação deste
+    entrada = _catalogo_acumulado()[0]
+    pagina = d.extract_hrefs(_pagina("outra-coisa-1990-2026.csv"), base_url=_VDPB)
+    assert d.accumulated_differs({"vdpb-abertos": pagina}, [entrada]) == []
+
+
+def test_acumulado_irmao_que_o_catalogo_ja_conhece_nao_conta():
+    # pb-abertos: o 2005-2023 e o 2024-2026 têm o mesmo prefixo e estão no catálogo
+    entradas = [
+        e for e in list_datasets("pb-abertos") if "producao-biodiesel-m3-" in e["url"]
+    ]
+    assert len(entradas) == 2
+    nomes = [e["url"].rsplit("/", 1)[1] for e in entradas]
+    pasta = entradas[0]["url"].rsplit("/", 1)[0]
+    pagina = d.extract_hrefs(_pagina(*nomes, pasta=pasta), base_url=_VDPB)
+    assert d.accumulated_differs({"pb-abertos": pagina}, entradas) == []
+    # só o 2024-2026 sumiu e virou 2024-2027: uma diferença, só dele
+    pagina = d.extract_hrefs(
+        _pagina(nomes[0], "producao-biodiesel-m3-2024-2027.csv", pasta=pasta),
+        base_url=_VDPB,
+    )
+    achado = d.accumulated_differs({"pb-abertos": pagina}, entradas)
+    assert [a["id"] for a in achado] == [
+        e["id"] for e in entradas if "2024-2026" in e["url"]
+    ]
+
+
+def test_acumulado_grupo_fora_das_paginas_lidas_e_ignorado():
+    assert d.accumulated_differs({}, _catalogo_acumulado()) == []
+
+
+def test_discover_relata_acumulado_sem_mudar_has_changes(html):
+    entrada = _catalogo_acumulado()[0]
+    pasta, _, nome = entrada["url"].rpartition("/")
+    pagina = d.extract_hrefs(
+        _pagina(nome.replace("-2025.", "-2026."), pasta=pasta), base_url=_VDPB
+    )
+    rel = d.discover(
+        d.extract_links(html),
+        today=dt.date(2026, 11, 3),
+        accumulated_pages={"vdpb-abertos": pagina},
+    )
+    assert [a["id"] for a in rel.accumulated_differs] == [entrada["id"]]
+    assert rel.has_changes is False
+    assert rel.to_dict()["accumulated_differs"]
+
+
+def test_discover_sem_paginas_acumuladas_nao_consulta_a_rede(html):
+    # com os links já em mãos, nada de baixar as páginas dos acumulados
+    rel = d.discover(d.extract_links(html), today=dt.date(2026, 11, 3))
+    assert rel.accumulated_differs == [] and rel.accumulated_errors == {}
+
+
+def test_discover_baixa_as_paginas_acumuladas_e_uma_que_falha_nao_derruba(
+    monkeypatch, html
+):
+    entrada = _catalogo_acumulado()[0]
+    pasta, _, nome = entrada["url"].rpartition("/")
+    vdpb = _pagina(nome.replace("-2025.", "-2026."), pasta=pasta)
+    baixadas = []
+
+    def baixa(client, url):
+        baixadas.append(url)
+        if url == d.SHPC_PAGE_URL:
+            return html
+        if url == d.ACCUMULATED_PAGES["vdpb-abertos"]:
+            return vdpb
+        raise OSError("fora do ar")
+
+    monkeypatch.setattr(d, "_download_page", baixa)
+    rel = d.discover(today=dt.date(2026, 11, 3))
+    assert sorted(baixadas) == sorted([d.SHPC_PAGE_URL, *d.ACCUMULATED_PAGES.values()])
+    assert [a["id"] for a in rel.accumulated_differs] == [entrada["id"]]
+    assert sorted(rel.accumulated_errors) == ["ie-abertos", "pb-abertos", "pp-abertos"]
+    assert "fora do ar" in rel.accumulated_errors["pp-abertos"]
+
+
+def test_paginas_acumuladas_cobrem_grupos_do_catalogo_com_intervalo_no_nome():
+    for grupo in d.ACCUMULATED_PAGES:
+        assert any(d._accumulated_key(e["url"]) for e in list_datasets(grupo)), grupo
+
+
+def test_comando_discover_mostra_acumulado_no_texto(monkeypatch, html):
+    entrada = _catalogo_acumulado()[0]
+    pasta, _, nome = entrada["url"].rpartition("/")
+    novo = nome.replace("-2025.", "-2026.")
+
+    def baixa(client, url):
+        if url == d.ACCUMULATED_PAGES["vdpb-abertos"]:
+            return _pagina(novo, pasta=pasta)
+        return html
+
+    monkeypatch.setattr(d, "_download_page", baixa)
+    r = CliRunner().invoke(plugin.app, ["discover"])
+    assert r.exit_code == 0, r.output
+    assert (
+        f"ACUMULADO vdpb-abertos {entrada['id']}: catálogo {entrada['url']}" in r.output
+    )
+    assert f"página {pasta}/{novo}" in r.output
