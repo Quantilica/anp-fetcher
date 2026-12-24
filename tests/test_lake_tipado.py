@@ -106,6 +106,16 @@ def _exemplo(campo: Any) -> str:
     raise AssertionError(tipo)
 
 
+def _cabecalhos(campo: Any) -> list[str]:
+    """Os cabeçalhos da fonte do campo: um, ou os dois primeiros anos de uma série."""
+    if campo.anos is None:
+        return [campo.nome_na_fonte[0]]
+    return [
+        campo.nome_na_fonte[0].replace("{ano}", str(ano))
+        for ano in (campo.anos[0], campo.anos[0] + 1)
+    ]
+
+
 def _escrever(tmp_path: Path, dataset_id: str, quadro: pl.DataFrame) -> Path:
     contract = contrato(dataset_id)
     bruto = tmp_path / "bruto.csv"
@@ -157,8 +167,14 @@ def test_contrato_valido_com_descricao_e_nomes_do_lake(dataset_id: str) -> None:
 
 @pytest.mark.parametrize("dataset_id", DATASETS)
 def test_parquet_tipado_de_cada_dataset(dataset_id: str, tmp_path: Path) -> None:
-    contract = contrato(dataset_id)
-    quadro = pl.DataFrame({c.nome_na_fonte[0]: [_exemplo(c)] for c in contract.fields})
+    quadro = pl.DataFrame(
+        {
+            cabecalho: [_exemplo(c)]
+            for c in contrato(dataset_id).fields
+            for cabecalho in _cabecalhos(c)
+        }
+    )
+    contract = contrato(dataset_id).resolve(quadro.columns)
     destino = _escrever(tmp_path, dataset_id, quadro)
     arquivo = next(destino.rglob("*.parquet"))
     esquema = pq.ParquetFile(arquivo).schema_arrow

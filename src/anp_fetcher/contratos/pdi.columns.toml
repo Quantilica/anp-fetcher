@@ -40,75 +40,13 @@ tipo = "string"
 descricao = "Nome da empresa petrolífera."
 
 [[coluna]]
-nome = "valor_aporte_2019"
-nome_na_fonte = ["2019"]
+nome = "valor_aporte_{ano}"
+nome_na_fonte = ["{ano}"]
+anos = [2019, 2099]
 tipo = "decimal(20,2)"
 separador_decimal = ","
 sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2019 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2020"
-nome_na_fonte = ["2020"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2020 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2021"
-nome_na_fonte = ["2021"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2021 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2022"
-nome_na_fonte = ["2022"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2022 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2023"
-nome_na_fonte = ["2023"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2023 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2024"
-nome_na_fonte = ["2024"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2024 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2025"
-nome_na_fonte = ["2025"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2025 (aporte do ano); R$ - é zero aportado e fica nulo."
-unidade = "R$"
-
-[[coluna]]
-nome = "valor_aporte_2026"
-nome_na_fonte = ["2026"]
-tipo = "decimal(20,2)"
-separador_decimal = ","
-sentinelas = ["-"]
-descricao = "Valor aportado pela empresa em 2026 (aporte do ano); R$ - é zero aportado e fica nulo."
+descricao = "Valor aportado pela empresa em {ano} (aporte do ano); R$ - é zero aportado e fica nulo."
 unidade = "R$"
 
 [[coluna]]

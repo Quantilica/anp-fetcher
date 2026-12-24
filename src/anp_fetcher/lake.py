@@ -1796,7 +1796,7 @@ def _sem_prefixo_moeda(frame: pl.DataFrame, contract: DataContract) -> pl.DataFr
     """
     numericos = {
         fold_name(nome)
-        for f in contract.fields
+        for f in contract.resolve(frame.columns).fields
         if f.tipo == "float64" or (f.tipo or "").startswith("decimal")
         for nome in f.source_names
     }

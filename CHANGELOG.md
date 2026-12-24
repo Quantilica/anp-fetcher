@@ -5,6 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- **Colunas por ano declaradas como série.** Os contratos de colunas de `ie`, `pp`, `vdpb-historico`, `ppg-historico`, `pb` e `pdi` declaravam uma entrada por ano (`ANO 2000` a `ANO 2026`; `2019` a `2026` no `pdi`) e a conversão falharia com "colunas da fonte que o contrato não declara" quando a ANP publicasse o ano seguinte. Cada contrato passa a ter uma única entrada de série (`anos = [2000, 2099]`, `[2005, 2099]` no `pb` e `[2019, 2099]` no `pdi`, com o marcador `{ano}` no nome, no cabeçalho da fonte e na descrição): a coluna de cada ano novo entra sozinha, na posição da série, e um ano fora da faixa falha com o nome da coluna e a faixa. O Parquet gerado hoje não muda (mesmo esquema e mesmos dados, conferidos contra os arquivos reais dos seis datasets); só muda o `quantilica.contract.sha256` do rodapé, e por isso o `convert` sem `--force` regrava uma vez os arquivos desses seis datasets. `contract_version` continua em 2.
+- O piso do extra `analysis` sobe a `quantilica-analytics>=0.25.0` e o de `quantilica-core` (e de `quantilica-core[docs]`, usado nos testes) a `>=0.39.0`, as versões que entendem a série anual no contrato de colunas. Com versões anteriores, a leitura dos contratos falha com `chaves desconhecidas ['anos']`.
+
 ## [2.19.1] - 2026-12-23
 
 ### Corrigido
