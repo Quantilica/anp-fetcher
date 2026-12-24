@@ -299,7 +299,12 @@ def test_guarda_pega_ano_final_literal() -> None:
 
 @pytest.mark.parametrize(
     "arquivo",
-    sorted(Path(cda.__file__).parent.glob("catalog*.py")),
+    sorted(
+        {
+            *Path(cda.__file__).parent.glob("catalog*.py"),
+            *Path(cda.__file__).parent.glob("_catalog*.py"),
+        }
+    ),
     ids=lambda p: p.name,
 )
 def test_nenhum_ano_final_literal_nos_catalogos(arquivo: Path) -> None:

@@ -4,17 +4,21 @@ Covers all datasets published under "dados abertos" at the ANP website.
 """
 
 import datetime as dt
-import re
 from collections.abc import Callable
+from functools import partial
 
 from ._catalog_base import (
-    PREVIOUS_YEAR_PENDING_CUTOFF_MONTH,
     DatasetEntry,
     GroupInfo,
     _last_expected_period,
     _last_published_month,
-    _quarters_ended,
     _static,
+)
+from ._catalog_virada import (
+    add_range_fallbacks,
+    arf_consolidacao_lista,
+    arf_depositarias_lista,
+    fdp_terra_recent,
 )
 
 _SOURCE = "dados-abertos"
@@ -1821,41 +1825,7 @@ _fdp_mar_entries = _fdp_mar_entries_list()
 _FDP_TERRA_BASE = f"{_FDP_BASE}/pt"
 
 
-# Trimestres encerrados mais recentes que ainda podem não estar publicados
-# (estimativa: a ANP publica o trimestre depois do fechamento, sem prazo fixo).
-_FDP_TERRA_PENDING_QUARTERS = 2
-_FDP_TERRA_RULE_FROM_YEAR = 2026  # primeiro ano gerado por regra (antes, literal)
-
-
-def _fdp_terra_recent(today: dt.date) -> list[DatasetEntry]:
-    """Trimestres de 2026 em diante, do mais novo ao mais antigo.
-
-    Um por trimestre encerrado (``producao_por_poco_terra_{ano}_{N}_trim.csv``); os
-    dois mais novos levam ``pending_publication``.
-    """
-    entries = []
-    for year in range(
-        max(_FDP_TERRA_RULE_FROM_YEAR, today.year), _FDP_TERRA_RULE_FROM_YEAR - 1, -1
-    ):
-        for q in range(_quarters_ended(today, year), 0, -1):
-            entries.append(
-                DatasetEntry(
-                    id=f"producao-fdp-terra-{year}-q{q}",
-                    base_id="producao-fdp-terra",
-                    name=f"Produção em terra — {q}º trim. {year}",
-                    url=f"{_FDP_TERRA_BASE}/{year}/"
-                    f"producao_por_poco_terra_{year}_{q}_trim.csv",
-                    ext="csv",
-                    group="producao-fdp-terra",
-                    source=_SOURCE,
-                    year=year,
-                    semester=None,
-                    month=q * 3,
-                )
-            )
-    for entry in entries[:_FDP_TERRA_PENDING_QUARTERS]:
-        entry["pending_publication"] = True
-    return entries
+_fdp_terra_recent = partial(fdp_terra_recent, base_url=_FDP_TERRA_BASE, source=_SOURCE)
 
 
 def _fdp_terra_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
@@ -2373,37 +2343,9 @@ _arf_depositarias = (
 )
 
 
-def _arf_consolidacao_lista(today: dt.date | None = None) -> list[DatasetEntry]:
-    """Consolidação do acervo de cada ano, do mais novo (até o anterior a ``today``).
-
-    O arquivo de um ano sai depois do fim dele: o do ano anterior leva
-    ``pending_publication`` (404 é "ainda não publicado") até o mês de corte; 2025 e
-    antes, e passado o corte, o 404 é erro.
-    """
-    today = today or dt.date.today()
-    entries = []
-    for y in range(max(2025, today.year - 1), 2016, -1):
-        entry = _static(
-            "amostras-rochas-fluidos",
-            _SOURCE,
-            f"arf-consolidacao-{y}",
-            f"Consolidação de amostras de rochas e fluidos — {y}",
-            f"{_arf_acervo}/2019-consolidacao.zip"
-            if y == 2019
-            else f"{_arf_acervo}/2018-consolidacao.zip"
-            if y == 2018
-            else f"{_arf_acervo}/consolidacao-{y}.zip",
-            "zip",
-        )
-        if (
-            y > 2025
-            and y == today.year - 1
-            and today.month <= PREVIOUS_YEAR_PENDING_CUTOFF_MONTH
-        ):
-            entry["pending_publication"] = True
-        entries.append(entry)
-    return entries
-
+_arf_consolidacao_lista = partial(
+    arf_consolidacao_lista, source=_SOURCE, acervo=_arf_acervo
+)
 
 _arf_consolidacao: list[DatasetEntry] = _arf_consolidacao_lista() + [
     _static(
@@ -2441,29 +2383,9 @@ _arf_consolidacao: list[DatasetEntry] = _arf_consolidacao_lista() + [
 ]
 
 
-def _arf_depositarias_lista(today: dt.date | None = None) -> list[DatasetEntry]:
-    """Valores das fiéis depositárias de 2016 ao ano de ``today``, o mais novo antes.
-
-    O do ano corrente leva ``pending_publication``: a ANP pode ainda não o ter aberto.
-    """
-    today = today or dt.date.today()
-    entries = []
-    for y in range(max(2026, today.year), 2015, -1):
-        entry = _static(
-            "amostras-rochas-fluidos",
-            _SOURCE,
-            f"arf-depositarias-{y}",
-            f"Valores praticados pelas fiéis depositárias (SAAs) — {y}",
-            f"{_arf_depositarias}/valores-depositarias-saas-2021-1.zip"
-            if y == 2021
-            else f"{_arf_depositarias}/valores-depositarias-saas-{y}.zip",
-            "zip",
-        )
-        if y == today.year:
-            entry["pending_publication"] = True
-        entries.append(entry)
-    return entries
-
+_arf_depositarias_lista = partial(
+    arf_depositarias_lista, source=_SOURCE, depositarias=_arf_depositarias
+)
 
 _arf_dep_entries: list[DatasetEntry] = _arf_depositarias_lista()
 
@@ -2524,62 +2446,7 @@ _pdi_entries: list[DatasetEntry] = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Arquivos acumulados: o intervalo de anos vai no nome
-# ---------------------------------------------------------------------------
-
-# ``<prefixo>-AAAA-AAAA.<ext>`` (``vendas-combustiveis-m3-1990-2025.csv``). Quando
-# a ANP republica o acumulado com o ano novo, o nome troca o ano final e o antigo
-# deixa de existir (404). O catálogo guarda o nome confirmado e, como reserva, os
-# nomes com o ano final mais novo, até o ano de hoje: o 404 do nome confirmado leva
-# ao próximo, sem mudar o id nem o nome do arquivo no acervo. ``anp discover``
-# continua relatando o nome novo (``accumulated_differs``).
-_ACCUMULATED_NAME = re.compile(
-    r"^(?P<head>.+[-_])(?P<start>\d{4})-(?P<end>\d{4})(?P<ext>\.[A-Za-z0-9]+)$"
-)
-
-
-def add_range_fallbacks(
-    entries: list[DatasetEntry], today: dt.date | None = None
-) -> list[DatasetEntry]:
-    """Acrescenta, às entradas acumuladas abertas, os nomes de ano final mais novo.
-
-    Uma entrada está aberta quando nenhuma outra de mesmo prefixo e extensão tem ano
-    final maior (``2005-2023`` fica fechada ao lado de ``2024-2026``) e o ano final
-    dela é o mais novo da lista ou o anterior a ele (séries históricas encerradas,
-    como ``1947-1989``, ficam de fora). Para uma aberta com ano final ``E``, entram
-    em ``fallback_urls`` os nomes ``E+1`` até o ano de ``today``, do mais novo ao
-    mais antigo. Altera ``entries`` no lugar.
-
-    Returns:
-        A própria lista ``entries``.
-    """
-    today = today or dt.date.today()
-    parsed = {}
-    latest: dict[tuple[str, str], int] = {}
-    for entry in entries:
-        match = _ACCUMULATED_NAME.match(entry["url"])
-        if match is not None:
-            parsed[entry["id"]] = match
-            key = (match["head"], match["ext"])
-            latest[key] = max(latest.get(key, 0), int(match["end"]))
-    newest = max((int(m["end"]) for m in parsed.values()), default=0)
-    for entry in entries:
-        match = parsed.get(entry["id"])
-        if match is None:
-            continue
-        end = int(match["end"])
-        if end < latest[(match["head"], match["ext"])] or end < newest - 1:
-            continue
-        names = [
-            f"{match['head']}{match['start']}-{year}{match['ext']}"
-            for year in range(today.year, end, -1)
-        ]
-        if names:
-            entry["fallback_urls"] = [*entry.get("fallback_urls", []), *names]
-    return entries
-
-
+# Arquivos acumulados com o intervalo de anos no nome ganham os nomes de reserva.
 for _accumulated in (
     _vdpb_abertos_entries,
     _pp_abertos_entries,
