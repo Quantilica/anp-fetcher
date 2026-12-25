@@ -60,7 +60,7 @@ EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 VERSAO_DO_CONTRATO = {
     "acervo-dados-tecnicos": 4,
     "blocos-contrato": 3,
-    "distribuidores": 3,
+    "distribuidores": 4,
     "incidentes": 3,
     "pmqc": 3,
     "reservas-nacionais": 3,

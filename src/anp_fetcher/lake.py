@@ -1812,6 +1812,62 @@ def _sem_prefixo_moeda(frame: pl.DataFrame, contract: DataContract) -> pl.DataFr
     )
 
 
+#: Serial do Excel de 31/12/2099: o teto dos seriais que viram data nas colunas abaixo.
+_TETO_SERIAL_EXCEL = 73050
+#: Colunas de data que aceitam serial do Excel (``formato`` com ``serial_excel``) e
+#: cuja fonte traz, em poucas linhas, seriais sem sentido (``413194``, o ano 3031).
+#: Por dataset, o nome da coluna no contrato.
+_COLUNAS_COM_TETO_SERIAL = {"distribuidores": ("data_termino_contrato",)}
+_SERIAL_NUMERO = r"^\d+([.,]\d+)?$"
+
+
+def _serial_acima_do_teto(
+    frame: pl.DataFrame, contract: DataContract, dataset_id: str
+) -> pl.DataFrame:
+    """Recusa o serial do Excel acima de ``_TETO_SERIAL_EXCEL`` nas colunas de data.
+
+    O motor lê como data qualquer serial até 9999-12-31, e a fonte traz, em poucas
+    linhas de ``distribuidores``, números como ``413194`` (ano 3031) onde a data de
+    término seria um serial de 2026 a 2035. Esse valor não é data: o texto ganha o
+    prefixo ``serial fora da faixa`` e o motor o conta como falha de cast (nulo, dentro
+    do ``max_invalid_frac`` da coluna, com o valor nos exemplos do erro), em vez de
+    gravar uma data inventada. As demais linhas seguem como vieram.
+    """
+    nomes = _COLUNAS_COM_TETO_SERIAL.get(dataset_id)
+    if not nomes:
+        return frame
+    alvo = {
+        fold_name(fonte)
+        for f in contract.fields
+        if f.name in nomes
+        for fonte in f.source_names
+    }
+    colunas = [
+        c
+        for c, dtype in frame.schema.items()
+        if dtype == pl.Utf8 and fold_name(c) in alvo
+    ]
+    if not colunas:
+        return frame
+    return frame.with_columns(
+        [
+            pl.when(
+                pl.col(c).str.contains(_SERIAL_NUMERO)
+                & (
+                    pl.col(c)
+                    .str.replace(",", ".", literal=True)
+                    .cast(pl.Float64, strict=False)
+                    > _TETO_SERIAL_EXCEL
+                )
+            )
+            .then(pl.lit("serial fora da faixa: ") + pl.col(c))
+            .otherwise(pl.col(c))
+            .alias(c)
+            for c in colunas
+        ]
+    )
+
+
 def _headerless_spec(
     spec: dict[str, Any],
     item: Routed,
@@ -2112,7 +2168,11 @@ class LakeConverter:
                 _sem_prefixo_moeda(
                     corrigir_milhar_vendas_2017(
                         item.dataset_id,
-                        _texto_aparado(_cabecalho_da_era(group, frame)),
+                        _serial_acima_do_teto(
+                            _texto_aparado(_cabecalho_da_era(group, frame)),
+                            contract,
+                            item.dataset_id,
+                        ),
                     ),
                     contract,
                 ),

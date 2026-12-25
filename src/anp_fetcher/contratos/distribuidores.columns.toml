@@ -2,7 +2,7 @@
 
 [dataset]
 id = "distribuidores"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
@@ -75,9 +75,9 @@ descricao = "Número do processo administrativo, como a fonte publica."
 nome = "data_termino_contrato"
 nome_na_fonte = ["TÉRMINO CONTRATO"]
 tipo = "date"
-formato = "dmy"
+formato = ["dmy", "serial_excel"]
 max_invalid_frac = 0.01
-descricao = "Data de término do contrato; a fonte traz datas impossíveis (31/11/2027) em poucas linhas, que ficam nulas."
+descricao = "Data de término do contrato. A fonte (ce-cr.csv) grava ora texto dd/mm/aaaa (versão de 12/12/2026), ora o número serial do Excel (46387 é 31/12/2026; demais versões, incluindo a de 19/12/2026), às vezes as duas formas no mesmo arquivo; as duas são lidas. A fonte traz ainda datas impossíveis (31/11/2027) e seriais sem sentido (413194, que dá o ano 3031; o conversor recusa serial acima de 31/12/2099): ficam nulos, dentro do limite de falhas."
 
 [[coluna]]
 nome = "volume_contratado"

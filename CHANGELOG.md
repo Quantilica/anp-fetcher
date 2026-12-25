@@ -5,6 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- **`distribuidores`: a data de término do contrato lê o serial do Excel.** O `ce-cr.csv` da ANP (`distribuidores-cessao-espaco`) grava a coluna `TÉRMINO CONTRATO` ora como o número serial do Excel (`46387` é 31/12/2026; as versões de 07/11 a 05/12 e a de 19/12/2026), ora como texto `dd/mm/aaaa` (a de 12/12/2026), e às vezes as duas formas no mesmo arquivo; o contrato só lia o texto e o build de 25/12/2026 derrubou o arquivo (2024 de 2024 valores com falha de cast), e com ele todo o `anp`. `data_termino_contrato` passa a declarar `formato = ["dmy", "serial_excel"]`. Conferido com o bruto: nas 2.011 linhas da versão de 19/12 que têm par na de 12/12, o serial dá exatamente a data em texto. Datas impossíveis (`31/11/2027`) e seriais acima de 31/12/2099 (`413194` e `413256`, o ano 3031, que o motor leria como data; o conversor os recusa com o prefixo `serial fora da faixa`) ficam nulos, dentro do limite de 1% de falhas (8 nulos em 2.026 linhas na versão de 19/12). `contract_version` 4; as três linhas do dataset (`distribuidores-cessao-espaco`, `-filiais` e `-inutilizadores-glp`) são reconvertidas no próximo build.
+- **`vdpb-abertos`: o cabeçalho `Vendas de Biodiesel (m³)`.** A ANP renomeou a coluna de `Vendas de Biodiesel` entre as versões de 02/12 e 19/12/2026 (`vendas-biodiesel-b100-m3.csv`); a conversão falhava com "colunas da fonte que o contrato 'vdpb-abertos' não declara". O contrato aceita os dois cabeçalhos para `vendas_biodiesel`. O Parquet não muda; como o hash do contrato muda, os 23 arquivos do dataset são reconvertidos uma vez.
+
 ## [2.20.0] - 2026-12-24
 
 ### Alterado

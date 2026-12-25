@@ -129,7 +129,7 @@ As descrições vêm dos metadados da ANP. O mesmo nome de coluna pode ter unida
 | `competencia` | `Mês/Ano` | data | Mês de referência (primeiro dia do mês); a fonte grava MM/AAAA. | — | — |
 | `nome_regiao_origem` | `Região Origem` | texto | Grande região de origem da venda, como a fonte publica. | — | — |
 | `nome_regiao_destino` | `Região Destino` | texto | Grande região de destino da venda, como a fonte publica. | — | — |
-| `vendas_biodiesel` | `Vendas de Biodiesel` | número | Vendas de biodiesel da região de origem à de destino, em m³. | m³ | — |
+| `vendas_biodiesel` | `Vendas de Biodiesel` / `Vendas de Biodiesel (m³)` | número | Vendas de biodiesel da região de origem à de destino, em m³. | m³ | — |
 | `ano` | `ANO` | inteiro | Ano de referência do registro. | — | — |
 | `mes` | `MÊS` | inteiro | Mês de referência (1 a 12); a fonte grafa o nome do mês abreviado (JAN, FEV...) e o conversor o troca pelo número. | — | — |
 | `nome_grande_regiao` | `GRANDE REGIÃO` / `REGIÃO` | texto | Grande região do país, como a fonte publica (REGIÃO NORDESTE...). | — | — |

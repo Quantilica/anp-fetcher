@@ -26,7 +26,7 @@ descricao = "Grande região de destino da venda, como a fonte publica."
 
 [[coluna]]
 nome = "vendas_biodiesel"
-nome_na_fonte = ["Vendas de Biodiesel"]
+nome_na_fonte = ["Vendas de Biodiesel", "Vendas de Biodiesel (m³)"]
 tipo = "float64"
 separador_decimal = ","
 descricao = "Vendas de biodiesel da região de origem à de destino, em m³."
