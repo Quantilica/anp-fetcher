@@ -1,6 +1,6 @@
 [project]
 name = "anp-fetcher"
-version = "2.20.0"
+version = "2.20.1"
 description = "A commandline utility to download ANP (Agência Nacional do Petróleo) statistical data"
 readme = "README.md"
 authors = [
