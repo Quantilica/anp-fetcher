@@ -73,7 +73,8 @@ avisados.
 
 ```bash
 # Meses publicados que o catálogo não tem, links não reconhecidos e atraso da ANP
-# (mês anterior ausente depois do dia 15)
+# (mês anterior ausente depois do dia 15); também arquivo da fase de exploração ou das
+# vendas municipais que a ANP renomeou (o nome do catálogo some da página)
 anp-fetcher discover
 anp-fetcher discover --json --fail-on-change
 ```

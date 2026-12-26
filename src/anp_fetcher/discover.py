@@ -28,6 +28,12 @@ anos no nome, e a ANP o troca quando republica com o ano novo. Para os grupos de
 página (mesma pasta e mesmo nome sem o intervalo) e :func:`discover` o relata em
 ``DiscoverReport.accumulated_differs``. É só relatório: o ``sync`` segue baixando o nome
 do catálogo.
+
+Os catálogos de nomes literais (os meses da fase de exploração e os anos das vendas
+municipais dos dados estatísticos) têm a lista conferida contra a página de
+``CATALOG_PAGES`` por :func:`catalog_page_differs`: entrada confirmada que a página já
+não lista (a ANP renomeou o arquivo e o nome antigo dá 404) e link recente da página que
+o catálogo não conhece. Os dois entram em ``DiscoverReport.has_changes``.
 """
 
 from __future__ import annotations
@@ -46,6 +52,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from ._catalog_base import DatasetEntry
 from .catalog_dados_abertos import SHPC_MONTHLY_PRODUCTS, shpc_monthly_entry
+from .catalog_fase_exploracao import GROUPS_FASE_EXPLORACAO
 
 __all__ = [
     "ACCUMULATED_PAGES",
@@ -54,8 +61,10 @@ __all__ = [
     "DiscoverReport",
     "ShpcLink",
     "ShpcPage",
+    "CATALOG_PAGES",
     "accumulated_differs",
     "apply_links",
+    "catalog_page_differs",
     "classify_href",
     "discover",
     "discovery_disabled",
@@ -64,6 +73,7 @@ __all__ = [
     "extract_links",
     "extract_page",
     "fetch_accumulated_pages",
+    "fetch_catalog_pages",
     "fetch_links",
     "fetch_page",
     "reset_cache",
@@ -87,6 +97,18 @@ ACCUMULATED_PAGES: dict[str, str] = {
     ),
     "pb-abertos": f"{_DADOS_ABERTOS}/producao-de-biocombustiveis",
     "ie-abertos": f"{_DADOS_ABERTOS}/importacoes-e-exportacoes",
+}
+# Páginas que listam os arquivos de catálogos de nomes literais: chave -> (página,
+# grupos do catálogo que ela lista).
+CATALOG_PAGES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "fase-exploracao": (
+        f"{_DADOS_ABERTOS}/fase-exploracao",
+        tuple(GROUPS_FASE_EXPLORACAO),
+    ),
+    "vendas-municipais": (
+        "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-estatisticos",
+        ("vdpb",),
+    ),
 }
 # ``<prefixo>-AAAA-AAAA.<ext>``: o prefixo identifica o arquivo, o intervalo muda.
 _RANGE_NAME = re.compile(
@@ -532,11 +554,20 @@ class DiscoverReport:
     accumulated_differs: list[dict[str, Any]] = field(default_factory=list)
     # Páginas de ``ACCUMULATED_PAGES`` que não puderam ser lidas (grupo: motivo).
     accumulated_errors: dict[str, str] = field(default_factory=dict)
+    # Catálogos de nomes literais contra a página (``catalog_page_differs``).
+    catalog_page_differs: list[dict[str, Any]] = field(default_factory=list)
+    # Páginas de ``CATALOG_PAGES`` que não puderam ser lidas (chave: motivo).
+    catalog_page_errors: dict[str, str] = field(default_factory=dict)
 
     @property
     def has_changes(self) -> bool:
-        """Há mês fora do catálogo, mês anterior atrasado ou link não reconhecido."""
-        return bool(self.new_months or self.late or self.unclassified)
+        """Há mês fora do catálogo, atraso, link não reconhecido ou nome que mudou."""
+        return bool(
+            self.new_months
+            or self.late
+            or self.unclassified
+            or self.catalog_page_differs
+        )
 
     def to_dict(self) -> dict[str, Any]:
         """Converte o relatório em dict serializável."""
@@ -628,6 +659,92 @@ def accumulated_differs(
     return differs
 
 
+def fetch_catalog_pages(
+    client: Any | None = None,
+) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Lê as páginas de ``CATALOG_PAGES``; uma que falha não derruba as outras.
+
+    Returns:
+        (hrefs por chave, motivo da falha por chave).
+    """
+    pages: dict[str, list[str]] = {}
+    errors: dict[str, str] = {}
+    for key, (url, _) in CATALOG_PAGES.items():
+        try:
+            pages[key] = extract_hrefs(_download_page(client, url), base_url=url)
+        except Exception as exc:
+            errors[key] = f"{type(exc).__name__}: {exc}"
+    return pages, errors
+
+
+_YEAR_IN_PATH = re.compile(r"(?<!\d)(20\d{2})(?!\d)")
+
+
+def _recent_year(url: str) -> int:
+    """Maior ano de quatro dígitos nos dois últimos trechos da URL (0 se não houver)."""
+    tail = "/".join(unquote(url).split("/")[-2:])
+    return max((int(y) for y in _YEAR_IN_PATH.findall(tail)), default=0)
+
+
+def catalog_page_differs(
+    pages: Mapping[str, Iterable[str]],
+    catalog: Iterable[DatasetEntry],
+    *,
+    today: dt.date,
+) -> list[dict[str, Any]]:
+    """Confere a lista literal do catálogo com os links de ``CATALOG_PAGES``.
+
+    Duas diferenças, as duas com a pasta do arquivo como fronteira (a página dos dados
+    estatísticos traz também os grupos que o catálogo não segue):
+
+    - ``catalogo-fora-da-pagina``: entrada confirmada (sem ``pending_publication``) de
+      um grupo da página cuja URL a página não lista (a ANP renomeou o arquivo e o
+      nome antigo dá 404, como em fevereiro a abril de 2026 na fase de exploração);
+    - ``pagina-fora-do-catalogo``: link sem extensão de metadado, de ano igual ou
+      posterior ao anterior ao de ``today``, na pasta de uma entrada do catálogo e que
+      o catálogo não conhece (arquivo novo ou com outro nome).
+
+    Returns:
+        Uma linha por diferença, com ``pagina`` (chave), ``tipo``, ``group``, ``id``
+        (``None`` no segundo caso) e ``url``.
+    """
+    entries = list(catalog)
+    differs: list[dict[str, Any]] = []
+    for key, hrefs in pages.items():
+        groups = set(CATALOG_PAGES[key][1])
+        mine = [e for e in entries if e["group"] in groups and e["year"] is not None]
+        on_page = set(hrefs)
+        known = {e["url"] for e in mine} | {
+            u for e in mine for u in e.get("fallback_urls", [])
+        }
+        folders = {e["url"].rpartition("/")[0] for e in mine}
+        differs += [
+            {
+                "pagina": key,
+                "tipo": "catalogo-fora-da-pagina",
+                "group": e["group"],
+                "id": e["id"],
+                "url": e["url"],
+            }
+            for e in mine
+            if not e.get("pending_publication") and e["url"] not in on_page
+        ]
+        differs += [
+            {
+                "pagina": key,
+                "tipo": "pagina-fora-do-catalogo",
+                "group": None,
+                "id": None,
+                "url": href,
+            }
+            for href in sorted(on_page - known)
+            if href.rpartition("/")[0] in folders
+            and not href.lower().endswith(".pdf")
+            and _recent_year(href) >= today.year - 1
+        ]
+    return differs
+
+
 def _previous_month(today: dt.date) -> tuple[int, int]:
     return (today.year - 1, 12) if today.month == 1 else (today.year, today.month - 1)
 
@@ -640,6 +757,7 @@ def discover(
     today: dt.date | None = None,
     client: Any | None = None,
     accumulated_pages: Mapping[str, Iterable[str]] | None = None,
+    catalog_pages: Mapping[str, Iterable[str]] | None = None,
 ) -> DiscoverReport:
     """Compara os links da página com o catálogo estático do SHPC mensal.
 
@@ -653,6 +771,9 @@ def discover(
         accumulated_pages: ``href`` de cada página de ``ACCUMULATED_PAGES`` (por grupo)
             para ``accumulated_differs``; se ``None``, só as baixa quando ``links``
             também foi omitido.
+        catalog_pages: ``href`` de cada página de ``CATALOG_PAGES`` (por chave) para
+            ``catalog_page_differs``; se ``None``, só as baixa quando ``links``
+            também foi omitido.
 
     Returns:
         DiscoverReport: ``new_months`` (na página, fora do catálogo), ``late`` (mês
@@ -660,17 +781,22 @@ def discover(
         (links de ``shpc/dsan`` que a regra não reconhece) e ``url_differs`` (a página
         usa um nome diferente do presumido pelo catálogo; o sync usa o da página),
         ``accumulated_differs`` (arquivo acumulado com outro intervalo de anos no nome
-        da página; o sync segue o catálogo) e ``accumulated_errors``.
+        da página; o sync segue o catálogo), ``accumulated_errors``,
+        ``catalog_page_differs`` (lista literal fora da página, o que conta como
+        mudança) e ``catalog_page_errors``.
 
     Raises:
         RuntimeError: Se a página não trouxer links (``links`` omitido).
     """
     accumulated_errors: dict[str, str] = {}
+    catalog_page_errors: dict[str, str] = {}
     if links is None:
         page = fetch_page(client)
         links, unclassified = page.links, page.unclassified
         if accumulated_pages is None:
             accumulated_pages, accumulated_errors = fetch_accumulated_pages(client)
+        if catalog_pages is None:
+            catalog_pages, catalog_page_errors = fetch_catalog_pages(client)
     links = list(links)
     if catalog is None:
         from .catalog import list_datasets
@@ -687,7 +813,21 @@ def discover(
         known=len(links),
         unclassified=sorted(unclassified),
         accumulated_errors=accumulated_errors,
+        catalog_page_errors=catalog_page_errors,
     )
+    if catalog_pages:
+        from .catalog import list_datasets
+
+        report.catalog_page_differs = catalog_page_differs(
+            catalog_pages,
+            [
+                e
+                for k in catalog_pages
+                for g in CATALOG_PAGES[k][1]
+                for e in list_datasets(g)
+            ],
+            today=today,
+        )
     if accumulated_pages:
         from .catalog import list_datasets
 

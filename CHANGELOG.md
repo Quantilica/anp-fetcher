@@ -5,6 +5,17 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- **Fase de exploração: dez arquivos de fevereiro a abril de 2026 davam 404.** A ANP renomeou os arquivos de `declaracoes-comercialidade` (fev, mar, abr), `pads-concluidos` (fev, mar, abr), `pocos-exploratorios` (fev, mar, abr) e `blocos-contrato` (abr) para o nome regular da página (`pads-concluidos-fev.csv` no lugar de `pads-concluidos_fev_2026.csv`, e assim por diante; o de março de `declaracoes-comercialidade` termina em `-mar-csv`, sem ponto, como a página o lista). O nome antigo dava 404 e o novo, 200 (conferido em 25/12/2026). Os identificadores não mudam. Na primeira coleta depois da correção, esses dez meses baixam de novo pelo nome novo e só viram versão nova se o conteúdo mudou.
+- **Vendas municipais anuais (`vendas-municipais-asfalto`, `-etanol-hidratado`, `-gasolina-c` e `-gasolina-aviacao`): o catálogo não parava mais em 2024.** A lista de anos era fixa (`range(2000, 2025)`). Passa a ir até o ano anterior ao de hoje; os anos depois de 2024 (o último que a página dos dados estatísticos lista) entram com `pending_publication`, de modo que o 404 do ano ainda não publicado não é erro. A tolerância dura dois anos: passada ela, o 404 volta a ser erro e acusa a ANP parada ou o catálogo defasado. Para os anos de 2000 a 2024 o catálogo é idêntico ao anterior. Em janeiro de 2027 entram 2025 e 2026; em dezembro de 2026 já entra 2025.
+
+### Adicionado
+
+- **`anp discover` confere as listas de nomes literais contra a página.** Para a fase de exploração e para as vendas municipais dos dados estatísticos, relata a entrada confirmada que a página já não lista (a ANP renomeou o arquivo) e o link recente da página que o catálogo não conhece. Os dois contam como mudança (`has_changes`, `--fail-on-change`); página que não carrega vira aviso (`catalog_page_errors`), como nos acumulados.
+
 ## [2.20.1] - 2026-12-25
 
 ### Corrigido

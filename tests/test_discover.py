@@ -404,6 +404,7 @@ def test_discover_ano_anterior_a_2026_nao_gera_atraso(html):
 
 def test_comando_discover_texto_e_json(monkeypatch, html):
     monkeypatch.setattr(d, "_download_page", lambda client, url: html)
+    monkeypatch.setattr(d, "fetch_catalog_pages", lambda client=None: ({}, {}))
     runner = CliRunner()
     monkeypatch.setattr(d, "_today", lambda: dt.date(2026, 11, 20))
     r = runner.invoke(plugin.app, ["discover"])
@@ -796,10 +797,18 @@ def test_discover_baixa_as_paginas_acumuladas_e_uma_que_falha_nao_derruba(
 
     monkeypatch.setattr(d, "_download_page", baixa)
     rel = d.discover(today=dt.date(2026, 11, 3))
-    assert sorted(baixadas) == sorted([d.SHPC_PAGE_URL, *d.ACCUMULATED_PAGES.values()])
+    esperadas = [
+        d.SHPC_PAGE_URL,
+        *d.ACCUMULATED_PAGES.values(),
+        *(url for url, _ in d.CATALOG_PAGES.values()),
+    ]
+    assert sorted(baixadas) == sorted(esperadas)
     assert [a["id"] for a in rel.accumulated_differs] == [entrada["id"]]
     assert sorted(rel.accumulated_errors) == ["ie-abertos", "pb-abertos", "pp-abertos"]
     assert "fora do ar" in rel.accumulated_errors["pp-abertos"]
+    # página de catálogo que não lê vira aviso, não mudança
+    assert sorted(rel.catalog_page_errors) == sorted(d.CATALOG_PAGES)
+    assert rel.catalog_page_differs == []
 
 
 def test_paginas_acumuladas_cobrem_grupos_do_catalogo_com_intervalo_no_nome():
@@ -824,3 +833,108 @@ def test_comando_discover_mostra_acumulado_no_texto(monkeypatch, html):
         f"ACUMULADO vdpb-abertos {entrada['id']}: catálogo {entrada['url']}" in r.output
     )
     assert f"página {pasta}/{novo}" in r.output
+
+
+# -- listas literais conferidas contra a página --------------------------------------
+
+
+def _hrefs_do_catalogo(chave: str) -> list[str]:
+    grupos = d.CATALOG_PAGES[chave][1]
+    return [e["url"] for g in grupos for e in list_datasets(g)]
+
+
+def _entradas(chave: str):
+    return [e for g in d.CATALOG_PAGES[chave][1] for e in list_datasets(g)]
+
+
+@pytest.mark.parametrize("chave", sorted(d.CATALOG_PAGES))
+def test_catalogo_literal_que_a_pagina_lista_nao_tem_diferenca(chave):
+    pagina = _hrefs_do_catalogo(chave)
+    achados = d.catalog_page_differs(
+        {chave: pagina}, _entradas(chave), today=dt.date(2026, 12, 25)
+    )
+    assert achados == []
+
+
+def test_arquivo_renomeado_pela_anp_e_relatado_e_conta_como_mudanca(html):
+    chave = "fase-exploracao"
+    entrada = next(
+        e
+        for e in _entradas(chave)
+        if e["id"] == "pads-concluidos-2026-02" and not e.get("pending_publication")
+    )
+    renomeado = entrada["url"].replace("-fev.csv", "_fev_2026.csv")
+    pagina = [
+        renomeado if u == entrada["url"] else u for u in _hrefs_do_catalogo(chave)
+    ]
+    rel = d.discover(
+        d.extract_links(html),
+        today=dt.date(2026, 12, 25),
+        accumulated_pages={},
+        catalog_pages={chave: pagina},
+    )
+    assert [(a["tipo"], a["id"]) for a in rel.catalog_page_differs] == [
+        ("catalogo-fora-da-pagina", "pads-concluidos-2026-02"),
+        ("pagina-fora-do-catalogo", None),
+    ]
+    assert rel.catalog_page_differs[1]["url"] == renomeado
+    assert rel.has_changes is True
+    assert rel.to_dict()["catalog_page_differs"]
+
+
+def test_link_novo_do_ano_na_pasta_do_catalogo_e_relatado_e_o_antigo_ou_pdf_nao():
+    chave = "vendas-municipais"
+    pasta = next(
+        e["url"].rpartition("/")[0] for e in _entradas(chave) if "asfalto" in e["url"]
+    )
+    pagina = [
+        *_hrefs_do_catalogo(chave),
+        f"{pasta}/asfalto-municipio-2027.xlsx",  # ano que o catálogo ainda não tem
+        f"{pasta}/asfalto-municipio-2001-copia.xls",  # velho: ruído histórico
+        f"{pasta}/metadado-asfalto-2026.pdf",  # metadado
+        "https://exemplo.invalido/outra-pasta/arquivo-2026.xlsx",  # outra pasta
+    ]
+    achados = d.catalog_page_differs(
+        {chave: pagina}, _entradas(chave), today=dt.date(2027, 1, 15)
+    )
+    assert [(a["tipo"], a["url"]) for a in achados] == [
+        ("pagina-fora-do-catalogo", f"{pasta}/asfalto-municipio-2027.xlsx")
+    ]
+
+
+def test_entrada_pendente_fora_da_pagina_nao_e_diferenca():
+    # o 2026 ainda não publicado (pendente) não está na página e não é alarme
+    pagina = [
+        e["url"]
+        for e in _entradas("vendas-municipais")
+        if not e.get("pending_publication")
+    ]
+    achados = d.catalog_page_differs(
+        {"vendas-municipais": pagina},
+        _entradas("vendas-municipais"),
+        today=dt.date(2027, 1, 15),
+    )
+    assert achados == []
+
+
+def test_comando_discover_mostra_nome_que_mudou(monkeypatch, html):
+    chave = "fase-exploracao"
+    entrada = next(e for e in _entradas(chave) if e["id"] == "blocos-contrato-2026-04")
+    pagina = "".join(
+        f'<a href="{u}">x</a>' for u in _hrefs_do_catalogo(chave) if u != entrada["url"]
+    )
+
+    def baixa(client, url):
+        if url == d.CATALOG_PAGES[chave][0]:
+            return pagina
+        return html
+
+    monkeypatch.setattr(d, "_download_page", baixa)
+    r = CliRunner().invoke(plugin.app, ["discover"])
+    assert r.exit_code == 0, r.output
+    assert (
+        f"NOME MUDOU fase-exploracao catalogo-fora-da-pagina: {entrada['url']}"
+        in r.output
+    )
+    r = CliRunner().invoke(plugin.app, ["discover", "--fail-on-change"])
+    assert r.exit_code == 1

@@ -256,7 +256,7 @@ def discover_cmd(
         False, "--fail-on-change", help="Sai com código 1 se houver novidade ou atraso"
     ),
 ) -> None:
-    """Compara a página do SHPC mensal com o catálogo (meses novos e atraso da ANP)."""
+    """Compara as páginas da ANP com o catálogo (meses novos, atraso, nomes novos)."""
     try:
         report = discover.discover()
     except Exception as exc:
@@ -291,6 +291,10 @@ def discover_cmd(
             )
         for group, motivo in report.accumulated_errors.items():
             _out(f"Não consegui ler a página de {group}: {motivo}")
+        for item in report.catalog_page_differs:
+            _out(f"NOME MUDOU {item['pagina']} {item['tipo']}: {item['url']}")
+        for chave, motivo in report.catalog_page_errors.items():
+            _out(f"Não consegui ler a página de {chave}: {motivo}")
         if not report.has_changes:
             _out("Sem novidades em relação ao catálogo.")
     if fail_on_change and report.has_changes:
