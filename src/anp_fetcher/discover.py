@@ -65,6 +65,7 @@ __all__ = [
     "accumulated_differs",
     "apply_links",
     "catalog_page_differs",
+    "pages_without_catalog_links",
     "classify_href",
     "discover",
     "discovery_disabled",
@@ -678,12 +679,66 @@ def fetch_catalog_pages(
 
 
 _YEAR_IN_PATH = re.compile(r"(?<!\d)(20\d{2})(?!\d)")
+_YEAR_SEGMENT = re.compile(r"/20\d{2}$")
 
 
 def _recent_year(url: str) -> int:
     """Maior ano de quatro dígitos nos dois últimos trechos da URL (0 se não houver)."""
     tail = "/".join(unquote(url).split("/")[-2:])
     return max((int(y) for y in _YEAR_IN_PATH.findall(tail)), default=0)
+
+
+def _norm_url(url: str) -> str:
+    """Chave de comparação: sem esquema, query, âncora e barra final, em minúsculas.
+
+    ``http`` e ``https``, ``.XLS`` e ``.xls``, ``arquivo.csv?v=2`` e ``arquivo.csv/``
+    são o mesmo link: só o nome (e a pasta) importa.
+    """
+    parts = urlsplit(unquote(url.strip()))
+    return f"{parts.netloc}{parts.path}".rstrip("/").lower()
+
+
+def _roots(entries: Iterable[DatasetEntry]) -> set[str]:
+    """Pastas-raiz das entradas, sem a pasta de ano (``bsc/2026`` -> ``bsc``).
+
+    Um arquivo de ano novo cai numa pasta nova (``bsc/2027``, ``asfalto/2025``) e
+    ainda assim está debaixo da raiz.
+    """
+    return {
+        _YEAR_SEGMENT.sub("", _norm_url(e["url"]).rpartition("/")[0]) for e in entries
+    }
+
+
+def _under(href: str, roots: set[str]) -> bool:
+    folder = _norm_url(href).rpartition("/")[0]
+    return any(folder == r or folder.startswith(r + "/") for r in roots)
+
+
+def _catalog_entries_of(
+    key: str, catalog: Iterable[DatasetEntry]
+) -> list[DatasetEntry]:
+    groups = set(CATALOG_PAGES[key][1])
+    return [e for e in catalog if e["group"] in groups and e["year"] is not None]
+
+
+def pages_without_catalog_links(
+    pages: Mapping[str, Iterable[str]], catalog: Iterable[DatasetEntry]
+) -> dict[str, str]:
+    """Páginas de ``CATALOG_PAGES`` sem nenhum link nas pastas do catálogo.
+
+    Resposta 200 vazia, página de bloqueio ou layout novo: não é renomeação em massa,
+    é página ilegível, e vai para ``catalog_page_errors``.
+    """
+    entries = list(catalog)
+    erros: dict[str, str] = {}
+    for key, hrefs in pages.items():
+        roots = _roots(_catalog_entries_of(key, entries))
+        if not any(_under(h, roots) for h in hrefs):
+            erros[key] = (
+                "a página não lista nenhum link das pastas do catálogo "
+                "(resposta vazia, bloqueio ou layout novo)"
+            )
+    return erros
 
 
 def catalog_page_differs(
@@ -694,15 +749,22 @@ def catalog_page_differs(
 ) -> list[dict[str, Any]]:
     """Confere a lista literal do catálogo com os links de ``CATALOG_PAGES``.
 
-    Duas diferenças, as duas com a pasta do arquivo como fronteira (a página dos dados
-    estatísticos traz também os grupos que o catálogo não segue):
+    Duas diferenças, as duas com as pastas do catálogo como fronteira (a página dos
+    dados estatísticos traz também os grupos que o catálogo não segue). As URLs são
+    comparadas sem esquema, query, barra final e caixa (:func:`_norm_url`):
 
     - ``catalogo-fora-da-pagina``: entrada confirmada (sem ``pending_publication``) de
       um grupo da página cuja URL a página não lista (a ANP renomeou o arquivo e o
       nome antigo dá 404, como em fevereiro a abril de 2026 na fase de exploração);
-    - ``pagina-fora-do-catalogo``: link sem extensão de metadado, de ano igual ou
-      posterior ao anterior ao de ``today``, na pasta de uma entrada do catálogo e que
-      o catálogo não conhece (arquivo novo ou com outro nome).
+    - ``pagina-fora-do-catalogo``: link que não é metadado (PDF), debaixo de uma pasta
+      do catálogo (também numa subpasta nova, como ``asfalto/2025/``), que o catálogo
+      não conhece e cujo ano é o mais antigo ainda pendente no catálogo ou, sem
+      pendência, o anterior ao de ``today``. Assim o ano que o catálogo espera e a
+      ANP publicou com outro nome (outra extensão, pasta nova) aparece durante toda a
+      espera, não só no ano seguinte.
+
+    Uma página sem nenhum link nas pastas do catálogo não é comparada (ver
+    :func:`pages_without_catalog_links`).
 
     Returns:
         Uma linha por diferença, com ``pagina`` (chave), ``tipo``, ``group``, ``id``
@@ -711,13 +773,21 @@ def catalog_page_differs(
     entries = list(catalog)
     differs: list[dict[str, Any]] = []
     for key, hrefs in pages.items():
-        groups = set(CATALOG_PAGES[key][1])
-        mine = [e for e in entries if e["group"] in groups and e["year"] is not None]
-        on_page = set(hrefs)
-        known = {e["url"] for e in mine} | {
-            u for e in mine for u in e.get("fallback_urls", [])
+        hrefs = list(hrefs)
+        mine = _catalog_entries_of(key, entries)
+        roots = _roots(mine)
+        if not any(_under(h, roots) for h in hrefs):
+            continue
+        on_page = {_norm_url(h) for h in hrefs}
+        known = {_norm_url(e["url"]) for e in mine} | {
+            _norm_url(u) for e in mine for u in e.get("fallback_urls", [])
         }
-        folders = {e["url"].rpartition("/")[0] for e in mine}
+        pending_years = [
+            int(e["year"])
+            for e in mine
+            if e.get("pending_publication") and e["year"] is not None
+        ]
+        since = min([today.year - 1, *pending_years])
         differs += [
             {
                 "pagina": key,
@@ -727,21 +797,29 @@ def catalog_page_differs(
                 "url": e["url"],
             }
             for e in mine
-            if not e.get("pending_publication") and e["url"] not in on_page
+            if not e.get("pending_publication") and _norm_url(e["url"]) not in on_page
         ]
-        differs += [
-            {
-                "pagina": key,
-                "tipo": "pagina-fora-do-catalogo",
-                "group": None,
-                "id": None,
-                "url": href,
-            }
-            for href in sorted(on_page - known)
-            if href.rpartition("/")[0] in folders
-            and not href.lower().endswith(".pdf")
-            and _recent_year(href) >= today.year - 1
-        ]
+        seen: set[str] = set()
+        for href in sorted(hrefs):
+            norm = _norm_url(href)
+            if (
+                norm in known
+                or norm in seen
+                or not _under(href, roots)
+                or norm.endswith(".pdf")
+                or _recent_year(href) < since
+            ):
+                continue
+            seen.add(norm)
+            differs.append(
+                {
+                    "pagina": key,
+                    "tipo": "pagina-fora-do-catalogo",
+                    "group": None,
+                    "id": None,
+                    "url": href,
+                }
+            )
     return differs
 
 
@@ -818,15 +896,17 @@ def discover(
     if catalog_pages:
         from .catalog import list_datasets
 
+        entries = [
+            e
+            for k in catalog_pages
+            for g in CATALOG_PAGES[k][1]
+            for e in list_datasets(g)
+        ]
+        report.catalog_page_errors.update(
+            pages_without_catalog_links(catalog_pages, entries)
+        )
         report.catalog_page_differs = catalog_page_differs(
-            catalog_pages,
-            [
-                e
-                for k in catalog_pages
-                for g in CATALOG_PAGES[k][1]
-                for e in list_datasets(g)
-            ],
-            today=today,
+            catalog_pages, entries, today=today
         )
     if accumulated_pages:
         from .catalog import list_datasets

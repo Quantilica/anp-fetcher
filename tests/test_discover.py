@@ -938,3 +938,103 @@ def test_comando_discover_mostra_nome_que_mudou(monkeypatch, html):
     )
     r = CliRunner().invoke(plugin.app, ["discover", "--fail-on-change"])
     assert r.exit_code == 1
+
+
+# -- espera de dois anos, variantes de URL e página ilegível -------------------------
+
+
+def _pasta_asfalto() -> str:
+    chave = "vendas-municipais"
+    return next(
+        e["url"].rpartition("/")[0] for e in _entradas(chave) if "asfalto" in e["url"]
+    )
+
+
+def _achados_municipais(extras: list[str], hoje: dt.date) -> list[tuple[str, str]]:
+    chave = "vendas-municipais"
+    achados = d.catalog_page_differs(
+        {chave: [*_hrefs_do_catalogo(chave), *extras]},
+        _entradas(chave),
+        today=hoje,
+    )
+    return [(a["tipo"], a["url"]) for a in achados]
+
+
+@pytest.mark.parametrize("hoje", [dt.date(2027, 1, 15), dt.date(2027, 6, 1)])
+def test_ano_pendente_publicado_com_outro_nome_aparece_durante_toda_a_espera(hoje):
+    pasta = _pasta_asfalto()
+    outra_extensao = f"{pasta}/asfalto-municipio-2025.csv"
+    pasta_nova = f"{pasta}/2025/asfalto-municipio-2025.xlsx"
+    assert _achados_municipais([outra_extensao, pasta_nova], hoje) == [
+        ("pagina-fora-do-catalogo", pasta_nova),
+        ("pagina-fora-do-catalogo", outra_extensao),
+    ]
+
+
+def test_link_de_ano_antigo_na_pasta_continua_sendo_ruido():
+    pasta = _pasta_asfalto()
+    antigo = f"{pasta}/asfalto-municipio-2001-copia.xls"
+    assert _achados_municipais([antigo], dt.date(2027, 6, 1)) == []
+
+
+def test_ano_novo_em_pasta_de_ano_nova_da_fase_de_exploracao_aparece():
+    chave = "fase-exploracao"
+    entradas = _entradas(chave)
+    pasta = next(
+        e["url"].rpartition("/2026/")[0] for e in entradas if "/bsc/2026/" in e["url"]
+    )
+    novo = f"{pasta}/2027/blocos-sob-contrato-jan.csv"
+    achados = d.catalog_page_differs(
+        {chave: [*_hrefs_do_catalogo(chave), novo]},
+        entradas,
+        today=dt.date(2027, 2, 15),
+    )
+    assert [(a["tipo"], a["url"]) for a in achados] == [
+        ("pagina-fora-do-catalogo", novo)
+    ]
+
+
+@pytest.mark.parametrize(
+    "variante",
+    [
+        lambda u: u + "/",
+        lambda u: u + "?v=2",
+        lambda u: u + "#topo",
+        lambda u: u.replace("https://", "http://"),
+        lambda u: u[: u.rindex(".")] + u[u.rindex(".") :].upper(),
+    ],
+    ids=["barra-final", "query", "ancora", "http", "extensao-maiuscula"],
+)
+@pytest.mark.parametrize("chave", sorted(d.CATALOG_PAGES))
+def test_variante_da_mesma_url_nao_e_diferenca(chave, variante):
+    pagina = [variante(u) for u in _hrefs_do_catalogo(chave)]
+    achados = d.catalog_page_differs(
+        {chave: pagina}, _entradas(chave), today=dt.date(2026, 12, 25)
+    )
+    assert achados == []
+
+
+@pytest.mark.parametrize("chave", sorted(d.CATALOG_PAGES))
+def test_pagina_sem_links_do_catalogo_e_ilegivel_e_nao_renomeacao_em_massa(chave, html):
+    bloqueio = ["https://exemplo.invalido/", "https://exemplo.invalido/login"]
+    assert (
+        d.catalog_page_differs(
+            {chave: bloqueio}, _entradas(chave), today=dt.date(2026, 12, 25)
+        )
+        == []
+    )
+    rel = d.discover(
+        d.extract_links(html),
+        today=dt.date(2026, 12, 25),
+        accumulated_pages={},
+        catalog_pages={chave: bloqueio},
+    )
+    assert rel.catalog_page_differs == []
+    assert list(rel.catalog_page_errors) == [chave]
+    vazia = d.discover(
+        d.extract_links(html),
+        today=dt.date(2026, 12, 25),
+        accumulated_pages={},
+        catalog_pages={chave: []},
+    )
+    assert list(vazia.catalog_page_errors) == [chave]
