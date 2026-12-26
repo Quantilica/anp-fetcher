@@ -866,16 +866,17 @@ def test_fase_exploracao_2026_irregular_names():
         for e in GROUPS["declaracoes-comercialidade"]["entries"]
         if e["year"] == 2026 and e["month"] == 2
     )
+    # a ANP renomeou fevereiro a abril (conferido na fonte em 25/12/2026)
     assert fev_dcfe["url"].endswith(
-        "declaracoes-comercialidade-fase-exploracao-fev-26.csv"
+        "declaracoes-comercialidade-fase-exploracao-fev.csv"
     )
-    # pocos 2026-02 usa separadores diferentes
+    # os três meses de poços e de PADs concluídos passaram ao nome regular
     fev_pocos = next(
         e
         for e in GROUPS["pocos-exploratorios"]["entries"]
         if e["year"] == 2026 and e["month"] == 2
     )
-    assert fev_pocos["url"].endswith("pocos-exploratorios_fev_2026.csv")
+    assert fev_pocos["url"].endswith("pocos-exploratorios-fev.csv")
 
 
 def test_fase_exploracao_aliases():

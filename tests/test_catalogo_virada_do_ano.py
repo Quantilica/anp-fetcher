@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from anp_fetcher import catalog_dados_abertos as cda
+from anp_fetcher import catalog_dados_estatisticos as cde
 from anp_fetcher import catalog_fase_producao as cfp
 from anp_fetcher import catalog_reservas as cr
 
@@ -218,6 +219,132 @@ def test_consolidacao_do_ano_anterior_e_pendente_ate_o_corte() -> None:
     assert _ids(janeiro)[0] == "arf-consolidacao-2026"
     assert _pendentes(janeiro) == ["arf-consolidacao-2026"]
     assert _pendentes(cda._arf_consolidacao_lista(D(2027, 7, 1))) == []
+
+
+# --- vendas municipais anuais (dados estatísticos) -----------------------------------
+
+_MUNICIPAIS = (
+    "vendas-municipais-asfalto",
+    "vendas-municipais-etanol-hidratado",
+    "vendas-municipais-gasolina-c",
+    "vendas-municipais-gasolina-aviacao",
+)
+
+
+def _municipais(hoje: dt.date):
+    entradas = cde._vdpb_entries_list(hoje)
+    return [e for e in entradas if e["base_id"] in _MUNICIPAIS]
+
+
+def _anos_municipais(hoje: dt.date, *, pendentes: bool | None = None) -> set[int]:
+    return {
+        e["year"]
+        for e in _municipais(hoje)
+        if pendentes is None or bool(e.get("pending_publication")) is pendentes
+    }
+
+
+def test_vendas_municipais_confirmadas_vao_ate_2024_e_nada_antes_e_pendente() -> None:
+    # a página dos dados estatísticos (25/12/2026) lista 2000 a 2024 nos quatro produtos
+    assert _anos_municipais(D(2026, 12, 25), pendentes=False) == set(range(2000, 2025))
+    assert _anos_municipais(D(2025, 1, 15)) == set(range(2000, 2025))
+
+
+def test_vendas_municipais_em_dezembro_de_2026_esperam_2025() -> None:
+    assert _anos_municipais(D(2026, 12, 25), pendentes=True) == {2025}
+    assert _anos_municipais(D(2026, 12, 25)) == set(range(2000, 2026))
+
+
+def test_vendas_municipais_em_janeiro_de_2027_esperam_2025_e_2026() -> None:
+    # o ano que acabou de fechar entra sem editar o catálogo e sem virar erro
+    assert _anos_municipais(D(2027, 1, 15), pendentes=True) == {2025, 2026}
+    assert _anos_municipais(D(2027, 1, 15), pendentes=False) == set(range(2000, 2025))
+    por_id = {e["id"]: e for e in _municipais(D(2027, 1, 15))}
+    nova = por_id["vendas-municipais-asfalto-2026"]
+    assert nova["ext"] == "xlsx"
+    assert nova["url"].endswith("/asfalto/asfalto-municipio-2026.xlsx")
+    assert nova["pending_publication"] is True
+
+
+def test_vendas_municipais_2025_nao_publicado_vira_erro_depois_de_dois_anos() -> None:
+    # a folga de publicação é de dois anos: passada ela, o 404 do ano deixa de ser
+    # "ainda não publicado" e acusa o catálogo defasado (ou a ANP parada)
+    em_2028 = _municipais(D(2028, 1, 15))
+    assert {e["year"] for e in em_2028 if e.get("pending_publication")} == {2026, 2027}
+    assert 2025 in {e["year"] for e in em_2028}
+    assert not [
+        e for e in em_2028 if e["year"] == 2025 and e.get("pending_publication")
+    ]
+
+
+def test_vendas_municipais_mantem_ids_urls_e_extensoes_dos_anos_confirmados() -> None:
+    por_id = {e["id"]: e for e in _municipais(D(2027, 1, 15))}
+    assert por_id["vendas-municipais-etanol-hidratado-2000"]["ext"] == "xlsx"
+    assert por_id["vendas-municipais-etanol-hidratado-2001"]["ext"] == "xls"
+    assert por_id["vendas-municipais-gasolina-c-2010"]["ext"] == "xlsx"
+    assert por_id["vendas-municipais-gasolina-c-2011"]["ext"] == "xls"
+    assert por_id["vendas-municipais-gasolina-c-2017"]["ext"] == "xlsx"
+    assert por_id["vendas-municipais-gasolina-aviacao-2024"]["url"].endswith(
+        "/gasolina-de-aviacao/gasolina-aviacao-municipio-2024.xlsx"
+    )
+
+
+def test_vendas_municipais_do_catalogo_real_cobrem_o_ano_corrente() -> None:
+    hoje = dt.date.today()
+    anos = {
+        e["year"]
+        for e in cde.GROUPS_DE["vdpb"]["entries"]
+        if e["base_id"] in _MUNICIPAIS
+    }
+    assert anos == set(range(2000, max(hoje.year, 2025)))
+
+
+# --- fase de exploração: nomes de fevereiro a abril de 2026 -------------------------
+
+_FASE_EXPLORACAO_NOMES_2026 = {
+    "blocos-contrato-2026-04": "bsc/2026/blocos-sob-contrato-abr.csv",
+    "declaracoes-comercialidade-2026-02": (
+        "dcfe/2026/declaracoes-comercialidade-fase-exploracao-fev.csv"
+    ),
+    "declaracoes-comercialidade-2026-03": (
+        "dcfe/2026/declaracoes-comercialidade-fase-exploracao-mar-csv"
+    ),
+    "declaracoes-comercialidade-2026-04": (
+        "dcfe/2026/declaracoes-comercialidade-fase-exploracao-abr-.csv"
+    ),
+    "pads-concluidos-2026-02": "pads-concluidos/2026/pads-concluidos-fev.csv",
+    "pads-concluidos-2026-03": "pads-concluidos/2026/pads-concluidos-mar.csv",
+    "pads-concluidos-2026-04": "pads-concluidos/2026/pads-concluidos-abr.csv",
+    "pocos-exploratorios-2026-02": (
+        "pocos-exploratorios/2026/pocos-exploratorios-fev.csv"
+    ),
+    "pocos-exploratorios-2026-03": (
+        "pocos-exploratorios/2026/pocos-exploratorios-mar.csv"
+    ),
+    "pocos-exploratorios-2026-04": (
+        "pocos-exploratorios/2026/pocos-exploratorios-abr.csv"
+    ),
+}
+
+
+def test_fase_exploracao_fevereiro_a_abril_de_2026_usam_os_nomes_da_pagina() -> None:
+    """A ANP renomeou estes dez arquivos: os nomes antigos dão 404 (conferido na fonte
+    em 25/12/2026) e os que a página lista hoje, 200."""
+    from anp_fetcher import catalog_fase_exploracao as cfe
+
+    por_id = {e["id"]: e for g in cfe._build_groups(D(2027, 1, 15)).values() for e in g}
+    for id_, final in _FASE_EXPLORACAO_NOMES_2026.items():
+        base, _, resto = por_id[id_]["url"].partition(
+            "/painel-dinamico-da-fase-de-exploracao/"
+        )
+        assert resto == final, id_
+    assert not [
+        e["id"]
+        for e in por_id.values()
+        if e["year"] == 2026
+        and e["url"].endswith("_2026.csv")
+        and e["id"] in _FASE_EXPLORACAO_NOMES_2026
+    ]
 
 
 # --- guarda: nenhum literal de ano final nos módulos do catálogo --------------------

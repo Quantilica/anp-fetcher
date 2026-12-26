@@ -8,8 +8,10 @@ Publicados em ``gov.br/anp/.../gcep/arquivos-fase-de-exploracao`` desde
 2023-02. O mapeamento de URLs abaixo foi extraído do HTML real do portal
 (2026-08-29) — a nomenclatura muda por grupo/mês (2023 usa nomes de mês,
 2026 usa separadores e sufixos irregulares, há typos e links duplicados),
-por isso é literal e não gerado por fórmula. Arquivos que apontam para o
-dado errado (ex.: blocos-2023-03 aponta para poços) ficam de fora.
+por isso é literal e não gerado por fórmula. Em 25/12/2026 o nome antigo de
+fevereiro a abril de 2026 de quatro grupos já dava 404 (a ANP o renomeou): os literais
+seguem o que a página lista, e ``anp discover`` acusa a próxima mudança. Arquivos
+que apontam para o dado errado (ex.: blocos-2023-03 aponta para poços) ficam de fora.
 
 Depois do último mês literal de cada grupo (julho/2026), os meses vêm de uma regra,
 ``<prefixo do grupo>-<mês abreviado>.csv`` (``-ago``, ``-set``, ``-out``, ``-nov``...),
@@ -221,7 +223,7 @@ _URLS: dict[tuple[str, int, int], str] = {
         "blocos-contrato",
         2026,
         4,
-    ): "painel-dinamico-da-fase-de-exploracao/bsc/2026/blocos-sob-contrato_abr_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/bsc/2026/blocos-sob-contrato-abr.csv",
     (
         "blocos-contrato",
         2026,
@@ -421,17 +423,17 @@ _URLS: dict[tuple[str, int, int], str] = {
         "declaracoes-comercialidade",
         2026,
         2,
-    ): "painel-dinamico-da-fase-de-exploracao/dcfe/2026/declaracoes-comercialidade-fase-exploracao-fev-26.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/dcfe/2026/declaracoes-comercialidade-fase-exploracao-fev.csv",
     (
         "declaracoes-comercialidade",
         2026,
         3,
-    ): "painel-dinamico-da-fase-de-exploracao/dcfe/2026/declaracoes-comercialidade-fase-exploracao_mar_26.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/dcfe/2026/declaracoes-comercialidade-fase-exploracao-mar-csv",
     (
         "declaracoes-comercialidade",
         2026,
         4,
-    ): "painel-dinamico-da-fase-de-exploracao/dcfe/2026/declaracoes-comercialidade-fase-exploracao_abr_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/dcfe/2026/declaracoes-comercialidade-fase-exploracao-abr-.csv",
     (
         "declaracoes-comercialidade",
         2026,
@@ -831,17 +833,17 @@ _URLS: dict[tuple[str, int, int], str] = {
         "pads-concluidos",
         2026,
         2,
-    ): "painel-dinamico-da-fase-de-exploracao/pads-concluidos/2026/pads-concluidos_fev_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/pads-concluidos/2026/pads-concluidos-fev.csv",
     (
         "pads-concluidos",
         2026,
         3,
-    ): "painel-dinamico-da-fase-de-exploracao/pads-concluidos/2026/pads-concluidos_mar_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/pads-concluidos/2026/pads-concluidos-mar.csv",
     (
         "pads-concluidos",
         2026,
         4,
-    ): "painel-dinamico-da-fase-de-exploracao/pads-concluidos/2026/pads-concluidos_abr_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/pads-concluidos/2026/pads-concluidos-abr.csv",
     (
         "pads-concluidos",
         2026,
@@ -1036,17 +1038,17 @@ _URLS: dict[tuple[str, int, int], str] = {
         "pocos-exploratorios",
         2026,
         2,
-    ): "painel-dinamico-da-fase-de-exploracao/pocos-exploratorios/2026/pocos-exploratorios_fev_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/pocos-exploratorios/2026/pocos-exploratorios-fev.csv",
     (
         "pocos-exploratorios",
         2026,
         3,
-    ): "painel-dinamico-da-fase-de-exploracao/pocos-exploratorios/2026/pocos-exploratorios_mar_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/pocos-exploratorios/2026/pocos-exploratorios-mar.csv",
     (
         "pocos-exploratorios",
         2026,
         4,
-    ): "painel-dinamico-da-fase-de-exploracao/pocos-exploratorios/2026/pocos-exploratorios_abr_2026.csv",
+    ): "painel-dinamico-da-fase-de-exploracao/pocos-exploratorios/2026/pocos-exploratorios-abr.csv",
     (
         "pocos-exploratorios",
         2026,

@@ -4,6 +4,8 @@ Covers the five thematic groups published at:
 https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-estatisticos
 """
 
+import datetime as dt
+
 from ._catalog_base import DatasetEntry, GroupInfo, _annual, _static
 
 _SOURCE = "dados-estatisticos"
@@ -191,58 +193,78 @@ _vdpb_static: list[DatasetEntry] = [
     ),
 ]
 
-_YEARS_VDPB = list(range(2000, 2025))
+# Vendas anuais por município (um arquivo por produto e por ano). A página dos dados
+# estatísticos lista 2000 a 2024 em 25/12/2026 e não traz data de divulgação para
+# elas (o calendário só cobre as séries mensais). O catálogo vai até o ano anterior ao
+# de hoje; os anos depois do último confirmado levam ``pending_publication`` (404 é
+# "ainda não publicado") durante ``_VDPB_MUNICIPAL_ESPERA_ANOS`` anos. Passada a espera
+# o 404 vira erro, que acusa a ANP parada ou o nome mudado; ao confirmar um ano novo na
+# página, suba ``_VDPB_MUNICIPAL_CONFIRMADO_ATE``.
+_VDPB_MUNICIPAL_PRIMEIRO_ANO = 2000
+_VDPB_MUNICIPAL_CONFIRMADO_ATE = 2024
+_VDPB_MUNICIPAL_ESPERA_ANOS = 2
 
-_asfalto_ext: dict[int, str] = {y: "xlsx" if y >= 2017 else "xls" for y in _YEARS_VDPB}
-_asfalto_entries = _a(
-    "vdpb",
-    "vendas-municipais-asfalto",
-    "Vendas municipais - Asfalto",
-    f"{_VDPB_PATH}/asfalto/asfalto-municipio-{{year}}.{{ext}}",
-    _YEARS_VDPB,
-    _asfalto_ext,
+# (id-base, nome, pasta e prefixo do arquivo, extensões que fogem da regra por ano)
+_VDPB_MUNICIPAIS: tuple[tuple[str, str, str, dict[int, str]], ...] = (
+    (
+        "vendas-municipais-asfalto",
+        "Vendas municipais - Asfalto",
+        "asfalto/asfalto-municipio",
+        {},
+    ),
+    (
+        "vendas-municipais-etanol-hidratado",
+        "Vendas municipais - Etanol hidratado",
+        "etanol-hidratado/etanol-hidratado-municipio",
+        {2000: "xlsx"},
+    ),
+    (
+        "vendas-municipais-gasolina-c",
+        "Vendas municipais - Gasolina C",
+        "gasolina-c/gasolina-c-municipio",
+        {2000: "xlsx", 2010: "xlsx"},
+    ),
+    (
+        "vendas-municipais-gasolina-aviacao",
+        "Vendas municipais - Gasolina de aviação",
+        "gasolina-de-aviacao/gasolina-aviacao-municipio",
+        {},
+    ),
 )
 
-_etanol_h_ext: dict[int, str] = {y: "xlsx" if y >= 2017 else "xls" for y in _YEARS_VDPB}
-_etanol_h_ext[2000] = "xlsx"
-_etanol_h_entries = _a(
-    "vdpb",
-    "vendas-municipais-etanol-hidratado",
-    "Vendas municipais - Etanol hidratado",
-    f"{_VDPB_PATH}/etanol-hidratado/etanol-hidratado-municipio-{{year}}.{{ext}}",
-    _YEARS_VDPB,
-    _etanol_h_ext,
-)
 
-_gas_c_ext: dict[int, str] = {y: "xlsx" if y >= 2017 else "xls" for y in _YEARS_VDPB}
-_gas_c_ext[2010] = "xlsx"
-_gas_c_ext[2000] = "xlsx"
-_gas_c_entries = _a(
-    "vdpb",
-    "vendas-municipais-gasolina-c",
-    "Vendas municipais - Gasolina C",
-    f"{_VDPB_PATH}/gasolina-c/gasolina-c-municipio-{{year}}.{{ext}}",
-    _YEARS_VDPB,
-    _gas_c_ext,
-)
+def _vdpb_entries_list(today: dt.date | None = None) -> list[DatasetEntry]:
+    """Vendas estáticas e as municipais anuais, até o ano anterior a ``today``."""
+    today = today or dt.date.today()
+    years = list(
+        range(
+            _VDPB_MUNICIPAL_PRIMEIRO_ANO,
+            max(today.year, _VDPB_MUNICIPAL_CONFIRMADO_ATE + 1),
+        )
+    )
+    entries = list(_vdpb_static)
+    for base_id, name, path, exceptions in _VDPB_MUNICIPAIS:
+        ext_map = {y: exceptions.get(y, "xlsx" if y >= 2017 else "xls") for y in years}
+        entries += _a(
+            "vdpb",
+            base_id,
+            name,
+            f"{_VDPB_PATH}/{path}-{{year}}.{{ext}}",
+            years,
+            ext_map,
+        )
+    for entry in entries:
+        year = entry["year"]
+        if (
+            year is not None
+            and year > _VDPB_MUNICIPAL_CONFIRMADO_ATE
+            and year >= today.year - _VDPB_MUNICIPAL_ESPERA_ANOS
+        ):
+            entry["pending_publication"] = True
+    return entries
 
-_gas_av_ext: dict[int, str] = {y: "xlsx" if y >= 2017 else "xls" for y in _YEARS_VDPB}
-_gas_av_entries = _a(
-    "vdpb",
-    "vendas-municipais-gasolina-aviacao",
-    "Vendas municipais - Gasolina de aviação",
-    f"{_VDPB_PATH}/gasolina-de-aviacao/gasolina-aviacao-municipio-{{year}}.{{ext}}",
-    _YEARS_VDPB,
-    _gas_av_ext,
-)
 
-_vdpb_entries: list[DatasetEntry] = (
-    _vdpb_static
-    + _asfalto_entries
-    + _etanol_h_entries
-    + _gas_c_entries
-    + _gas_av_entries
-)
+_vdpb_entries: list[DatasetEntry] = _vdpb_entries_list()
 
 # ---------------------------------------------------------------------------
 # Exported groups
