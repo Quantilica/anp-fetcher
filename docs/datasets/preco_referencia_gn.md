@@ -14,7 +14,7 @@ dataset:
   unidade: 'um campo em um mês: preço de referência do gás natural, em R$/m³'
   granularidade:
     espacial: federal (União), estado (UF, em coluna por estado), município (nome e sigla da UF) e campo produtor; os preços de referência têm um preço por campo, e o petróleo, por corrente
-    temporal: mês de competência (produção) e mês de caixa (repasse), em número de série de data do Excel, nos royalties e na participação especial (trimestral); mês de referência (`data_referencia`) nos preços; o ano do arquivo (`ano`) é o ano do caixa
+    temporal: mês de competência (produção) e mês de caixa (repasse), em número de série de data do Excel, nos royalties e na participação especial (trimestral); mês de referência (`competencia`) nos preços; o ano do arquivo (`ano`) é o ano do caixa
   formato_bruto: 79 CSV em ASCII ou ISO-8859-1, separados por ponto e vírgula, com decimais em vírgula e datas como número de série do Excel; os arquivos de royalties têm linhas em branco no fim
   lake:
     estado: convertido
@@ -23,7 +23,7 @@ dataset:
     chave: []
     colunas: 5
   unidades_de_medida:
-    data_referencia: data (número de série do Excel, primeiro dia do mês; texto)
+    competencia: data (número de série do Excel, primeiro dia do mês; texto)
     preco_referencia: R$/m³ (texto, vírgula decimal)
   dados_pessoais: nenhum
   eras:
@@ -64,13 +64,13 @@ As participações governamentais são compensações financeiras devidas pelas 
 | Periodicidade | anual (metadado da ANP: cada arquivo de royalties e de preços cobre um ano; a participação especial é um arquivo por recorte, sem ano, com valores trimestrais; o metadado dá `Anual` para todas as tabelas) |
 | Cobertura | 2010 a 2025 |
 | Unidade (uma linha) | um campo em um mês: preço de referência do gás natural, em R$/m³ |
-| Granularidade | espacial: federal (União), estado (UF, em coluna por estado), município (nome e sigla da UF) e campo produtor; os preços de referência têm um preço por campo, e o petróleo, por corrente; temporal: mês de competência (produção) e mês de caixa (repasse), em número de série de data do Excel, nos royalties e na participação especial (trimestral); mês de referência (`data_referencia`) nos preços; o ano do arquivo (`ano`) é o ano do caixa |
+| Granularidade | espacial: federal (União), estado (UF, em coluna por estado), município (nome e sigla da UF) e campo produtor; os preços de referência têm um preço por campo, e o petróleo, por corrente; temporal: mês de competência (produção) e mês de caixa (repasse), em número de série de data do Excel, nos royalties e na participação especial (trimestral); mês de referência (`competencia`) nos preços; o ano do arquivo (`ano`) é o ano do caixa |
 | Formato bruto | 79 CSV em ASCII ou ISO-8859-1, separados por ponto e vírgula, com decimais em vírgula e datas como número de série do Excel; os arquivos de royalties têm linhas em branco no fim |
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 5 |
-| Unidades de medida | `data_referencia`: data (número de série do Excel, primeiro dia do mês; texto); `preco_referencia`: R$/m³ (texto, vírgula decimal) |
+| Unidades de medida | `competencia`: data (número de série do Excel, primeiro dia do mês; texto); `preco_referencia`: R$/m³ (texto, vírgula decimal) |
 | Dados pessoais | nenhum |
 | Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco_referencia` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `nome_campo`, que o conversor tira; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `numero_contrato` por `codigo_campo`; o do petróleo ganha `coluna_7` com notas de rodapé |
 | Revisado em | 2026-12-14 |
@@ -130,7 +130,7 @@ Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos roya
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `data_referencia` | `data` | data | Mês a que se refere o preço de referência (primeiro dia do mês); a fonte grava a data como número de série do Excel. | — | 2010 a 2025 |
+| `competencia` | `data` | data | Mês a que se refere o preço de referência (primeiro dia do mês); a fonte grava a data como número de série do Excel. | — | 2010 a 2025 |
 | `numero_contrato` | `contrato` | texto | Número do contrato de concessão do campo, como a fonte publica. | — | 2010 a 2025 |
 | `nome_campo` | `campo` | texto | Nome do campo de produção, em caixa baixa, como a fonte publica. | — | 2010 a 2025 |
 | `preco_referencia` | `preco` | número | Preço de referência do gás natural no campo no mês. | R$/m³ | 2010 a 2025 |
@@ -139,20 +139,20 @@ Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos roya
 ## No lake
 
 - **Este dataset.** `anp/preco_referencia_gn` é uma variante do grupo `royalties` (grupo `royalties`), que reúne 6 tabelas no lake: `participacoes_especiais`, `preco_referencia_petroleo`, `royalties_estado`, `royalties_municipio`, `royalties_uniao`. O lake tem 16 arquivo(s) Parquet neste dataset, com 5 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
-- Dataset `anp/royalties`, composto por seis datasets finos no lake: `royalties_uniao`, `royalties_estado`, `royalties_municipio`, `preco_referencia_gn` e `preco_referencia_petroleo`, particionados por `ano` (ano do arquivo, que é o ano do caixa nos royalties e o do `data_referencia` nos preços), e `participacoes_especiais`, sem partição, com os quatro recortes no mesmo Parquet.
+- Dataset `anp/royalties`, composto por seis datasets finos no lake: `royalties_uniao`, `royalties_estado`, `royalties_municipio`, `preco_referencia_gn` e `preco_referencia_petroleo`, particionados por `ano` (ano do arquivo, que é o ano do caixa nos royalties e o da `competencia` nos preços), e `participacoes_especiais`, sem partição, com os quatro recortes no mesmo Parquet.
 - Os tipos e os nomes das colunas vêm do contrato de colunas (veja a seção Variáveis).
 - A coluna `recorte` de `participacoes_especiais` não existe na fonte: o conversor a cria a partir do nome do arquivo.
 
 ## Cuidados de uso
 
-- **Datas são números de série do Excel em texto.** `competencia`, `caixa` e `data_referencia` valem, por exemplo, `39753`; converta com `DATE '1899-12-30' + coluna::INTEGER`. A `competencia` é o mês da produção, e o `caixa`, dois meses depois (o do repasse); `ano` é o ano do caixa, não o da competência.
+- **Datas são números de série do Excel em texto.** `competencia` e `caixa` valem, por exemplo, `39753`; converta com `DATE '1899-12-30' + coluna::INTEGER`. A `competencia` é o mês da produção (nos preços, o mês a que o preço se refere), e o `caixa`, dois meses depois (o do repasse); `ano` é o ano do caixa, não o da competência.
 - **Linhas em branco viram linhas nulas.** `royalties_uniao` tem 3 linhas nulas por arquivo desde 2012, `royalties_estado` tem 24 em 2019 e 13 em 2025; filtre `competencia IS NOT NULL` antes de contar ou somar.
 - **Valores em reais, como texto.** Troque a vírgula decimal por ponto e converta (`replace(col, ',', '.')::DOUBLE`); `royalties_municipio` tem `-` como valor em 742 linhas de 2019 (54 em `royalties minimos` e 688 em `royalties excedentes`), a tratar como 0 ou ausente. Há valores negativos (2 em royalties de municípios, 1 por coluna; 8 em participação especial por campo).
 - **Colunas que mudam entre os anos.** Preço do petróleo: `preco_referencia` (2018 a 2020) e `preço` (2021 a 2025); `numero_contrato` até 2023 e `codigo_campo` em 2024 e 2025; `coluna_7` em 2024 e 2025 só traz notas. Estado: o arquivo de 2016 tem `distrito federal` e ordem diferente. Empilhe com `union_by_name` e junte as duas colunas de preço com `coalesce`.
 - **Nomes de município e de campo não são padronizados.** Município: o sufixo da UF (`anadia-al`) aparece de 2022 a 2025 (todas as linhas de 2025); remova `-[a-z]{2}$` antes de ligar entre anos. Há 12 pares de linhas duplicadas por mês para `embu`/`sp` em 2018 (possivelmente dois municípios homônimos abreviados). Campo: minúsculas sem acento até 2018, com acento em parte das linhas de 2019, com iniciais maiúsculas em parte das de 2020 e em todas de 2021 em diante; compare nomes com `lower()` e remoção de acentos.
 - **`corrente` com `-1` e `-2`.** Em parte das linhas de petróleo, a coluna traz esses códigos no lugar do nome da corrente, e o preço foi fixado por regra (Resolução ANP nº 874/2022, arts. 5º, 8º e 12); não os trate como nomes.
 - **Valores de erro de planilha.** `#REF!` (1 linha de petróleo de 2018 e 1 de municípios de 2019), `#N/D` (13 linhas de 2021 no preço do petróleo, mais `numero_contrato` e `corrente` em alguns campos) e `Área Não Contratada` em `numero_contrato`; descarte antes de converter.
-- **Mês errado.** O arquivo de gás natural de 2016 tem um mês com `data_referencia` `43344` (2018-09) no lugar de `42614` (2016-09); corrija ou descarte.
+- **Mês errado.** O arquivo de gás natural de 2016 tem um mês com `competencia` `43344` (2018-09) no lugar de `42614` (2016-09); corrija ou descarte.
 - **Participação especial não é mensal e é só até 2024.** Os quatro arquivos cobrem 73 trimestres (competência de 2006-09 a 2024-09, caixa de 2006-11 a 2024-11), não há recorte de 2025 na coleta de 2026-11-15.
 - **Chave.** Em `royalties_municipio`, (`caixa`, `municipio`, `estado`) repete em 12 casos; por serem seis tabelas, a chave do dataset fica vazia.
 - **Dados pessoais.** Não há; só valores por ente federativo, município, campo e corrente.

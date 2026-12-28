@@ -104,7 +104,7 @@
       "periodo_fim": "2026-10"
     },
     {
-      "nome": "data_referencia",
+      "nome": "competencia",
       "tipos": [
         "date32[day]"
       ],

@@ -14,7 +14,7 @@ dataset:
   unidade: 'uma zona produtora de um poço em um mês: vazões médias diárias do mês de produção e de injeção'
   granularidade:
     espacial: zona produtora de um poço (nome ANP), com campo, bacia e ambiente
-    temporal: mês de referência (`data_referencia`)
+    temporal: mês de referência (`competencia`)
   formato_bruto: CSV em UTF-8 com BOM, separado por vírgula, com valores entre aspas e decimal em vírgula (e ponto de milhar nos arquivos recentes)
   lake:
     estado: convertido
@@ -41,11 +41,11 @@ dataset:
   dados_pessoais: nenhum
   eras:
   - desde: 2014-10
-    mudanca: 27 colunas, com a estratigrafia da zona (`pre_sal`, `nome_periodo_geologico`, `nome_epoca_geologica`, `nome_idade_geologica`, `nome_grupo_litoestratigrafico`, `nome_formacao`, `nome_membro`); `data_referencia` no formato MM/AAAA
+    mudanca: 27 colunas, com a estratigrafia da zona (`pre_sal`, `nome_periodo_geologico`, `nome_epoca_geologica`, `nome_idade_geologica`, `nome_grupo_litoestratigrafico`, `nome_formacao`, `nome_membro`); `competencia` no formato MM/AAAA
   - desde: 2025-07
     mudanca: '20 colunas: a estratigrafia e a marca de pré-sal saem do arquivo; no arquivo de 2025-09, conferido fora da amostra, `nome_zona` traz códigos numéricos e os valores têm ponto de milhar'
   - desde: 2026-04
-    mudanca: '`data_referencia` passa a vir como DD/MM/AAAA, sempre dia 01 (`01/09/2026`)'
+    mudanca: '`competencia` passa a vir como DD/MM/AAAA, sempre dia 01 (`01/09/2026`)'
   revisado_em: '2026-12-14'
   versao_fetcher: 2.15.1
 ---
@@ -69,7 +69,7 @@ Produção mensal de óleo, condensado, gás e água, e injeção de fluidos, po
 | Periodicidade | mensal; o fetcher lê um CSV por mês, de 2014-10 a 2026-09 (144 arquivos), com defasagem de dois meses |
 | Cobertura | 2014-10 a em-curso |
 | Unidade (uma linha) | uma zona produtora de um poço em um mês: vazões médias diárias do mês de produção e de injeção |
-| Granularidade | espacial: zona produtora de um poço (nome ANP), com campo, bacia e ambiente; temporal: mês de referência (`data_referencia`) |
+| Granularidade | espacial: zona produtora de um poço (nome ANP), com campo, bacia e ambiente; temporal: mês de referência (`competencia`) |
 | Formato bruto | CSV em UTF-8 com BOM, separado por vírgula, com valores entre aspas e decimal em vírgula (e ponto de milhar nos arquivos recentes) |
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
@@ -77,7 +77,7 @@ Produção mensal de óleo, condensado, gás e água, e injeção de fluidos, po
 | Colunas | 27 |
 | Unidades de medida | `vazao_oleo`: m³/dia; `vazao_condensado`: m³/dia; `vazao_petroleo`: m³/dia; `vazao_agua`: m³/dia; `vazao_injecao_agua_descarte`: m³/dia; `vazao_injecao_agua_recuperacao_secundaria`: m³/dia; `vazao_injecao_outros_fluidos`: m³/dia; `vazao_gas_associado`: mil m³/dia; `vazao_gas_nao_associado`: mil m³/dia; `vazao_gas_total`: mil m³/dia; `vazao_injecao_gas`: mil m³/dia; `vazao_injecao_gas_carbonico`: mil m³/dia; `vazao_injecao_nitrogenio`: mil m³/dia; `vazao_injecao_vapor`: t/dia |
 | Dados pessoais | nenhum |
-| Eras | 2014-10: 27 colunas, com a estratigrafia da zona (`pre_sal`, `nome_periodo_geologico`, `nome_epoca_geologica`, `nome_idade_geologica`, `nome_grupo_litoestratigrafico`, `nome_formacao`, `nome_membro`); `data_referencia` no formato MM/AAAA; 2025-07: 20 colunas: a estratigrafia e a marca de pré-sal saem do arquivo; no arquivo de 2025-09, conferido fora da amostra, `nome_zona` traz códigos numéricos e os valores têm ponto de milhar; 2026-04: `data_referencia` passa a vir como DD/MM/AAAA, sempre dia 01 (`01/09/2026`) |
+| Eras | 2014-10: 27 colunas, com a estratigrafia da zona (`pre_sal`, `nome_periodo_geologico`, `nome_epoca_geologica`, `nome_idade_geologica`, `nome_grupo_litoestratigrafico`, `nome_formacao`, `nome_membro`); `competencia` no formato MM/AAAA; 2025-07: 20 colunas: a estratigrafia e a marca de pré-sal saem do arquivo; no arquivo de 2025-09, conferido fora da amostra, `nome_zona` traz códigos numéricos e os valores têm ponto de milhar; 2026-04: `competencia` passa a vir como DD/MM/AAAA, sempre dia 01 (`01/09/2026`) |
 | Revisado em | 2026-12-14 |
 | Versão do fetcher | 2.15.1 |
 
@@ -91,7 +91,7 @@ Produção mensal de óleo, condensado, gás e água, e injeção de fluidos, po
 
 - **Uma linha por zona de um poço e mês.** Em 2023-10 (amostra), 8.205 poços ocupam 16.408 linhas, com 266 campos; em 2026-09, 6.795 poços e 13.468 linhas. Os volumes são vazões médias diárias do mês (`m³/d` ou `Mil m³/d`), não volumes mensais.
 - **Estratigrafia (2014-10 a 2025-06).** `pre_sal`, `nome_periodo_geologico`, `nome_epoca_geologica`, `nome_idade_geologica`, `nome_grupo_litoestratigrafico`, `nome_formacao` e `nome_membro` descrevem a zona; `nome_membro` está vazio na maioria das linhas (2.635 de 15.847 em 2017-10). Em 2025-07 em diante essas sete colunas deixam de existir.
-- **Partição.** `ano` e `mes` vêm do nome do arquivo (o mês de referência do catálogo), e não da coluna `data_referencia`; para os arquivos com rótulo trocado, a partição segue o catálogo.
+- **Partição.** `ano` e `mes` vêm do nome do arquivo (o mês de referência do catálogo), e não da coluna `competencia`; para os arquivos com rótulo trocado, a partição segue o catálogo.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -123,7 +123,7 @@ As descrições vêm do metadado "Produção por Zona" da ANP (DOCX, criado em j
 | `nome_campo` | `Campo` | texto | Nome do campo de produção, como a fonte publica. | — | 2014-10 a 2026-10 |
 | `nome_bacia` | `Bacia` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2014-10 a 2026-10 |
 | `ambiente` | `Ambiente` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2014-10 a 2026-10 |
-| `data_referencia` | `Data` | data | Data de referência da produção (dia, ou mês quando a fonte só informa MM/AAAA). | — | 2014-10 a 2026-10 |
+| `competencia` | `Data` | data | Mês de referência da produção, no primeiro dia do mês (a fonte grava MM/AAAA ou DD/MM/AAAA com dia 01). | — | 2014-10 a 2026-10 |
 | `vazao_oleo` | `Óleo (m³/d)` | número | Vazão de óleo da zona no poço. | m³/d | 2014-10 a 2026-10 |
 | `vazao_condensado` | `Condensado (m³/d)` | número | Vazão de condensado da zona no poço. | m³/d | 2014-10 a 2026-10 |
 | `vazao_petroleo` | `Petróleo (m³/d)` | número | Vazão de petróleo (óleo mais condensado) da zona no poço. | m³/d | 2014-10 a 2026-10 |
@@ -147,12 +147,12 @@ As descrições vêm do metadado "Produção por Zona" da ANP (DOCX, criado em j
 ## Cuidados de uso
 
 - **Layout muda em julho de 2025.** Os arquivos até 2025-06 têm 27 colunas e os de 2025-07 em diante, 20; ao empilhar, use `union_by_name` e trate as colunas de estratigrafia como ausentes depois dessa data. O período da produção (`nome_periodo_geologico`) é geológico, não é o mês.
-- **Formato da data muda duas vezes.** `data_referencia` é `10/2014` (MM/AAAA) até 2026-02 e `01/09/2026` (DD/MM/AAAA, dia 1) a partir de 2026-04; o arquivo de março de 2026, de nome fora do padrão, não foi conferido. Normalize com os dois formatos ou use as partições `ano` e `mes`.
+- **Formato da data muda duas vezes.** `competencia` é `10/2014` (MM/AAAA) até 2026-02 e `01/09/2026` (DD/MM/AAAA, dia 1) a partir de 2026-04; o arquivo de março de 2026, de nome fora do padrão, não foi conferido. Normalize com os dois formatos ou use as partições `ano` e `mes`.
 - **Ponto de milhar nos arquivos recentes.** Em 2026-09 (amostra), 219 linhas de `vazao_oleo` têm ponto de milhar (`1.075,20`); em 2014-10 e 2023-10 não há. Remova o ponto antes de trocar a vírgula, apenas nos arquivos que o usam.
 - **`nome_zona` sem padrão.** Pode ser nome de zona, código numérico (`3874` em 2025-09) ou até um nome de poço (`1-BRSA-57ES` em 2017-10). Para identificar zonas, use o par `nome_poco_anp` e `nome_zona`, e confira por arquivo.
 - **Sem chave.** `(Zona, Nome poço ANP)` é único em 2014-10, mas repete em 2023-10 (15.904 pares em 16.408 linhas) e em 2026-09 (12.987 em 13.468). A chave do dataset fica vazia.
 - **Colunas zeradas.** Nas amostras de 2014-10 e 2026-09, as colunas de injeção valem `0,00` em todas as linhas; em 2026-09 a água produzida tem valores (5.224 distintos) e em 2014-10 vale `0,00` em todas as linhas, o que parece incompleto para um mês de produção; a fonte não explica.
-- **Mesmo arquivo em duas partições.** O catálogo do fetcher aponta 2022-02 e 2022-03 (e 2023-03 e 2023-04) para o mesmo URL, por rótulos trocados na página da ANP; as duas partições do lake guardam então o mesmo conteúdo, e o mês real está em `data_referencia`. Nesses casos, deduplique por `data_referencia`.
+- **Mesmo arquivo em duas partições.** O catálogo do fetcher aponta 2022-02 e 2022-03 (e 2023-03 e 2023-04) para o mesmo URL, por rótulos trocados na página da ANP; as duas partições do lake guardam então o mesmo conteúdo, e o mês real está em `competencia`. Nesses casos, deduplique por `competencia`.
 - **Dados pessoais.** Não há: poços, campos, zonas e bacias.
 
 ## Exemplos

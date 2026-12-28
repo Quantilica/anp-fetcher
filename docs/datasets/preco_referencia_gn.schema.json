@@ -7,7 +7,7 @@
   ],
   "colunas": [
     {
-      "nome": "data_referencia",
+      "nome": "competencia",
       "tipos": [
         "date32[day]"
       ],

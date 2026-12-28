@@ -8,7 +8,7 @@
   ],
   "colunas": [
     {
-      "nome": "data_referencia",
+      "nome": "data_retrato",
       "tipos": [
         "date32[day]"
       ],
