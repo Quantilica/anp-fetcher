@@ -5,7 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [3.0.0] - 2026-12-28
+
+**Esta versão tem duas quebras.** (1) Para quem lê o lake: `data_referencia` vira `competencia` em `preco_referencia_gn`, `preco_referencia_petroleo` e `producao-zona`, e `data_retrato` em `tancagem`; os quatro datasets são reconvertidos no próximo build (ver *Alterado*). (2) Para quem importa o pacote em Python: saem `anp_fetcher.contracts`, `wrangling.convert_one`, `wrangling.convert_group`, `wrangling.extract_schema`, `reader.normalize_dtypes`, `reader.QualityReport`, `reader.write_parquet` e afins; use `anp_fetcher.lake.converter` (ver *Removido*).
+
+### Adicionado
+
+- **`anp discover` confere as listas de nomes literais contra a página.** Para a fase de exploração e para as vendas municipais dos dados estatísticos, relata a entrada confirmada que a página já não lista (a ANP renomeou o arquivo) e o link recente da página que o catálogo não conhece. Os dois contam como mudança (`has_changes`, `--fail-on-change`). As URLs são comparadas sem esquema, query, âncora, barra final e caixa. O link de ano pendente que a ANP publicou com outro nome (outra extensão, pasta nova como `asfalto/2025/`) é relatado durante toda a espera de dois anos, não só no ano seguinte. Página que não carrega, ou que não lista nenhum link das pastas do catálogo (resposta vazia, bloqueio), vira aviso (`catalog_page_errors`), como nos acumulados, e não renomeação em massa.
 
 ### Alterado
 
@@ -13,19 +19,15 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - **BREAKING (para quem lê o lake): quatro colunas de data mudam de nome.** `data_referencia` vira `competencia` em `preco_referencia_gn`, `preco_referencia_petroleo` e `producao-zona` (nos três é sempre o primeiro dia do mês, a competência mensal) e vira `data_retrato` em `tancagem` (é a data em que o retrato foi disponibilizado, um dia qualquer, e não o mês do nome do arquivo). O tipo (`date`) e os valores não mudam; o `nome_na_fonte` também não. `contract_version` sobe a 3 nos três primeiros e a 4 em `tancagem`, o que reconverte os arquivos desses quatro datasets no próximo build; um lake gerado antes precisa ser reconstruído nesses datasets, e consultas que citam `data_referencia` neles passam a citar o nome novo. `data_referencia_situacao`, de `situacao-pocos`, e os demais datasets não mudam.
 - O piso de `quantilica-core` (e o de `quantilica-core[docs]`, usado nos testes) sobe a `>=0.40.0`, a primeira versão que registra no sidecar o endereço novo de um arquivo já guardado (`confirmed_urls`). Com a 0.39.0, o acumulado renomeado na página seria baixado de novo a cada rodada de coleta, porque o planejamento não reconheceria o endereço novo como confirmado.
 
+### Removido
+
+- **BREAKING (para quem importa o pacote em Python): conversão antiga para Parquet, sem uso desde que o lake passou a ler o contrato de colunas.** Saem `wrangling.convert_one`, `wrangling.convert_group` e `wrangling.extract_schema`; o módulo `anp_fetcher.contracts` (`CONTRACTS`, os `DataContract` Python de SHPC e reservas); em `anp_fetcher.reader`, `normalize_dtypes`, `QualityReport`, `ColumnQuality`, `write_parquet`, `DEFAULT_NULL_VALUES`, `META_QUALITY` e `META_CAST_NULLS`; e as chaves de especificação que só eles liam (`null_values`, `max_invalid_frac`, `numeric_prefix`). O que o `convert`/`pipeline` e o lake usam não muda: `wrangling.spec_for` e `DEFAULT_SPEC` seguem em `anp_fetcher.wrangling` (que não exige mais o extra `analysis`), e o Parquet gravado é o mesmo. Quem importava essas funções de fora do pacote deve usar `anp_fetcher.lake.converter` (`anp-fetcher convert`).
+
 ### Corrigido
 
 - **Acumulados renomeados na página davam 404 até alguém editar o catálogo.** Só o ano final de reserva (até o ano do relógio) cobria a troca, e nenhum nome fora desse padrão. A resolução pela página (acima) cobre qualquer ano final que a ANP publicar.
 - **Fase de exploração: dez arquivos de fevereiro a abril de 2026 davam 404.** A ANP renomeou os arquivos de `declaracoes-comercialidade` (fev, mar, abr), `pads-concluidos` (fev, mar, abr), `pocos-exploratorios` (fev, mar, abr) e `blocos-contrato` (abr) para o nome regular da página (`pads-concluidos-fev.csv` no lugar de `pads-concluidos_fev_2026.csv`, e assim por diante; o de março de `declaracoes-comercialidade` termina em `-mar-csv`, sem ponto, como a página o lista). O nome antigo dá 404 (sem redirecionamento) e o novo, 200 (conferido em 25/12/2026); até 20/12 o nome antigo redirecionava para o novo. O conteúdo dos dez nomes novos é idêntico (sha256) ao do arquivo vigente no bruto, baixado pelo nome antigo: não há duplicata, órfão nem versão nova. Os identificadores não mudam.
 - **Vendas municipais anuais (`vendas-municipais-asfalto`, `-etanol-hidratado`, `-gasolina-c` e `-gasolina-aviacao`): o catálogo não parava mais em 2024.** A lista de anos era fixa (`range(2000, 2025)`). Passa a ir até o ano anterior ao de hoje; os anos depois de 2024 (o último que a página dos dados estatísticos lista) entram com `pending_publication`, de modo que o 404 do ano ainda não publicado não é erro. A tolerância dura dois anos: passada ela, o 404 volta a ser erro e acusa a ANP parada ou o catálogo defasado. Para os anos de 2000 a 2024 o catálogo é idêntico ao anterior. Em janeiro de 2027 entram 2025 e 2026; em dezembro de 2026 já entra 2025.
-
-### Removido
-
-- **Conversão antiga para Parquet, sem uso desde que o lake passou a ler o contrato de colunas.** Saem `wrangling.convert_one`, `wrangling.convert_group` e `wrangling.extract_schema`; o módulo `anp_fetcher.contracts` (`CONTRACTS`, os `DataContract` Python de SHPC e reservas); em `anp_fetcher.reader`, `normalize_dtypes`, `QualityReport`, `ColumnQuality`, `write_parquet`, `DEFAULT_NULL_VALUES`, `META_QUALITY` e `META_CAST_NULLS`; e as chaves de especificação que só eles liam (`null_values`, `max_invalid_frac`, `numeric_prefix`). O que o `convert`/`pipeline` e o lake usam não muda: `wrangling.spec_for` e `DEFAULT_SPEC` seguem em `anp_fetcher.wrangling` (que não exige mais o extra `analysis`), e o Parquet gravado é o mesmo. Quem importava essas funções de fora do pacote deve usar `anp_fetcher.lake.converter` (`anp-fetcher convert`).
-
-### Adicionado
-
-- **`anp discover` confere as listas de nomes literais contra a página.** Para a fase de exploração e para as vendas municipais dos dados estatísticos, relata a entrada confirmada que a página já não lista (a ANP renomeou o arquivo) e o link recente da página que o catálogo não conhece. Os dois contam como mudança (`has_changes`, `--fail-on-change`). As URLs são comparadas sem esquema, query, âncora, barra final e caixa. O link de ano pendente que a ANP publicou com outro nome (outra extensão, pasta nova como `asfalto/2025/`) é relatado durante toda a espera de dois anos, não só no ano seguinte. Página que não carrega, ou que não lista nenhum link das pastas do catálogo (resposta vazia, bloqueio), vira aviso (`catalog_page_errors`), como nos acumulados, e não renomeação em massa.
 
 ## [2.20.1] - 2026-12-25
 
