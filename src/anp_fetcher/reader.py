@@ -1,10 +1,9 @@
 """Extração e leitura tipada de arquivos brutos da ANP.
 
-Camada de conversão de dados coletados para Polars/Parquet, no padrão do
-``pdet-fetcher`` (reader + wrangling). Lê CSV (latin-1/utf-8, separador ``;``,
-decimal vírgula), XLS/XLSX (via ``pl.read_excel`` + fastexcel) e arquivos
-ZIP/7z, normaliza dtypes e escreve Parquet com metadados de proveniência
-extraídos do sidecar ``DownloadManifest``.
+Camada de leitura dos dados coletados para Polars. Lê CSV (latin-1/utf-8, separador
+``;``, decimal vírgula), XLS/XLSX (via ``pl.read_excel`` + fastexcel) e arquivos
+ZIP/7z, sempre como texto nas colunas tipadas: o tipo vem do contrato de colunas do
+lake (``anp_fetcher.lake``). Também lê a proveniência do sidecar ``DownloadManifest``.
 """
 
 from __future__ import annotations
@@ -14,7 +13,6 @@ import csv
 import difflib
 import io
 import itertools
-import json
 import logging
 import os
 import re
@@ -26,7 +24,6 @@ from calendar import monthrange
 from collections.abc import Callable, Iterator
 from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
-from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -36,10 +33,9 @@ try:
     import polars as pl
     from quantilica.analytics.reader import (
         DEFAULT_BR_NA,
-        normalize_brazilian_numbers,
         read_brazilian_csv,
     )
-    from quantilica.analytics.writer import manifest_to_metadata, to_parquet
+    from quantilica.analytics.writer import manifest_to_metadata
 except ImportError as exc:
     raise ImportError(
         "anp_fetcher.reader requer o extra 'analysis': "
@@ -1038,8 +1034,6 @@ def _drop_empty_rows(df: pl.DataFrame) -> pl.DataFrame:
     return df.filter(keep)
 
 
-# hora zerada que a planilha acrescenta à data (``2022-10-03 00:00:00``)
-_MIDNIGHT = r"[ T]00:00:00(\.0+)?$"
 _DATE_HEADER = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*$")
 # data repetida no cabeçalho: o leitor renomeia a 2ª (``_duplicated_0``, ``_2``)
 _DATE_COPY = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}(_duplicated_\d+|_\d+)$")
@@ -1396,8 +1390,8 @@ def _read_na_values(spec: dict[str, Any]) -> list[str] | None:
     O leitor comum (``DEFAULT_BR_NA``) anula ``-``, ``N/D``, ``NA`` etc. em qualquer
     coluna, sem registro. Num grupo com colunas numéricas ou de data, só o campo vazio
     continua nulo já na leitura (a estrutura do arquivo depende disso); os marcadores
-    chegam como texto a :func:`normalize_dtypes`, que conta os declarados em
-    ``null_values`` e trata os demais como valor inválido (tolerância ou erro). Nas
+    chegam como texto ao contrato de colunas do lake, que conta os declarados como
+    ausência e trata os demais como valor inválido (tolerância ou erro). Nas
     colunas de texto :func:`_null_text_markers` os anula depois. Sem colunas tipadas,
     devolve ``None``: a leitura fica como era.
 
@@ -1695,8 +1689,8 @@ def read_csv(path: Path, spec: dict[str, Any]) -> pl.DataFrame:
 
     Nas colunas que não são numéricas nem de data, os marcadores de ausência do leitor
     comum (``-``, ``N/D``, ``NA``...) continuam virando nulo, como sempre; nas colunas
-    tipadas eles chegam intactos a :func:`normalize_dtypes`, que conta os declarados em
-    ``null_values`` e trata os outros como valor inválido.
+    tipadas eles chegam intactos ao contrato de colunas do lake, que conta os declarados
+    como ausência e trata os outros como valor inválido.
 
     Args:
         path (Path): Caminho do arquivo CSV.
@@ -1723,8 +1717,8 @@ def _null_text_markers(df: pl.DataFrame, spec: dict[str, Any]) -> pl.DataFrame:
     Em grupos com colunas tipadas a leitura não anula ``DEFAULT_BR_NA`` (ver
     :func:`_read_na_values`). Nas colunas que não são numéricas nem de data o leitor
     comum o anulava; esta função refaz isso (comparação exata, como o leitor) para a
-    saída de texto não mudar. As colunas tipadas ficam como texto, para
-    :func:`normalize_dtypes` contar ou rejeitar cada valor.
+    saída de texto não mudar. As colunas tipadas ficam como texto, para o contrato de
+    colunas do lake contar ou rejeitar cada valor.
     """
     released = sorted(_released_markers(spec))
     typed = {*spec.get("numeric_columns", []), *spec.get("date_columns", {})}
@@ -2237,298 +2231,6 @@ def _read_zip_csvs(
     return pl.concat(frames, how="vertical_relaxed")
 
 
-# Ausência declarada pela fonte numa coluna numérica ou de data: vira nulo e é contada.
-# A comparação ignora espaços e caixa; ``""`` (célula vazia) vale sempre, mesmo que o
-# grupo declare outra lista. Os sete primeiros são os marcadores da ANP; os cinco
-# últimos são os que o leitor comum de CSV (``DEFAULT_BR_NA``) já transformava em nulo
-# sem registro, e continuam valendo para os arquivos que convertiam antes, agora
-# contados.
-DEFAULT_NULL_VALUES: tuple[str, ...] = (
-    "",
-    "-",
-    "--",
-    "N/D",
-    "ND",
-    "...",
-    "*",
-    "NA",
-    "n.a.",
-    "n.d.",
-    "não disp",
-    "-9999",
-)
-_QUALITY_EXAMPLES = 5
-_EXAMPLE_WIDTH = 40
-META_QUALITY = "anp.quality"
-# Chave do core para "valores que a conversão tipada transformou em nulo".
-META_CAST_NULLS = "quantilica.cast_nulls"
-
-
-@dataclass
-class ColumnQuality:
-    """O que virou nulo numa coluna tipada (``numeric_columns`` ou ``date_columns``).
-
-    Attributes:
-        sentinels: Valor declarado como ausência (como veio, sem espaços; ``""`` para
-            célula vazia) -> quantas vezes apareceu.
-        invalid: Valores fora da lista que viraram nulo dentro da tolerância
-            (``max_invalid_frac``).
-        invalid_examples: Até cinco desses valores, distintos.
-    """
-
-    sentinels: dict[str, int] = field(default_factory=dict)
-    invalid: int = 0
-    invalid_examples: list[str] = field(default_factory=list)
-
-    @property
-    def lost(self) -> int:
-        """Valores não vazios que viraram nulo (sentinelas e inválidos)."""
-        return self.invalid + sum(n for v, n in self.sentinels.items() if v)
-
-
-@dataclass
-class QualityReport:
-    """Conversões para nulo feitas por :func:`normalize_dtypes`, por coluna.
-
-    Só entram colunas em que algo virou nulo. Célula vazia conta (``sentinels[""]``) mas
-    não é perda: não aciona :attr:`has_loss` nem o aviso no log.
-    """
-
-    rows: int = 0
-    columns: dict[str, ColumnQuality] = field(default_factory=dict)
-
-    @property
-    def has_loss(self) -> bool:
-        """Há valor não vazio (sentinela ou inválido) convertido para nulo."""
-        return any(c.lost for c in self.columns.values())
-
-    def summary(self) -> str:
-        """Texto curto para o log: coluna, contagem e exemplos, só do que é perda."""
-        parts = []
-        for name, col in self.columns.items():
-            if not col.lost:
-                continue
-            bits = []
-            marks = {v: n for v, n in sorted(col.sentinels.items()) if v}
-            if marks:
-                bits.append(
-                    "sentinela(s) " + ", ".join(f"{v!r} x{n}" for v, n in marks.items())
-                )
-            if col.invalid:
-                bits.append(
-                    f"{col.invalid} inválido(s) dentro da tolerância, "
-                    f"ex.: {col.invalid_examples}"
-                )
-            parts.append(f"{name!r}: " + "; ".join(bits))
-        return f"valores convertidos em nulo ({self.rows} linhas) — " + " | ".join(
-            parts
-        )
-
-    def to_metadata(self) -> dict[str, str]:
-        """Chaves do rodapé do Parquet (vazio se nada virou nulo).
-
-        - ``anp.quality``: JSON com ``rows``, ``null_sentinels`` (coluna -> valor ->
-          contagem) e ``invalid_to_null`` (coluna -> ``count`` e ``examples``);
-        - ``quantilica.cast_nulls``: JSON coluna -> valores inválidos que viraram nulo,
-          o mesmo sentido que o core dá à chave.
-        """
-        if not self.columns:
-            return {}
-        quality: dict[str, Any] = {"rows": self.rows}
-        sentinels = {
-            n: dict(sorted(c.sentinels.items()))
-            for n, c in self.columns.items()
-            if c.sentinels
-        }
-        invalid = {
-            n: {"count": c.invalid, "examples": c.invalid_examples}
-            for n, c in self.columns.items()
-            if c.invalid
-        }
-        if sentinels:
-            quality["null_sentinels"] = sentinels
-        if invalid:
-            quality["invalid_to_null"] = invalid
-        meta = {META_QUALITY: json.dumps(quality, ensure_ascii=False, sort_keys=True)}
-        if invalid:
-            meta[META_CAST_NULLS] = json.dumps(
-                {n: v["count"] for n, v in invalid.items()}, sort_keys=True
-            )
-        return meta
-
-
-def _null_values(spec: dict[str, Any]) -> list[str]:
-    """``null_values`` do grupo, ou o padrão."""
-    if "null_values" in spec:
-        return list(spec["null_values"])
-    return list(DEFAULT_NULL_VALUES)
-
-
-def normalize_dtypes(
-    df: pl.DataFrame,
-    spec: dict[str, Any],
-    *,
-    report: QualityReport | None = None,
-) -> pl.DataFrame:
-    """Normaliza dtypes: strings sem espaços, números e datas tipados.
-
-    A conversão de números brasileiros (``,`` decimal, ``.`` de milhar) é
-    delegada a ``quantilica.analytics.reader.normalize_brazilian_numbers``;
-    as datas usam o formato de ``date_columns``. Colunas ausentes no
-    DataFrame são ignoradas. Nas colunas numéricas e de data:
-
-    - o valor de ``null_values`` (padrão :data:`DEFAULT_NULL_VALUES`) é ausência
-      declarada: vira nulo e é contado;
-    - o resto que não converte é erro, salvo até ``max_invalid_frac`` dos valores não
-      nulos da coluna, já descontadas as sentinelas (padrão 0, ou seja, nenhum):
-      dentro da tolerância vira nulo e é contado.
-
-    Nada vira nulo sem entrar em ``report``. Colunas de texto não passam por isso:
-    ``-`` numa coluna de texto é conteúdo.
-
-    Args:
-        df (pl.DataFrame): O DataFrame a normalizar.
-        spec (dict[str, Any]): Especificação com ``numeric_columns`` (e
-            ``numeric_pattern``, regex que casa o nome inteiro de outras colunas
-            numéricas; ``numeric_prefix``, regex do prefixo tirado antes, como
-            ``R$``), ``date_columns`` (coluna → formato ``strptime``, ou lista de
-            formatos tentados por linha, o primeiro que converte vale; nunca
-            liste pares ambíguos como ``%d/%m/%Y`` e ``%m/%d/%Y``) e,
-            opcionalmente, ``null_values`` e ``max_invalid_frac``.
-        report (QualityReport | None): Recebe, se informado, as conversões para nulo.
-
-    Returns:
-        pl.DataFrame: O DataFrame normalizado.
-
-    Raises:
-        ValueError: Se mais que ``max_invalid_frac`` dos valores não nulos de uma
-            coluna não converter; a mensagem traz a coluna, a quantidade e até cinco
-            exemplos.
-    """
-    numeric = list(spec.get("numeric_columns", []))
-    if spec.get("numeric_pattern"):
-        pattern = re.compile(spec["numeric_pattern"], re.IGNORECASE)
-        numeric += [c for c in df.columns if pattern.fullmatch(c) and c not in numeric]
-    dates = dict(spec.get("date_columns", {}))
-    sentinels = {str(v).strip().lower() for v in _null_values(spec)} | {""}
-    tolerance = float(spec.get("max_invalid_frac", 0.0))
-    report = report if report is not None else QualityReport()
-    report.rows = df.height
-    df = df.with_columns(
-        [
-            pl.col(col).str.strip_chars()
-            for col in df.columns
-            if df[col].dtype == pl.Utf8
-        ]
-    )
-    typed = [
-        col
-        for col in dict.fromkeys([*numeric, *dates])
-        if col in df.columns and df[col].dtype == pl.Utf8
-    ]
-    if spec.get("numeric_prefix"):
-        # ``R$ 1.700.649,95`` e ``R$ -``: o prefixo sai, o resto segue o fluxo comum
-        df = df.with_columns(
-            [
-                pl.col(c)
-                .str.replace(spec["numeric_prefix"], "")
-                .str.strip_chars()
-                .alias(c)
-                for c in numeric
-                if c in typed
-            ]
-        )
-    for col in typed:
-        found = _count_sentinels(df[col], sentinels)
-        if found:
-            report.columns.setdefault(col, ColumnQuality()).sentinels = found
-            is_null = df[col].str.to_lowercase().is_in(sorted(sentinels))
-            df = df.with_columns(
-                pl.when(is_null).then(None).otherwise(pl.col(col)).alias(col)
-            )
-    to_number = [c for c in numeric if c in typed]
-    if "-9999" not in sentinels:
-        # ``-9999`` é valor neste grupo (coluna com sinal), mas o conversor comum o
-        # tem como marcador de ausência e o anularia: ``-9999.0`` passa como número.
-        df = df.with_columns(
-            [
-                pl.when(pl.col(c) == "-9999")
-                .then(pl.lit("-9999.0"))
-                .otherwise(pl.col(c))
-                .alias(c)
-                for c in to_number
-            ]
-        )
-    before = {c: df[c] for c in to_number}
-    df = normalize_brazilian_numbers(df, to_number)
-    for col, raw in before.items():
-        _check_conversion(col, raw, df[col], tolerance, report)
-    for col, fmt in dates.items():
-        if col in typed:
-            raw = df[col]
-            # um formato, ou vários em ordem (a fonte mudou de ``2026-04-30`` para
-            # ``30/09/2026`` entre meses do mesmo grupo)
-            formats = [fmt] if isinstance(fmt, str) else list(fmt)
-            parsed = []
-            for one in formats:
-                text = pl.col(col)
-                if "%H" not in one:
-                    # data de planilha lida como texto: ``2022-10-03 00:00:00``
-                    text = text.str.replace(_MIDNIGHT, "")
-                parsed.append(text.str.strptime(pl.Date, one, strict=False))
-            df = df.with_columns(pl.coalesce(parsed).alias(col))
-            _check_conversion(col, raw, df[col], tolerance, report)
-    code_cols = [
-        c for c in df.columns if any(k in c.lower() for k in ("ibge", "cnpj", "poco"))
-    ]
-    if code_cols:
-        df = df.with_columns(
-            [pl.col(c).cast(pl.String) for c in code_cols if df.schema[c] != pl.String]
-        )
-    return df
-
-
-def _count_sentinels(values: pl.Series, sentinels: set[str]) -> dict[str, int]:
-    """Quantas vezes cada valor de ``sentinels`` aparece (como veio) em ``values``."""
-    hits = values.filter(values.str.to_lowercase().is_in(sorted(sentinels)))
-    if not hits.len():
-        return {}
-    counts = hits.value_counts()
-    return {str(v): int(n) for v, n in counts.iter_rows()}
-
-
-def _check_conversion(
-    col: str,
-    raw: pl.Series,
-    converted: pl.Series,
-    tolerance: float,
-    report: QualityReport,
-) -> None:
-    """Falha se mais que ``tolerance`` dos valores não nulos virou nulo na conversão.
-
-    Dentro da tolerância, os valores que viraram nulo entram em ``report``.
-
-    Raises:
-        ValueError: Com a coluna, a quantidade e até cinco exemplos.
-    """
-    lost = raw.filter(raw.is_not_null() & converted.is_null())
-    if not lost.len():
-        return
-    examples = [
-        v if len(v) <= _EXAMPLE_WIDTH else v[: _EXAMPLE_WIDTH - 1] + "…"
-        for v in lost.unique(maintain_order=True).head(_QUALITY_EXAMPLES).to_list()
-    ]
-    frac = lost.len() / max(raw.len() - raw.null_count(), 1)
-    if frac > tolerance:
-        raise ValueError(
-            f"Coluna {col!r}: {lost.len()} valor(es) não convertido(s), ex.: {examples}"
-            f" ({frac:.2%} dos valores não nulos; tolerância {tolerance:.2%})"
-        )
-    entry = report.columns.setdefault(col, ColumnQuality())
-    entry.invalid = lost.len()
-    entry.invalid_examples = examples
-
-
 def provenance_metadata(path: Path) -> dict[str, str]:
     """Lê o sidecar ``{path}.manifest.json`` e devolve metadados de proveniência.
 
@@ -2539,32 +2241,6 @@ def provenance_metadata(path: Path) -> dict[str, str]:
         dict[str, str]: Metadados ``quantilica.*`` vazios se não houver manifest.
     """
     return manifest_to_metadata(read_manifest_sidecar(path))
-
-
-def write_parquet(
-    df: pl.DataFrame,
-    target: Path,
-    *,
-    source_path: Path | None = None,
-) -> Path:
-    """Escreve um DataFrame como Parquet (zstd) com proveniência opcional.
-
-    A escrita é atômica (write-temp-rename) e, quando o arquivo bruto de
-    origem tem sidecar ``.manifest.json``, o manifest de download é
-    reconstruído e delegado ao ``to_parquet`` canônico: os metadados
-    ``quantilica.*`` são injetados no Parquet e um sidecar de proveniência é
-    escrito ao lado do destino.
-
-    Args:
-        df (pl.DataFrame): O DataFrame a escrever.
-        target (Path): Caminho de destino do Parquet.
-        source_path (Path | None, optional): Arquivo bruto de origem, para
-            injetar os metadados do manifest sidecar.
-
-    Returns:
-        Path: O caminho do Parquet escrito.
-    """
-    return to_parquet(df, target, source_path=source_path)
 
 
 def _sidecar_manifest(path: Path) -> DownloadManifest | None:

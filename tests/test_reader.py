@@ -1,6 +1,5 @@
 """Tests for anp_fetcher.reader."""
 
-import datetime as dt
 import json
 import zipfile
 from pathlib import Path
@@ -11,13 +10,11 @@ import pytest
 from anp_fetcher.reader import (
     DroppedRowsError,
     decompress,
-    normalize_dtypes,
     parse_filename,
     provenance_metadata,
     read_csv,
     read_excel,
     read_file,
-    write_parquet,
 )
 
 
@@ -64,46 +61,6 @@ def test_parse_filename_unrecognized():
     assert meta["modification"] is None
 
 
-def test_normalize_dtypes(tmp_path):
-    df = pl.DataFrame(
-        {
-            "Valor de Venda": ["1.234,56", "2,5", "  "],
-            "Municipio": ["  SAO PAULO ", "  RIO  ", "  SP  "],
-            "Ano": [2020, 2021, 2022],
-        }
-    )
-    spec = {"numeric_columns": ["Valor de Venda"]}
-    out = normalize_dtypes(df, spec)
-    assert out["Valor de Venda"].dtype == pl.Float64
-    assert out["Valor de Venda"].to_list() == [1234.56, 2.5, None]
-    assert out["Municipio"].dtype == pl.Utf8
-    assert out["Municipio"].to_list() == ["SAO PAULO", "RIO", "SP"]
-    assert out["Ano"].dtype == pl.Int64
-
-
-def test_normalize_dtypes_rejects_unparsable_number():
-    df = pl.DataFrame({"VENDAS": ["10,5", "abc"]})
-    with pytest.raises(ValueError, match="VENDAS"):
-        normalize_dtypes(df, {"numeric_columns": ["VENDAS"]})
-
-
-def test_normalize_dtypes_dates():
-    df = pl.DataFrame({"Data da Coleta": ["03/01/2019", " 31/12/2019 ", ""]})
-    out = normalize_dtypes(df, {"date_columns": {"Data da Coleta": "%d/%m/%Y"}})
-    assert out["Data da Coleta"].dtype == pl.Date
-    assert out["Data da Coleta"].to_list() == [
-        dt.date(2019, 1, 3),
-        dt.date(2019, 12, 31),
-        None,
-    ]
-
-
-def test_normalize_dtypes_rejects_unparsable_date():
-    df = pl.DataFrame({"Data da Coleta": ["2019-01-03"]})
-    with pytest.raises(ValueError, match="Data da Coleta"):
-        normalize_dtypes(df, {"date_columns": {"Data da Coleta": "%d/%m/%Y"}})
-
-
 def test_read_csv_comma_separated_file_in_semicolon_group(tmp_path):
     path = tmp_path / "vendas-biodiesel-b100-m3.csv"
     path.write_text(
@@ -127,7 +84,7 @@ def test_read_csv_utf8(tmp_path):
     df = read_csv(path, {"separator": ";", "encoding": "utf-8"})
     assert df.shape == (2, 2)
     # com infer_schema_length=0 o decimal vírgula permanece String no raw;
-    # a conversão tipada é responsabilidade de normalize_dtypes (numeric_columns)
+    # a conversão tipada é responsabilidade do contrato de colunas do lake
     assert df["valor"].dtype == pl.Utf8
     assert df["valor"][0] == "5,49"
 
@@ -210,15 +167,6 @@ def test_provenance_metadata_missing(tmp_path):
     raw = tmp_path / "dados.csv"
     raw.write_text("a;b\n")
     assert provenance_metadata(raw) == {}
-
-
-def test_write_parquet(tmp_path):
-    df = pl.DataFrame({"a": [1, 2], "b": ["x", "y"]})
-    target = tmp_path / "out" / "dados@20260101.parquet"
-    result = write_parquet(df, target)
-    assert result.exists()
-    read = pl.read_parquet(target)
-    assert read.shape == (2, 2)
 
 
 @pytest.mark.parametrize("name", ["shpc-ca_2014-01.csv", "shpc-ca_2023-01.zip"])

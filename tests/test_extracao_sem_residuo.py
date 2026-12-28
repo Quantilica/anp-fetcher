@@ -12,7 +12,6 @@ import zipfile
 from collections.abc import Iterator
 from pathlib import Path
 
-import polars as pl
 import pytest
 
 pytest.importorskip("quantilica.analytics.lake")
@@ -21,7 +20,7 @@ pytest.importorskip("duckdb")
 from anp_fetcher.lake import converter  # noqa: E402
 from anp_fetcher.reader import extracted_data, read_file  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
-from anp_fetcher.wrangling import convert_one, spec_for  # noqa: E402
+from anp_fetcher.wrangling import spec_for  # noqa: E402
 
 # O aviso do core quando ``decompress_archive`` cria a pasta sozinho.
 SEM_AVISO_DO_CORE = r".*decompress_archive\(\)"
@@ -91,27 +90,6 @@ def test_extracted_data_converte_storage_error_em_runtime_error(
     with pytest.raises(RuntimeError, match="falha ao descompactar"):
         with extracted_data(ruim):
             pass
-    assert _sobras(temp_isolado) == []
-
-
-def test_wrangling_convert_one_zip_com_subpasta_nao_deixa_residuo(
-    tmp_path: Path, temp_isolado: Path
-) -> None:
-    raw = _zip_com_subpasta(tmp_path / "in" / "shpc-ca_2025-05@20250601.zip")
-    written = convert_one("shpc-ca", raw, tmp_path / "out")
-    assert len(written) == 1
-    assert pl.read_parquet(written[0])["Valor de Venda"][0] == 5.49
-    assert _sobras(temp_isolado) == []
-
-
-def test_wrangling_zip_ilegivel_nao_deixa_residuo(
-    tmp_path: Path, temp_isolado: Path
-) -> None:
-    raw = tmp_path / "in" / "shpc-ca_2025-05@20250601.zip"
-    raw.parent.mkdir()
-    with zipfile.ZipFile(raw, "w") as zf:
-        zf.writestr("sub/leia-me.txt", "sem dados")  # nenhum csv/xls
-    assert convert_one("shpc-ca", raw, tmp_path / "out") == []
     assert _sobras(temp_isolado) == []
 
 

@@ -1,188 +1,40 @@
-"""Valores inválidos: sentinela vira nulo e conta; lixo falha, salvo tolerância."""
+"""Leitura de colunas tipadas e conversão para o lake: o marcador chega como texto."""
 
 from __future__ import annotations
 
-import datetime as dt
-import json
-import logging
 from pathlib import Path
 
 import pytest
 
 pytest.importorskip("quantilica.analytics.lake")
 pytest.importorskip("duckdb")
-import polars as pl  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 
 from anp_fetcher.lake import SOURCE_ID, converter  # noqa: E402
-from anp_fetcher.reader import (  # noqa: E402
-    DEFAULT_NULL_VALUES,
-    META_CAST_NULLS,
-    META_QUALITY,
-    QualityReport,
-    _read_na_values,
-    normalize_dtypes,
-    read_csv,
-)
+from anp_fetcher.reader import _read_na_values, read_csv  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
-from anp_fetcher.wrangling import DEFAULT_SPEC, convert_one, spec_for  # noqa: E402
-
-
-def _unico(achados) -> Path:
-    """O único caminho de `achados`; falha se houver zero ou mais de um."""
-    lista = sorted(achados)
-    assert len(lista) == 1, lista
-    return lista[0]
-
-
-NUM = {"numeric_columns": ["VENDAS"]}
-
-
-def _norm(valores, spec=NUM):
-    report = QualityReport()
-    out = normalize_dtypes(pl.DataFrame({"VENDAS": valores}), spec, report=report)
-    return out, report
-
-
-# ---------------------------------------------------------------------------
-# sentinelas (null_values)
-# ---------------------------------------------------------------------------
-
-
-def test_sentinela_vira_nulo_e_conta():
-    out, rep = _norm(["10,5", "-", " N/D ", "n/d", "--", "...", "*", "ND", "2"])
-    assert out["VENDAS"].to_list() == [
-        10.5,
-        None,
-        None,
-        None,
-        None,
-        None,
-        None,
-        None,
-        2.0,
-    ]
-    col = rep.columns["VENDAS"]
-    assert col.sentinels == {
-        "-": 1,
-        "N/D": 1,
-        "n/d": 1,
-        "--": 1,
-        "...": 1,
-        "*": 1,
-        "ND": 1,
-    }
-    assert col.invalid == 0 and col.invalid_examples == []
-    assert rep.rows == 9
-    assert rep.has_loss
-
-
-def test_celula_vazia_conta_mas_nao_e_perda():
-    out, rep = _norm(["1", "", "  ", "3"])
-    assert out["VENDAS"].to_list() == [1.0, None, None, 3.0]
-    assert rep.columns["VENDAS"].sentinels == {"": 2}
-    assert not rep.has_loss
-    assert rep.summary().endswith("— ")  # nada a avisar
-
-
-def test_valor_sem_nada_a_registrar_deixa_o_relatorio_vazio():
-    out, rep = _norm(["1", "2,5"])
-    assert out["VENDAS"].to_list() == [1.0, 2.5]
-    assert rep.columns == {}
-    assert rep.to_metadata() == {}
-    assert not rep.has_loss
-
-
-def test_null_values_do_grupo_substitui_a_lista_mas_vazio_vale_sempre():
-    spec = {**NUM, "null_values": ["X"]}
-    out, rep = _norm(["1", "x", ""], spec)
-    assert out["VENDAS"].to_list() == [1.0, None, None]
-    assert rep.columns["VENDAS"].sentinels == {"": 1, "x": 1}
-    # "-" deixou de ser ausência declarada neste grupo: é lixo e derruba o arquivo.
-    with pytest.raises(ValueError, match="VENDAS.*'-'"):
-        _norm(["1", "-"], spec)
-
-
-def test_sentinela_em_coluna_de_texto_e_conteudo_nao_perda():
-    df = pl.DataFrame({"VENDAS": ["1", "2"], "Produto": ["-", "N/D"]})
-    rep = QualityReport()
-    out = normalize_dtypes(df, NUM, report=rep)
-    assert out["Produto"].to_list() == ["-", "N/D"]
-    assert rep.columns == {}
-
-
-def test_sentinela_em_data():
-    df = pl.DataFrame({"Data": ["03/01/2019", "-", "", "N/D"]})
-    rep = QualityReport()
-    out = normalize_dtypes(df, {"date_columns": {"Data": "%d/%m/%Y"}}, report=rep)
-    assert out["Data"].to_list() == [dt.date(2019, 1, 3), None, None, None]
-    assert rep.columns["Data"].sentinels == {"-": 1, "": 1, "N/D": 1}
-
-
-def test_normalize_dtypes_sem_report_continua_funcionando():
-    out = normalize_dtypes(pl.DataFrame({"VENDAS": ["1", "-"]}), NUM)
-    assert out["VENDAS"].to_list() == [1.0, None]
-
-
-def test_padrao_do_grupo_traz_a_lista_e_tolerancia_zero():
-    plano = {"", "-", "--", "N/D", "ND", "...", "*"}
-    # além dos sete da ANP, os que o leitor comum de CSV já anulava sem registro
-    legado = {"NA", "n.a.", "n.d.", "não disp", "-9999"}
-    assert set(DEFAULT_NULL_VALUES) == plano | legado
-    assert DEFAULT_SPEC["null_values"] == list(DEFAULT_NULL_VALUES)
-    assert DEFAULT_SPEC["max_invalid_frac"] == 0.0
-    assert spec_for("vdpb-abertos")["null_values"] == list(DEFAULT_NULL_VALUES)
-
-
-def test_marcador_legado_do_leitor_agora_e_contado():
-    out, rep = _norm(["1", "NA", "n.a.", "-9999", "não disp", "n.d."])
-    assert out["VENDAS"].to_list() == [1.0, None, None, None, None, None]
-    assert rep.columns["VENDAS"].sentinels == {
-        "NA": 1,
-        "n.a.": 1,
-        "-9999": 1,
-        "não disp": 1,
-        "n.d.": 1,
-    }
+from anp_fetcher.wrangling import DEFAULT_SPEC, spec_for  # noqa: E402
 
 
 def test_leitura_so_anula_o_vazio_em_grupo_tipado():
     # grupo sem colunas tipadas: leitura como era (o leitor comum anula "-" e "N/D")
     assert _read_na_values({"separator": ";"}) is None
-    # com colunas tipadas, só o campo vazio é nulo na leitura, qualquer que seja o
-    # ``null_values`` do grupo: o resto chega à conversão, que conta ou rejeita
+    # com colunas tipadas, só o campo vazio é nulo na leitura: o resto chega à
+    # conversão, que conta ou rejeita
     assert _read_na_values(spec_for("vdpb-abertos")) == [""]
-    assert _read_na_values({"numeric_columns": ["V"], "null_values": ["-"]}) == [""]
+    assert _read_na_values({"numeric_columns": ["V"]}) == [""]
 
 
-def test_null_values_reduzido_nao_deixa_marcador_sumir_na_leitura(tmp_path):
-    # "N/D" e "-9999" não estão no ``null_values`` deste grupo: antes o leitor os
-    # anulava na coluna tipada sem contar nem falhar.
+def test_marcador_chega_como_texto_na_coluna_tipada(tmp_path):
+    # "-", "N/D" e "-9999" não são anulados na leitura de uma coluna tipada: chegam como
+    # texto ao contrato de colunas do lake, que os conta ou rejeita.
     src = tmp_path / "a.csv"
     src.write_text(
         "PRODUTO;VENDAS\nGLP;-\nGLP;N/D\nGLP;-9999\nGLP;5\n", encoding="utf-8"
     )
-    spec = {**DEFAULT_SPEC, "numeric_columns": ["VENDAS"], "null_values": ["-"]}
+    spec = {**DEFAULT_SPEC, "numeric_columns": ["VENDAS"]}
     df = read_csv(src, spec)
     assert df["VENDAS"].to_list() == ["-", "N/D", "-9999", "5"]
-    with pytest.raises(ValueError, match="VENDAS.*'N/D'"):
-        normalize_dtypes(df, spec)
-    # dentro da tolerância, vira nulo e conta
-    rep = QualityReport()
-    out = normalize_dtypes(df, {**spec, "max_invalid_frac": 0.5}, report=rep)
-    assert out["VENDAS"].to_list() == [None, None, -9999.0, 5.0]
-    assert rep.columns["VENDAS"].sentinels == {"-": 1}
-    assert rep.columns["VENDAS"].invalid_examples == ["N/D"]
-
-
-def test_ie_abertos_e_pb_abertos_tratam_9999_como_valor():
-    for grupo in ("ie-abertos", "pb-abertos"):
-        assert "-9999" not in spec_for(grupo)["null_values"]
-        out, rep = _norm(
-            ["-9999", "-"], spec_for(grupo) | {"numeric_columns": ["VENDAS"]}
-        )
-        assert out["VENDAS"].to_list() == [-9999.0, None]
-    assert "-9999" in spec_for("vdpb-abertos")["null_values"]
 
 
 def test_coluna_sem_nome_so_com_marcador_continua_descartada(tmp_path):
@@ -210,110 +62,6 @@ def test_preambulo_com_marcador_ainda_acha_o_cabecalho(tmp_path):
     )
     spec = {**DEFAULT_SPEC, "numeric_columns": ["VENDAS"]}
     assert read_csv(src, spec).columns == ["ANO", "PRODUTO", "VENDAS", "OBS"]
-
-
-def test_tolerancia_pelos_valores_nao_nulos_e_nao_pelas_linhas():
-    # coluna esparsa: 2 valores, 1 inválido = 50% dos valores (não 1% das linhas)
-    valores = [None] * 98 + ["1", "abc"]
-    df = pl.DataFrame({"VENDAS": valores}, schema={"VENDAS": pl.String})
-    with pytest.raises(ValueError, match="50.00% dos valores não nulos"):
-        normalize_dtypes(df, {**NUM, "max_invalid_frac": 0.05})
-    out = normalize_dtypes(df, {**NUM, "max_invalid_frac": 0.5})
-    assert out["VENDAS"].null_count() == 99
-
-
-def test_lixo_com_tolerancia_zero_continua_falhando():
-    with pytest.raises(ValueError, match="VENDAS") as exc:
-        _norm(["10,5", "abc"])
-    assert "'abc'" in str(exc.value) and "1 valor(es)" in str(exc.value)
-
-
-def test_lixo_abaixo_da_tolerancia_vira_nulo_e_conta():
-    valores = ["1"] * 97 + ["abc", "x" * 60, "abc"]
-    out, rep = _norm(valores, {**NUM, "max_invalid_frac": 0.05})
-    assert out["VENDAS"].null_count() == 3
-    col = rep.columns["VENDAS"]
-    assert col.invalid == 3
-    assert col.invalid_examples == ["abc", "x" * 39 + "…"]  # distintos, truncados
-    assert col.sentinels == {}
-    assert rep.has_loss
-
-
-def test_tolerancia_na_fronteira_e_inclusiva():
-    valores = ["1"] * 9 + ["abc"]
-    out, rep = _norm(valores, {**NUM, "max_invalid_frac": 0.1})
-    assert out["VENDAS"].null_count() == 1
-    assert rep.columns["VENDAS"].invalid == 1
-
-
-def test_lixo_acima_da_tolerancia_levanta_com_coluna_e_exemplos():
-    valores = ["1"] * 8 + ["abc", "def"]
-    with pytest.raises(ValueError) as exc:
-        _norm(valores, {**NUM, "max_invalid_frac": 0.1})
-    msg = str(exc.value)
-    assert "'VENDAS'" in msg and "2 valor(es)" in msg
-    assert "['abc', 'def']" in msg
-    assert "20.00% dos valores não nulos" in msg and "tolerância 10.00%" in msg
-
-
-def test_exemplos_sao_no_maximo_cinco():
-    valores = ["1"] * 90 + [f"lixo{i}" for i in range(8)] + ["2", "3"]
-    _, rep = _norm(valores, {**NUM, "max_invalid_frac": 0.1})
-    col = rep.columns["VENDAS"]
-    assert col.invalid == 8
-    assert col.invalid_examples == [f"lixo{i}" for i in range(5)]
-
-
-def test_data_invalida_dentro_da_tolerancia():
-    df = pl.DataFrame({"Data": ["03/01/2019"] * 9 + ["2019-01-03"]})
-    spec = {"date_columns": {"Data": "%d/%m/%Y"}, "max_invalid_frac": 0.1}
-    rep = QualityReport()
-    out = normalize_dtypes(df, spec, report=rep)
-    assert out["Data"].null_count() == 1
-    assert rep.columns["Data"].invalid == 1
-    assert rep.columns["Data"].invalid_examples == ["2019-01-03"]
-    with pytest.raises(ValueError, match="Data"):
-        normalize_dtypes(df, {**spec, "max_invalid_frac": 0.0})
-
-
-def test_sentinela_e_lixo_na_mesma_coluna():
-    valores = ["1"] * 18 + ["-", "abc"]
-    out, rep = _norm(valores, {**NUM, "max_invalid_frac": 0.1})
-    assert out["VENDAS"].null_count() == 2
-    col = rep.columns["VENDAS"]
-    assert col.sentinels == {"-": 1}
-    assert col.invalid == 1  # a sentinela não conta contra a tolerância
-    assert col.lost == 2
-
-
-# ---------------------------------------------------------------------------
-# formato dos metadados
-# ---------------------------------------------------------------------------
-
-
-def test_to_metadata_formato():
-    _, rep = _norm(["1"] * 18 + ["-", "abc"], {**NUM, "max_invalid_frac": 0.1})
-    meta = rep.to_metadata()
-    assert set(meta) == {META_QUALITY, META_CAST_NULLS}
-    assert META_QUALITY == "anp.quality" and META_CAST_NULLS == "quantilica.cast_nulls"
-    assert json.loads(meta[META_QUALITY]) == {
-        "rows": 20,
-        "null_sentinels": {"VENDAS": {"-": 1}},
-        "invalid_to_null": {"VENDAS": {"count": 1, "examples": ["abc"]}},
-    }
-    assert json.loads(meta[META_CAST_NULLS]) == {"VENDAS": 1}
-
-
-def test_to_metadata_so_sentinela_nao_escreve_cast_nulls():
-    _, rep = _norm(["1", "-"])
-    assert set(rep.to_metadata()) == {META_QUALITY}
-
-
-def test_resumo_para_o_log():
-    _, rep = _norm(["1"] * 18 + ["-", "abc"], {**NUM, "max_invalid_frac": 0.1})
-    resumo = rep.summary()
-    assert "20 linhas" in resumo and "'VENDAS'" in resumo
-    assert "'-' x1" in resumo and "1 inválido(s)" in resumo and "['abc']" in resumo
 
 
 # ---------------------------------------------------------------------------
@@ -345,13 +93,3 @@ def test_lake_arquivo_limpo_nao_grava_qualidade_nem_avisa(tmp_path):
     assert not res.errors and not res.warnings
     footer = _footer(lake_dir)
     assert "anp.quality" not in footer and "quantilica.cast_nulls" not in footer
-
-
-def test_wrangling_convert_one_avisa_no_log(tmp_path, caplog):
-    raw_dir = _raw(tmp_path, "2020;1;GLP;100,5\n2020;2;GLP;-\n")
-    raw = raw_dir / _GROUP_DIRS["vdpb-abertos"] / "vdpb-a-segmento.csv"
-    with caplog.at_level(logging.WARNING, logger="anp_fetcher.wrangling"):
-        written = convert_one("vdpb-abertos", raw, tmp_path / "out")
-    assert len(written) == 1
-    assert pl.read_parquet(written[0])["VENDAS"].to_list() == [100.5, None]
-    assert any("'-' x1" in r.getMessage() for r in caplog.records)

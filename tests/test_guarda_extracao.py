@@ -16,17 +16,21 @@ import pytest
 pytest.importorskip("quantilica.analytics.lake")
 pytest.importorskip("duckdb")
 
-from anp_fetcher.wrangling import convert_one  # noqa: E402
+from anp_fetcher.lake import converter  # noqa: E402
+from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 
-CSV = "Municipio;Valor de Venda\nSAO PAULO;5,49\n"
+HEADER = "Estado;Bacia;Nome Poço;Período;Óleo (bbl/dia)"
+LINHAS = "\n".join(f"BA;Recôncavo;P-{i}-BA;2005/01;{i},5" for i in range(3))
 
 
-def test_convert_one_zip_com_subpasta_no_temp_da_sessao(
+def test_lake_zip_com_subpasta_no_temp_da_sessao(
     tmp_path: Path, guarda_extracao_sem_residuo: Path
 ) -> None:
     assert Path(tempfile.gettempdir()) == guarda_extracao_sem_residuo
-    raw = tmp_path / "in" / "shpc-ca_2025-05@20250601.zip"
-    raw.parent.mkdir()
-    with zipfile.ZipFile(raw, "w") as zf:
-        zf.writestr("pasta/interna/dados.csv", CSV)
-    assert len(convert_one("shpc-ca", raw, tmp_path / "out")) == 1
+    raw = tmp_path / "raw" / _GROUP_DIRS["producao-poco-abertos"]
+    raw.mkdir(parents=True)
+    with zipfile.ZipFile(raw / "producao-poco-da_2005@20261105.zip", "w") as zf:
+        zf.writestr("2005/2005_producao_mar.csv", f"{HEADER}\n{LINHAS}\n")
+    res = converter.convert(tmp_path / "raw", tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert res.converted == 1

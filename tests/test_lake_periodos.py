@@ -799,15 +799,3 @@ def test_dataset_por_cadencia_e_selecionavel(tmp_path: Path) -> None:
     ]
     desconhecido = converter.convert(raw, lake, datasets=["producao-fdp-terra-xyz"])
     assert desconhecido.errors
-
-
-def test_convert_group_sem_arquivo_legado_duplicado(tmp_path: Path) -> None:
-    from anp_fetcher.wrangling import convert_group
-
-    raw, out = tmp_path / "raw", tmp_path / "out"
-    _touch(
-        raw / _GROUP_DIRS["shpc-glp"],
-        "shpc-glp_2004-01.csv",
-        "shpc-glp_2004-S1@20261202.csv",
-    )
-    assert convert_group(["shpc-glp"], raw, out) == 1

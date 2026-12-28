@@ -11,10 +11,8 @@ pytest.importorskip("fastexcel")
 xlsxwriter = pytest.importorskip("xlsxwriter")
 
 from anp_fetcher.reader import (  # noqa: E402
-    QualityReport,
     _cr_only,
     collect_notes,
-    normalize_dtypes,
     read_csv,
     read_file,
 )
@@ -258,15 +256,12 @@ def test_tancagem_planilha_com_linha_em_branco_no_topo(tmp_path: Path) -> None:
         df = read_file(_tancagem_xlsx(tmp_path / "tancagem_2022-10.xlsx"), spec)
     assert df.columns == TANCAGEM
     assert df.height == 3
-    out = normalize_dtypes(df, spec, report=QualityReport())
-    assert out.schema["Data"] == pl.Date
-    assert out.schema["TancagemM3"] == pl.Float64
-    assert out["TancagemM3"].to_list() == [20.0, 21.0, 22.0]
+    assert df["TancagemM3"].to_list() == ["20", "21", "22"]
     assert not [c for c in df.columns if c.startswith("__UNNAMED")]
     assert notes == []
 
 
-def test_tancagem_csv_e_planilha_tem_o_mesmo_esquema(tmp_path: Path) -> None:
+def test_tancagem_csv_e_planilha_tem_as_mesmas_colunas(tmp_path: Path) -> None:
     spec = spec_for("tancagem")
     csv = tmp_path / "tancagem_2022-09.csv"
     csv.write_text(
@@ -275,32 +270,9 @@ def test_tancagem_csv_e_planilha_tem_o_mesmo_esquema(tmp_path: Path) -> None:
         + "TQ 1,TANQUE,D,20\n",
         encoding="utf-8",
     )
-    a = normalize_dtypes(read_file(csv, spec), spec)
-    b = normalize_dtypes(
-        read_file(_tancagem_xlsx(tmp_path / "tancagem_2022-10.xlsx"), spec), spec
-    )
-    assert a.schema == b.schema
-
-
-def test_tancagem_data_em_dois_formatos(tmp_path: Path) -> None:
-    spec = spec_for("tancagem")
-    csv = tmp_path / "tancagem_2026-09.csv"
-    csv.write_text(
-        ";".join(TANCAGEM)
-        + "\n30/09/2026;ACME;SP;CAMPINAS;4,35443E+13;1;TRR;EXCLUSIVA;"
-        + "TQ 1;TANQUE;D;20\n",
-        encoding="utf-8",
-    )
-    df = normalize_dtypes(read_file(csv, spec), spec)
-    assert df["Data"].to_list()[0].isoformat() == "2026-09-30"
-
-
-def test_data_de_planilha_com_hora_zerada_so_aceita_meia_noite() -> None:
-    spec = {"date_columns": {"d": "%Y-%m-%d"}}
-    df = pl.DataFrame({"d": ["2022-10-03 00:00:00"]})
-    assert normalize_dtypes(df, spec)["d"].to_list()[0].isoformat() == "2022-10-03"
-    with pytest.raises(ValueError, match="não convertido"):
-        normalize_dtypes(pl.DataFrame({"d": ["2022-10-03 13:00:00"]}), spec)
+    a = read_file(csv, spec)
+    b = read_file(_tancagem_xlsx(tmp_path / "tancagem_2022-10.xlsx"), spec)
+    assert a.columns == b.columns == TANCAGEM
 
 
 # --- pdi-prh (override por arquivo) -----------------------------------------------
@@ -319,13 +291,14 @@ def test_pdi_prh_cabecalho_com_anos_e_valores_em_reais(tmp_path: Path) -> None:
     path = tmp_path / "pdi-prh.csv"
     path.write_bytes(PRH.encode("latin-1"))
     spec = spec_for("pdi", "pdi-prh")
-    report = QualityReport()
-    df = normalize_dtypes(read_file(path, spec), spec, report=report)
+    df = read_file(path, spec)
     assert df.columns == ["Empresa", "2019", "2020", "Total por Empresa"]
-    assert df.schema["2020"] == pl.Float64
-    assert df["2020"].to_list() == [750000.0, 1500000.0, 2250000.0]
-    assert df["2019"].to_list() == [None, None, None]  # ``R$ -`` e vazio
-    assert report.columns["2019"].sentinels == {"-": 2}
+    # o valor chega como texto; o prefixo ``R$`` sai no contrato de colunas do lake
+    assert df["2020"].to_list() == [
+        "R$ 750.000,00",
+        "R$ 1.500.000,00",
+        "R$ 2.250.000,00",
+    ]
 
 
 def test_override_por_arquivo_nao_muda_o_resto_do_grupo() -> None:

@@ -56,7 +56,7 @@ def path_builder(
     NÃO usa o ``default_path_builder`` do SDK: o layout canônico dele usa
     ``entry["group"]`` como bucket e ``entry["id"]`` como slug, enquanto o
     layout ANP usa ``_GROUP_DIRS[group]`` + ``base_id`` (id varia por ano).
-    O ``wrangling.py`` lê/escreve no mesmo layout — trocar o builder
+    O conversor do lake (``lake.py``) lê o mesmo layout — trocar o builder
     incompatibilizaria os dados existentes em disco.
 
     Args:

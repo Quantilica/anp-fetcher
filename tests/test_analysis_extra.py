@@ -5,11 +5,7 @@ import sys
 
 import pytest
 
-MODULES = [
-    "anp_fetcher.reader",
-    "anp_fetcher.contracts",
-    "anp_fetcher.wrangling",
-]
+MODULES = ["anp_fetcher.reader"]
 
 
 def test_analysis_extra_mensagem_acionavel():
