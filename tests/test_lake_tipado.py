@@ -55,8 +55,9 @@ EXEMPLO_INSTANTE = {
 EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 
 #: Contratos acima da versão 2: a 3 pelos parsers do motor novo (percentual com ``%``,
-#: ano de dois dígitos, contagens e volume com marcador) ou pela correção do separador
-#: decimal e do milhar; os demais seguem em 2.
+#: ano de dois dígitos, contagens e volume com marcador), pela correção do separador
+#: decimal e do milhar ou pela troca do nome de uma coluna de data (``competencia``
+#: em vez de ``data_referencia``); os demais seguem em 2.
 VERSAO_DO_CONTRATO = {
     "acervo-dados-tecnicos": 4,
     "blocos-contrato": 3,
@@ -64,7 +65,10 @@ VERSAO_DO_CONTRATO = {
     "incidentes": 3,
     "pmqc": 3,
     "reservas-nacionais": 3,
-    "tancagem": 3,
+    "tancagem": 4,
+    "preco_referencia_gn": 3,
+    "preco_referencia_petroleo": 3,
+    "producao-zona": 3,
     "amostras-rochas-fluidos-calha": 4,
     "amostras-rochas-fluidos-celulas": 4,
     "amostras-rochas-fluidos-laminas": 4,
@@ -650,3 +654,27 @@ def test_volume_do_acervo_nao_declara_unidade_que_a_fonte_nao_publica() -> None:
     assert campo.unidade is None
     assert "não publica a unidade" in campo.description
     assert "Hipótese" in campo.description  # megabytes é palpite rotulado, não fato
+
+
+@pytest.mark.parametrize(
+    ("dataset_id", "coluna", "bruto", "esperado"),
+    [
+        ("preco_referencia_gn", "competencia", "42370", "2016-01-01"),
+        ("preco_referencia_petroleo", "competencia", "42370", "2016-01-01"),
+        ("producao-zona", "competencia", "01/09/2026", "2026-09-01"),
+        ("tancagem", "data_retrato", "2023-12-04", "2023-12-04"),
+    ],
+)
+def test_coluna_de_data_renomeada_sai_com_o_nome_novo(
+    dataset_id: str, coluna: str, bruto: str, esperado: str, tmp_path: Path
+) -> None:
+    nomes = [f.name for f in contrato(dataset_id).fields]
+    assert coluna in nomes
+    assert "data_referencia" not in nomes
+    quadro = _linhas(dataset_id, **{coluna: [bruto]})
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    resultado = scan_dataset(destino).collect()
+    assert coluna in resultado.columns
+    assert "data_referencia" not in resultado.columns
+    assert str(resultado[coluna].to_list()[0]) == esperado
+    assert _cast_nulls(destino) == {}

@@ -2,7 +2,7 @@
 
 [dataset]
 id = "producao-zona"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -81,11 +81,11 @@ tipo = "string"
 descricao = "Ambiente (mar ou terra), como a fonte publica."
 
 [[coluna]]
-nome = "data_referencia"
+nome = "competencia"
 nome_na_fonte = ["Data"]
 tipo = "date"
 formato = ["dmy", "mmaaaa"]
-descricao = "Data de referência da produção (dia, ou mês quando a fonte só informa MM/AAAA)."
+descricao = "Mês de referência da produção, no primeiro dia do mês (a fonte grava MM/AAAA ou DD/MM/AAAA com dia 01)."
 
 [[coluna]]
 nome = "vazao_oleo"

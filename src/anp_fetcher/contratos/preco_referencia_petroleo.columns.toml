@@ -3,11 +3,11 @@
 
 [dataset]
 id = "preco_referencia_petroleo"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
-nome = "data_referencia"
+nome = "competencia"
 nome_na_fonte = ["data"]
 tipo = "date"
 formato = "serial_excel"

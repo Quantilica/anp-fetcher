@@ -2,15 +2,15 @@
 
 [dataset]
 id = "tancagem"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
-nome = "data_referencia"
+nome = "data_retrato"
 nome_na_fonte = ["Data"]
 tipo = "date"
 formato = ["ymd_zero", "dmy_zero"]
-descricao = "Data de referência da declaração de tancagem."
+descricao = "Data de disponibilização do retrato da tancagem (um dia qualquer; não é o mês do nome do arquivo)."
 
 [[coluna]]
 nome = "razao_social"
