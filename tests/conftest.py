@@ -58,7 +58,7 @@ def sem_rede_na_descoberta_do_shpc(
     from anp_fetcher import discover
 
     def _sem_rede(client: object, url: str) -> str:
-        raise RuntimeError("sem rede nos testes")
+        raise OSError("sem rede nos testes")
 
     discover.reset_cache()
     monkeypatch.setattr(discover, "_download_page", _sem_rede)

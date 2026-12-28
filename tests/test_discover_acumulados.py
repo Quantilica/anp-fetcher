@@ -13,7 +13,9 @@ from typing import Any
 
 import httpx2
 import pytest
+from quantilica.core.exceptions import FetchError
 from quantilica.core.http import HttpClient, HttpStatusError
+from quantilica.core.retry import RetryError
 
 from anp_fetcher import discover as d
 from anp_fetcher import plugin
@@ -95,8 +97,14 @@ def test_so_a_entrada_renomeada_muda(monkeypatch):
     _com_pagina(monkeypatch, _pagina({ALVO: _renomeado(_entrada()["url"])}))
     achadas = _descobertas()
     for id_, entrada in {e["id"]: e for e in _catalogo()}.items():
-        if id_ != ALVO:
-            assert achadas[id_]["url"] == entrada["url"]
+        if id_ == ALVO:
+            continue
+        assert achadas[id_]["url"] == entrada["url"]
+        if d._accumulated_key(entrada["url"]):
+            # confirmada pela página: os palpites que ela não lista caem
+            assert achadas[id_].get("fallback_urls", []) == []
+        else:
+            assert achadas[id_].get("fallback_urls") == entrada.get("fallback_urls")
     assert len(achadas) == len(_catalogo())
 
 
@@ -167,16 +175,37 @@ def test_pagina_fora_do_ar_fica_com_o_catalogo_e_avisa(monkeypatch, caplog):
     assert "fora do ar" in aviso and GRUPO in aviso and "catálogo" in aviso
 
 
-def test_falha_da_pagina_so_tenta_de_novo_depois_do_prazo(monkeypatch, caplog):
+def test_falha_da_pagina_so_tenta_de_novo_depois_do_prazo(monkeypatch):
     baixadas = _com_pagina(monkeypatch, OSError("fora do ar"))
     agora = [100.0]
     monkeypatch.setattr(d, "_monotonic", lambda: agora[0])
-    plugin.list_datasets_descoberto(GRUPO)
-    plugin.list_datasets_descoberto(GRUPO)
-    assert len(baixadas) == 1
-    agora[0] += d.FAILURE_RETRY_SECONDS + 1
-    monkeypatch.setattr(d, "_download_page", lambda c, u: _pagina())
-    assert _descobertas()[ALVO]["url"] == _entrada()["url"]
+    assert plugin.list_datasets_descoberto(GRUPO) == _catalogo()
+    assert len(baixadas) == 1  # a falha
+    agora[0] += d.FAILURE_RETRY_SECONDS - 1
+    assert plugin.list_datasets_descoberto(GRUPO) == _catalogo()
+    assert len(baixadas) == 1  # dentro do prazo: nenhuma chamada
+    agora[0] += 2
+    novo = _renomeado(_entrada()["url"])
+    baixadas2 = _com_pagina(monkeypatch, _pagina({ALVO: novo}))
+    # depois do prazo a página é lida de novo, e o nome dela é o que vale
+    assert _descobertas()[ALVO]["url"] == novo
+    assert baixadas2 == [d.ACCUMULATED_PAGES[GRUPO]]
+
+
+@pytest.mark.parametrize("erro", [AssertionError, TypeError, KeyError, AttributeError])
+def test_erro_de_programacao_na_leitura_da_pagina_sobe(monkeypatch, erro):
+    _com_pagina(monkeypatch, erro("bug"))
+    with pytest.raises(erro):
+        plugin.list_datasets_descoberto(GRUPO)
+
+
+@pytest.mark.parametrize(
+    "erro",
+    [OSError("x"), FetchError("x"), RetryError("x", attempts=2), ValueError("x")],
+)
+def test_falha_de_leitura_da_pagina_vira_aviso(monkeypatch, erro):
+    _com_pagina(monkeypatch, erro)
+    assert plugin.list_datasets_descoberto(GRUPO) == _catalogo()
 
 
 @pytest.mark.parametrize(
@@ -426,3 +455,35 @@ def test_conversor_le_a_versao_do_nome_novo_como_o_mesmo_conjunto(
     assert resultado.errors == []
     parquets = sorted((tmp_path / "lake").rglob("*.parquet"))
     assert [p.stem for p in parquets] == [ALVO]  # uma chave de lake, nome estável
+
+
+# --- a reserva nunca repete a url principal nem a si mesma ------------------------
+
+
+def _sintetica(url: str, reservas: list[str]) -> Any:
+    return {**_entrada(), "url": url, "fallback_urls": reservas}
+
+
+def test_reserva_do_catalogo_que_a_pagina_escolhe_como_principal_nao_se_repete():
+    base = f"{BASE}/arquivos/x/serie-1990-"
+    entrada = _sintetica(f"{base}2025.csv", [f"{base}2026.csv"])
+    (achada,), _, _ = resolve_accumulated([entrada], [f"{base}2026.csv"])
+    assert achada["url"] == f"{base}2026.csv"
+    assert achada["fallback_urls"] == [f"{base}2025.csv"]
+
+
+def test_reserva_sem_repetidos_na_renomeada_e_na_confirmada():
+    base = f"{BASE}/arquivos/x/serie-1990-"
+    reservas = [f"{base}2026.csv", f"{base}2026.csv", f"{base}2027.csv"]
+    # renomeada para 2027: a principal e o repetido saem, a ordem fica
+    renomeada = _sintetica(f"{base}2025.csv", reservas)
+    (achada,), _, _ = resolve_accumulated(
+        [renomeada], [f"{base}2026.csv", f"{base}2027.csv"]
+    )
+    assert achada["url"] == f"{base}2027.csv"
+    assert achada["fallback_urls"] == [f"{base}2025.csv", f"{base}2026.csv"]
+    # confirmada (a página só lista o nome do catálogo e um palpite repetido)
+    confirmada = _sintetica(f"{base}2025.csv", [f"{base}2025.csv", f"{base}2025.csv"])
+    (achada,), _, _ = resolve_accumulated([confirmada], [f"{base}2025.csv"])
+    assert achada["url"] == f"{base}2025.csv"
+    assert "fallback_urls" not in achada

@@ -23,12 +23,20 @@ import logging
 from collections.abc import Iterable
 from urllib.parse import unquote
 
+from quantilica.core.exceptions import QuantilicaError
+
 from . import discover
 from ._catalog_base import DatasetEntry
 
 __all__ = ["accumulated_entries", "resolve_accumulated"]
 
 logger = logging.getLogger(__name__)
+
+# Falha de leitura da página: rede, HTTP e política do cliente do core
+# (``QuantilicaError``: ``FetchError``, ``RetryError``...), erro do sistema
+# (``OSError``) e texto ilegível (``ValueError``, ``UnicodeDecodeError``). Erro de
+# programação (``AssertionError``, ``TypeError``, ``KeyError``...) sobe.
+_PAGE_READ_ERRORS = (QuantilicaError, OSError, ValueError)
 
 # (pasta, prefixo, início, extensão): o que não muda quando a ANP troca o ano final.
 _AccumulatedId = tuple[str, str, int, str]
@@ -134,6 +142,14 @@ def resolve_accumulated(
                 kept["url"],
                 entry["url"],
             )
+        # a reserva nunca repete a ``url`` escolhida nem a si mesma (ordem preservada)
+        reserves = [
+            u
+            for i, u in enumerate(reserves)
+            if discover._norm_url(u) != discover._norm_url(kept["url"])
+            and discover._norm_url(u)
+            not in {discover._norm_url(r) for r in reserves[:i]}
+        ]
         if reserves:
             kept["fallback_urls"] = reserves
         result.append(kept)
@@ -157,7 +173,7 @@ def _accumulated_hrefs(group: str) -> list[str] | None:
     url = discover.ACCUMULATED_PAGES[group]
     try:
         hrefs = discover.extract_hrefs(discover._download_page(None, url), base_url=url)
-    except Exception as exc:  # rede, HTTP, layout: cai para o nome do catálogo
+    except _PAGE_READ_ERRORS as exc:  # cai para o nome do catálogo
         discover._cache[f"acumulado-falha:{group}"] = discover._monotonic()
         logger.warning(
             "ANP: %s: não consegui ler a página %s (%s); usando os nomes do catálogo, "

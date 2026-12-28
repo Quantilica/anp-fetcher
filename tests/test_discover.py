@@ -287,17 +287,29 @@ def test_pagina_sem_links_mensais_tambem_cai_para_a_reserva(monkeypatch, caplog)
     assert "nenhum link mensal" in caplog.text
 
 
-def test_outros_grupos_e_alias_nao_consultam_a_pagina(monkeypatch):
-    def nao_deve_chamar(client, url):
-        raise AssertionError("não devia consultar a página")
+def test_grupos_sem_pagina_nao_consultam_e_os_acumulados_consultam_a_do_tema(
+    monkeypatch,
+):
+    baixadas = []
 
-    monkeypatch.setattr(d, "_download_page", nao_deve_chamar)
+    def pagina_do_tema(client, url):
+        baixadas.append(url)
+        raise AssertionError("só a página do tema pode ser consultada")
+
+    # grupos sem página (nem SHPC mensal, nem acumulado): nenhuma consulta
+    monkeypatch.setattr(d, "_download_page", pagina_do_tema)
     assert plugin.list_datasets_descoberto("shpc-ca") == list_datasets("shpc-ca")
     assert plugin.list_datasets_descoberto("shpc-4s") == list_datasets("shpc-4s")
-    assert plugin.list_datasets_descoberto("vdpb-abertos") == list_datasets(
-        "vdpb-abertos"
-    )
     assert plugin.list_datasets_descoberto() == list_datasets()
+    assert baixadas == []
+    # grupo acumulado: consulta a página do tema; página que confirma os nomes do
+    # catálogo dá as mesmas URLs
+    catalogo = list_datasets("vdpb-abertos")
+    html = "".join(f'<a href="{e["url"]}">x</a>' for e in catalogo)
+    monkeypatch.setattr(d, "_download_page", lambda c, u: baixadas.append(u) or html)
+    achadas = plugin.list_datasets_descoberto("vdpb-abertos")
+    assert baixadas == [d.ACCUMULATED_PAGES["vdpb-abertos"]]
+    assert [e["url"] for e in achadas] == [e["url"] for e in catalogo]
 
 
 def test_download_page_usa_o_client_recebido_e_fecha_o_proprio(monkeypatch):
