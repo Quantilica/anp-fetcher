@@ -26,8 +26,11 @@ Os arquivos acumulados dos dados abertos (``...-m3-1990-2025.csv``) levam o inte
 anos no nome, e a ANP o troca quando republica com o ano novo. Para os grupos de
 ``ACCUMULATED_PAGES``, :func:`accumulated_differs` compara o nome do catálogo com o da
 página (mesma pasta e mesmo nome sem o intervalo) e :func:`discover` o relata em
-``DiscoverReport.accumulated_differs``. É só relatório: o ``sync`` segue baixando o nome
-do catálogo.
+``DiscoverReport.accumulated_differs``. O ``sync`` usa o nome que a página publica
+(:mod:`anp_fetcher.acumulados`): troca só o endereço, e ``id``, ``base_id`` e ``ano`` da
+entrada (que dão o nome do arquivo guardado e a chave do lake) não mudam, então o
+arquivo novo é a mesma série do antigo. O nome do catálogo só vale quando a página não
+puder ser lida ou não listar nenhum arquivo do grupo, com aviso no log.
 
 Os catálogos de nomes literais (os meses da fase de exploração e os anos das vendas
 municipais dos dados estatísticos) têm a lista conferida contra a página de
@@ -505,7 +508,7 @@ def _page() -> ShpcPage | None:
 
 
 def entries_for_group(group: str, entries: list[DatasetEntry]) -> list[DatasetEntry]:
-    """Entradas do ``group`` com os links descobertos, se ele é um grupo mensal do SHPC.
+    """Entradas do ``group`` com o que a página da ANP publica.
 
     Args:
         group: Id canônico do grupo.
@@ -513,11 +516,18 @@ def entries_for_group(group: str, entries: list[DatasetEntry]) -> list[DatasetEn
 
     Returns:
         list[DatasetEntry]: As mesmas entradas para qualquer outro grupo, dentro de
-        :func:`discovery_disabled` ou se a página falhar; nos três grupos mensais, as
-        de :func:`apply_links`. Meses de 2026 em diante que a página não lista seguem
-        com a URL presumida, com aviso no log.
+        :func:`discovery_disabled` ou se a página falhar. Nos três grupos mensais do
+        SHPC, as de :func:`apply_links`; meses de 2026 em diante que a página não lista
+        seguem com a URL presumida, com aviso no log. Nos grupos de
+        ``ACCUMULATED_PAGES``, as de :func:`anp_fetcher.acumulados.accumulated_entries`.
     """
-    if group not in {g for g, _ in SHPC_MONTHLY_PRODUCTS.values()} or _disabled.get():
+    if _disabled.get():
+        return entries
+    if group in ACCUMULATED_PAGES:
+        from .acumulados import accumulated_entries  # importa este módulo
+
+        return accumulated_entries(group, entries)
+    if group not in {g for g, _ in SHPC_MONTHLY_PRODUCTS.values()}:
         return entries
     page = _page()
     if page is None:
@@ -550,7 +560,7 @@ class DiscoverReport:
     url_differs: list[dict[str, Any]] = field(default_factory=list)
     unclassified: list[str] = field(default_factory=list)
     known: int = 0
-    # Arquivo acumulado cujo nome na página difere do catálogo (o sync não o segue).
+    # Arquivo acumulado cujo nome na página difere do catálogo (o sync usa o da página).
     # Informativo, como ``url_differs``: não entra em ``has_changes``.
     accumulated_differs: list[dict[str, Any]] = field(default_factory=list)
     # Páginas de ``ACCUMULATED_PAGES`` que não puderam ser lidas (grupo: motivo).
@@ -859,7 +869,7 @@ def discover(
         (links de ``shpc/dsan`` que a regra não reconhece) e ``url_differs`` (a página
         usa um nome diferente do presumido pelo catálogo; o sync usa o da página),
         ``accumulated_differs`` (arquivo acumulado com outro intervalo de anos no nome
-        da página; o sync segue o catálogo), ``accumulated_errors``,
+        da página; o sync usa o da página), ``accumulated_errors``,
         ``catalog_page_differs`` (lista literal fora da página, o que conta como
         mudança) e ``catalog_page_errors``.
 

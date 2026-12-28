@@ -122,10 +122,12 @@ def arf_depositarias_lista(
 
 # ``<prefixo>-AAAA-AAAA.<ext>`` (``vendas-combustiveis-m3-1990-2025.csv``). Quando
 # a ANP republica o acumulado com o ano novo, o nome troca o ano final e o antigo
-# deixa de existir (404). O catálogo guarda o nome confirmado e, como reserva, os
-# nomes com o ano final mais novo, até o ano de hoje: o 404 do nome confirmado leva
-# ao próximo, sem mudar o id nem o nome do arquivo no acervo. ``anp discover``
-# continua relatando o nome novo (``accumulated_differs``).
+# deixa de existir (404). O ``sync`` usa o nome que a página publica
+# (``discover.resolve_accumulated``). O catálogo guarda o nome confirmado e, como
+# reserva para quando a página não pode ser lida, os nomes com o ano final mais novo,
+# até o ano de hoje: o 404 do nome confirmado leva ao próximo, sem mudar o id nem o
+# nome do arquivo no acervo. ``anp discover`` relata o nome novo
+# (``accumulated_differs``).
 _ACCUMULATED_NAME = re.compile(
     r"^(?P<head>.+[-_])(?P<start>\d{4})-(?P<end>\d{4})(?P<ext>\.[A-Za-z0-9]+)$"
 )

@@ -71,6 +71,17 @@ diante, o fetcher avisa no log e usa a URL presumida pelo padrão, com os nomes 
 conhecidos como reserva. Links de `shpc/dsan` que a regra de nomes não reconhece também são
 avisados.
 
+### Arquivos acumulados: o nome vem da página
+
+Os acumulados dos dados abertos de vendas, processamento, biocombustíveis e
+importação/exportação levam o intervalo de anos no nome (`...-1990-2025.csv`), e a ANP troca
+o ano final quando republica. A cada `sync`/`check`, o fetcher lê a página do tema e, se ela
+publica o arquivo com outro intervalo, baixa esse nome. O arquivo guardado, o id e o conjunto
+no lake são os mesmos de antes: só o endereço muda. Se a página não responder, ou não listar
+nenhum arquivo do grupo, o fetcher avisa no log e usa o nome do catálogo (com os nomes de
+ano final mais novo como reserva para o 404). Nome que a página não publica não é tentado
+quando a página foi lida.
+
 ```bash
 # Meses publicados que o catálogo não tem, links não reconhecidos e atraso da ANP
 # (mês anterior ausente depois do dia 15); também arquivo da fase de exploração ou das

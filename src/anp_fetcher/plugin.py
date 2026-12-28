@@ -287,7 +287,8 @@ def discover_cmd(
         for item in report.accumulated_differs:
             _out(
                 f"ACUMULADO {item['group']} {item['id']}: catálogo "
-                f"{item['catalogo']} / página {item['pagina']}"
+                f"{item['catalogo']} / página {item['pagina']} "
+                "(o sync baixa o da página)"
             )
         for group, motivo in report.accumulated_errors.items():
             _out(f"Não consegui ler a página de {group}: {motivo}")
