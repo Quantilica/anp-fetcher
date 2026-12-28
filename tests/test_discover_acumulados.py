@@ -17,6 +17,7 @@ from quantilica.core.http import HttpClient, HttpStatusError
 
 from anp_fetcher import discover as d
 from anp_fetcher import plugin
+from anp_fetcher.acumulados import _accumulated_id, resolve_accumulated
 from anp_fetcher.catalog import list_datasets
 from anp_fetcher.plugin import fetcher
 from anp_fetcher.storage import DataRepository
@@ -191,18 +192,71 @@ def test_pagina_sem_nenhum_arquivo_do_grupo_e_ilegivel(monkeypatch, caplog, html
     assert "nenhum arquivo" in aviso and "catálogo" in aviso
 
 
-def test_arquivo_que_a_pagina_nao_publica_fica_com_o_catalogo_e_avisa(
+def test_arquivo_que_a_pagina_nao_publica_fica_como_veio_do_catalogo_e_avisa(
     monkeypatch, caplog
 ):
-    # a página lista os outros, mas nem este nem um irmão dele
+    # a página lista os outros, mas nem este nem um irmão dele: ela não disse nada
     _com_pagina(monkeypatch, _pagina(sem={ALVO}))
     with caplog.at_level(logging.WARNING, logger="anp_fetcher.acumulados"):
         achadas = _descobertas()
-    assert achadas[ALVO]["url"] == _entrada()["url"]
+    assert achadas[ALVO] == _entrada()  # mesma url, mesmas reservas, mesma ordem
+    assert _entrada()["fallback_urls"]
     (aviso,) = _avisos(caplog)
     assert ALVO in aviso and "404" in aviso
-    # um nome que a página não publica nunca é tentado
-    assert "fallback_urls" not in achadas[ALVO]
+
+
+def test_entrada_confirmada_perde_so_as_reservas_que_a_pagina_nao_lista(monkeypatch):
+    _com_pagina(monkeypatch, _pagina())
+    assert "fallback_urls" not in _descobertas()[ALVO]
+
+
+def test_pagina_com_o_nome_antigo_e_um_mais_novo_vale_o_mais_novo(monkeypatch):
+    antigo = _entrada()["url"]
+    novo = _renomeado(antigo)
+    html = _pagina().replace("</ul>", f'<li><a href="{novo}">x</a></li></ul>')
+    _com_pagina(monkeypatch, html)
+    achada = _descobertas()[ALVO]
+    assert achada["url"] == novo
+    assert achada["fallback_urls"][0] == antigo
+
+
+def test_pagina_com_o_nome_antigo_e_um_menor_nao_anda_para_tras(monkeypatch):
+    antigo = _entrada()["url"]
+    menor = antigo.replace("-2025.", "-2024.")
+    html = _pagina().replace("</ul>", f'<li><a href="{menor}">x</a></li></ul>')
+    _com_pagina(monkeypatch, html)
+    assert _descobertas()[ALVO]["url"] == antigo
+
+
+def test_so_um_nome_menor_na_pagina_sem_o_do_catalogo_nao_resolve(monkeypatch):
+    antigo = _entrada()["url"]
+    menor = antigo.replace("-2025.", "-2024.")
+    _com_pagina(monkeypatch, _pagina({ALVO: menor}))
+    assert _descobertas()[ALVO] == _entrada()
+
+
+def test_mesma_identidade_com_anos_finais_diferentes_so_a_mais_nova_troca():
+    base = f"{BASE}/arquivos/x/serie-1990-"
+    entradas = [
+        {**_entrada(), "id": "a", "url": f"{base}2024.csv", "fallback_urls": []},
+        {**_entrada(), "id": "b", "url": f"{base}2025.csv", "fallback_urls": []},
+    ]
+    novo = f"{base}2026.csv"
+    achadas, confirmadas, nao_resolvidas = resolve_accumulated(entradas, [novo])
+    # as duas não podem passar a apontar para o mesmo arquivo novo
+    assert [e["url"] for e in achadas] == [f"{base}2024.csv", novo]
+    assert achadas[1]["fallback_urls"] == [f"{base}2025.csv"]
+    assert (confirmadas, nao_resolvidas) == (1, ["a"])
+
+
+def test_catalogo_nao_repete_identidade_nos_grupos_acumulados():
+    for grupo in d.ACCUMULATED_PAGES:
+        ids = [
+            parsed[0]
+            for e in list_datasets(grupo)
+            if (parsed := _accumulated_id(e["url"]))
+        ]
+        assert len(ids) == len(set(ids)), grupo
 
 
 # --- (d) o nome antigo dá 404 e o novo existe ---------------------------------------

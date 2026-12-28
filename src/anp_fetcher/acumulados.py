@@ -9,10 +9,12 @@ e ano da entrada, de onde saem o nome do arquivo guardado (``<base_id>@AAAAMMDD.
 e a chave do lake, continuam os mesmos, de modo que o arquivo novo é a mesma série do
 antigo e a deduplicação por sha256 o compara com a versão vigente.
 
-O nome do catálogo só vale quando a página não pode ser lida ou não lista nenhum
-arquivo do grupo, sempre com aviso no log. Nome que a página não publica nunca é
-tentado: os nomes de reserva com o ano final mais novo (``add_range_fallbacks``) só
-ficam quando a página não foi lida.
+O nome do catálogo só vale quando a página não pode ser lida, não lista nenhum arquivo
+do grupo ou não diz nada sobre a entrada, sempre com aviso no log; nesses casos a
+entrada sai como veio do catálogo, com as reservas de ano final mais novo
+(``add_range_fallbacks``), que só são tentadas depois de um 404. Para o que a página
+confirma ou renomeia, as reservas que ela não lista saem. A página vence mesmo quando
+ainda lista o nome antigo ao lado de um de ano final maior.
 """
 
 from __future__ import annotations
@@ -52,20 +54,31 @@ def resolve_accumulated(
 ) -> tuple[list[DatasetEntry], int, list[str]]:
     """Troca, nas entradas acumuladas, o nome do catálogo pelo que a página publica.
 
-    Para cada entrada com intervalo de anos no nome (``...-1990-2025.csv``):
+    Para cada entrada com intervalo de anos no nome (``...-1990-2025.csv``), a página
+    pode listar outro arquivo da mesma pasta, do mesmo prefixo, da mesma extensão e do
+    mesmo ano inicial que nenhuma entrada do catálogo tem, com ano final **maior** que o
+    do catálogo (o de maior ano final, se houver mais de um). Então:
 
-    - a página lista a URL do catálogo: a entrada não muda;
-    - não lista, mas lista outro arquivo da mesma pasta, do mesmo prefixo, da mesma
-      extensão e do mesmo ano inicial que nenhuma entrada do catálogo tem (o de maior
-      ano final, se houver mais de um): a ``url`` passa a ser a dele e a do catálogo
-      vira ``fallback_urls``;
-    - nenhum dos dois: a entrada fica como está e o ``id`` vai para a lista de não
-      resolvidas.
+    - há esse arquivo, esteja o nome do catálogo na página ou não (a ANP costuma deixar
+      o link antigo por um tempo): a ``url`` passa a ser a dele e a do catálogo vira a
+      primeira de ``fallback_urls``. Nunca se anda para trás: nome de ano final menor
+      ou igual não troca nada;
+    - não há, e a página lista a URL do catálogo: a entrada fica com o nome dela;
+    - não há nem isso: a entrada é **não resolvida** (a página não disse nada sobre ela)
+      e sai exatamente como veio do catálogo, com a mesma ``url`` e as mesmas
+      ``fallback_urls`` na mesma ordem; o ``id`` vai para a lista de não resolvidas.
+
+    Nas entradas confirmadas ou renomeadas pela página, as reservas que a página não
+    lista (palpites com o ano final mais novo, ``add_range_fallbacks``) caem. Nas não
+    resolvidas ficam: a reserva só é tentada depois de um 404 do nome principal.
+
+    Se duas entradas do catálogo têm a mesma identidade (pasta, prefixo, ano inicial e
+    extensão) com anos finais diferentes, só a de maior ano final pode ser renomeada: as
+    demais ficam com o nome do catálogo, para as duas não passarem a apontar para o
+    mesmo arquivo novo.
 
     Só muda ``url`` e ``fallback_urls``: ``id``, ``base_id``, ``year`` e ``group``
     seguem iguais, e é deles que saem o nome do arquivo guardado e a chave do lake.
-    Os nomes de reserva que a página não lista (palpites com o ano final mais novo,
-    ``add_range_fallbacks``) caem: nome que a página não publica não se tenta.
 
     Args:
         entries: Entradas de um grupo, do catálogo.
@@ -83,6 +96,11 @@ def resolve_accumulated(
         parsed = _accumulated_id(href)
         if parsed is not None and discover._norm_url(href) not in known:
             on_page.setdefault(parsed[0], []).append((parsed[1], href))
+    newest: dict[_AccumulatedId, int] = {}
+    for entry in entries:
+        parsed = _accumulated_id(entry["url"])
+        if parsed is not None:
+            newest[parsed[0]] = max(newest.get(parsed[0], 0), parsed[1])
     result: list[DatasetEntry] = []
     unresolved: list[str] = []
     confirmed = 0
@@ -91,16 +109,24 @@ def resolve_accumulated(
         if parsed is None:
             result.append(entry)
             continue
+        ident, end = parsed
+        found = on_page.get(ident) if end == newest[ident] else None
+        newer = max(found) if found else None
+        own_listed = discover._norm_url(entry["url"]) in listed
+        if newer is None or newer[0] <= end:
+            if not own_listed:
+                unresolved.append(entry["id"])
+                result.append(entry)  # a página não disse nada: como veio
+                continue
+            newer = None
+        confirmed += 1
         kept = DatasetEntry(**entry)
+        kept.pop("fallback_urls", None)  # type: ignore[misc]
         reserves = [
             u for u in entry.get("fallback_urls", []) if discover._norm_url(u) in listed
         ]
-        found = on_page.get(parsed[0])
-        if discover._norm_url(entry["url"]) in listed:
-            confirmed += 1
-        elif found:
-            confirmed += 1
-            kept["url"] = max(found)[1]
+        if newer is not None:
+            kept["url"] = newer[1]
             reserves = [entry["url"], *reserves]
             logger.info(
                 "ANP: %s: a página publica %s no lugar de %s; o sync baixa o novo.",
@@ -108,9 +134,6 @@ def resolve_accumulated(
                 kept["url"],
                 entry["url"],
             )
-        else:
-            unresolved.append(entry["id"])
-        kept.pop("fallback_urls", None)  # type: ignore[misc]
         if reserves:
             kept["fallback_urls"] = reserves
         result.append(kept)
