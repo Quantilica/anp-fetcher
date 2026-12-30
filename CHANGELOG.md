@@ -5,7 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [4.0.0] - 2026-12-30
 
 **Esta versão tem quebras para quem lê o lake** (marcadas BREAKING abaixo): `campos-producao` troca o nome de duas colunas e `situacao-pocos` muda o tipo de duas; `amostras-rochas-fluidos-fluidos` e as profundidades de calha, testemunhos, plugues e laterais trocam o texto de nome (`descricao_*` vira `texto_*`) e ganham a coluna tipada ao lado. Os datasets afetados são reconvertidos no próximo build, pelo `contract_version`; um lake gerado antes precisa ser reconstruído neles. Exige `quantilica-analytics>=0.28.0`.
 
