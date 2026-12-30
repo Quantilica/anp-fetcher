@@ -66,6 +66,7 @@ EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 #: demais seguem em 2.
 VERSAO_DO_CONTRATO = {
     "acervo-dados-tecnicos": 4,
+    "amostras-rochas-fluidos-fluidos": 3,
     "campos-producao": 3,
     "situacao-pocos": 3,
     "blocos-contrato": 3,
@@ -711,6 +712,63 @@ def test_acervo_mantem_graus_minutos_segundos_em_texto() -> None:
         assert "dois-pontos" in dms.description
 
 
+def test_data_de_conclusao_dos_fluidos_le_as_grafias_da_planilha(
+    tmp_path: Path,
+) -> None:
+    """Como as outras tabelas, mais ``14-Dez-2007`` (ano de quatro dígitos)."""
+    ok = [
+        ("11/05/1982", dt.date(1982, 5, 11)),
+        ("12/9/2006", dt.date(2006, 9, 12)),
+        ("27/12/09", dt.date(2009, 12, 27)),
+        ("1/9/10", dt.date(2010, 9, 1)),
+        ("14-Dez-2007", dt.date(2007, 12, 14)),
+        ("12-set-02", dt.date(2002, 9, 12)),
+        ("3-mar-06", dt.date(2006, 3, 3)),
+        ("39800", dt.date(2008, 12, 18)),
+        ("Sem data", None),
+        ("#N/D", None),
+        ("#REF!", None),
+        ("00/01/1900", None),
+    ]
+    textos = [x for x, _ in ok] + ["15/03/2026"] * 188 + ["5/13/2011"]
+    quadro = _linhas("amostras-rochas-fluidos-fluidos", data_conclusao_poco=textos)
+    destino = _escrever(tmp_path, "amostras-rochas-fluidos-fluidos", quadro)
+    tabela = scan_dataset(destino).collect()
+    assert tabela["data_conclusao_poco"].dtype == pl.Date
+    assert tabela["data_conclusao_poco"][: len(ok)].to_list() == [d for _, d in ok]
+    assert tabela["data_conclusao_poco"][-1] is None  # mês 13: nulo, não adivinhado
+    assert tabela["texto_data_conclusao_poco"].to_list() == textos
+    assert _cast_nulls(destino) == {"data_conclusao_poco": 1}
+    nomes = [f.name for f in contrato("amostras-rochas-fluidos-fluidos").fields]
+    assert "descricao_data_conclusao_poco" not in nomes
+    assert nomes.index("texto_data_conclusao_poco") == (
+        nomes.index("data_conclusao_poco") + 1
+    )
+
+
+def test_data_de_conclusao_dos_fluidos_tolera_ate_2_por_cento_de_falhas(
+    tmp_path: Path,
+) -> None:
+    """O arquivo de 2023 tem 1,16% de datas com mês e dia trocados (mês acima de 12)."""
+    campo = next(
+        f
+        for f in contrato("amostras-rochas-fluidos-fluidos").fields
+        if f.name == "data_conclusao_poco"
+    )
+    assert campo.max_invalid_frac == 0.02
+    textos = ["15/03/2026"] * 99 + ["5/13/2011"]
+    quadro = _linhas("amostras-rochas-fluidos-fluidos", data_conclusao_poco=textos)
+    destino = _escrever(tmp_path, "amostras-rochas-fluidos-fluidos", quadro)
+    assert _cast_nulls(destino) == {"data_conclusao_poco": 1}
+    (tmp_path / "x").mkdir()
+    quadro = _linhas(
+        "amostras-rochas-fluidos-fluidos",
+        data_conclusao_poco=["15/03/2026"] * 90 + ["5/13/2011"] * 10,
+    )
+    with pytest.raises(LakeError, match="data_conclusao_poco"):
+        _escrever(tmp_path / "x", "amostras-rochas-fluidos-fluidos", quadro)
+
+
 def test_contagens_das_laminas_e_caixas_da_calha(tmp_path: Path) -> None:
     quadro = _linhas(
         "amostras-rochas-fluidos-laminas",
@@ -763,7 +821,6 @@ SEGUEM_TEXTO = [
     ("rodadas", "descricao_conteudo_local_exploracao"),  # Definido no edital
     ("rodadas", "descricao_data_aprovacao"),  # mais de uma data na célula
     ("pdi", "descricao_data_publicacao"),  # mais de uma data na célula
-    ("amostras-rochas-fluidos-fluidos", "descricao_data_conclusao_poco"),  # aaaa de 4
     ("amostras-rochas-fluidos-calha", "descricao_profundidade_topo"),  # milhar: espaço
     ("amostras-rochas-fluidos-plugues", "descricao_profundidade_plugue"),  # 2,963.26
     ("acervo-dados-tecnicos", "latitude_base_graus_minutos_segundos"),  # -12:29:43,653

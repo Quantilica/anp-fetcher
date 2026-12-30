@@ -80,7 +80,7 @@ O acervo de dados técnicos da ANP, armazenado no BDEP (Banco de Dados de Explor
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
-| Colunas | 129 |
+| Colunas | 115 |
 | Unidades de medida | `profundidade_topo`: m (metros); `profundidade_base`: m (metros); `latitude`: graus decimais; `longitude`: graus decimais; `tamanho`: GB (gigabytes); `volume_dados`: MB (megabytes); `latitude_base`: graus decimais; `longitude_base`: graus decimais; `profundidade_vertical`: m (metros); `profundidade_sondador`: m (metros); `profundidade_medida`: m (metros); `altura_mesa_rotativa`: m (metros); `cota_altimetrica`: m (metros); `lamina_dagua`: m (metros) |
 | Dados pessoais | `nome_operador` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_empresa_aquisicao_dados` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo); `nome_operadora` (nome de empresa (pessoa jurídica) operadora, contratada ou responsável pelo estudo) |
 | Eras | 2019: listagens de poços públicos de 2019 a 2021 com `data_hora_inicio`, `data_hora_termino` e `data_hora_conclusao` com hora (`dd/mm/aaaa 00:00`) e `tipo` em texto; só o arquivo de 2019 tem `titularidade`; 2022: poços públicos de 2022 e 2023: datas sem hora; `tipo` passa a trazer o código da categoria (`7`, `8`, `9`, `1`) em vez do texto; 2023: poços públicos de 2023: entra `atingiu_pre_sal`; sísmicos públicos de 2023 passam a ter a estrutura dos programas geofísicos (15 colunas) |

@@ -22,7 +22,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 14
+    colunas: 13
   unidades_de_medida:
     descricao_profundidade_topo: m (metros)
     descricao_profundidade_base: m (metros)
@@ -65,7 +65,7 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 14 |
+| Colunas | 13 |
 | Unidades de medida | `descricao_profundidade_topo`: m (metros); `descricao_profundidade_base`: m (metros); `descricao_volume`: L (litros) |
 | Dados pessoais | nenhum |
 | Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `tipo_container` (fluidos); 2018: entram `Identificador da caixa` e `tipo_container`; cabeçalhos com espaços; 2021: `descricao_municipio_estado` passa a vir antes de `nome_depositaria`; `nome_tipo_fluido` e `descricao_quantidade_amostras` (singular) substituem `nome_tipo_fluido` e `descricao_quantidade_amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `descricao_municipio_estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
@@ -143,7 +143,8 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 | `descricao_profundidade_base` | `Profundidade base (m)` | texto | Profundidade da base do intervalo, em metros, em texto: além dos números (1.008,00, 1111), a coluna traz observações (No Id); fica texto para não perder nenhum valor. | m | 2017 a 2025 |
 | `descricao_quantidade_amostras` | `Quantidade de amostras` / `Quantidade de amostra` | texto | Quantidade de amostras, em texto (um número ou um volume como 20L), como a fonte publica. | — | 2017 a 2025 |
 | `descricao_volume` | `Volume (L)` | texto | Volume da amostra, em litros, em texto (1, 1L, 500 ml), como a fonte publica. | L | 2017 a 2025 |
-| `descricao_data_conclusao_poco` | `Data de conclusão do poço` | texto | Data de conclusão do poço em texto, como a fonte publica: dd/mm/aaaa, dd/mm/aa, 14-Dez-2007 (dia, mês abreviado e ano de quatro dígitos, grafia que o motor ainda não lê, em 0,9% das linhas) e datas com mês e dia trocados; fica texto para não perder nenhum valor. | — | 2017 a 2025 |
+| `data_conclusao_poco` | `Data de conclusão do poço` | data | Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), 14-Dez-2007 (dia, mês abreviado e ano de quatro dígitos), 5-jul-10 ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 ficam nulos, e um valor que não é data fica nulo e conta em cast_nulls: são 48 valores em 40.033 linhas, a maioria (42 do arquivo de 2023, 1,16% dele) de data com mês e dia trocados e mês acima de 12 (`5/13/2011`), e ainda o ano `02014` (`06/04/02014`) e o cabeçalho repetido como dado (`Data de conclusão do poço`); o limite de falhas da coluna é 2%. A fonte mistura dd/mm/aaaa e mm/dd/aaaa no mesmo campo e o contrato lê tudo como dd/mm: só a data cujo segundo campo passa de 12 é detectada, fica nula e conta em cast_nulls; a data ambígua (04/09/2014, que pode ser 9 de abril) é lida como 4 de setembro, sem aviso. O texto da fonte fica em `texto_data_conclusao_poco`, ao lado. | — | 2017 a 2025 |
+| `texto_data_conclusao_poco` | — | texto | Texto da data de conclusão do poço exatamente como a fonte o publica, só sem os espaços das pontas (dd/mm/aaaa, 14-Dez-2007, 5-jul-10, 39800, Sem data, uma observação junto da data). Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_data_conclusao_poco`. Fica ao lado de `data_conclusao_poco` porque a fonte mistura dia/mês e mês/dia no mesmo campo em poucas linhas, e a coluna de data lê sempre dia/mês: com o texto se confere o que a fonte trouxe, se refaz a leitura da data ambígua e se vê o que ficou nulo (sentinela ou observação) na coluna de data. | — | 2017 a 2025 |
 | `nome_depositaria` | `Depositária` | texto | Empresa depositária das amostras, como a fonte publica. | — | 2017 a 2025 |
 | `descricao_municipio_estado` | `Município/Estado` | texto | Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica. | — | 2017 a 2025 |
 | `tipo_container` | `Tipo de container` | texto | Tipo de recipiente da amostra (frasco âmbar, isotubo...). | — | 2017 a 2025 |
@@ -162,7 +163,8 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 - **`descricao_municipio_estado` é do depósito, não do poço.** A coluna diz onde as amostras estão guardadas; não use como localização geográfica do poço (use a bacia e o código do poço).
 - **Cabeçalhos variam entre anos.** Para empilhar anos, use `union_by_name` e junte as variantes (`nome_tipo_fluido`/`nome_tipo_fluido`, `descricao_quantidade_amostras`/`descricao_quantidade_amostras`, `Município`/`descricao_municipio_estado`, `descricao_profundidade_base`/`Profundidade bas (m)`; em 2017 sem espaços nos nomes).
 - **Números em texto, com formatos diferentes.** `2.445,00` (2019), `407,00` (2017), `2956` (2024) e `516,00` (2025); remova o ponto de milhar só quando ele existir e troque a vírgula por ponto. `descricao_volume` tem valores como `Menos de 5L`.
-- **Dados faltantes.** `descricao_data_conclusao_poco` está vazia em parte das linhas (por exemplo, na amostra de 2019); `nome_tipo_fluido` vazia em parte de 2025.
+- **Dados faltantes.** `data_conclusao_poco` está vazia em parte das linhas (por exemplo, na amostra de 2019); `nome_tipo_fluido` vazia em parte de 2025.
+- **A data de conclusão do poço agora é `date`, e o texto da fonte fica em `texto_data_conclusao_poco`.** Antes a coluna se chamava `descricao_data_conclusao_poco` e era texto (a grafia `14-Dez-2007`, de ano com quatro dígitos, o motor não lia); o texto é o mesmo, na coluna nova. A fonte escreve `dd/mm/aaaa`, `dd/mm/aa`, `14-Dez-2007`, `5-jul-10` ou o serial do Excel (`39800`), e `Sem data` no lugar da data. Como nas outras tabelas, ela mistura dia/mês e mês/dia no mesmo campo e a data é lida como dia/mês; só a data cujo segundo campo passa de 12 (`5/13/2011`) é detectada e fica nula (48 valores em 40.033 linhas: 42 no arquivo de 2023, 1,16% dele; mais o ano `02014` e o cabeçalho repetido como dado). Um `-` sozinho chega nulo, porque o leitor do conversor o lê como vazio.
 - **O código do poço não tem tamanho fixo.** `codigo_api_poco` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.
 - **Colunas sem nome** nas tabelas de lâminas de 2024 (`coluna_11` e `coluna_12`) são artefatos do cabeçalho do CSV da fonte.
 - **Os formulários das depositárias têm leiautes diferentes na fonte.** O conversor os leva a um esquema só, mas as até três colunas de preço (`valor`, `valor_2`, `valor_3`) podem ter significados diferentes por empresa e ano (por exemplo, preço com e sem imposto); `membro` identifica a empresa e `valor_texto` guarda as células que não são número (`25 % valor serviços`, `na`). Para comparar preços é preciso conferir o que cada coluna de preço significa em cada formulário.
