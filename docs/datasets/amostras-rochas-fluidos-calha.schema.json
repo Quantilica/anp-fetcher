@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-calha",
-  "gerado_em": "2026-12-30T14:00:33+00:00",
+  "gerado_em": "2026-12-30T14:10:19+00:00",
   "particoes": [
     "ano"
   ],
@@ -39,7 +39,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "descricao_profundidade_topo",
+      "nome": "profundidade_topo",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "texto_profundidade_topo",
       "tipos": [
         "string"
       ],
@@ -47,7 +55,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "descricao_profundidade_base",
+      "nome": "profundidade_base",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "texto_profundidade_base",
       "tipos": [
         "string"
       ],
@@ -91,7 +107,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2017",
+      "periodo_inicio": "2018",
       "periodo_fim": "2025"
     }
   ],

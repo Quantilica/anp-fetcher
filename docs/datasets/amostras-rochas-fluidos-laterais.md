@@ -22,9 +22,9 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 10
+    colunas: 11
   unidades_de_medida:
-    descricao_profundidade: m (metros)
+    profundidade: m (metros)
   dados_pessoais: nenhum
   eras:
   - desde: '2017'
@@ -63,8 +63,8 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 10 |
-| Unidades de medida | `descricao_profundidade`: m (metros) |
+| Colunas | 11 |
+| Unidades de medida | `profundidade`: m (metros) |
 | Dados pessoais | nenhum |
 | Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`nome_poco_anp`, `Baciasedimentar`); sem `identificador_caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `identificador_caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `descricao_municipio_estado` passa a vir antes de `nome_depositaria`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `descricao_municipio_estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |
 | Revisado em | 2026-12-14 |
@@ -136,13 +136,14 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 | `nome_bacia` | `Bacia sedimentar` | texto | Bacia sedimentar do poço, como a fonte publica (com o ambiente em parte das linhas: CAMPOS MAR, RECÔNCAVO TERRA). | — | 2017 a 2025 |
 | `codigo_api_poco` | `Código do poço (API)` | texto | Código API do poço, como a fonte publica (inclui valores com aspas e nomes de poço colocados na coluna errada). | API | 2017 a 2025 |
 | `nome_poco_anp` | `Nomedopoço(ANP)` / `Nome do poço (ANP)` | texto | Nome do poço na ANP; em parte das linhas a fonte o escreve sem hífens (1BRSA132ALS). | ANP | 2017 a 2025 |
-| `descricao_profundidade` | `Profundidade (m)` | texto | Profundidade da amostra lateral, em metros, em texto: a fonte mistura 4.579,80 e 4579.80 com intervalos (4512.00 a 4513.00), letra de amostra junto do número (1528,00B) e observações (Test); fica texto para não perder nenhum valor. | m | 2017 a 2025 |
+| `profundidade` | `Profundidade (m)` | número | Profundidade da amostra lateral, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `No Id`, `no id.`, `não identificado`, `Sem identificação` e `n/a` são sentinelas e ficam nulos (35 de 641.367 linhas). O que não é um único valor em metros fica nulo e conta em `cast_nulls` (332 linhas no total, no máximo 0,1277% de um arquivo, abaixo do limite de falhas da coluna, 0,3%): intervalo (`1105 a 1579`, `4685 to 4643`, `1310.8/2685.0`), letra de amostra junto do número (`1528,00B`), observação (`Test`, `#10`, `4624 ??`). `4.813` (milhar ou decimal?) também falha, sem adivinhar. O texto da fonte fica sempre em `texto_profundidade`, ao lado. | m | 2017 a 2025 |
+| `texto_profundidade` | — | texto | Texto da profundidade da amostra lateral exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade`. | — | 2017 a 2025 |
 | `quantidade_caixas` | `Total de caixas` | inteiro | Total de caixas de amostras laterais do poço. | — | 2017 a 2025 |
 | `data_conclusao_poco` | `Data de conclusão do poço` | data | Data de conclusão do poço; a fonte escreve dd/mm/aaaa, dd/mm/aa (ano de dois dígitos: 00 a 49 é 2000 a 2049), dd-mmm-aa (5-jul-10) ou o serial do Excel; Sem data, #N/D, #REF! e 00/01/1900 (a data zero do Excel) ficam nulos, e um valor que não é data (observação junto da data, como 15/02/1980 (fim da perfuração)) fica nulo e conta em cast_nulls; o limite de falhas da coluna é 0,5%. A fonte mistura dd/mm/aaaa e mm/dd/aaaa no mesmo campo e o contrato lê tudo como dd/mm: só a data cujo segundo campo passa de 12 (1/21/2020) é detectada, fica nula e conta em cast_nulls; a data ambígua (04/09/2014, que pode ser 9 de abril) é lida como 4 de setembro, sem aviso. No bruto, 32 poços têm datas diferentes entre tabelas e anos por essa troca (1-PGN-1-MA: 09/04/2014 em calha e em laterais de 2020 a 2025, 04/09/2014 em laterais de 2018 e 2019); confira as outras tabelas antes de usar a data de um poço. O texto da fonte fica em `texto_data_conclusao_poco`, ao lado. | — | 2017 a 2025 |
 | `texto_data_conclusao_poco` | — | texto | Texto da data de conclusão do poço exatamente como a fonte o publica, só sem os espaços das pontas (dd/mm/aaaa, 1/21/2020, 5-jul-10, 46096, Sem data, #N/D, uma observação junto da data). Fica ao lado de `data_conclusao_poco` porque a fonte mistura dia/mês e mês/dia no mesmo campo em poucas linhas, e a coluna de data lê sempre dia/mês: com o texto se confere o que a fonte trouxe, se refaz a leitura da data ambígua e se vê o que ficou nulo (sentinela ou observação) na coluna de data. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. | — | 2017 a 2025 |
 | `nome_depositaria` | `Depositária` | texto | Empresa depositária das amostras, como a fonte publica. | — | 2017 a 2025 |
 | `descricao_municipio_estado` | `Município/Estado` | texto | Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica. | — | 2017 a 2025 |
-| `identificador_caixa` | `Identificador da caixa` | texto | Identificador da caixa de amostras (número, intervalo ou texto livre), como a fonte publica. | — | 2017 a 2025 |
+| `identificador_caixa` | `Identificador da caixa` | texto | Identificador da caixa de amostras (número, intervalo ou texto livre), como a fonte publica. | — | 2018 a 2025 |
 
 ## No lake
 
@@ -157,7 +158,7 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 - **Cada ano repete o acervo.** Cada consolidação é um retrato completo das declarações do ano; para o estado atual use o ano mais recente, e compare anos só para ver mudanças de declaração.
 - **`descricao_municipio_estado` é do depósito, não do poço.** A coluna diz onde as amostras estão guardadas; não use como localização geográfica do poço (use a bacia e o código do poço).
 - **Cabeçalhos variam entre anos.** Para empilhar anos, use `union_by_name` e junte as variantes (`Tipo fluido`/`Tipo de fluido`, `Quantidade de amostras`/`Quantidade de amostra`, `Município`/`descricao_municipio_estado`, `Profundidade base (m)`/`Profundidade bas (m)`; em 2017 sem espaços nos nomes).
-- **Números em texto, com formatos diferentes.** `2.445,00` (2019), `407,00` (2017), `2956` (2024) e `516,00` (2025); remova o ponto de milhar só quando ele existir e troque a vírgula por ponto. `Volume (L)` tem valores como `Menos de 5L`.
+- **Profundidade em metros, com o texto da fonte ao lado.** `profundidade` é `float64`, em metros; o texto exato fica em `texto_profundidade` (antes era a coluna `descricao_profundidade`, em texto). A fonte escreve `1.008,00`, `1.008,00 m`, `2 154,00` (espaço como milhar), `2,797.00` e `116.0` na mesma coluna, e todas são lidas: o sufixo `m` sai e o espaço de três em três dígitos vale como milhar. `No Id`, `não identificado`, `Sem identificação` e `n/a` são sentinelas e ficam nulos (35 valores em 641.448 linhas); o que não é um único valor em metros (intervalo (`1105 a 1579`, `4685 to 4643`), letra de amostra (`1528,00B`) e observação (`Test`, `#10`, `4624 ??`)) e `4.813` (milhar ou decimal?) ficam nulos e contam em `cast_nulls` (332 valores), sem adivinhar. Valores impossíveis da fonte (por exemplo, 60.212 m) seguem como vieram: confira a faixa antes de somar ou comparar.
 - **Dados faltantes.** `data_conclusao_poco` está vazia em parte das linhas (por exemplo, na amostra de 2019); `Tipo de fluido` vazia em parte de 2025.
 - **A data de conclusão do poço é lida como dia/mês, e o texto da fonte fica ao lado.** A fonte mistura `dd/mm/aaaa` e `mm/dd/aaaa` no mesmo campo, e `data_conclusao_poco` lê tudo como dia/mês (só a data cujo segundo campo passa de 12, como `1/21/2020`, é detectada: fica nula e conta em `cast_nulls`). No bruto, mais de 99,99% das datas decidíveis são dia/mês e 95 linhas são mês/dia sem dúvida; a data ambígua (`04/09/2014`) é lida como 4 de setembro, sem aviso. `texto_data_conclusao_poco` guarda a grafia exata da fonte (inclusive `Sem data`, `#N/D` e observações junto da data, que ficam nulos na data), para conferir ou refazer a leitura; um `-` sozinho chega nulo, porque o leitor do conversor o lê como vazio. Confira as outras tabelas antes de usar a data de um poço: dezenas de poços têm datas diferentes entre tabelas e anos por essa troca.
 - **O código do poço não tem tamanho fixo.** `codigo_api_poco` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.

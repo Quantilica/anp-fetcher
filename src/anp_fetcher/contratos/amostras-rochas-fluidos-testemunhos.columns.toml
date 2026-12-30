@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-testemunhos"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -39,18 +39,34 @@ tipo = "string"
 descricao = "Total de caixas do testemunho, em texto como a fonte publica (número ou fração, 1/1)."
 
 [[coluna]]
-nome = "descricao_profundidade_topo"
+nome = "profundidade_topo"
 nome_na_fonte = ["Profundidade topo (m)"]
-tipo = "string"
-descricao = "Profundidade do topo do intervalo, em metros, em texto: a fonte mistura 1.008,00, 1.008,00 m, 3409.4 e 2 154,00 (espaço como separador de milhar, que o motor ainda não lê, em 0,4% das linhas); fica texto para não perder nenhum valor."
+tipo = "float64"
+separador_milhar = "espaco"
+remover_sufixo = ["m", "M"]
+sentinelas = ["No id", "No Id", "NO ID", "N/I"]
+descricao = "Profundidade do topo do intervalo, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `No id` (com as grafias `No Id`, `NO ID`) e `N/I` são sentinelas e ficam nulos (21 de 525.691 linhas). O que não é um único valor em metros (um espaço depois da vírgula, como `2216, 78`, por exemplo) fica nulo e conta em `cast_nulls`; hoje nenhuma linha desta coluna falha (limite de falhas da coluna: 0,1%). `4.813` (milhar ou decimal?) também falha, sem adivinhar. O texto da fonte fica sempre em `texto_profundidade_topo`, ao lado."
 unidade = "m"
 
 [[coluna]]
-nome = "descricao_profundidade_base"
-nome_na_fonte = ["Profundidade base (m)", "Profundidade bas (m)"]
+nome = "texto_profundidade_topo"
 tipo = "string"
-descricao = "Profundidade da base do intervalo, em metros, em texto: a fonte mistura 1.008,00, 1.008,00 m, 3410.3 e 2 154,00 (espaço como separador de milhar, que o motor ainda não lê, em 0,4% das linhas); fica texto para não perder nenhum valor."
+descricao = "Texto da profundidade do topo do intervalo exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade_topo`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade_topo`."
+
+[[coluna]]
+nome = "profundidade_base"
+nome_na_fonte = ["Profundidade base (m)", "Profundidade bas (m)"]
+tipo = "float64"
+separador_milhar = "espaco"
+remover_sufixo = ["m", "M"]
+sentinelas = ["No id", "No Id", "NO ID", "N/I"]
+descricao = "Profundidade da base do intervalo, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `No id` (com as grafias `No Id`, `NO ID`) e `N/I` são sentinelas e ficam nulos (18 de 525.682 linhas). O que não é um único valor em metros fica nulo e conta em `cast_nulls` (1 linha no total, no máximo 0,0011% de um arquivo, abaixo do limite de falhas da coluna, 0,1%): espaço depois da vírgula (`2216, 78`). `4.813` (milhar ou decimal?) também falha, sem adivinhar. Um valor impossível da fonte (15.969 m, em 5 linhas) segue como veio. O texto da fonte fica sempre em `texto_profundidade_base`, ao lado."
 unidade = "m"
+
+[[coluna]]
+nome = "texto_profundidade_base"
+tipo = "string"
+descricao = "Texto da profundidade da base do intervalo exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade_base`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade_base`."
 
 [[coluna]]
 nome = "data_conclusao_poco"

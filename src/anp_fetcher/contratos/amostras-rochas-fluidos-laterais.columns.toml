@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-laterais"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -27,11 +27,20 @@ descricao = "Nome do poço na ANP; em parte das linhas a fonte o escreve sem hí
 unidade = "ANP"
 
 [[coluna]]
-nome = "descricao_profundidade"
+nome = "profundidade"
 nome_na_fonte = ["Profundidade (m)"]
-tipo = "string"
-descricao = "Profundidade da amostra lateral, em metros, em texto: a fonte mistura 4.579,80 e 4579.80 com intervalos (4512.00 a 4513.00), letra de amostra junto do número (1528,00B) e observações (Test); fica texto para não perder nenhum valor."
+tipo = "float64"
+separador_milhar = "espaco"
+remover_sufixo = ["m", "M"]
+sentinelas = ["No Id", "não identificado", "no id.", "Sem identificação", "n/a"]
+max_invalid_frac = 0.003
+descricao = "Profundidade da amostra lateral, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `No Id`, `no id.`, `não identificado`, `Sem identificação` e `n/a` são sentinelas e ficam nulos (35 de 641.367 linhas). O que não é um único valor em metros fica nulo e conta em `cast_nulls` (332 linhas no total, no máximo 0,1277% de um arquivo, abaixo do limite de falhas da coluna, 0,3%): intervalo (`1105 a 1579`, `4685 to 4643`, `1310.8/2685.0`), letra de amostra junto do número (`1528,00B`), observação (`Test`, `#10`, `4624 ??`). `4.813` (milhar ou decimal?) também falha, sem adivinhar. O texto da fonte fica sempre em `texto_profundidade`, ao lado."
 unidade = "m"
+
+[[coluna]]
+nome = "texto_profundidade"
+tipo = "string"
+descricao = "Texto da profundidade da amostra lateral exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade`."
 
 [[coluna]]
 nome = "quantidade_caixas"

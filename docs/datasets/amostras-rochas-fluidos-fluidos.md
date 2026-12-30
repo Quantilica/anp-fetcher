@@ -147,7 +147,7 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 | `texto_data_conclusao_poco` | — | texto | Texto da data de conclusão do poço exatamente como a fonte o publica, só sem os espaços das pontas (dd/mm/aaaa, 14-Dez-2007, 5-jul-10, 39800, Sem data, uma observação junto da data). Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_data_conclusao_poco`. Fica ao lado de `data_conclusao_poco` porque a fonte mistura dia/mês e mês/dia no mesmo campo em poucas linhas, e a coluna de data lê sempre dia/mês: com o texto se confere o que a fonte trouxe, se refaz a leitura da data ambígua e se vê o que ficou nulo (sentinela ou observação) na coluna de data. | — | 2017 a 2025 |
 | `nome_depositaria` | `Depositária` | texto | Empresa depositária das amostras, como a fonte publica. | — | 2017 a 2025 |
 | `descricao_municipio_estado` | `Município/Estado` | texto | Município e estado do depósito em texto livre (Catu/BA, Rio de Janeiro - RJ), como a fonte publica. | — | 2017 a 2025 |
-| `tipo_container` | `Tipo de container` | texto | Tipo de recipiente da amostra (frasco âmbar, isotubo...). | — | 2017 a 2025 |
+| `tipo_container` | `Tipo de container` | texto | Tipo de recipiente da amostra (frasco âmbar, isotubo...). | — | 2018 a 2025 |
 
 ## No lake
 

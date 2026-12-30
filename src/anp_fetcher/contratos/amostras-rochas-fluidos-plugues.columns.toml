@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-plugues"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -33,11 +33,19 @@ tipo = "string"
 descricao = "Número do testemunho de que o plugue saiu, em texto (7, B5259V, Testemunho 1), como a fonte publica."
 
 [[coluna]]
-nome = "descricao_profundidade_plugue"
+nome = "profundidade_plugue"
 nome_na_fonte = ["Profundidade do plugue (m)"]
-tipo = "string"
-descricao = "Profundidade do plugue, em metros, em texto: a fonte mistura 2.706,10, 2.706,10 m, 2,963.26 (vírgula como milhar e ponto como decimal, que o motor não lê) e 4813.300 (três casas, que um separador decimal único não distingue de milhar), em 0,8% das linhas; fica texto para não perder nenhum valor."
+tipo = "float64"
+separador_milhar = "espaco"
+remover_sufixo = ["m", "M"]
+sentinelas = ["No Id", "não identificado", "Não informado", "no.id.", "NoID"]
+descricao = "Profundidade do plugue, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `No Id` (com `NoID` e `no.id.`), `não identificado` e `Não informado` são sentinelas e ficam nulos (467 de 1.655.058 linhas). O que não é um único valor em metros fica nulo e conta em `cast_nulls` (240 linhas no total, no máximo 0,0335% de um arquivo, abaixo do limite de falhas da coluna, 0,1%): vírgula de milhar sem ponto decimal (`1,502,30`), letra de amostra junto do número (`1.219,25H`), intervalo (`1929.60 a 1939.61`), pontuação repetida (`679..7`, `2631,,25`). `4.813` (milhar ou decimal?) também falha, sem adivinhar. Valores impossíveis da fonte (18.824 m, 4 linhas) seguem como vieram. O texto da fonte fica sempre em `texto_profundidade_plugue`, ao lado."
 unidade = "m"
+
+[[coluna]]
+nome = "texto_profundidade_plugue"
+tipo = "string"
+descricao = "Texto da profundidade do plugue exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade_plugue`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade_plugue`."
 
 [[coluna]]
 nome = "orientacao_plugue"

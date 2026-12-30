@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-laterais",
-  "gerado_em": "2026-12-30T14:00:33+00:00",
+  "gerado_em": "2026-12-30T14:10:22+00:00",
   "particoes": [
     "ano"
   ],
@@ -31,7 +31,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "descricao_profundidade",
+      "nome": "profundidade",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "texto_profundidade",
       "tipos": [
         "string"
       ],
@@ -83,7 +91,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2017",
+      "periodo_inicio": "2018",
       "periodo_fim": "2025"
     }
   ],

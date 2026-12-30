@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-laminas",
-  "gerado_em": "2026-12-30T14:00:33+00:00",
+  "gerado_em": "2026-12-30T14:10:21+00:00",
   "particoes": [
     "ano"
   ],
@@ -99,16 +99,16 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
     },
     {
       "nome": "coluna_sem_titulo_12",
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
     }
   ],
   "arquivos": 8

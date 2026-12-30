@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "amostras-rochas-fluidos-celulas",
-  "gerado_em": "2026-12-30T14:00:33+00:00",
+  "gerado_em": "2026-12-30T14:10:20+00:00",
   "particoes": [
     "ano"
   ],
@@ -52,7 +52,7 @@
         "int32"
       ],
       "periodo_inicio": "2020",
-      "periodo_fim": "2021"
+      "periodo_fim": "2020"
     },
     {
       "nome": "data_conclusao_poco",
@@ -91,7 +91,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2020",
+      "periodo_inicio": "2021",
       "periodo_fim": "2021"
     }
   ],

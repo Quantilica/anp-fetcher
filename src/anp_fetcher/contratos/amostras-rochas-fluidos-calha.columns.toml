@@ -2,7 +2,7 @@
 
 [dataset]
 id = "amostras-rochas-fluidos-calha"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -35,18 +35,34 @@ sentinelas = ["#REF!"]
 descricao = "Total de caixas de amostras de calha do poço; #REF! (erro da planilha) fica nulo, e uma observação no lugar do número (3R) ou um decimal fica nulo e conta em cast_nulls."
 
 [[coluna]]
-nome = "descricao_profundidade_topo"
+nome = "profundidade_topo"
 nome_na_fonte = ["Profundidade topo (m)"]
-tipo = "string"
-descricao = "Profundidade do topo do intervalo, em metros, em texto: a fonte mistura 1.008,00, 1.008,00 m, 2 154,00 (espaço como separador de milhar, que o motor ainda não lê), SUP e No ID; fica texto para não perder nenhum valor."
+tipo = "float64"
+separador_milhar = "espaco"
+remover_sufixo = ["m", "M"]
+sentinelas = ["SUP", "No ID", "No Id", "No id", "No id.", "NOID"]
+descricao = "Profundidade do topo do intervalo, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `SUP` (superfície) e `No ID` (com as grafias `No Id`, `No id`, `No id.`, `NOID`) são sentinelas e ficam nulos (229 de 1.876.603 linhas). O que não é um único valor em metros fica nulo e conta em `cast_nulls` (21 linha no total, no máximo 0,0043% de um arquivo, abaixo do limite de falhas da coluna, 0,1%): ponto de milhar fora do lugar (`1.74,00`, `2.46.00`), espaço depois da vírgula (`1 146, 00`), barra entre dois números (`153 / 594`), erro de digitação (`99O`). `4.813` (milhar ou decimal?) também falha, sem adivinhar. Valores impossíveis da fonte (60.212 m, 13.332 m: 11 linhas) seguem como vieram. O texto da fonte fica sempre em `texto_profundidade_topo`, ao lado."
 unidade = "m"
 
 [[coluna]]
-nome = "descricao_profundidade_base"
-nome_na_fonte = ["Profundidade base (m)"]
+nome = "texto_profundidade_topo"
 tipo = "string"
-descricao = "Profundidade da base do intervalo, em metros, em texto: a fonte mistura 1.008,00, 1.008,00 m, 2 154,00 (espaço como separador de milhar, que o motor ainda não lê) e No ID; fica texto para não perder nenhum valor."
+descricao = "Texto da profundidade do topo do intervalo exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade_topo`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade_topo`."
+
+[[coluna]]
+nome = "profundidade_base"
+nome_na_fonte = ["Profundidade base (m)"]
+tipo = "float64"
+separador_milhar = "espaco"
+remover_sufixo = ["m", "M"]
+sentinelas = ["SUP", "No ID", "No Id", "No id", "No id.", "NOID"]
+descricao = "Profundidade da base do intervalo, em metros. A fonte mistura `1.008,00`, `1.008,00 m` (o sufixo `m` é tirado), `2 154,00` (espaço como separador de milhar), `2,797.00` (vírgula de milhar e ponto decimal) e `116.0` ou `3409.4`; todas são lidas. `SUP` (superfície) e `No ID` (com as grafias `No Id`, `No id`, `No id.`, `NOID`) são sentinelas e ficam nulos (66 de 1.876.576 linhas). O que não é um único valor em metros fica nulo e conta em `cast_nulls` (26 linhas no total, no máximo 0,0039% de um arquivo, abaixo do limite de falhas da coluna, 0,1%): ponto de milhar fora do lugar (`1.74,00`, `2.46.00`), espaço depois da vírgula (`1 146, 00`), barra entre dois números (`153 / 594`), erro de digitação (`99O`). `4.813` (milhar ou decimal?) também falha, sem adivinhar. Valores impossíveis da fonte (60.212 m, 41.870 m: 13 linhas) seguem como vieram. O texto da fonte fica sempre em `texto_profundidade_base`, ao lado."
 unidade = "m"
+
+[[coluna]]
+nome = "texto_profundidade_base"
+tipo = "string"
+descricao = "Texto da profundidade da base do intervalo exatamente como a fonte o publica, só sem os espaços das pontas, ao lado de `profundidade_base`. Existe porque a coluna numérica anula o que não é um metro único (`SUP`, `No ID`, intervalo como `1105 a 1579`, letra de amostra como `1528,00B`, observação) e porque a fonte escreve o mesmo número de formas diferentes. Um `-` sozinho, que a fonte usa no lugar de vazio, chega nulo: o leitor do conversor o lê como vazio. Era a coluna `descricao_profundidade_base`."
 
 [[coluna]]
 nome = "data_conclusao_poco"

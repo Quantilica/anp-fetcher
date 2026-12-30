@@ -78,12 +78,12 @@ VERSAO_DO_CONTRATO = {
     "preco_referencia_gn": 3,
     "preco_referencia_petroleo": 3,
     "producao-zona": 3,
-    "amostras-rochas-fluidos-calha": 5,
+    "amostras-rochas-fluidos-calha": 6,
     "amostras-rochas-fluidos-celulas": 5,
     "amostras-rochas-fluidos-laminas": 5,
-    "amostras-rochas-fluidos-laterais": 5,
-    "amostras-rochas-fluidos-plugues": 5,
-    "amostras-rochas-fluidos-testemunhos": 5,
+    "amostras-rochas-fluidos-laterais": 6,
+    "amostras-rochas-fluidos-plugues": 6,
+    "amostras-rochas-fluidos-testemunhos": 6,
     "pml": 3,
     "ppg": 3,
     "movimentacao-derivados-liquidos-vendas-historico": 3,
@@ -190,6 +190,12 @@ def test_contrato_valido_com_descricao_e_nomes_do_lake(dataset_id: str) -> None:
         ):
             if campo.formato in COORDENADAS_DP:  # graus:min:seg, sem separador
                 assert campo.separador_decimal is None, campo.name
+            elif campo.name in PROFUNDIDADES.get(dataset_id, ((),))[0]:
+                # a fonte mistura 1.008,00, 2,797.00, 116.0 e 2 154,00 na coluna: só o
+                # modo automático (sem separador_decimal) lê as quatro formas, e o
+                # que ele não decide (4.813) falha em vez de ser adivinhado
+                assert campo.separador_decimal is None, campo.name
+                assert campo.separador_milhar == "espaco", campo.name
             elif campo.tipo in ("float64",) or campo.tipo.startswith("decimal"):
                 assert campo.separador_decimal in (",", ".", "ambos"), campo.name
 
@@ -769,6 +775,145 @@ def test_data_de_conclusao_dos_fluidos_tolera_ate_2_por_cento_de_falhas(
         _escrever(tmp_path / "x", "amostras-rochas-fluidos-fluidos", quadro)
 
 
+#: Tabelas com profundidade numérica: coluna nova, o que a fonte escreve de sentinela,
+#: um valor que não é metro único e o limite de falhas por arquivo da coluna.
+PROFUNDIDADES = {
+    "amostras-rochas-fluidos-calha": (
+        ("profundidade_topo", "profundidade_base"),
+        ["SUP", "No ID", "No Id", "No id", "No id.", "NOID"],
+        "153 / 594",
+        None,
+    ),
+    "amostras-rochas-fluidos-testemunhos": (
+        ("profundidade_topo", "profundidade_base"),
+        ["No id", "No Id", "NO ID", "N/I"],
+        "2216, 78",
+        None,
+    ),
+    "amostras-rochas-fluidos-plugues": (
+        ("profundidade_plugue",),
+        ["No Id", "não identificado", "Não informado", "no.id.", "NoID"],
+        "1,502,30",
+        None,
+    ),
+    "amostras-rochas-fluidos-laterais": (
+        ("profundidade",),
+        ["No Id", "não identificado", "no id.", "Sem identificação", "n/a"],
+        "1528,00B",
+        0.003,
+    ),
+}
+LEITURAS_DE_PROFUNDIDADE = [
+    ("1.008,00", 1008.0),
+    ("1.008,00 m", 1008.0),
+    ("1.008,00m", 1008.0),
+    ("2486,90 M", 2486.9),
+    ("2 154,00", 2154.0),
+    ("2\u00a0154,00", 2154.0),  # espaço não separável
+    ("2,797.00", 2797.0),
+    ("116.0", 116.0),
+    ("4813.300", 4813.3),
+    ("1115,800049", 1115.800049),
+    ("0,00", 0.0),
+    ("12", 12.0),
+    ("-1.059,00", -1059.0),
+]
+
+
+@pytest.mark.parametrize("dataset_id", list(PROFUNDIDADES))
+def test_profundidade_vira_numero_e_o_texto_da_fonte_fica_ao_lado(
+    dataset_id: str, tmp_path: Path
+) -> None:
+    colunas, sentinelas, falha, _ = PROFUNDIDADES[dataset_id]
+    campos = {f.name: f for f in contrato(dataset_id).fields}
+    nomes = list(campos)
+    for coluna in colunas:
+        c = campos[coluna]
+        assert (c.tipo, c.unidade) == ("float64", "m"), coluna
+        assert c.separador_milhar == "espaco"
+        assert sorted(c.remover_sufixo) == ["M", "m"]
+        assert c.separador_decimal is None  # a fonte mistura vírgula e ponto
+        assert nomes.index(f"texto_{coluna}") == nomes.index(coluna) + 1
+        assert f"descricao_{coluna}" not in nomes
+    textos = [t for t, _ in LEITURAS_DE_PROFUNDIDADE] + sentinelas + [falha, "4.813"]
+    textos += ["1.000,00"] * 6000  # as falhas ficam abaixo do limite da coluna
+    esperados = [v for _, v in LEITURAS_DE_PROFUNDIDADE] + [None] * len(sentinelas)
+    quadro = _linhas(dataset_id, **{c: textos for c in colunas})
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    tabela = scan_dataset(destino).collect()
+    for coluna in colunas:
+        assert tabela[coluna].dtype == pl.Float64
+        assert tabela[coluna][: len(esperados)].to_list() == esperados
+        assert tabela[coluna][len(esperados)] is None  # intervalo, letra: nulo
+        assert tabela[coluna][len(esperados) + 1] is None  # 4.813: milhar ou decimal?
+        assert tabela[coluna][-1] == 1000.0
+        assert tabela[f"texto_{coluna}"].to_list() == textos  # nada se perde
+    assert _cast_nulls(destino) == {c: 2 for c in colunas}  # só as duas falhas
+
+
+def test_profundidade_sentinela_nao_conta_como_falha_e_falha_conta(
+    tmp_path: Path,
+) -> None:
+    quadro = _linhas(
+        "amostras-rochas-fluidos-calha",
+        profundidade_topo=["SUP", "No ID", "1.000,00", "1105 a 1579"] * 2000,
+        profundidade_base=["1.010,00"] * 8000,
+    )
+    # 2.000 intervalos em 8.000 linhas: 25% de falha, acima do limite da coluna
+    with pytest.raises(LakeError, match="profundidade_topo") as erro:
+        _escrever(tmp_path, "amostras-rochas-fluidos-calha", quadro)
+    assert "1105 a 1579" in str(erro.value)
+    assert "SUP" not in str(erro.value)
+
+
+@pytest.mark.parametrize(
+    ("dataset_id", "coluna", "limite"),
+    [
+        ("amostras-rochas-fluidos-laterais", "profundidade", 0.003),
+        ("amostras-rochas-fluidos-calha", "profundidade_topo", 0.001),
+    ],
+)
+def test_limite_de_falhas_da_profundidade(
+    dataset_id: str, coluna: str, limite: float
+) -> None:
+    campo = next(f for f in contrato(dataset_id).fields if f.name == coluna)
+    # só as laterais saem do padrão de 0,1%: no arquivo de 2019, 88 de 68.901 valores
+    # (0,128%) são intervalo, letra de amostra ou observação
+    assert (campo.max_invalid_frac or contrato(dataset_id).max_invalid_frac) == limite
+
+
+@pytest.mark.parametrize("dataset_id", list(PROFUNDIDADES))
+def test_profundidade_descreve_a_contagem_real_e_o_texto_irmao(
+    dataset_id: str,
+) -> None:
+    colunas, _, _, _ = PROFUNDIDADES[dataset_id]
+    campos = {f.name: f for f in contrato(dataset_id).fields}
+    for coluna in colunas:
+        d = campos[coluna].description
+        assert "sentinelas" in d and "cast_nulls" in d and "milhar" in d
+        assert f"texto_{coluna}" in d
+        irma = campos[f"texto_{coluna}"]
+        assert irma.tipo == "string" and not irma.nome_na_fonte
+        assert f"descricao_{coluna}" in irma.description  # o nome de antes
+        assert "exatamente como a fonte o publica" in irma.description
+
+
+@pytest.mark.parametrize(
+    "dataset_id",
+    ["amostras-rochas-fluidos-celulas", "amostras-rochas-fluidos-laminas"],
+)
+def test_profundidade_de_lamina_segue_texto_porque_e_intervalo(
+    dataset_id: str,
+) -> None:
+    campo = next(
+        f
+        for f in contrato(dataset_id).fields
+        if f.name == "descricao_profundidade_lamina"
+    )
+    assert campo.tipo == "string"
+    assert "intervalo" in campo.description
+
+
 def test_contagens_das_laminas_e_caixas_da_calha(tmp_path: Path) -> None:
     quadro = _linhas(
         "amostras-rochas-fluidos-laminas",
@@ -821,8 +966,8 @@ SEGUEM_TEXTO = [
     ("rodadas", "descricao_conteudo_local_exploracao"),  # Definido no edital
     ("rodadas", "descricao_data_aprovacao"),  # mais de uma data na célula
     ("pdi", "descricao_data_publicacao"),  # mais de uma data na célula
-    ("amostras-rochas-fluidos-calha", "descricao_profundidade_topo"),  # milhar: espaço
-    ("amostras-rochas-fluidos-plugues", "descricao_profundidade_plugue"),  # 2,963.26
+    ("amostras-rochas-fluidos-celulas", "descricao_profundidade_lamina"),  # intervalo
+    ("amostras-rochas-fluidos-laminas", "descricao_profundidade_lamina"),  # intervalo
     ("acervo-dados-tecnicos", "latitude_base_graus_minutos_segundos"),  # -12:29:43,653
     ("pmqc", "resultado_ensaio"),  # número e texto na mesma coluna
 ]
