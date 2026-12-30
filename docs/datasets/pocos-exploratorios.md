@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 19
+    colunas: 18
   unidades_de_medida:
     profundidade_final: m
   dados_pessoais:
@@ -65,7 +65,7 @@ Dados gerais dos poços exploratórios que tiveram a perfuração iniciada a par
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 19 |
+| Colunas | 18 |
 | Unidades de medida | `profundidade_final`: m |
 | Dados pessoais | `nome_operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2023-03: 10 colunas: sem `nome_bacias_agrupadas`, sem profundidade final e sem a marca de pré-sal; `data_hora_notificacao_descoberta`; 2024-01: 12 colunas: entram `nome_bacias_agrupadas` e `profundidade_final`; 2024-11: 13 colunas: `data_primeira_notificacao_descoberta` e `fluido_notificacao_descoberta`; o arquivo da amostra tem só 129 linhas; 2025-09: 14 colunas: entra `atingiu_pre_sal` e a coluna de data passa a se chamar `data_primeira_descoberta` |
@@ -101,24 +101,24 @@ As descrições vêm do metadado "Poços Exploratórios em Blocos" (DOCX da ANP)
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `nome_poco_anp` | `POÇO ANP` | texto | Nome do poço na ANP. | — | 2023-03 a 2026-07 |
-| `nome_bloco` | `BLOCO` | texto | Nome (código) do bloco. | — | 2023-03 a 2026-07 |
-| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-03 a 2026-07 |
-| `sigla_uf` | `ESTADO` | texto | Sigla da unidade da federação do poço. | — | 2023-03 a 2026-07 |
-| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-03 a 2026-07 |
-| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-03 a 2026-07 |
-| `data_hora_inicio_perfuracao` | `INÍCIO DA PERFURAÇÃO` | data e hora | Instante de início da perfuração; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
-| `data_hora_conclusao_poco` | `CONCLUSÃO DO POÇO` | data e hora | Instante de conclusão do poço; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
-| `houve_notificacao_descoberta` | `NOTIFICAÇÃO DE DESCOBERTA ?` / `Notificação de Descoberta` | lógico | Se o poço teve notificação de descoberta. | — | 2023-03 a 2026-07 |
-| `data_hora_notificacao_descoberta` | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | data e hora | Instante da notificação de descoberta; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-07 |
-| `ano_registro` | `ano` / `ano_dado` | inteiro | Ano do registro dentro do arquivo (o ano da perfuração ou do conjunto agregado), que pode diferir do ano do nome do arquivo (partição ano); por isso não se chama ano. | — | 2023-03 a 2026-07 |
-| `quantidade_pocos_exploratorios` | `Quantidade de Poços Exploratórios` | inteiro | Quantidade de poços exploratórios do ano, no arquivo agregado. | — | 2023-03 a 2026-07 |
-| `nome_bacias_agrupadas` | `BACIAS AGRUPADAS` | texto | Grupo de bacias (maduras, nova fronteira, margem leste...). | — | 2023-03 a 2026-07 |
-| `profundidade_final` | `PROFUNDIDADE FINAL (m)` | número | Profundidade final do poço. | m | 2023-03 a 2026-07 |
-| `data_primeira_notificacao_descoberta` | `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | data | Data da primeira notificação de descoberta do poço. | — | 2023-03 a 2026-07 |
-| `fluido_notificacao_descoberta` | `FLUIDO NOTIFICAÇÃO DESCOBERTA` | texto | Fluido da notificação de descoberta (petróleo, gás ou ambos). | — | 2023-03 a 2026-07 |
-| `atingiu_pre_sal` | `ATINGIU PRÉ-SAL?` | lógico | Se o poço atingiu o pré-sal. | — | 2023-03 a 2026-07 |
-| `data_primeira_descoberta` | `DATA 1ª DESCOBERTA` | data | Data da primeira descoberta do poço. | — | 2023-03 a 2026-07 |
+| `nome_poco_anp` | `POÇO ANP` | texto | Nome do poço na ANP. | — | 2023-03 a 2026-11 |
+| `nome_bloco` | `BLOCO` | texto | Nome (código) do bloco. | — | 2023-03 a 2026-11 |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-03 a 2026-11 |
+| `sigla_uf` | `ESTADO` | texto | Sigla da unidade da federação do poço. | — | 2023-03 a 2026-11 |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-03 a 2026-11 |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-03 a 2026-11 |
+| `data_hora_inicio_perfuracao` | `INÍCIO DA PERFURAÇÃO` | data e hora | Instante de início da perfuração; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-11 |
+| `data_hora_conclusao_poco` | `CONCLUSÃO DO POÇO` | data e hora | Instante de conclusão do poço; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2026-11 |
+| `houve_notificacao_descoberta` | `NOTIFICAÇÃO DE DESCOBERTA ?` / `Notificação de Descoberta` | lógico | Se o poço teve notificação de descoberta. | — | 2023-03 a 2026-11 |
+| `data_hora_notificacao_descoberta` | `DATA DA NOTIFICAÇÃO DE DESCOBERTA` | data e hora | Instante da notificação de descoberta; os arquivos mais novos trazem a hora, os antigos só a data (meia-noite). | — | 2023-03 a 2024-07 |
+| `ano_registro` | `ano` / `ano_dado` | inteiro | Ano do registro dentro do arquivo (o ano da perfuração ou do conjunto agregado), que pode diferir do ano do nome do arquivo (partição ano); por isso não se chama ano. | — | 2023-08 |
+| `quantidade_pocos_exploratorios` | `Quantidade de Poços Exploratórios` | inteiro | Quantidade de poços exploratórios do ano, no arquivo agregado. | — | 2023-08 |
+| `nome_bacias_agrupadas` | `BACIAS AGRUPADAS` | texto | Grupo de bacias (maduras, nova fronteira, margem leste...). | — | 2024-01 a 2026-11 |
+| `profundidade_final` | `PROFUNDIDADE FINAL (m)` | número | Profundidade final do poço. | m | 2024-01 a 2026-11 |
+| `data_primeira_notificacao_descoberta` | `DATA DA 1ª NOTIFICAÇÃO DE DESCOBERTA` | data | Data da primeira notificação de descoberta do poço. | — | 2024-08 a 2024-12 |
+| `fluido_notificacao_descoberta` | `FLUIDO NOTIFICAÇÃO DESCOBERTA` | texto | Fluido da notificação de descoberta (petróleo, gás ou ambos). | — | 2024-08 a 2026-11 |
+| `atingiu_pre_sal` | `ATINGIU PRÉ-SAL?` | lógico | Se o poço atingiu o pré-sal. | — | 2025-01 a 2026-11 |
+| `data_primeira_descoberta` | `DATA 1ª DESCOBERTA` | data | Data da primeira descoberta do poço. | — | 2025-01 a 2026-11 |
 
 ## No lake
 

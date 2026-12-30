@@ -20,7 +20,7 @@ dataset:
     estado: convertido
     particoes: []
     chave: []
-    colunas: 41
+    colunas: 37
   unidades_de_medida:
     valor_obrigacao: R$ (reais; a fonte escreve `R$ ` antes do número)
     valor_clausula: R$ (reais)
@@ -91,7 +91,7 @@ A Lei nº 9.478/1997 deu à ANP a atribuição de estimular a pesquisa e a adoç
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
-| Colunas | 41 |
+| Colunas | 37 |
 | Unidades de medida | `valor_obrigacao`: R$ (reais; a fonte escreve `R$ ` antes do número); `valor_clausula`: R$ (reais); `quantidade_prazo_meses`: não informada pelo metadado (provavelmente meses; inteiro); `ano`: ano civil (AAAA); `valor_aporte_2019`: R$ (reais) por ano; `valor_aporte_2020`: R$ (reais) por ano; `valor_aporte_2021`: R$ (reais) por ano; `valor_aporte_2022`: R$ (reais) por ano; `valor_aporte_2023`: R$ (reais) por ano; `valor_aporte_2024`: R$ (reais) por ano; `valor_aporte_2025`: R$ (reais) por ano; `valor_aporte_2026`: R$ (reais) por ano; `valor_total_aportes`: R$ (reais), de 2019 em diante |
 | Dados pessoais | `nome_grupo_economico` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_empresa` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_empresa_responsavel` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_demais_proponentes` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `EMPRESA PETROLÍFERA EXECUTORA ` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_empresa_brasileira_executora` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_instituicao_executora` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_unidade_pesquisa_executora` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_empresa_petrolifera` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)); `nome_instituicao_credenciada_executora` (nome de empresa, instituição ou unidade de pesquisa (pessoa jurídica)) |
 | Eras | 1992: projetos pelo Regulamento Técnico ANP nº 5/2005 (datas de início de 1992 a 2017); revogado pela Resolução ANP nº 50/2015, com regra de transição que permitiu contratar projetos por ele até 31/03/2017, e por isso sem nova atualização; 2016: projetos pelo Regulamento Técnico ANP nº 3/2015 (datas de início de 2016 a 2026, atualizados trimestralmente), com áreas, temas e subtemas conforme o Anexo I da Resolução ANP nº 918/2023; 2023: credenciamento de unidades de pesquisa conforme a Resolução ANP nº 917/2023; o PRH-ANP traz os aportes de 2019 a 2026, conforme a Resolução ANP nº 918/2023 (metadado: RANP nº 918/23) |
@@ -172,16 +172,16 @@ As colunas `nome_area`, `nome_tema` e `nome_subtema` (projetos RT 3/2015 e unida
 ## No lake
 
 - Dataset `anp/pdi`, sem partição: um Parquet por arquivo, `pdi-obrigacao.parquet`, `pdi-prh.parquet`, `pdi-projetos-rt-3-2015.parquet`, `pdi-projetos-rt-5-2005.parquet` e `pdi-unidades-pesquisa.parquet`.
-- As colunas são tipadas pelo contrato: datas (`data_inicio`, `data_termino`) como `date`, os valores em reais (`valor_obrigacao`, `valor_clausula` e, em `pdi-prh`, `valor_aporte_2019` a `valor_aporte_2026` e `valor_total_aportes`) como `decimal(20,2)`, `ano` e o prazo em meses como inteiro e o resto texto. O conversor mantém os nomes do cabeçalho (acentos, `º`, espaços entre as palavras), tira os espaços no início ou no fim de dois nomes (`nome_empresa_petrolifera_executora`, `valor_clausula`) e converte o `-` usado como vazio no RT 5/2005 em valor nulo.
+- As colunas são tipadas pelo contrato: datas (`data_inicio`, `data_termino`) como `date`, os valores em reais (`valor_obrigacao`, `valor_clausula` e, em `pdi-prh`, `valor_aporte_2019` a `valor_aporte_2026` e `valor_total_aportes`) como `decimal(20,2)`, `ano` e o prazo em meses como inteiro e o resto texto. O conversor casa os cabeçalhos da fonte (com acentos, `º` e espaços, que ele ignora) com os nomes `snake_case` do contrato, tira os espaços do início ou do fim de dois deles (os de `nome_empresa_petrolifera_executora` e `valor_clausula`) e converte o `-` usado como vazio no RT 5/2005 em valor nulo.
 - `pdi-prh` tem cabeçalho (`nome_empresa`, os anos de `valor_aporte_2019` a `valor_aporte_2026` e `valor_total_aportes`) e valores numéricos: `R$ 1.700.649,95` vira número (`Float64`) e `R$ -` vira nulo (desde a versão 2.14.0; antes o cabeçalho ia para o dado e as colunas se chamavam `coluna_2` a `coluna_10`).
 
 ## Cuidados de uso
 
 - **`pdi-prh` é uma tabela larga.** Há uma coluna por ano de aporte (`valor_aporte_2019` a `valor_aporte_2026`) e `valor_total_aportes`, e a fonte traz também uma linha de totais; confira a coluna `nome_empresa` antes de somar por empresa, para não contar o total duas vezes. `R$ -` (nada aportado) é nulo, e `CNOOC` não tem valor antes de 2026.
-- **Linhas vazias em `pdi-projetos-rt-3-2015`.** Das 7.974 linhas, 2.292 não têm nenhum campo (o CSV termina com linhas `;;;;`); filtre `"Nº ANP" IS NOT NULL`. A coluna `valor_clausula` (`decimal(20,2)`) fica nula nessas linhas.
+- **Linhas vazias em `pdi-projetos-rt-3-2015`.** Das 7.974 linhas, 2.292 não têm nenhum campo (o CSV termina com linhas `;;;;`); filtre `numero_anp IS NOT NULL`. A coluna `valor_clausula` (`decimal(20,2)`) fica nula nessas linhas.
 - **Valores monetários em dois formatos na fonte.** `valor_obrigacao` vem como `R$ 1884529,15` (sem ponto de milhar) e `valor_clausula` como `R$ 3.012.578,00` (com ponto de milhar); o PRH já vem como número. O contrato tira o `R$ ` e lê todos como `decimal(20,2)`.
 - **`nome_area` e `nome_area` não são a mesma coisa.** Em `pdi-obrigacao` é o nome do campo; nos projetos RT 3/2015 e nas unidades é a área temática do Anexo I da Resolução 918/2023. Como diferem só na caixa, cuidado com consultas que ignoram caixa (o DuckDB, por exemplo, une as duas ao empilhar com `union_by_name`).
-- **Datas fora da faixa.** `data_inicio` e as datas do RT 5/2005 vêm em `DD/MM/AAAA`; no RT 3/2015, a data mais recente (01/07/2026) é posterior ao rótulo "projetos iniciados até 30/06/2026" da página; ordene só depois de converter.
+- **Datas fora da faixa.** `data_inicio` e as datas do RT 5/2005 vêm em `DD/MM/AAAA`; no RT 3/2015, a data mais recente (01/07/2026) é posterior ao rótulo "projetos iniciados até 30/06/2026" da página; as datas são `date`, então ordenam direto, mas confira essa data antes de tratá-la como "iniciada até 30/06/2026".
 - **`quantidade_prazo_meses` sem unidade.** O metadado não diz a unidade; os valores (12, 24, 36, 48, 60) sugerem meses, mas isso é dedução.
 - **Texto livre e empresas repetidas.** `nome_demais_proponentes` e `nome_empresa_petrolifera` listam empresas separadas por `; `; a grafia varia (`TOTAL`, `Total Energies`, `TotalEnergies`), e `titulo`/`titulo` e `objetivo` não são padronizados. Os dois regulamentos usam colunas diferentes (`titulo`, com acento, no RT 5/2005 e `titulo`, sem acento, no RT 3/2015).
 - **Obrigação não é gasto.** A obrigação é o valor devido pela receita da produção; o quanto foi efetivamente aplicado em projetos está em `pdi-projetos-rt-3-2015` (valor estimado no PTR) e no PRH; não são séries comparáveis diretamente.

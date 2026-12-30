@@ -22,8 +22,8 @@ dataset:
     chave: []
     colunas: 24
   unidades_de_medida:
-    latitude_base: graus decimais (WGS84; lida de graus, minutos e segundos)
-    longitude_base: graus decimais (WGS84; lida de graus, minutos e segundos)
+    latitude_base: graus decimais (SIRGAS 2000, pelo cruzamento com o acervo; lida de graus, minutos e segundos)
+    longitude_base: graus decimais (SIRGAS 2000, pelo cruzamento com o acervo; lida de graus, minutos e segundos)
   dados_pessoais:
   - coluna: nome_operador_atual
     categoria: nome fantasia de empresa operadora (pessoa jurídica)
@@ -59,7 +59,7 @@ Relação dos poços já perfurados em território nacional, com a situação at
 | Partições | — |
 | Chave | — |
 | Colunas | 24 |
-| Unidades de medida | `latitude_base`: graus decimais (WGS84; lida de graus, minutos e segundos); `longitude_base`: graus decimais (WGS84; lida de graus, minutos e segundos) |
+| Unidades de medida | `latitude_base`: graus decimais (SIRGAS 2000, pelo cruzamento com o acervo; lida de graus, minutos e segundos); `longitude_base`: graus decimais (SIRGAS 2000, pelo cruzamento com o acervo; lida de graus, minutos e segundos) |
 | Dados pessoais | `nome_operador_atual` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2026: layout da coleta de 2026-11-15 (24 colunas), o mesmo descrito no metadado de junho de 2026; só a versão corrente do arquivo é guardada |
 | Revisado em | 2026-12-14 |
@@ -106,8 +106,8 @@ As descrições vêm do metadado "Situação Poços" da ANP (DOCX, criado em jun
 | `competencia_ultima_injecao` | `Data_última_injeção_(mês/ano)` | data | Mês da última injeção no poço (primeiro dia do mês). | — | — |
 | `em_operacao` | `Em_operação_(produção_ou_injeção)` | lógico | Se o poço está em operação (produzindo ou injetando). | — | — |
 | `ambiente` | `Ambiente` | texto | Ambiente (mar ou terra), como a fonte publica. | — | — |
-| `latitude_base` | `Latitude_da_base` | número | Latitude da base do poço, em graus decimais (WGS84; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-18:22:40,186; o norte vem com +). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. | graus | — |
-| `longitude_base` | `Longitude_da_base` | número | Longitude da base do poço, em graus decimais (WGS84; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:31:29,808). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. | graus | — |
+| `latitude_base` | `Latitude_da_base` | número | Latitude da base do poço, em graus decimais (SIRGAS 2000; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-18:22:40,186; o norte vem com +). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A tabela não declara o datum: SIRGAS 2000 vem do cruzamento com `acervo-dados-tecnicos`, que o declara (`datum` = SIRGAS2000) e cujas coordenadas de base coincidem com estas em 770 pares de poço, com diferença de cerca de 1e-9 grau. | graus | — |
+| `longitude_base` | `Longitude_da_base` | número | Longitude da base do poço, em graus decimais (SIRGAS 2000; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:31:29,808). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A tabela não declara o datum: SIRGAS 2000 vem do cruzamento com `acervo-dados-tecnicos`, que o declara (`datum` = SIRGAS2000) e cujas coordenadas de base coincidem com estas em 770 pares de poço, com diferença de cerca de 1e-9 grau. | graus | — |
 | `nome_uf` | `Estado` | texto | Nome da unidade da federação, como a fonte publica. | — | — |
 | `data_referencia_situacao` | `Data_de_referência_situação` | data | Data de referência da situação do poço. | — | — |
 | `data_atualizacao_situacao` | `Data_atualização_da_situação` | data | Data de atualização da situação do poço. | — | — |
@@ -126,7 +126,7 @@ As descrições vêm do metadado "Situação Poços" da ANP (DOCX, criado em jun
 - **Vazio é nulo.** Datas e situação ausentes são nulas (por exemplo, 109 linhas sem data de início de perfuração e 153 sem situação, no lake atual); não é preciso `NULLIF` nem `strptime`.
 - **Dois formatos de data na fonte.** `DD/MM/AAAA` nas datas de perfuração, conclusão, referência e intervenção, e `MM/AAAA` nas de operação, produção e injeção; o lake lê todas como `date` (as de `MM/AAAA` viram o primeiro dia do mês), então ordenam e comparam direto.
 - **Nome do poço ausente.** 109 linhas não têm `nome_poco_anp` (nulo); entre as demais, o nome é único (27.225 nomes distintos), mas a chave do dataset fica vazia por causa das linhas sem nome.
-- **Coordenadas em graus decimais, nem sempre presentes.** A fonte as escreve como `-18:22:40,186` (graus:minutos:segundos, vírgula decimal nos segundos, `+` nas 15 linhas de latitude positiva); `latitude_base` e `longitude_base` são `float64` (WGS84), lidas desse texto, e não há falha de leitura nas 27.213 linhas que têm coordenada. 141 linhas não têm coordenada e ficam nulas.
+- **Coordenadas em graus decimais, nem sempre presentes.** A fonte as escreve como `-18:22:40,186` (graus:minutos:segundos, vírgula decimal nos segundos, `+` nas 15 linhas de latitude positiva); `latitude_base` e `longitude_base` são `float64` em graus decimais, lidas desse texto, e não há falha de leitura nas 27.213 linhas que têm coordenada. 141 linhas não têm coordenada e ficam nulas. **Datum:** a tabela não o declara; é SIRGAS 2000 pelo cruzamento com `acervo-dados-tecnicos`, que o declara (`datum` = SIRGAS2000) e cujas coordenadas de base coincidem com estas em 770 pares de poço, com diferença de cerca de 1e-9 grau.
 - **`Em_operação` e situação não coincidem sempre.** 738 poços `FECHADO` estão com `Em_operação` igual a `SIM`, e 32 `PRODUZINDO`, com `NÃO`: os dois campos vêm de datas e eventos diferentes.
 - **Nome de coluna com erro.** A coluna da última produção se chama `competencia_ultima_producao` no arquivo e no lake (o metadado escreve `produção`).
 - **Retrato sem histórico.** Cada coleta substitui a anterior; mudanças de situação ao longo do tempo só podem ser reconstruídas guardando coletas sucessivas do bruto.

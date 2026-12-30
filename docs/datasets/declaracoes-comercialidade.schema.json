@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "declaracoes-comercialidade",
-  "gerado_em": "2026-12-18T08:51:42+00:00",
+  "gerado_em": "2026-12-30T15:50:42+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -13,7 +13,7 @@
         "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "bloco",
@@ -21,7 +21,7 @@
         "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "nome_bacia",
@@ -29,7 +29,7 @@
         "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "nome_operador",
@@ -37,7 +37,7 @@
         "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "nome_rodada",
@@ -45,7 +45,7 @@
         "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "data_declaracao_comercialidade",
@@ -53,7 +53,7 @@
         "date32[day]"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "nome_campo_area_desenvolvimento",
@@ -61,40 +61,40 @@
         "string"
       ],
       "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_fim": "2023-11"
     },
     {
       "nome": "ambiente",
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_inicio": "2023-07",
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "nome_area_desenvolvimento",
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_inicio": "2023-12",
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "regime_contratual",
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_inicio": "2024-02",
+      "periodo_fim": "2026-11"
     },
     {
       "nome": "nome_operador_declaracao",
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2023-02",
-      "periodo_fim": "2026-07"
+      "periodo_inicio": "2026-04",
+      "periodo_fim": "2026-11"
     }
   ],
-  "arquivos": 42
+  "arquivos": 46
 }

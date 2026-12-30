@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 91
+    colunas: 54
   unidades_de_medida:
     vazao_oleo: bbl/dia
     vazao_condensado: bbl/dia
@@ -76,7 +76,7 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 91 |
+| Colunas | 54 |
 | Unidades de medida | `vazao_oleo`: bbl/dia; `vazao_condensado`: bbl/dia; `vazao_petroleo`: bbl/dia; `vazao_agua`: bbl/dia; `vazao_gas_natural_associado`: mil m³/dia; `vazao_gas_natural_nao_associado`: mil m³/dia; `vazao_gas_natural_total`: mil m³/dia; `vazao_gas_royalties`: mil m³/dia; `quantidade_horas_producao`: horas por mês; `grau_api`: °API; `poder_calorifico_superior`: kJ/m³; `densidade_glp_gas`: kg/m³; `densidade_glp_liquido`: kg/m³ |
 | Dados pessoais | `nome_operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2000: séries nacionais: uma coluna por ano de 2000 a 2026 e variação do acumulado do ano; cada planilha empilha vários blocos (petróleo e LGN; no gás, produção, reinjeção, queima e perda, consumo próprio e disponível); 2005: produção por poço em ZIP anual de XLSX (2005 a 2023): o de 2009 tem mar e terra; o de 2017 acrescenta pré-sal; `nome_instalacao_destino` vazia em terra em 2009; 2009: produção por campo: planilha de 2009 com `nome_uf`, `nome_bacia`, `nome_campo`, `nome_operador`, `numero_contrato`, `competencia`, petróleo em bbl/dia e gás total em Mm³/dia; 2016: produção por campo: cabeçalho em caixa alta e volumes em m³ (`NOM_BACIA`, `NOM_CAMPO`, `PERIODO`, `OLEO_M3`, ...) |

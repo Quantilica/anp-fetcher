@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 21
+    colunas: 20
   unidades_de_medida:
     producao_oleo: m³ por mês
     producao_condensado: m³ por mês
@@ -77,7 +77,7 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 21 |
+| Colunas | 20 |
 | Unidades de medida | `producao_oleo`: m³ por mês; `producao_condensado`: m³ por mês; `producao_agua`: m³ por mês; `injecao_agua_recuperacao_secundaria`: m³ por mês; `injecao_agua_descarte`: m³ por mês; `injecao_polimeros`: m³ por mês; `injecao_outros_fluidos`: m³ por mês; `producao_gas_associado`: mil m³ por mês; `producao_gas_nao_associado`: mil m³ por mês; `injecao_gas`: mil m³ por mês; `injecao_gas_carbonico`: mil m³ por mês; `injecao_nitrogenio`: mil m³ por mês; `injecao_vapor_agua`: t por mês |
 | Dados pessoais | nenhum |
 | Eras | 1941: arquivos históricos plurianuais (1941-1966 a 1981-1982) e anuais (1983 a 1988), as faixas plurianuais em `producao-fdp-terra-historico` (sem partição) e os anuais em `producao-fdp-terra-anual` (1941-1966 na amostra); 1989: arquivos semestrais de 1989 a 2015, em `producao-fdp-terra-semestral` (partições `ano` e `semestre`); a coluna `Ano` do CSV vira `ano` no lake porque o nome só difere da partição `ano` na caixa; 2016: arquivos trimestrais de 2016 a 2026 (partições `ano` e `mes`, em que `mes` é o último mês do trimestre: 03, 06, 09 ou 12); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`; `ambiente` passa de `Terra` a `TERRA`; 2026: no arquivo do 1º trimestre de 2026 da amostra, volumes a partir de mil usam ponto de milhar (`2.229,59`) |

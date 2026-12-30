@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 100
+    colunas: 59
   unidades_de_medida:
     vazao_oleo: bbl/dia
     vazao_condensado: bbl/dia
@@ -84,7 +84,7 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 100 |
+| Colunas | 59 |
 | Unidades de medida | `vazao_oleo`: bbl/dia; `vazao_condensado`: bbl/dia; `vazao_petroleo`: bbl/dia; `vazao_agua`: bbl/dia; `vazao_gas_natural_associado`: mil m³/dia; `vazao_gas_natural_nao_associado`: mil m³/dia; `vazao_gas_natural_total`: mil m³/dia; `vazao_gas_royalties`: mil m³/dia; `quantidade_horas_producao`: horas por mês; `grau_api`: °API; `poder_calorifico_superior`: kJ/m³; `densidade_glp_gas`: kg/m³; `densidade_glp_liquido`: kg/m³; `producao_oleo`: m³ (período não informado); `producao_condensado`: m³ (período não informado); `producao_agua`: m³ (período não informado); `producao_gas_associado`: unidade não informada pela fonte; `producao_gas_nao_associado`: unidade não informada pela fonte; `nome_bacia`: —; `nome_campo`: — |
 | Dados pessoais | `nome_operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2000: séries nacionais: uma coluna por ano de 2000 a 2026 e variação do acumulado do ano; cada planilha empilha vários blocos (petróleo e LGN; no gás, produção, reinjeção, queima e perda, consumo próprio e disponível); 2005: produção por poço em ZIP anual de XLSX (2005 a 2023): o de 2009 tem mar e terra; o de 2017 acrescenta pré-sal; `nome_instalacao_destino` vazia em terra em 2009; 2009: produção por campo: planilha de 2009 com `nome_uf`, `nome_bacia`, `nome_campo`, `nome_operador`, `numero_contrato`, `competencia`, petróleo em bbl/dia e gás total em Mm³/dia; 2016: produção por campo: cabeçalho em caixa alta e volumes em m³ (`nome_bacia`, `nome_campo`, `competencia`, `producao_oleo`, ...) |
@@ -101,7 +101,7 @@ Três famílias de planilhas da página de dados estatísticos da ANP: as série
 
 ## Conteúdo
 
-- **Séries nacionais (dataset `ppg-historico`, sem partição).** Cada planilha vira uma tabela larga: `planilha`, `tabela`, `tabela_fonte`, `Mês` e uma coluna `ANO <aaaa>` por ano (2000 a 2026), mais `VARIAÇÃO DO ACUMULADO NO ANO (%)`. Cada bloco tem 13 linhas (12 meses e `Total do Ano`): a amostra de petróleo tem 26 linhas por planilha (petróleo e LGN). Os blocos de gás natural, lidos à parte, têm cinco tabelas (produção, reinjeção, queima e perda, consumo próprio e disponível), 13 linhas cada. Os valores são o total do Brasil (filtros `(Tudo)` da planilha).
+- **Séries nacionais (dataset `ppg-historico`, sem partição).** Cada planilha vira uma tabela larga: `nome_planilha`, `nome_tabela`, `nome_tabela_fonte`, `nome_mes` e uma coluna `valor_ano_<aaaa>` por ano (2000 a 2026), mais `percentual_variacao_acumulado_ano`. Cada bloco tem 13 linhas (12 meses e `Total do Ano`): a amostra de petróleo tem 26 linhas por planilha (petróleo e LGN). Os blocos de gás natural, lidos à parte, têm cinco tabelas (produção, reinjeção, queima e perda, consumo próprio e disponível), 13 linhas cada. Os valores são o total do Brasil (filtros `(Tudo)` da planilha).
 - **Por poço (dataset `ppg`, partição `ano`).** Um Parquet por ambiente e ano (`producao-poco_<ano>__<ano>_producao_mar|terra.parquet`) com 20 colunas: `nome_uf`, `nome_bacia`, `nome_poco_anp`, `nome_poco_operador`, `nome_campo`, `nome_operador`, `numero_contrato`, `competencia`, `Óleo`, `Condensado`, `Petróleo`, `Gás Natural` (associado, não associado e total), `Volume Gás Royalties`, `Água`, `nome_instalacao_destino`, `tipo_instalacao`, `quantidade_horas_producao` e `ambiente`. Amostra: 2009 (mar 9.821 linhas; terra 93.773) e 2017 (mar 16.448; terra 132.668). O pré-sal de 2017 (986 linhas na amostra) fica em `ppg-presal`, partição `ano`.
 - **Por campo (dataset `ppg`, partição `ano`).** Um Parquet por planilha: 2009 (3.804 linhas, 8 colunas) e 2016 (3.574 linhas, 8 colunas com outro cabeçalho).
 

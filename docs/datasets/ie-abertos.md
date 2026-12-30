@@ -115,7 +115,7 @@ As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` s�
 
 - **Unidades diferentes no mesmo dataset.** Petróleo, derivados e etanol estão em m³; o gás natural está em mil m³. Não some `volume_importado_exportado` com `volume_importado` sem converter.
 - **Nome do arquivo defasado.** A URL dos arquivos diz `2000-2025` (e `2012-2025` no etanol), mas o conteúdo vai até setembro de 2026; use `ano` e `mes`, não o nome do arquivo, para saber a cobertura.
-- **Mês abreviado.** Para ordenar no tempo, converta `mes` (`JAN` a `DEZ`) em número.
+- **Mês abreviado na fonte.** A fonte escreve `JAN` a `DEZ`; o conversor grava `mes` como inteiro (1 a 12), que ordena direto no tempo.
 - **Valores correntes.** `valor_dispendio_receita` é em dólares correntes (US$ FOB), sem deflacionar.
 - **Dado preliminar.** Os últimos meses podem ser revistos nas atualizações seguintes; a ANP não marca quais.
 - **Dados pessoais.** Nenhum: são totais nacionais por produto.

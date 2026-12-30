@@ -112,7 +112,7 @@ As descrições vêm dos três documentos de metadados da ANP (22/04/2026), que 
 ## No lake
 
 - Dataset `anp/comercializacao-gn`, sem partições: três Parquet, `cgn-distribuidoras.parquet`, `cgn-comercializadores.parquet` e `cgn-produtores.parquet`, cada um com as colunas do respectivo CSV (`ano` e `mes` inteiros, preço e volume `float64`, o resto texto).
-- O conversor lê o UTF-16 e remove as aspas do cabeçalho; os números não são convertidos (o preço mantém a vírgula decimal).
+- O conversor lê o UTF-16 e remove as aspas do cabeçalho; os números são lidos como `float64` (`preco_medio`, que a fonte escreve com vírgula decimal, e `volume_medio_diario`).
 
 ## Cuidados de uso
 

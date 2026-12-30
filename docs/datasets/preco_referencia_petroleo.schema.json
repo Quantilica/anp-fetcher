@@ -1,7 +1,7 @@
 {
   "fonte": "anp",
   "dataset": "preco_referencia_petroleo",
-  "gerado_em": "2026-12-18T08:51:47+00:00",
+  "gerado_em": "2026-12-30T15:50:48+00:00",
   "particoes": [
     "ano"
   ],
@@ -20,7 +20,7 @@
         "string"
       ],
       "periodo_inicio": "2018",
-      "periodo_fim": "2025"
+      "periodo_fim": "2023"
     },
     {
       "nome": "nome_campo",
@@ -51,7 +51,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -59,7 +59,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2018",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     }
   ],

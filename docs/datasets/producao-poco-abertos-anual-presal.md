@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 49
+    colunas: 51
   unidades_de_medida:
     vazao_oleo: bbl/dia
     vazao_condensado: bbl/dia
@@ -74,7 +74,7 @@ Produção mensal de petróleo (óleo e condensado, em barris por dia), gás nat
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 49 |
+| Colunas | 51 |
 | Unidades de medida | `vazao_oleo`: bbl/dia; `vazao_condensado`: bbl/dia; `vazao_petroleo`: bbl/dia; `vazao_agua`: bbl/dia; `vazao_gas_natural_associado`: mil m³/dia; `vazao_gas_natural_nao_associado`: mil m³/dia; `vazao_gas_natural_total`: mil m³/dia; `vazao_gas_royalties`: mil m³/dia; `quantidade_horas_producao`: horas por mês; `grau_api`: °API; `poder_calorifico_superior`: kJ/m³; `densidade_glp_gas`: kg/m³; `densidade_glp_liquido`: kg/m³ |
 | Dados pessoais | `nome_operador` (nome fantasia de empresa operadora (pessoa jurídica)) |
 | Eras | 2005: ZIP anuais de 2005 a 2020 com 20 colunas no lake (produção em bbl/dia e Mm³/dia, instalação de destino a partir de 2009 e tempo de produção); o ZIP de 2008 da amostra não preenche `nome_instalacao_destino` nem `tipo_instalacao`; 2020: o ZIP de 2020 traz 12 CSV por ambiente e passa a ter 48 colunas, com corrente, grau API, frações de destilados, composição do gás, densidades e PCS; de setembro de 2020 em diante entra `data_hora_atualizacao` (49 colunas); aparece o arquivo de pré-sal; 2021: arquivos mensais (um ZIP por mês, com `producao_Mar`, `producao_Presal` e `producao_Terra`), 49 colunas |

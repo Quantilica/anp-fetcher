@@ -132,7 +132,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/vdpb.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições das colunas municipais vêm dos títulos e do cabeçalho das planilhas (e dos metadados do arquivo CSV equivalente); as das planilhas de totais, do índice e das notas. `vendas` é `float64` (a linha `TOTAL` fica nula).
-Os nomes `codigo_municipio_ibge`, `nome_municipio`, `vendas`, `codigo_produto`, `nome_produto`, `unidade` e `ano` são das planilhas municipais; `planilha`, `tabela`, `tabela_fonte`, `Mês`, `ANO AAAA` e `VARIAÇÃO DO ACUMULADO NO ANO (%)` são das de totais (veja a coluna Arquivos).
+Os nomes `codigo_municipio_ibge`, `nome_municipio`, `vendas`, `codigo_produto`, `nome_produto`, `unidade` e `ano` são das planilhas municipais; `nome_planilha`, `nome_tabela`, `nome_tabela_fonte`, `nome_mes`, `ANO AAAA` e `VARIAÇÃO DO ACUMULADO NO ANO (%)` são das de totais (veja a coluna Arquivos).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -147,7 +147,7 @@ Os nomes `codigo_municipio_ibge`, `nome_municipio`, `vendas`, `codigo_produto`, 
 
 - **Este dataset.** `anp/vdpb` é uma das 2 tabelas do lake do grupo `vdpb`; cada uma tem página e esquema próprios: `vdpb-historico`. O lake tem 100 arquivo(s) Parquet neste dataset, com 6 colunas.
 - Dois datasets: `anp/vdpb`, particionado por `ano`, um Parquet por planilha municipal (`ano=<AAAA>/vendas-municipais-<produto>_<AAAA>.parquet`), e `anp/vdpb-historico`, sem partição, um Parquet por planilha de totais (`vendas-combustiveis-m3.parquet` e `vendas-combustiveis-b.parquet`).
-- As colunas `codigo_produto`, `nome_produto`, `unidade` (e `planilha`, `tabela`, `tabela_fonte`) são acrescentadas pelo conversor. `ano` vem do nome do arquivo.
+- As colunas `codigo_produto`, `nome_produto`, `unidade` (e `nome_planilha`, `nome_tabela`, `nome_tabela_fonte`) são acrescentadas pelo conversor. `ano` vem do nome do arquivo.
 
 ## Cuidados de uso
 
@@ -167,7 +167,7 @@ Os cinco municípios com maiores vendas de gasolina C em 2024 (litros), sem as l
 import duckdb
 
 duckdb.sql("""
-    SELECT "nome_municipio", try_cast(vendas AS DOUBLE) AS litros
+    SELECT "nome_municipio", vendas AS litros
     FROM read_parquet('lake/anp/vdpb/**/*.parquet', hive_partitioning = true, union_by_name = true)
     WHERE ano = 2024 AND codigo_produto = 'gasolina-c'
       AND regexp_full_match("codigo_municipio_ibge", '[0-9]{7}')

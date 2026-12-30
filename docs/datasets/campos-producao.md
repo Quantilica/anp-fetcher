@@ -24,8 +24,8 @@ dataset:
   unidades_de_medida:
     percentual_participacao: '%'
     numero_vertice: adimensional (ordem do vértice)
-    latitude: graus decimais (WGS84; lida de graus, minutos e segundos)
-    longitude: graus decimais (WGS84; lida de graus, minutos e segundos)
+    latitude: graus decimais (datum não declarado pela fonte; lida de graus, minutos e segundos)
+    longitude: graus decimais (datum não declarado pela fonte; lida de graus, minutos e segundos)
   dados_pessoais:
   - coluna: razao_social_concessionario
     categoria: razão social e CNPJ de pessoa jurídica (empresa concessionária)
@@ -65,7 +65,7 @@ Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pel
 | Partições | — |
 | Chave | — |
 | Colunas | 23 |
-| Unidades de medida | `percentual_participacao`: %; `numero_vertice`: adimensional (ordem do vértice); `latitude`: graus decimais (WGS84; lida de graus, minutos e segundos); `longitude`: graus decimais (WGS84; lida de graus, minutos e segundos) |
+| Unidades de medida | `percentual_participacao`: %; `numero_vertice`: adimensional (ordem do vértice); `latitude`: graus decimais (datum não declarado pela fonte; lida de graus, minutos e segundos); `longitude`: graus decimais (datum não declarado pela fonte; lida de graus, minutos e segundos) |
 | Dados pessoais | `razao_social_concessionario` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `cnpj` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `nome_operador` (nome de empresa operadora (pessoa jurídica) ou indicador de operador) |
 | Eras | 2026: layout dos quatro CSV na coleta de 2026-11-15; o metadado da ANP (criado em junho de 2026) descreve as mesmas colunas, e o fetcher só guarda a versão corrente de cada arquivo |
 | Revisado em | 2026-12-14 |
@@ -112,8 +112,8 @@ A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 | `nome_operador` | `OPERADOR` | texto | Operador do campo: nome da empresa operadora (no arquivo de campos); na tabela de concessionários a coluna traz S para o concessionário que é o operador. | — | — |
 | `ultimo_mes_producao` | `ULTIMO_MES_PRODUCAO` | data | Último mês com produção do campo (primeiro dia do mês). | — | — |
 | `numero_vertice` | `NUM_VERTICE` | inteiro | Número do vértice do polígono do campo; cada campo tem uma linha por vértice e por concessionário. | — | — |
-| `latitude` | `LATITUDE` | número | Latitude do vértice do polígono do campo, em graus decimais (WGS84; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-21:20:01,787). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. | graus | — |
-| `longitude` | `LONGITUDE` | número | Longitude do vértice do polígono do campo, em graus decimais (WGS84; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:37:22,012). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. | graus | — |
+| `latitude` | `LATITUDE` | número | Latitude do vértice do polígono do campo, em graus decimais (datum não declarado; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-21:20:01,787). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A fonte não declara o datum; pelas demais tabelas da ANP é provavelmente SIRGAS 2000. | graus | — |
+| `longitude` | `LONGITUDE` | número | Longitude do vértice do polígono do campo, em graus decimais (datum não declarado; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:37:22,012). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A fonte não declara o datum; pelas demais tabelas da ANP é provavelmente SIRGAS 2000. | graus | — |
 | `sigla_campo` | `SIGLA_CAMPO` | texto | Sigla do campo. | — | — |
 | `nome_contrato` | `NOME_CONTRATO` | texto | Nome do contrato (identificação curta, por exemplo BC-60). | — | — |
 | `numero_contrato` | `NUMERO_CONTRATO` | texto | Número do contrato, como a fonte publica. | — | — |
@@ -132,7 +132,7 @@ A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 
 - **Retrato, não histórico.** Cada arquivo substitui o anterior; um campo que sai da lista (devolvido, por exemplo) deixa de aparecer em `campos-producao`. Para a evolução, compare as coletas guardadas no bruto.
 - **`nome_uf` vazio.** Aparece vazio em 3 campos de `campos-producao` e em 3 linhas de concessionários da amostra (campos em terra novos, como `URUBU-REI LESTE`).
-- **`ano_termino_producao` é só o ano.** O metadado fala em "data da previsão de término", mas os valores vão de 2006 a 2072, sem dia e mês; `data_termino_fase` e as demais datas vêm como `DD/MM/AAAA`. Todas são texto: converta com `strptime`.
+- **`ano_termino_producao` é só o ano.** O metadado fala em "data da previsão de término", mas os valores vão de 2006 a 2072, sem dia e mês; `data_termino_fase` e as demais datas vêm como `DD/MM/AAAA`. O contrato as lê como `date`; só `ano_termino_producao` é inteiro.
 - **Grafias diferentes entre tabelas.** `ambiente` é `Mar`/`Terra` em campos e concessionários e `MAR`/`TERRA` em devolvidos e vértices; padronize com `upper()` antes de juntar. Os nomes de campo se repetem (429 nomes para 444 códigos): ligue as tabelas por `codigo_campo`, nunca por `nome_campo`.
 - **Campos devolvidos sem produção informada.** `ultimo_mes_producao` está nulo em 51 dos 150 devolvidos; a coluna é `date` (a fonte escreve `MM/AAAA`, e o lake grava o primeiro dia do mês), então mínimos e máximos já saem na ordem do calendário.
 - **Participação com vírgula decimal na fonte.** `percentual_participacao` vem como `05,00` e é `float64`. A soma por campo não foi conferida contra 100.

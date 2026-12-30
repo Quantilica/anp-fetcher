@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 12
+    colunas: 11
   unidades_de_medida:
     ano_referencia_bar: ano civil (AAAA)
     volume_original_oleo_in_place: barris (bbl)
@@ -66,7 +66,7 @@ A ANP controla as reservas brasileiras por meio do Boletim Anual de Recursos e R
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 12 |
+| Colunas | 11 |
 | Unidades de medida | `ano_referencia_bar`: ano civil (AAAA); `volume_original_oleo_in_place`: barris (bbl); `volume_original_gas_in_place`: m³; `producao_acumulada_petroleo`: barris (bbl); `producao_acumulada_gas_natural`: m³; `percentual_recuperado_petroleo`: fração de 0 a 1 (adimensional); `ano`: ano civil (AAAA) |
 | Dados pessoais | nenhum |
 | Eras | 2020: 10 colunas, com `classificacao` (`Marginal`) e `sigla_uf` por extenso; aba `Tabela de dados`; 2021: volta a 10 colunas, sem `classificacao`, com a coluna de ano `ano_referencia_bar` e `sigla_uf` em sigla; aba `Export`; 2022: 10 colunas com `Ano` (que o lake não guarda); sem `classificacao`; abas `BAR_excel_2022_campo` (2022) e `Export` (2023 a 2025) |
@@ -118,8 +118,8 @@ A coluna *Período* mostra em quais anos cada coluna existe.
 | `producao_acumulada_gas_natural` | `Gás Natural Acumulado (m³)` | número | Produção acumulada de gás natural. | m³ | 2020 a 2025 |
 | `percentual_recuperado_petroleo` | `Fração Recuperada de Petróleo` | número | Fração do petróleo originalmente in place já recuperada, em pontos percentuais, como a fonte publica. | % | 2020 a 2025 |
 | `situacao` | `Situação` | texto | Situação do campo quanto à maturidade (maduro, não maduro). | — | 2020 a 2025 |
-| `classificacao` | `Classificação` | texto | Classificação do campo (marginal). | — | 2020 a 2025 |
-| `ano_referencia_bar` | `ANO_REFERENCIA_BAR - Ano` | inteiro | Ano de referência do Boletim Anual de Recursos e Reservas (BAR). | — | 2020 a 2025 |
+| `classificacao` | `Classificação` | texto | Classificação do campo (marginal). | — | 2020 |
+| `ano_referencia_bar` | `ANO_REFERENCIA_BAR - Ano` | inteiro | Ano de referência do Boletim Anual de Recursos e Reservas (BAR). | — | 2021 |
 | `ano` | `ano_dado` | inteiro | Ano de referência do registro. | — | — |
 
 ## No lake

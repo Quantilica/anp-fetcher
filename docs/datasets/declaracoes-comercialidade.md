@@ -22,7 +22,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 12
+    colunas: 11
   dados_pessoais:
   - coluna: nome_operador
     categoria: nome de empresas (pessoas jurídicas) operadoras
@@ -65,7 +65,7 @@ Fotografia mensal das declarações de comercialidade de descobertas feitas nos 
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | — |
-| Colunas | 12 |
+| Colunas | 11 |
 | Unidades de medida | — |
 | Dados pessoais | `nome_operador` (nome de empresas (pessoas jurídicas) operadoras); `nome_operador_declaracao` (nome de empresas (pessoas jurídicas) operadoras) |
 | Eras | 2023-02: 7 colunas: `bloco` (singular) e `nome_campo_area_desenvolvimento`, sem `ambiente`; as datas do arquivo de 2023-02 vêm como `aaaa-mm-dd hh:mm:ss`; 2023-12: 8 colunas: `bloco`, `ambiente` e `nome_area_desenvolvimento` (a coluna `nome_campo_area_desenvolvimento` perde o prefixo); a amostra não tem os meses entre 2023-03 e 2023-12; 2024-11: 9 colunas: entra `regime_contratual`; a amostra não tem os meses entre 2023-12 e 2024-11; 2026-07: 10 colunas: entra `nome_operador_declaracao`; `nome_rodada` e `regime_contratual` podem trazer mais de um valor separado por vírgula (por exemplo, `BID11, BID13` e `Concessão, Concessão`) |
@@ -102,17 +102,17 @@ As descrições vêm dos metadados da ANP (documento «Declarações de comercia
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `codigo_pad` | `CÓDIGO DO PAD` | texto | Código do Programa de Avaliação de Descoberta (PAD). | — | 2023-02 a 2026-07 |
-| `bloco` | `BLOCO` / `BLOCO(S)` | texto | Bloco, como a fonte publica. | — | 2023-02 a 2026-07 |
-| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-02 a 2026-07 |
-| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-02 a 2026-07 |
-| `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | 2023-02 a 2026-07 |
-| `data_declaracao_comercialidade` | `DATA DECLARAÇÃO COMERCIALIDADE` | data | Data da declaração de comercialidade. | — | 2023-02 a 2026-07 |
-| `nome_campo_area_desenvolvimento` | `CAMPO/ ÁREA DE DESENVOLVIMENTO` | texto | Nome do campo ou da área de desenvolvimento declarada comercial. | — | 2023-02 a 2026-07 |
-| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-02 a 2026-07 |
-| `nome_area_desenvolvimento` | `ÁREA DE DESENVOLVIMENTO` | texto | Nome da área de desenvolvimento, como a fonte publica. | — | 2023-02 a 2026-07 |
-| `regime_contratual` | `REGIME CONTRATUAL` | texto | Regime contratual: concessão, partilha ou ambos. | — | 2023-02 a 2026-07 |
-| `nome_operador_declaracao` | `OPERADOR_DC` | texto | Operador na declaração de comercialidade, como a fonte publica. | — | 2023-02 a 2026-07 |
+| `codigo_pad` | `CÓDIGO DO PAD` | texto | Código do Programa de Avaliação de Descoberta (PAD). | — | 2023-02 a 2026-11 |
+| `bloco` | `BLOCO` / `BLOCO(S)` | texto | Bloco, como a fonte publica. | — | 2023-02 a 2026-11 |
+| `nome_bacia` | `BACIA` | texto | Nome da bacia sedimentar, como a fonte publica. | — | 2023-02 a 2026-11 |
+| `nome_operador` | `OPERADOR` | texto | Nome da empresa operadora, como a fonte publica. | — | 2023-02 a 2026-11 |
+| `nome_rodada` | `RODADA` | texto | Rodada de licitações a que o bloco ou o campo pertence, como a fonte publica. | — | 2023-02 a 2026-11 |
+| `data_declaracao_comercialidade` | `DATA DECLARAÇÃO COMERCIALIDADE` | data | Data da declaração de comercialidade. | — | 2023-02 a 2026-11 |
+| `nome_campo_area_desenvolvimento` | `CAMPO/ ÁREA DE DESENVOLVIMENTO` | texto | Nome do campo ou da área de desenvolvimento declarada comercial. | — | 2023-02 a 2023-11 |
+| `ambiente` | `AMBIENTE` | texto | Ambiente (mar ou terra), como a fonte publica. | — | 2023-07 a 2026-11 |
+| `nome_area_desenvolvimento` | `ÁREA DE DESENVOLVIMENTO` | texto | Nome da área de desenvolvimento, como a fonte publica. | — | 2023-12 a 2026-11 |
+| `regime_contratual` | `REGIME CONTRATUAL` | texto | Regime contratual: concessão, partilha ou ambos. | — | 2024-02 a 2026-11 |
+| `nome_operador_declaracao` | `OPERADOR_DC` | texto | Operador na declaração de comercialidade, como a fonte publica. | — | 2026-04 a 2026-11 |
 
 ## No lake
 

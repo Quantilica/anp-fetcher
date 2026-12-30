@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 21
+    colunas: 20
   unidades_de_medida:
     producao_oleo: m³ por mês
     producao_condensado: m³ por mês
@@ -72,7 +72,7 @@ Produção mensal de petróleo, condensado, gás natural e água, e injeção de
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 21 |
+| Colunas | 20 |
 | Unidades de medida | `producao_oleo`: m³ por mês; `producao_condensado`: m³ por mês; `producao_agua`: m³ por mês; `injecao_agua_recuperacao_secundaria`: m³ por mês; `injecao_agua_descarte`: m³ por mês; `injecao_polimeros`: m³ por mês; `injecao_outros_fluidos`: m³ por mês; `producao_gas_associado`: mil m³ por mês; `producao_gas_nao_associado`: mil m³ por mês; `injecao_gas`: mil m³ por mês; `injecao_gas_carbonico`: mil m³ por mês; `injecao_nitrogenio`: mil m³ por mês; `injecao_vapor_agua`: t por mês |
 | Dados pessoais | nenhum |
 | Eras | 1954: arquivos plurianuais (1941-1979 a 2016-2018) e anuais (2019 a 2021) com cabeçalho sem colchetes; as faixas plurianuais ficam em `producao-fdp-mar-historico` (sem partição, com a coluna `Ano`) e os anuais, em `producao-fdp-mar`, perdem a coluna `Ano` porque `ano` é partição; o arquivo de 1941-1979 não informa a instalação; 2019: o arquivo de 2019 está em Latin-1, e os de 2019 e 2020 trazem a maior parte das linhas inteiras entre aspas, que no lake viram linhas vazias (veja Cuidados de uso); 2022: os cabeçalhos passam a vir entre colchetes, inclusive `[Ano]`, que então é mantida como coluna; `ambiente` passa de `Mar` a `MAR` |

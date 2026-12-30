@@ -130,7 +130,7 @@ import duckdb
 
 duckdb.sql("""
     SELECT sigla_uf, tipo_terminal, count(*) AS terminais,
-           sum(try_cast(capacidade_nominal_derivados_biocombustiveis AS DOUBLE)) AS capacidade_m3
+           sum(capacidade_nominal_derivados_biocombustiveis) AS capacidade_m3
     FROM read_parquet('lake/anp/armazenagem-terminais/*.parquet')
     GROUP BY ALL
     ORDER BY capacidade_m3 DESC

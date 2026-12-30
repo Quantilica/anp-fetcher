@@ -20,7 +20,7 @@ dataset:
     estado: convertido
     particoes: []
     chave: []
-    colunas: 20
+    colunas: 19
   dados_pessoais: nenhum
   eras:
   - desde: '2017'
@@ -59,7 +59,7 @@ As amostras de rocha, sedimento e fluido extraídas de poços e da superfície f
 | Estado no lake | convertido |
 | Partições | — |
 | Chave | — |
-| Colunas | 20 |
+| Colunas | 19 |
 | Unidades de medida | — |
 | Dados pessoais | nenhum |
 | Eras | 2017: consolidação 2017: cabeçalhos de calha, lâminas, laterais e testemunhos sem espaços (`Nomedopoço(ANP)`, `Baciasedimentar`); sem `Identificador da caixa` (calha, laterais e plugues) e sem `Tipo de container` (fluidos); 2018: entram `Identificador da caixa` e `Tipo de container`; cabeçalhos com espaços; 2021: `Município/Estado` passa a vir antes de `nome_depositaria`; `Tipo de fluido` e `Quantidade de amostra` (singular) substituem `Tipo fluido` e `Quantidade de amostras`; o pacote de 2021 tem a tabela de células no lugar da de lâminas; 2024: plugues com `Município` em vez de `Município/Estado`; testemunhos com `Profundidade bas (m)`; lâminas com duas colunas sem nome (`coluna_11` e `coluna_12`); em 2025 a coluna `Município` dos plugues permanece, e as lâminas voltam a 10 colunas |

@@ -112,7 +112,7 @@ nome = "latitude_base"
 nome_na_fonte = ["Latitude_da_base"]
 tipo = "float64"
 formato = "dms_lat_dp"
-descricao = "Latitude da base do poço, em graus decimais (WGS84; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-18:22:40,186; o norte vem com +). Um valor fora desse formato ficaria nulo e contaria em cast_nulls."
+descricao = "Latitude da base do poço, em graus decimais (SIRGAS 2000; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-18:22:40,186; o norte vem com +). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A tabela não declara o datum: SIRGAS 2000 vem do cruzamento com `acervo-dados-tecnicos`, que o declara (`datum` = SIRGAS2000) e cujas coordenadas de base coincidem com estas em 770 pares de poço, com diferença de cerca de 1e-9 grau."
 unidade = "graus"
 
 [[coluna]]
@@ -120,7 +120,7 @@ nome = "longitude_base"
 nome_na_fonte = ["Longitude_da_base"]
 tipo = "float64"
 formato = "dms_lon_dp"
-descricao = "Longitude da base do poço, em graus decimais (WGS84; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:31:29,808). Um valor fora desse formato ficaria nulo e contaria em cast_nulls."
+descricao = "Longitude da base do poço, em graus decimais (SIRGAS 2000; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:31:29,808). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A tabela não declara o datum: SIRGAS 2000 vem do cruzamento com `acervo-dados-tecnicos`, que o declara (`datum` = SIRGAS2000) e cujas coordenadas de base coincidem com estas em 770 pares de poço, com diferença de cerca de 1e-9 grau."
 unidade = "graus"
 
 [[coluna]]

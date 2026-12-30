@@ -21,7 +21,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 8
+    colunas: 7
   unidades_de_medida:
     competencia: data (primeiro dia do mês; a fonte escreve o número de série do Excel)
     preco_referencia: R$/m³
@@ -70,7 +70,7 @@ As participações governamentais são compensações financeiras devidas pelas 
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 8 |
+| Colunas | 7 |
 | Unidades de medida | `competencia`: data (primeiro dia do mês; a fonte escreve o número de série do Excel); `preco_referencia`: R$/m³ |
 | Dados pessoais | nenhum |
 | Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco_referencia` por `preco_referencia` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `nome_campo`, que o conversor tira; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `numero_contrato` por `codigo_campo`; o do petróleo ganha `observacao` com notas de rodapé |
@@ -132,12 +132,12 @@ Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos roya
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `competencia` | `data` | data | Mês a que se refere o preço de referência (primeiro dia do mês); a fonte grava a data como número de série do Excel. | — | 2018 a 2025 |
-| `numero_contrato` | `contrato` | texto | Número do contrato de concessão do campo, como a fonte publica. | — | 2018 a 2025 |
+| `numero_contrato` | `contrato` | texto | Número do contrato de concessão do campo, como a fonte publica. | — | 2018 a 2023 |
 | `nome_campo` | `campo` | texto | Nome do campo de produção, em caixa baixa, como a fonte publica. | — | 2018 a 2025 |
 | `nome_corrente` | `corrente` | texto | Corrente (tipo) de petróleo, como a fonte publica; os códigos -1 e -2 remetem às notas da coluna observacao. | — | 2018 a 2025 |
 | `preco_referencia` | `preco` / `preço` | número | Preço de referência do petróleo do campo no mês; a fonte grava #REF! e #N/D (erros de planilha) em parte das linhas, que ficam nulos. | R$/m³ | 2018 a 2025 |
-| `codigo_campo` | `código do campo` | texto | Código do campo na ANP, como a fonte publica. | — | 2018 a 2025 |
-| `observacao` | `coluna_7` | texto | Nota de rodapé da planilha (preços estabelecidos nos termos das resoluções da ANP), preenchida em poucas linhas. | — | 2018 a 2025 |
+| `codigo_campo` | `código do campo` | texto | Código do campo na ANP, como a fonte publica. | — | 2024 a 2025 |
+| `observacao` | `coluna_7` | texto | Nota de rodapé da planilha (preços estabelecidos nos termos das resoluções da ANP), preenchida em poucas linhas. | — | 2024 a 2025 |
 
 ## No lake
 

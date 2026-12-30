@@ -775,33 +775,41 @@ def test_data_de_conclusao_dos_fluidos_tolera_ate_2_por_cento_de_falhas(
         _escrever(tmp_path / "x", "amostras-rochas-fluidos-fluidos", quadro)
 
 
-#: Tabelas com profundidade numérica: coluna nova, o que a fonte escreve de sentinela,
-#: um valor que não é metro único e o limite de falhas por arquivo da coluna.
+#: Marcadores de "sem valor" da fonte, a mesma lista nas quatro tabelas de profundidade
+#: (todas as grafias vistas no bruto; nenhuma é número).
+SENTINELAS_DE_PROFUNDIDADE = [
+    "SUP",
+    '"SUP"',
+    "No ID",
+    "No Id",
+    "No id",
+    "NO ID",
+    "No id.",
+    "no id.",
+    "no.id.",
+    "NOID",
+    "NoID",
+    "noid,",
+    "N/I",
+    "n/a",
+    "não identificado",
+    "Não informado",
+    "Sem identificação",
+    "Semidentificação",
+]
+
+#: Tabelas com profundidade numérica: as colunas novas e um valor que não é metro único.
 PROFUNDIDADES = {
     "amostras-rochas-fluidos-calha": (
         ("profundidade_topo", "profundidade_base"),
-        ["SUP", "No ID", "No Id", "No id", "No id.", "NOID"],
         "153 / 594",
-        None,
     ),
     "amostras-rochas-fluidos-testemunhos": (
         ("profundidade_topo", "profundidade_base"),
-        ["No id", "No Id", "NO ID", "N/I"],
         "2216, 78",
-        None,
     ),
-    "amostras-rochas-fluidos-plugues": (
-        ("profundidade_plugue",),
-        ["No Id", "não identificado", "Não informado", "no.id.", "NoID"],
-        "1,502,30",
-        None,
-    ),
-    "amostras-rochas-fluidos-laterais": (
-        ("profundidade",),
-        ["No Id", "não identificado", "no id.", "Sem identificação", "n/a"],
-        "1528,00B",
-        0.003,
-    ),
+    "amostras-rochas-fluidos-plugues": (("profundidade_plugue",), "1,502,30"),
+    "amostras-rochas-fluidos-laterais": (("profundidade",), "1528,00B"),
 }
 LEITURAS_DE_PROFUNDIDADE = [
     ("1.008,00", 1008.0),
@@ -824,7 +832,8 @@ LEITURAS_DE_PROFUNDIDADE = [
 def test_profundidade_vira_numero_e_o_texto_da_fonte_fica_ao_lado(
     dataset_id: str, tmp_path: Path
 ) -> None:
-    colunas, sentinelas, falha, _ = PROFUNDIDADES[dataset_id]
+    colunas, falha = PROFUNDIDADES[dataset_id]
+    sentinelas = SENTINELAS_DE_PROFUNDIDADE
     campos = {f.name: f for f in contrato(dataset_id).fields}
     nomes = list(campos)
     for coluna in colunas:
@@ -866,27 +875,87 @@ def test_profundidade_sentinela_nao_conta_como_falha_e_falha_conta(
     assert "SUP" not in str(erro.value)
 
 
-@pytest.mark.parametrize(
-    ("dataset_id", "coluna", "limite"),
-    [
-        ("amostras-rochas-fluidos-laterais", "profundidade", 0.003),
-        ("amostras-rochas-fluidos-calha", "profundidade_topo", 0.001),
-    ],
-)
-def test_limite_de_falhas_da_profundidade(
-    dataset_id: str, coluna: str, limite: float
+@pytest.mark.parametrize("dataset_id", list(PROFUNDIDADES))
+def test_profundidade_tem_a_mesma_lista_de_sentinelas_e_o_mesmo_limite(
+    dataset_id: str,
 ) -> None:
-    campo = next(f for f in contrato(dataset_id).fields if f.name == coluna)
-    # só as laterais saem do padrão de 0,1%: no arquivo de 2019, 88 de 68.901 valores
-    # (0,128%) são intervalo, letra de amostra ou observação
-    assert (campo.max_invalid_frac or contrato(dataset_id).max_invalid_frac) == limite
+    colunas, _ = PROFUNDIDADES[dataset_id]
+    campos = {f.name: f for f in contrato(dataset_id).fields}
+    for coluna in colunas:
+        c = campos[coluna]
+        assert list(c.sentinelas) == SENTINELAS_DE_PROFUNDIDADE
+        # folga sobre o pior arquivo (0,128% nas laterais de 2019)
+        assert c.max_invalid_frac == 0.005
+    # sentinela é marcador, nunca número: nenhum tem dígito
+    assert not any(any(ch.isdigit() for ch in s) for s in SENTINELAS_DE_PROFUNDIDADE)
+
+
+@pytest.mark.parametrize("dataset_id", list(PROFUNDIDADES))
+def test_profundidade_zero_nao_vira_nulo_e_a_descricao_avisa(
+    dataset_id: str, tmp_path: Path
+) -> None:
+    colunas, _ = PROFUNDIDADES[dataset_id]
+    quadro = _linhas(dataset_id, **{c: ["0,00", "0", "1.000,00"] for c in colunas})
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    tabela = scan_dataset(destino).collect()
+    for c in colunas:
+        assert tabela[c].to_list() == [0.0, 0.0, 1000.0]
+        d = next(f for f in contrato(dataset_id).fields if f.name == c).description
+        if dataset_id.endswith("calha"):
+            assert "plausível" in d
+        else:
+            assert "NÃO anula o 0" in d and "sem informação" in d
+            assert "passam de 100 m" in d
+
+
+def test_sup_e_nulo_e_a_descricao_diz_que_e_superficie(tmp_path: Path) -> None:
+    ds = "amostras-rochas-fluidos-calha"
+    quadro = _linhas(ds, profundidade_topo=["SUP", "0,00", "10,00"])
+    tabela = scan_dataset(_escrever(tmp_path, ds, quadro)).collect()
+    assert tabela["profundidade_topo"].to_list() == [None, 0.0, 10.0]
+    assert tabela["texto_profundidade_topo"].to_list() == ["SUP", "0,00", "10,00"]
+    d = next(f for f in contrato(ds).fields if f.name == "profundidade_topo")
+    assert "superfície" in d.description and "não é preenchido" in d.description
+
+
+def test_datum_das_coordenadas_nao_e_wgs84() -> None:
+    for ds, cols in (
+        ("situacao-pocos", ("latitude_base", "longitude_base")),
+        ("campos-producao", ("latitude", "longitude")),
+    ):
+        campos = {f.name: f for f in contrato(ds).fields}
+        for c in cols:
+            d = campos[c].description
+            assert "WGS" not in d and "SIRGAS 2000" in d
+            assert "não declara o datum" in d
+    assert (
+        "acervo-dados-tecnicos"
+        in next(
+            f for f in contrato("situacao-pocos").fields if f.name == "latitude_base"
+        ).description
+    )
+
+
+def test_datas_impossiveis_da_fonte_estao_nas_descricoes() -> None:
+    d = next(
+        f
+        for f in contrato("amostras-rochas-fluidos-fluidos").fields
+        if f.name == "data_conclusao_poco"
+    )
+    assert "24/06/2103" in d.description
+    d = next(
+        f
+        for f in contrato("amostras-rochas-fluidos-testemunhos").fields
+        if f.name == "data_conclusao_poco"
+    )
+    assert "1-DEV-15A-ESS" in d.description and "2039" in d.description
 
 
 @pytest.mark.parametrize("dataset_id", list(PROFUNDIDADES))
 def test_profundidade_descreve_a_contagem_real_e_o_texto_irmao(
     dataset_id: str,
 ) -> None:
-    colunas, _, _, _ = PROFUNDIDADES[dataset_id]
+    colunas, _ = PROFUNDIDADES[dataset_id]
     campos = {f.name: f for f in contrato(dataset_id).fields}
     for coluna in colunas:
         d = campos[coluna].description

@@ -53,3 +53,6 @@ Thumbs.db
 *.log
 .env.local
 .claude/
+
+# Saídas locais da reconstrução (mapas de renomeação, rascunhos)
+build-local/

@@ -125,7 +125,7 @@ import duckdb
 
 duckdb.sql("""
     SELECT "nome_bacia" AS bacia, "classificacao" AS tipo, count(*) AS plataformas,
-           sum(try_cast("capacidade_producao_petroleo" AS DOUBLE)) AS capacidade_bbl_d
+           sum("capacidade_producao_petroleo") AS capacidade_bbl_d
     FROM read_parquet('lake/anp/plataformas-operacao/plataformas-operacao.parquet')
     GROUP BY ALL
     ORDER BY capacidade_bbl_d DESC NULLS LAST

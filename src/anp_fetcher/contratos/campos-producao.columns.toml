@@ -92,7 +92,7 @@ nome = "latitude"
 nome_na_fonte = ["LATITUDE"]
 tipo = "float64"
 formato = "dms_lat_dp"
-descricao = "Latitude do vértice do polígono do campo, em graus decimais (WGS84; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-21:20:01,787). Um valor fora desse formato ficaria nulo e contaria em cast_nulls."
+descricao = "Latitude do vértice do polígono do campo, em graus decimais (datum não declarado; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-21:20:01,787). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A fonte não declara o datum; pelas demais tabelas da ANP é provavelmente SIRGAS 2000."
 unidade = "graus"
 
 [[coluna]]
@@ -100,7 +100,7 @@ nome = "longitude"
 nome_na_fonte = ["LONGITUDE"]
 tipo = "float64"
 formato = "dms_lon_dp"
-descricao = "Longitude do vértice do polígono do campo, em graus decimais (WGS84; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:37:22,012). Um valor fora desse formato ficaria nulo e contaria em cast_nulls."
+descricao = "Longitude do vértice do polígono do campo, em graus decimais (datum não declarado; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:37:22,012). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. A fonte não declara o datum; pelas demais tabelas da ANP é provavelmente SIRGAS 2000."
 unidade = "graus"
 
 [[coluna]]
