@@ -161,9 +161,9 @@ Preço mediano do botijão de 13 kg por UF no 2º semestre de 2025 (amostra do l
 import duckdb
 
 duckdb.sql("""
-    SELECT "Estado - Sigla" AS uf,
+    SELECT "sigla_uf" AS uf,
            count(*) AS coletas,
-           median("Valor de Venda") AS preco_mediano
+           median("valor_venda") AS preco_mediano
     FROM read_parquet('lake/anp/shpc-glp/**/*.parquet', hive_partitioning = true, union_by_name = true)
     WHERE ano = 2025 AND semestre = 'S2'
     GROUP BY uf

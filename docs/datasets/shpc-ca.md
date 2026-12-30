@@ -160,13 +160,13 @@ Preço médio de venda da gasolina comum por UF no 2º semestre de 2025 (amostra
 import duckdb
 
 duckdb.sql("""
-    SELECT "Estado - Sigla" AS uf,
+    SELECT "sigla_uf" AS uf,
            count(*) AS coletas,
-           round(avg("Valor de Venda"), 2) AS preco_medio
+           round(avg("valor_venda"), 2) AS preco_medio
     FROM read_parquet('lake/anp/shpc-ca/**/*.parquet', hive_partitioning = true, union_by_name = true)
     WHERE ano = 2025 AND semestre = 'S2'
-      AND "Produto" = 'GASOLINA'
-      AND "Valor de Venda" IS NOT NULL
+      AND "nome_produto" = 'GASOLINA'
+      AND "valor_venda" IS NOT NULL
     GROUP BY uf
     ORDER BY preco_medio DESC
     LIMIT 10

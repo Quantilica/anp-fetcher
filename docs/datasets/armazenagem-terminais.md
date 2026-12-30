@@ -129,8 +129,8 @@ Capacidade nominal total de derivados e biocombustíveis por UF e tipo de termin
 import duckdb
 
 duckdb.sql("""
-    SELECT UF, Tipo, count(*) AS terminais,
-           sum(try_cast(Capacidade_nominal_derivados_biocombustiveis AS DOUBLE)) AS capacidade_m3
+    SELECT sigla_uf, tipo_terminal, count(*) AS terminais,
+           sum(try_cast(capacidade_nominal_derivados_biocombustiveis AS DOUBLE)) AS capacidade_m3
     FROM read_parquet('lake/anp/armazenagem-terminais/*.parquet')
     GROUP BY ALL
     ORDER BY capacidade_m3 DESC

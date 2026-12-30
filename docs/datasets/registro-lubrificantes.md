@@ -137,8 +137,8 @@ Número de registros distintos por tipo de produto e tipo de empresa detentora:
 import duckdb
 
 duckdb.sql("""
-    SELECT TIPO_PRODUTO, TIPO_EMPRESA,
-           count(DISTINCT REG) AS registros,
+    SELECT tipo_produto, tipo_empresa,
+           count(DISTINCT numero_registro) AS registros,
            count(*) AS linhas
     FROM read_parquet('lake/anp/registro-lubrificantes/*.parquet')
     GROUP BY ALL

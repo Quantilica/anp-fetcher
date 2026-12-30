@@ -202,8 +202,8 @@ import duckdb
 duckdb.sql("""
     SELECT ambiente,
            count(*) AS linhas,
-           round(sum(replace(replace("Petróleo (bbl/dia)", '.', ''), ',', '.')::DOUBLE)) AS petroleo_bbl_dia,
-           round(sum(replace(replace("Gás Natural (Mm³/dia) Gás Total", '.', ''), ',', '.')::DOUBLE)) AS gas_mil_m3_dia
+           round(sum("vazao_petroleo")) AS petroleo_bbl_dia,
+           round(sum("vazao_gas_natural_total")) AS gas_mil_m3_dia
     FROM read_parquet('lake/anp/producao-poco-abertos/ano=2023/mes=01/*.parquet', union_by_name = true)
     GROUP BY ambiente
     ORDER BY ambiente

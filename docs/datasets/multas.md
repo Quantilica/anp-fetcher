@@ -158,9 +158,9 @@ Número de multas, soma aplicada e soma paga em 2025, convertendo os valores (qu
 import duckdb
 
 duckdb.sql("""
-    SELECT "Status Processo" AS status, count(*) AS multas,
-           round(sum(replace("Valor da Multa", ',', '.')::DOUBLE) / 1e6, 1) AS aplicado_milhoes_rs,
-           round(sum(replace("Valor Total Pago", ',', '.')::DOUBLE) / 1e6, 1) AS pago_milhoes_rs
+    SELECT "situacao_processo" AS status, count(*) AS multas,
+           round(sum("valor_multa") / 1e6, 1) AS aplicado_milhoes_rs,
+           round(sum("valor_total_pago") / 1e6, 1) AS pago_milhoes_rs
     FROM read_parquet('lake/anp/multas/multas-2025.parquet')
     GROUP BY ALL
     ORDER BY multas DESC

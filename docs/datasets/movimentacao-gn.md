@@ -153,12 +153,12 @@ Volume realizado nos pontos de entrega por instalação de transporte em junho d
 import duckdb
 
 duckdb.sql("""
-    SELECT "Nome da Instalação de Transporte" AS instalacao,
+    SELECT "nome_instalacao_transporte" AS instalacao,
            round(sum(valor)) AS volume_realizado_mil_m3
     FROM read_parquet('lake/anp/movimentacao-gn/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '06'
+    WHERE ano = 2026 AND mes = 6
       AND variavel = 'volume-realizado'
-      AND "Tipo da instalação de Gasoduto" = 'Ponto de Entrega'
+      AND "tipo_instalacao_gasoduto" = 'Ponto de Entrega'
     GROUP BY instalacao
     ORDER BY volume_realizado_mil_m3 DESC
     LIMIT 8

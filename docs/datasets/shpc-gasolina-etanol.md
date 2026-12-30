@@ -155,13 +155,13 @@ Preço médio do etanol hidratado e da gasolina comum por UF em outubro de 2026 
 import duckdb
 
 duckdb.sql("""
-    SELECT "Estado - Sigla" AS uf,
-           round(avg("Valor de Venda") FILTER (WHERE "Produto" = 'ETANOL'), 2) AS etanol,
-           round(avg("Valor de Venda") FILTER (WHERE "Produto" = 'GASOLINA'), 2) AS gasolina,
-           round(avg("Valor de Venda") FILTER (WHERE "Produto" = 'ETANOL')
-               / avg("Valor de Venda") FILTER (WHERE "Produto" = 'GASOLINA'), 3) AS razao
+    SELECT "sigla_uf" AS uf,
+           round(avg("valor_venda") FILTER (WHERE "nome_produto" = 'ETANOL'), 2) AS etanol,
+           round(avg("valor_venda") FILTER (WHERE "nome_produto" = 'GASOLINA'), 2) AS gasolina,
+           round(avg("valor_venda") FILTER (WHERE "nome_produto" = 'ETANOL')
+               / avg("valor_venda") FILTER (WHERE "nome_produto" = 'GASOLINA'), 3) AS razao
     FROM read_parquet('lake/anp/shpc-gasolina-etanol/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '10'
+    WHERE ano = 2026 AND mes = 10
     GROUP BY uf
     ORDER BY razao
     LIMIT 10

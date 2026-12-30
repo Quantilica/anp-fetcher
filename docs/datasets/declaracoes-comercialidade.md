@@ -138,9 +138,9 @@ Número de declarações de comercialidade por ano, na fotografia de 2026-07 da 
 import duckdb
 
 duckdb.sql("""
-    SELECT right("DATA DECLARAÇÃO COMERCIALIDADE", 4) AS ano_declaracao, count(*) AS declaracoes
+    SELECT year(data_declaracao_comercialidade) AS ano_declaracao, count(*) AS declaracoes
     FROM read_parquet('lake/anp/declaracoes-comercialidade/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '07' AND "BACIA" IS NOT NULL
+    WHERE ano = 2026 AND mes = 7 AND "nome_bacia" IS NOT NULL
     GROUP BY ALL
     ORDER BY 1 DESC
     LIMIT 5

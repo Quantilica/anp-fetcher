@@ -179,7 +179,7 @@ Número de linhas e de poços distintos de calha por ano da consolidação, usan
 import duckdb
 
 duckdb.sql("""
-    SELECT ano, count(*) AS caixas, count(DISTINCT "Código do poço (API)") AS pocos
+    SELECT ano, count(*) AS caixas, count(DISTINCT codigo_api_poco) AS pocos
     FROM read_parquet('lake/anp/amostras-rochas-fluidos-calha/**/*.parquet', hive_partitioning = true, union_by_name = true)
     GROUP BY ALL
     ORDER BY ano

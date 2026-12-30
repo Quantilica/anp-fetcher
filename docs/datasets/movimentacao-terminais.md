@@ -143,12 +143,12 @@ Volume entregue (sentido 2) por terminal e modo de transporte em 2025, em m³:
 import duckdb
 
 duckdb.sql("""
-    SELECT nome_do_terminal, sentido_modal,
-           round(sum(volume_m3)) AS volume_m3
+    SELECT nome_terminal, descricao_sentido_modal,
+           round(sum(volume)) AS volume
     FROM read_parquet('lake/anp/movimentacao-terminais/*.parquet')
-    WHERE year(mes_de_referencia) = 2025 AND sentido_da_operacao = 2
+    WHERE year(competencia) = 2025 AND codigo_sentido_operacao = 2
     GROUP BY ALL
-    ORDER BY volume_m3 DESC
+    ORDER BY volume DESC
     LIMIT 8
 """).show()
 ```

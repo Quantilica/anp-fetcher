@@ -145,11 +145,11 @@ Capacidade total (m³) por segmento no retrato mais recente da amostra (`data_re
 import duckdb
 
 duckdb.sql("""
-    SELECT Segmento, count(*) AS unidades,
-           sum(TancagemM3) AS capacidade_m3
+    SELECT nome_segmento, count(*) AS unidades,
+           sum(capacidade_tancagem) AS capacidade_m3
     FROM read_parquet('lake/anp/tancagem/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE "Data" = '2026-02-27'
-    GROUP BY Segmento
+    WHERE "data_retrato" = '2026-02-27'
+    GROUP BY nome_segmento
     ORDER BY capacidade_m3 DESC
 """).show()
 ```

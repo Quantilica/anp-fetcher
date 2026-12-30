@@ -132,12 +132,12 @@ Preço médio ponderado simples do gás vendido às distribuidoras no mercado n�
 import duckdb
 
 duckdb.sql("""
-    SELECT "RegiãoAgregada" AS regiao,
+    SELECT "nome_regiao_agregada" AS regiao,
            count(*) AS meses,
-           round(avg(try_cast(replace("Preço em Reais por MMBtu", ',', '.') AS DOUBLE)), 2) AS preco_medio_rs_mmbtu,
-           round(avg(try_cast("Volume em mil metros cúbicos/dia" AS DOUBLE))) AS volume_medio_mil_m3_dia
+           round(avg("preco_medio"), 2) AS preco_medio_rs_mmbtu,
+           round(avg("volume_medio_diario")) AS volume_medio_mil_m3_dia
     FROM read_parquet('lake/anp/comercializacao-gn/cgn-distribuidoras.parquet')
-    WHERE "Ano" = '2025' AND "TipoMercado" = 'Não Térmico'
+    WHERE "ano" = 2025 AND "tipo_mercado" = 'Não Térmico'
     GROUP BY regiao
     ORDER BY regiao
 """).show()

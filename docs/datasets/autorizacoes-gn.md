@@ -131,11 +131,11 @@ Número de atos por ano de outorga e tipo de ato, nos últimos anos:
 import duckdb
 
 duckdb.sql("""
-    SELECT year(strptime(DataDaOutorga, '%d/%m/%Y')) AS ano, TipoDoAto, count(*) AS atos
+    SELECT year(data_outorga) AS ano, tipo_ato, count(*) AS atos
     FROM read_parquet('lake/anp/autorizacoes-gn/*.parquet')
-    WHERE year(strptime(DataDaOutorga, '%d/%m/%Y')) >= 2022
+    WHERE year(data_outorga) >= 2022
     GROUP BY ALL
-    ORDER BY ano, TipoDoAto
+    ORDER BY ano, tipo_ato
 """).show()
 ```
 

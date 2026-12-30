@@ -135,10 +135,10 @@ Amostras e proporção de não conformes no resultado final, por ano de publica�
 import duckdb
 
 duckdb.sql("""
-    SELECT "ANO",
+    SELECT "ano",
            count(*) AS amostras,
-           count(*) FILTER (WHERE upper("RESULTADO_FINAL") LIKE 'N%') AS nao_conformes,
-           round(100.0 * count(*) FILTER (WHERE upper("RESULTADO_FINAL") LIKE 'N%') / count(*), 1) AS pct_nao_conformes
+           count(*) FILTER (WHERE upper("resultado_final") LIKE 'N%') AS nao_conformes,
+           round(100.0 * count(*) FILTER (WHERE upper("resultado_final") LIKE 'N%') / count(*), 1) AS pct_nao_conformes
     FROM (SELECT DISTINCT * FROM read_parquet('lake/anp/pml/pml.parquet'))
     GROUP BY 1
     ORDER BY 1

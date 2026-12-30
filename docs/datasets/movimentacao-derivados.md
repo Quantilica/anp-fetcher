@@ -206,10 +206,10 @@ Vendas de GLP em 2025 por UF de destino (mil toneladas), a partir da tabela de v
 import duckdb
 
 duckdb.sql("""
-    SELECT "UF de Destino" AS uf,
-           sum(replace("Quantidade de Produto(mil ton)", ',', '.')::DOUBLE) AS mil_t
+    SELECT "sigla_uf_destino" AS uf,
+           sum("quantidade_produto") AS mil_t
     FROM read_parquet('lake/anp/movimentacao-derivados-glp-vendas-atual/*.parquet')
-    WHERE Ano = '2025'
+    WHERE ano = 2025
     GROUP BY uf
     ORDER BY mil_t DESC
     LIMIT 5
@@ -222,10 +222,10 @@ Volume vendido em setembro de 2026 por produto na tabela de vendas no mercado br
 import duckdb
 
 duckdb.sql("""
-    SELECT Produto, sum("Qtd Produto Líquido"::BIGINT) AS litros
+    SELECT nome_produto, sum("quantidade_produto_liquido") AS litros
     FROM read_parquet('lake/anp/movimentacao-derivados-logistica-vendas-mercado/*.parquet')
-    WHERE "Período" = '2026/09'
-    GROUP BY Produto
+    WHERE "competencia" = DATE '2026-09-01'
+    GROUP BY nome_produto
     ORDER BY litros DESC
     LIMIT 5
 """).show()

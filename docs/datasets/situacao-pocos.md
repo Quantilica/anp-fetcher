@@ -137,10 +137,10 @@ Poços por situação e ambiente, restritos aos que estão produzindo ou injetan
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ambiente", "Situação_do_poço" AS situacao, count(*) AS pocos,
-           max(strptime('01/' || NULLIF("Data_última_produçaõ_(mês/ano)", ''), '%d/%m/%Y')) AS ultima_producao
+    SELECT "ambiente", "situacao_poco" AS situacao, count(*) AS pocos,
+           max("competencia_ultima_producao") AS ultima_producao
     FROM read_parquet('lake/anp/situacao-pocos/situacao-pocos.parquet')
-    WHERE "Situação_do_poço" IN ('PRODUZINDO', 'INJETANDO')
+    WHERE "situacao_poco" IN ('PRODUZINDO', 'INJETANDO')
     GROUP BY ALL
     ORDER BY ALL
 """).show()

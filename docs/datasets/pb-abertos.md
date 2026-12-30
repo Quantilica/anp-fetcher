@@ -122,15 +122,15 @@ Produção anual de biodiesel (m³) por grande região, juntando os dois arquivo
 import duckdb
 
 duckdb.sql("""
-    SELECT ANO, "GRANDE REGIÃO" AS regiao, sum("PRODUÇÃO") AS m3
+    SELECT ano, "nome_grande_regiao" AS regiao, sum("producao") AS m3
     FROM (
-        SELECT ANO, "GRANDE REGIÃO", "PRODUÇÃO" FROM read_parquet('lake/anp/pb-abertos/pba-biodiesel-2005-2023.parquet')
+        SELECT ano, "nome_grande_regiao", "producao" FROM read_parquet('lake/anp/pb-abertos/pba-biodiesel-2005-2023.parquet')
         UNION ALL
-        SELECT ANO, "GRANDE REGIÃO", "PRODUÇÃO" FROM read_parquet('lake/anp/pb-abertos/pba-biodiesel-2024-2026.parquet')
+        SELECT ano, "nome_grande_regiao", "producao" FROM read_parquet('lake/anp/pb-abertos/pba-biodiesel-2024-2026.parquet')
     )
-    WHERE ANO IN ('2022', '2023', '2024', '2025')
+    WHERE ano IN (2022, 2023, 2024, 2025)
     GROUP BY ALL
-    ORDER BY ANO, m3 DESC
+    ORDER BY ano, m3 DESC
 """).show()
 ```
 

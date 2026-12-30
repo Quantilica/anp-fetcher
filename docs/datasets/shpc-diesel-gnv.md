@@ -156,12 +156,12 @@ Preço médio do diesel S-10 por UF em outubro de 2026 (amostra do lake: `ano=20
 import duckdb
 
 duckdb.sql("""
-    SELECT "Estado - Sigla" AS uf,
+    SELECT "sigla_uf" AS uf,
            count(*) AS coletas,
-           round(avg("Valor de Venda"), 2) AS preco_medio
+           round(avg("valor_venda"), 2) AS preco_medio
     FROM read_parquet('lake/anp/shpc-diesel-gnv/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '10'
-      AND "Produto" = 'DIESEL S10'
+    WHERE ano = 2026 AND mes = 10
+      AND "nome_produto" = 'DIESEL S10'
     GROUP BY uf
     ORDER BY preco_medio DESC
     LIMIT 10

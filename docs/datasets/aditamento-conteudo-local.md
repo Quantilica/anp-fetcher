@@ -123,10 +123,10 @@ Situação das solicitações por rodada de licitação (as assinadas são as qu
 import duckdb
 
 duckdb.sql("""
-    SELECT "Rodada",
+    SELECT "nome_rodada",
            count(*) AS solicitacoes,
-           count(*) FILTER (WHERE "Status" ILIKE 'Assinado%') AS assinadas,
-           count(*) FILTER (WHERE "Status" ILIKE 'Analisado, indeferida%') AS indeferidas
+           count(*) FILTER (WHERE "situacao" ILIKE 'Assinado%') AS assinadas,
+           count(*) FILTER (WHERE "situacao" ILIKE 'Analisado, indeferida%') AS indeferidas
     FROM read_parquet('lake/anp/aditamento-conteudo-local/aditamento-conteudo-local.parquet')
     GROUP BY 1
     ORDER BY solicitacoes DESC

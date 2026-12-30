@@ -146,13 +146,13 @@ Participação do operador em cada campo em produção, ligando o cadastro aos c
 import duckdb
 
 duckdb.sql("""
-    SELECT c.CODIGO_CAMPO, c.CAMPO, c.BACIA, k."RAZAO_SOCIAL/CONCESSIONARIO" AS operador,
-           replace(k."PARTICIPACAO (%)", ',', '.')::DOUBLE AS participacao_pct
+    SELECT c.codigo_campo, c.nome_campo, c.nome_bacia, k."razao_social_concessionario" AS operador,
+           k."percentual_participacao" AS participacao_pct
     FROM read_parquet('lake/anp/campos-producao/campos-producao.parquet') c
     JOIN read_parquet('lake/anp/campos-producao/campos-producao-concessionarios.parquet') k
-      ON k.CODIGO_CAMPO = c.CODIGO_CAMPO AND k.OPERADOR = 'S'
-    WHERE c.SITUACAO_CAMPO = 'Produção'
-    ORDER BY participacao_pct DESC, c.CAMPO
+      ON k.codigo_campo = c.codigo_campo AND k.nome_operador = 'S'
+    WHERE c.situacao_campo = 'Produção'
+    ORDER BY participacao_pct DESC, c.nome_campo
     LIMIT 10
 """).show()
 ```

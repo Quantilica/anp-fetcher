@@ -161,16 +161,16 @@ import duckdb
 
 duckdb.sql("""
     WITH ensaios AS (
-        SELECT DISTINCT * EXCLUDE (Latitude, Longitude)
+        SELECT DISTINCT * EXCLUDE (latitude, longitude)
         FROM read_parquet('lake/anp/pmqc/**/*.parquet', hive_partitioning = true, union_by_name = true)
         WHERE ano = 2021
     )
-    SELECT GrupoProduto,
-           count(DISTINCT IdNumeric) AS amostras,
-           count(DISTINCT IdNumeric) FILTER (WHERE Conforme = 'Não') AS com_ensaio_nao_conforme
+    SELECT nome_grupo_produto,
+           count(DISTINCT codigo_amostra) AS amostras,
+           count(DISTINCT codigo_amostra) FILTER (WHERE NOT conforme) AS com_ensaio_nao_conforme
     FROM ensaios
-    GROUP BY GrupoProduto
-    ORDER BY GrupoProduto
+    GROUP BY nome_grupo_produto
+    ORDER BY nome_grupo_produto
 """).show()
 ```
 

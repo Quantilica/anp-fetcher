@@ -140,10 +140,10 @@ import duckdb
 
 duckdb.sql("""
     SELECT count(*) AS processos,
-           count(" MULTA APLICADA   ") AS com_multa,
-           sum(replace(replace(replace(" MULTA APLICADA   ", 'R$', ''), '.', ''), ',', '.')::DOUBLE) AS multa_total_reais
+           count("valor_multa_aplicada") AS com_multa,
+           sum("valor_multa_aplicada") AS multa_total_reais
     FROM read_parquet('lake/anp/processos-sancionadores/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '07' AND "Nº PROCESSO" IS NOT NULL
+    WHERE ano = 2026 AND mes = 7 AND "numero_processo" IS NOT NULL
 """).show()
 ```
 

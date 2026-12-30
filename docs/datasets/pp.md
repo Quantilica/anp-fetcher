@@ -184,9 +184,9 @@ Petróleo refinado por mês (m³) em 2024, 2025 e 2026:
 import duckdb
 
 duckdb.sql("""
-    SELECT "Mês", "ANO 2024", "ANO 2025", "ANO 2026"
+    SELECT "nome_mes", "valor_ano_2024", "valor_ano_2025", "valor_ano_2026"
     FROM read_parquet('lake/anp/pp/processamento-petroleo-m3.parquet')
-    WHERE tabela = 'Volume de petróleo refinado por refinaria e origem (nacional e importada) (m³)'
+    WHERE nome_tabela = 'Volume de petróleo refinado por refinaria e origem (nacional e importada) (m³)'
 """).show()
 ```
 

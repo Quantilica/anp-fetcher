@@ -114,20 +114,19 @@ A coluna *Arquivos* diz em qual dos dois arquivos cada coluna aparece.
 
 ## Exemplos
 
-Investimento médio por poço produtor perfurado em 2025, por bacia (liga as duas tabelas pela chave e converte os textos em número):
+Investimento médio por poço produtor perfurado em 2025, por bacia (liga as duas tabelas pela chave):
 
 ```python
 import duckdb
 
 duckdb.sql("""
-    SELECT a."Bacia", a."Ambiente",
-           replace(replace(a."Quantidade realizada", '.', ''), ',', '.')::DOUBLE AS pocos,
-           round(replace(replace(i."Investimento R$", '.', ''), ',', '.')::DOUBLE
-                 / replace(replace(a."Quantidade realizada", '.', ''), ',', '.')::DOUBLE / 1e6, 1) AS milhoes_reais_por_poco
+    SELECT a."nome_bacia", a."ambiente",
+           a."quantidade_realizada" AS pocos,
+           round(i."valor_investimento_reais" / a."quantidade_realizada" / 1e6, 1) AS milhoes_reais_por_poco
     FROM read_parquet('lake/anp/atividades-investimentos/atividades-investimentos-atividade.parquet') a
     JOIN read_parquet('lake/anp/atividades-investimentos/atividades-investimentos-investimento.parquet') i
-      USING ("Bacia", "Ambiente", "Ano", "Atividade")
-    WHERE a."Ano" = '2025' AND a."Atividade" = 'Perfuração - produtor'
+      USING ("nome_bacia", "ambiente", "ano", "nome_atividade")
+    WHERE a."ano" = 2025 AND a."nome_atividade" = 'Perfuração - produtor'
     ORDER BY pocos DESC
     LIMIT 6
 """).show()

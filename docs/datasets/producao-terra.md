@@ -173,12 +173,12 @@ Produção mensal de óleo e de gás associado por bacia, no arquivo trimestral 
 import duckdb
 
 duckdb.sql("""
-    SELECT "Estado" AS estado,
-           round(sum(replace("Produção de Óleo (m³)", ',', '.')::DOUBLE)) AS oleo_m3,
-           round(sum(replace("Produção de Gás Associado (Mm³)", ',', '.')::DOUBLE)) AS gas_associado_mil_m3,
-           count(DISTINCT "Poço") AS pocos
+    SELECT "nome_uf" AS estado,
+           round(sum("producao_oleo")) AS oleo_m3,
+           round(sum("producao_gas_associado")) AS gas_associado_mil_m3,
+           count(DISTINCT "nome_poco") AS pocos
     FROM read_parquet('lake/anp/producao-terra-anual/ano=2025/producao-terra-02_2025.parquet')
-    WHERE "Produção de Óleo (m³)" IS NOT NULL
+    WHERE "producao_oleo" IS NOT NULL
     GROUP BY 1
     ORDER BY oleo_m3 DESC
 """).show()

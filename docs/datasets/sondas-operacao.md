@@ -122,7 +122,7 @@ import duckdb
 
 duckdb.sql("""
     SELECT ano, count(*) AS sondas,
-           count(*) FILTER (WHERE strpos(Campo, ' / ') = 0) AS em_um_so_campo
+           count(*) FILTER (WHERE strpos(nome_campo, ' / ') = 0) AS em_um_so_campo
     FROM read_parquet('lake/anp/sondas-operacao/ano=*/*.parquet', hive_partitioning = true)
     GROUP BY ano
     ORDER BY ano

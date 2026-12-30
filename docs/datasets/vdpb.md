@@ -167,10 +167,10 @@ Os cinco municípios com maiores vendas de gasolina C em 2024 (litros), sem as l
 import duckdb
 
 duckdb.sql("""
-    SELECT "Município", try_cast(Vendas AS DOUBLE) AS litros
+    SELECT "nome_municipio", try_cast(vendas AS DOUBLE) AS litros
     FROM read_parquet('lake/anp/vdpb/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2024 AND produto = 'gasolina-c'
-      AND regexp_full_match("CÓDIGO IBGE", '[0-9]{7}')
+    WHERE ano = 2024 AND codigo_produto = 'gasolina-c'
+      AND regexp_full_match("codigo_municipio_ibge", '[0-9]{7}')
     ORDER BY litros DESC
     LIMIT 5
 """).show()
@@ -182,9 +182,9 @@ Vendas mensais totais dos derivados combustíveis (m³) em 2024, 2025 e 2026:
 import duckdb
 
 duckdb.sql("""
-    SELECT "Mês", "ANO 2024", "ANO 2025", "ANO 2026"
+    SELECT "nome_mes", "valor_ano_2024", "valor_ano_2025", "valor_ano_2026"
     FROM read_parquet('lake/anp/vdpb-historico/vendas-combustiveis-m3.parquet')
-    WHERE tabela = 'Vendas, pelas distribuidoras, dos derivados combustíveis de petróleo por Unidade da Federação e produto (m³)'
+    WHERE nome_tabela = 'Vendas, pelas distribuidoras, dos derivados combustíveis de petróleo por Unidade da Federação e produto (m³)'
 """).show()
 ```
 

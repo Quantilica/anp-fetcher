@@ -129,9 +129,9 @@ Número de blocos por etapa prorrogada na fotografia de 2026-07 (Resolução 878
 import duckdb
 
 duckdb.sql("""
-    SELECT "Etapa Prorrogada" AS etapa, count(*) AS blocos
+    SELECT "nome_etapa_prorrogada" AS etapa, count(*) AS blocos
     FROM read_parquet('lake/anp/prorrogacoes-878/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '07' AND "Contrato" IS NOT NULL
+    WHERE ano = 2026 AND mes = 7 AND "nome_contrato" IS NOT NULL
     GROUP BY ALL
     ORDER BY blocos DESC
 """).show()

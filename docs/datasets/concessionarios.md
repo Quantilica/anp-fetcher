@@ -138,7 +138,7 @@ Número de contratos por fase e ambiente na relação de concessionários:
 import duckdb
 
 duckdb.sql("""
-    SELECT "Fase" AS fase, "Ambiente" AS ambiente, count(DISTINCT "Número Contrato") AS contratos
+    SELECT "fase_contrato" AS fase, "ambiente" AS ambiente, count(DISTINCT "numero_contrato") AS contratos
     FROM read_parquet('lake/anp/concessionarios/rc-relacao.parquet')
     GROUP BY ALL
     ORDER BY contratos DESC

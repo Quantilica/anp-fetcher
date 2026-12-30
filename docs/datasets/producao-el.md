@@ -140,12 +140,12 @@ Produção de petróleo em 2025 por estado e localização, em milhões de m³ (
 import duckdb
 
 duckdb.sql("""
-    SELECT "UNIDADE DA FEDERAÇÃO" AS uf, "LOCALIZAÇÃO" AS localizacao,
-           round(sum(replace("PRODUÇÃO", ',', '.')::DOUBLE) / 1e6, 2) AS milhoes_m3
+    SELECT "nome_uf" AS uf, "localizacao" AS localizacao,
+           round(sum("producao") / 1e6, 2) AS milhoes_m3
     FROM read_parquet('lake/anp/producao-el/pel-petroleo.parquet')
-    WHERE ANO = '2025'
+    WHERE ano = 2025
     GROUP BY 1, 2
-    HAVING sum(replace("PRODUÇÃO", ',', '.')::DOUBLE) > 0
+    HAVING sum("producao") > 0
     ORDER BY milhoes_m3 DESC
 """).show()
 ```

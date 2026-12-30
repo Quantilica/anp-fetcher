@@ -197,10 +197,10 @@ Totais anuais de 2024 e 2025 (m³ ou US$ FOB, conforme a tabela) de todas as tab
 import duckdb
 
 duckdb.sql("""
-    SELECT tabela, "ANO 2024", "ANO 2025"
+    SELECT nome_tabela, "valor_ano_2024", "valor_ano_2025"
     FROM read_parquet('lake/anp/ie/ie-m3.parquet')
-    WHERE "Mês" = 'Total do Ano'
-    ORDER BY tabela
+    WHERE "nome_mes" = 'Total do Ano'
+    ORDER BY nome_tabela
 """).show()
 ```
 

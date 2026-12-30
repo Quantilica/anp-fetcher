@@ -201,15 +201,15 @@ As descrições das colunas por poço vêm do metadado "Dados de Produção por 
 
 ## Exemplos
 
-Produção nacional de petróleo (m³) por mês de 2025, a partir da série `producao-petroleo-m3` (o bloco de petróleo; o de LGN fica na mesma tabela e é descartado pelo filtro em `tabela`):
+Produção nacional de petróleo (m³) por mês de 2025, a partir da série `producao-petroleo-m3` (o bloco de petróleo; o de LGN fica na mesma tabela e é descartado pelo filtro em `nome_tabela`):
 
 ```python
 import duckdb
 
 duckdb.sql("""
-    SELECT "Mês" AS mes, round("ANO 2025") AS petroleo_m3
+    SELECT "nome_mes" AS mes, round("valor_ano_2025") AS petroleo_m3
     FROM read_parquet('lake/anp/ppg-historico/producao-petroleo-m3.parquet')
-    WHERE tabela LIKE 'Produção nacional de petróleo%' AND "Mês" <> 'Total do Ano'
+    WHERE nome_tabela LIKE 'Produção nacional de petróleo%' AND "nome_mes" <> 'Total do Ano'
 """).show()
 ```
 

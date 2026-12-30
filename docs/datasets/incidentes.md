@@ -151,10 +151,10 @@ Incidentes, feridos graves e fatalidades por ano de registro (o ano vem dos dois
 import duckdb
 
 duckdb.sql("""
-    SELECT '20' || substr(Numero, 1, 2) AS ano,
+    SELECT '20' || substr(numero_incidente, 1, 2) AS ano,
            count(*) AS incidentes,
-           sum(Numero_de_feridos_graves::INTEGER) AS feridos_graves,
-           sum(Numero_Fatalidades::INTEGER) AS fatalidades
+           sum(quantidade_feridos_graves::INTEGER) AS feridos_graves,
+           sum(quantidade_fatalidades::INTEGER) AS fatalidades
     FROM read_parquet('lake/anp/incidentes/issm-incidentes.parquet')
     GROUP BY 1
     ORDER BY 1

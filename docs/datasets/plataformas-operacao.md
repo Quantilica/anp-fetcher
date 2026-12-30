@@ -124,8 +124,8 @@ Número de plataformas e capacidade de petróleo somada por bacia e tipo de inst
 import duckdb
 
 duckdb.sql("""
-    SELECT "BACIA" AS bacia, "CLASSIFICAÇÃO" AS tipo, count(*) AS plataformas,
-           sum(try_cast("CAPACIDADE DE PRODUÇÃO DE PETRÓLEO (bbl/d)" AS DOUBLE)) AS capacidade_bbl_d
+    SELECT "nome_bacia" AS bacia, "classificacao" AS tipo, count(*) AS plataformas,
+           sum(try_cast("capacidade_producao_petroleo" AS DOUBLE)) AS capacidade_bbl_d
     FROM read_parquet('lake/anp/plataformas-operacao/plataformas-operacao.parquet')
     GROUP BY ALL
     ORDER BY capacidade_bbl_d DESC NULLS LAST

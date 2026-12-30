@@ -139,9 +139,9 @@ PADs concluídos com e sem declaração de comercialidade na fotografia de 2026-
 import duckdb
 
 duckdb.sql("""
-    SELECT "DECLAROU COMERCIALIDADE" AS declarou, count(*) AS pads
+    SELECT "declarou_comercialidade" AS declarou, count(*) AS pads
     FROM read_parquet('lake/anp/pads-concluidos/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '07' AND "BACIA" IS NOT NULL
+    WHERE ano = 2026 AND mes = 7 AND "nome_bacia" IS NOT NULL
     GROUP BY ALL
     ORDER BY pads DESC
 """).show()

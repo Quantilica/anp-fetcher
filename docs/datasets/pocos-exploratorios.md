@@ -143,9 +143,9 @@ Poços exploratórios por ano de início da perfuração, com a proporção de p
 import duckdb
 
 duckdb.sql("""
-    SELECT year(strptime("INÍCIO DA PERFURAÇÃO", '%d/%m/%Y')) AS ano_perfuracao,
+    SELECT year("data_hora_inicio_perfuracao") AS ano_perfuracao,
            count(*) AS pocos,
-           count(*) FILTER (WHERE "NOTIFICAÇÃO DE DESCOBERTA ?" = 'Sim') AS com_descoberta
+           count(*) FILTER (WHERE "houve_notificacao_descoberta") AS com_descoberta
     FROM read_parquet('lake/anp/pocos-exploratorios/ano=2026/mes=07/*.parquet')
     GROUP BY 1
     ORDER BY 1 DESC

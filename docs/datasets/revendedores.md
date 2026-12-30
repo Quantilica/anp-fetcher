@@ -138,9 +138,9 @@ Postos em operação por bandeira, separando os de bandeira branca:
 import duckdb
 
 duckdb.sql("""
-    SELECT BANDEIRA, count(*) AS postos
+    SELECT nome_bandeira, count(*) AS postos
     FROM read_parquet('lake/anp/revendedores/*.parquet')
-    GROUP BY BANDEIRA
+    GROUP BY nome_bandeira
     ORDER BY postos DESC
     LIMIT 10
 """).show()

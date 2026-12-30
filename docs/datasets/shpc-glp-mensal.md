@@ -158,11 +158,11 @@ Preço mediano do botijão de 13 kg por UF em outubro de 2026 (amostra do lake: 
 import duckdb
 
 duckdb.sql("""
-    SELECT "Estado - Sigla" AS uf,
+    SELECT "sigla_uf" AS uf,
            count(*) AS coletas,
-           median("Valor de Venda") AS preco_mediano
+           median("valor_venda") AS preco_mediano
     FROM read_parquet('lake/anp/shpc-glp-mensal/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '10'
+    WHERE ano = 2026 AND mes = 10
     GROUP BY uf
     ORDER BY preco_mediano DESC
     LIMIT 10

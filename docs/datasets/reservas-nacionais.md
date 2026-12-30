@@ -149,8 +149,8 @@ import duckdb
 duckdb.sql("""
     SELECT ano,
            count(*) AS campos,
-           round(sum("VOIP (bbl)") / 1e9, 1) AS voip_bilhoes_bbl,
-           round(sum("Petróleo Acumulado (bbl)") / 1e9, 1) AS acumulado_bilhoes_bbl
+           round(sum("volume_original_oleo_in_place") / 1e9, 1) AS voip_bilhoes_bbl,
+           round(sum("producao_acumulada_petroleo") / 1e9, 1) AS acumulado_bilhoes_bbl
     FROM read_parquet('lake/anp/reservas-nacionais/**/*.parquet', hive_partitioning = true, union_by_name = true)
     GROUP BY ano
     ORDER BY ano

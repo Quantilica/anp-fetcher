@@ -169,11 +169,11 @@ Vendas anuais de gasolina C (m³) por grande região, a partir do arquivo mensal
 import duckdb
 
 duckdb.sql("""
-    SELECT ANO, "GRANDE REGIÃO", sum(VENDAS) AS m3
+    SELECT ano, "nome_grande_regiao", sum(vendas) AS m3
     FROM read_parquet('lake/anp/vdpb-abertos/vdpb-a-combustiveis-m3.parquet')
-    WHERE PRODUTO = 'GASOLINA C' AND ANO IN ('2023', '2024')
+    WHERE nome_produto = 'GASOLINA C' AND ano IN (2023, 2024)
     GROUP BY ALL
-    ORDER BY ANO, m3 DESC
+    ORDER BY ano, m3 DESC
 """).show()
 ```
 
@@ -183,10 +183,10 @@ Os cinco maiores municípios em vendas de gasolina C (litros) em 2024, sem as li
 import duckdb
 
 duckdb.sql("""
-    SELECT UF, "MUNICÍPIO", VENDAS AS litros
+    SELECT sigla_uf, "nome_municipio", vendas AS litros
     FROM read_parquet('lake/anp/vdpb-abertos/vdpb-a-muni-gasolina-c.parquet')
-    WHERE ANO = '2024' AND length("CÓDIGO IBGE") = 7 AND "MUNICÍPIO" <> '*'
-    ORDER BY VENDAS DESC
+    WHERE ano = '2024' AND length("codigo_municipio_ibge") = 7 AND "nome_municipio" <> '*'
+    ORDER BY vendas DESC
     LIMIT 5
 """).show()
 ```

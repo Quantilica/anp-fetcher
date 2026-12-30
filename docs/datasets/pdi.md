@@ -196,11 +196,11 @@ Obrigação de investimento em PD&I por ano (a coluna vem como `R$ 1884529,15`, 
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano",
+    SELECT "ano",
            count(*) AS campos_com_obrigacao,
-           round(sum(replace(replace("Valor da Obrigação", 'R$ ', ''), ',', '.')::DOUBLE) / 1e6, 1) AS milhoes_reais
+           round(sum("valor_obrigacao") / 1e6, 1) AS milhoes_reais
     FROM read_parquet('lake/anp/pdi/pdi-obrigacao.parquet')
-    WHERE "Ano" >= '2020'
+    WHERE "ano" >= 2020
     GROUP BY 1
     ORDER BY 1
 """).show()

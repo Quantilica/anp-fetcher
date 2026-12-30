@@ -149,13 +149,13 @@ Número de revendas pesquisadas e preço médio por produto na janela das últim
 import duckdb
 
 duckdb.sql("""
-    SELECT "Produto",
-           "Unidade de Medida" AS unidade,
-           count(DISTINCT "CNPJ da Revenda") AS revendas,
-           round(avg("Valor de Venda"), 2) AS preco_medio
+    SELECT "nome_produto",
+           "unidade_medida" AS unidade,
+           count(DISTINCT "cnpj") AS revendas,
+           round(avg("valor_venda"), 2) AS preco_medio
     FROM read_parquet('lake/anp/shpc-4s/*.parquet')
     GROUP BY ALL
-    ORDER BY "Produto"
+    ORDER BY "nome_produto"
 """).show()
 ```
 

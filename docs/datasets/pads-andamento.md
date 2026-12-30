@@ -143,9 +143,9 @@ Número de PADs em andamento por situação na fotografia de 2026-07:
 import duckdb
 
 duckdb.sql("""
-    SELECT "SITUAÇÃO" AS situacao, count(*) AS pads
+    SELECT "situacao" AS situacao, count(*) AS pads
     FROM read_parquet('lake/anp/pads-andamento/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '07' AND "SITUAÇÃO" IS NOT NULL
+    WHERE ano = 2026 AND mes = 7 AND "situacao" IS NOT NULL
     GROUP BY ALL
     ORDER BY pads DESC
 """).show()

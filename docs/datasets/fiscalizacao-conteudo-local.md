@@ -439,7 +439,7 @@ Número de processos de exploração (1ª a 6ª rodada) por rodada e situação 
 import duckdb
 
 duckdb.sql("""
-    SELECT "Rodada" AS rodada, "Situação da Multa" AS multa, count(*) AS processos
+    SELECT "nome_rodada" AS rodada, "situacao_multa" AS multa, count(*) AS processos
     FROM read_parquet('lake/anp/fiscalizacao-conteudo-local/fisc-cl-exploracao-r1-r6.parquet')
     GROUP BY ALL
     ORDER BY rodada, processos DESC

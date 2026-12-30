@@ -173,9 +173,9 @@ Produção mensal de etanol anidro e hidratado (m³) em 2024, 2025 e 2026:
 import duckdb
 
 duckdb.sql("""
-    SELECT "Mês", "ANO 2024", "ANO 2025", "ANO 2026"
+    SELECT "nome_mes", "valor_ano_2024", "valor_ano_2025", "valor_ano_2026"
     FROM read_parquet('lake/anp/pb/producao-etanol-m3.parquet')
-    WHERE tabela = 'Produção de etanol anidro e hidratado por Grande Região (m³)'
+    WHERE nome_tabela = 'Produção de etanol anidro e hidratado por Grande Região (m³)'
 """).show()
 ```
 

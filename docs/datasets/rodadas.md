@@ -169,9 +169,9 @@ Número de blocos ofertados e arrematados em cada rodada, com o bônus mínimo m
 import duckdb
 
 duckdb.sql("""
-    SELECT "Rodada de Licitações" AS rodada, count(*) AS ofertados,
-           count(*) FILTER (WHERE "Bloco arrematado" = 'Sim') AS arrematados,
-           round(avg(trim(replace(replace(replace(trim(" Bonus Mínimo "), 'R$', ''), '.', ''), ',', '.'))::DOUBLE) / 1e6, 1) AS bonus_minimo_medio_milhoes_rs
+    SELECT "nome_rodada_licitacoes" AS rodada, count(*) AS ofertados,
+           count(*) FILTER (WHERE "foi_arrematado") AS arrematados,
+           round(avg("valor_bonus_minimo") / 1e6, 1) AS bonus_minimo_medio_milhoes_rs
     FROM read_parquet('lake/anp/rodadas/rlpgn-blocos.parquet')
     GROUP BY ALL
     ORDER BY rodada

@@ -158,10 +158,10 @@ Número de blocos sob contrato em cada ambiente na fotografia mais recente da am
 import duckdb
 
 duckdb.sql("""
-    SELECT "AMBIENTE" AS ambiente, count(*) AS blocos,
-           round(sum(replace("ÁREA (MIL km²)", ',', '.')::DOUBLE), 1) AS area_mil_km2
+    SELECT "ambiente" AS ambiente, count(*) AS blocos,
+           round(sum("area"), 1) AS area_mil_km2
     FROM read_parquet('lake/anp/blocos-contrato/**/*.parquet', hive_partitioning = true, union_by_name = true)
-    WHERE ano = 2026 AND mes = '07' AND "BLOCO" IS NOT NULL
+    WHERE ano = 2026 AND mes = 7 AND "nome_bloco" IS NOT NULL
     GROUP BY ALL
     ORDER BY blocos DESC
 """).show()

@@ -139,9 +139,9 @@ Número de documentos de fiscalização por ano e por procedimento «Auto de Inf
 import duckdb
 
 duckdb.sql("""
-    SELECT year("DATA DO DF") AS ano, count(DISTINCT "Número do Documento") AS autos_de_infracao
+    SELECT year("data_documento_fiscalizacao") AS ano, count(DISTINCT "numero_documento") AS autos_de_infracao
     FROM read_parquet('lake/anp/fiscalizacao/fisc-2019.parquet')
-    WHERE "Procedimento de Fiscalização" = 'Auto de Infração'
+    WHERE "procedimento_fiscalizacao" = 'Auto de Infração'
     GROUP BY ALL
     ORDER BY ano
 """).show()

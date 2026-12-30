@@ -163,11 +163,11 @@ Petróleo e água produzidos por campo em setembro de 2026, por vazão diária (
 import duckdb
 
 duckdb.sql("""
-    SELECT Campo, count(DISTINCT "Nome poço ANP") AS pocos,
-           round(sum(replace(replace("Petróleo (m³/d)", '.', ''), ',', '.')::DOUBLE), 1) AS petroleo_m3_dia,
-           round(sum(replace(replace("Água (m³/d)", '.', ''), ',', '.')::DOUBLE), 1) AS agua_m3_dia
+    SELECT nome_campo, count(DISTINCT "nome_poco_anp") AS pocos,
+           round(sum("vazao_petroleo"), 1) AS petroleo_m3_dia,
+           round(sum("vazao_agua"), 1) AS agua_m3_dia
     FROM read_parquet('lake/anp/producao-zona/ano=2026/mes=09/*.parquet')
-    GROUP BY Campo
+    GROUP BY nome_campo
     ORDER BY petroleo_m3_dia DESC
     LIMIT 10
 """).show()

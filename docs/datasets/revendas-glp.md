@@ -137,10 +137,10 @@ Número de revendas de GLP por distribuidora e UF do estabelecimento, mostrando 
 import duckdb
 
 duckdb.sql("""
-    SELECT DISTRIBUIDORA, count(*) AS vinculacoes, count(DISTINCT CNPJ) AS revendas,
-           count(DISTINCT UF) AS ufs
+    SELECT nome_distribuidora, count(*) AS vinculacoes, count(DISTINCT cnpj) AS revendas,
+           count(DISTINCT sigla_uf) AS ufs
     FROM read_parquet('lake/anp/revendas-glp/*.parquet')
-    GROUP BY DISTRIBUIDORA
+    GROUP BY nome_distribuidora
     ORDER BY vinculacoes DESC
     LIMIT 5
 """).show()

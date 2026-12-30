@@ -162,13 +162,13 @@ Produção de petróleo e investimento previstos para 2027, por bacia (liga os d
 import duckdb
 
 duckdb.sql("""
-    SELECT p."BACIA", p."AMBIENTE",
-           round(replace(replace(p."VOLUME PETRÓLEO", '.', ''), ',', '.')::DOUBLE / 1e6, 2) AS petroleo_milhoes_m3,
-           round(replace(replace(i."INVESTIMENTO R$", '.', ''), ',', '.')::DOUBLE / 1e9, 2) AS investimento_bilhoes_reais
+    SELECT p."nome_bacia", p."ambiente",
+           round(p."volume_petroleo" / 1e6, 2) AS petroleo_milhoes_m3,
+           round(i."valor_investimento_reais" / 1e9, 2) AS investimento_bilhoes_reais
     FROM read_parquet('lake/anp/previsao-pat-pap/previsao-pat-pap-producao.parquet') p
     JOIN read_parquet('lake/anp/previsao-pat-pap/previsao-pat-pap-investimento-bacia.parquet') i
-      USING ("BACIA", "AMBIENTE", "ANO")
-    WHERE p."ANO" = '2027'
+      USING ("nome_bacia", "ambiente", "ano")
+    WHERE p."ano" = 2027
     ORDER BY petroleo_milhoes_m3 DESC
     LIMIT 5
 """).show()

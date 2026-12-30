@@ -129,8 +129,8 @@ Número de intervenções, dias médios em intervenção e total por objetivo e 
 import duckdb
 
 duckdb.sql("""
-    SELECT Objetivo, Ambiente, count(*) AS intervencoes,
-           round(avg(Dias_em_intervenção::INTEGER), 1) AS dias_medios
+    SELECT objetivo, ambiente, count(*) AS intervencoes,
+           round(avg(quantidade_dias_intervencao::INTEGER), 1) AS dias_medios
     FROM read_parquet('lake/anp/intervencoes-pocos/intervencoes-pocos-2025-2026.parquet')
     GROUP BY ALL
     ORDER BY intervencoes DESC

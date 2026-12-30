@@ -128,13 +128,13 @@ Volume (m³) e dispêndio (US$ FOB) da importação anual de óleo diesel:
 import duckdb
 
 duckdb.sql("""
-    SELECT ANO,
-           sum("IMPORTADO / EXPORTADO") AS m3,
-           sum("DISPÊNDIO / RECEITA") AS usd_fob
+    SELECT ano,
+           sum("volume_importado_exportado") AS m3,
+           sum("valor_dispendio_receita") AS usd_fob
     FROM read_parquet('lake/anp/ie-abertos/*.parquet', union_by_name = true)
-    WHERE PRODUTO = 'ÓLEO DIESEL' AND "OPERAÇÃO COMERCIAL" = 'IMPORTAÇÃO'
-    GROUP BY ANO
-    ORDER BY ANO
+    WHERE nome_produto = 'ÓLEO DIESEL' AND "operacao_comercial" = 'IMPORTAÇÃO'
+    GROUP BY ano
+    ORDER BY ano
 """).show()
 ```
 

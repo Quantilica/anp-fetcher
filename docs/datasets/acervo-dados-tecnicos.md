@@ -270,7 +270,7 @@ import duckdb
 
 duckdb.sql("""
     SELECT regexp_extract(filename, 'pocos-publicos-([0-9]{4})', 1) AS ano_publico,
-           "TERRA_MAR" AS ambiente, count(*) AS pocos
+           "ambiente" AS ambiente, count(*) AS pocos
     FROM read_parquet('lake/anp/acervo-dados-tecnicos/adt-pocos-publicos-202*.parquet', filename = true, union_by_name = true)
     GROUP BY ALL
     ORDER BY ano_publico, ambiente

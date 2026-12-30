@@ -140,12 +140,12 @@ Produção anual de óleo diesel (m³) por refinaria nos três últimos anos com
 import duckdb
 
 duckdb.sql("""
-    SELECT REFINARIA, ANO, sum("PRODUÇÃO") AS m3
+    SELECT nome_refinaria, ano, sum("producao") AS m3
     FROM read_parquet('lake/anp/pp-abertos/pp-a-derivados-refinaria.parquet')
-    WHERE PRODUTO = 'ÓLEO DIESEL' AND ANO IN ('2023', '2024', '2025')
+    WHERE nome_produto = 'ÓLEO DIESEL' AND ano IN (2023, 2024, 2025)
     GROUP BY ALL
-    HAVING sum("PRODUÇÃO") > 0
-    ORDER BY ANO, m3 DESC
+    HAVING sum("producao") > 0
+    ORDER BY ano, m3 DESC
 """).show()
 ```
 
