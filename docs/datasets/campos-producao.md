@@ -24,6 +24,8 @@ dataset:
   unidades_de_medida:
     percentual_participacao: '% (texto, vírgula decimal)'
     numero_vertice: adimensional (ordem do vértice)
+    latitude: graus decimais (WGS84; lida de graus, minutos e segundos)
+    longitude: graus decimais (WGS84; lida de graus, minutos e segundos)
   dados_pessoais:
   - coluna: razao_social_concessionario
     categoria: razão social e CNPJ de pessoa jurídica (empresa concessionária)
@@ -63,7 +65,7 @@ Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pel
 | Partições | — |
 | Chave | — |
 | Colunas | 23 |
-| Unidades de medida | `percentual_participacao`: % (texto, vírgula decimal); `numero_vertice`: adimensional (ordem do vértice) |
+| Unidades de medida | `percentual_participacao`: % (texto, vírgula decimal); `numero_vertice`: adimensional (ordem do vértice); `latitude`: graus decimais (WGS84; lida de graus, minutos e segundos); `longitude`: graus decimais (WGS84; lida de graus, minutos e segundos) |
 | Dados pessoais | `razao_social_concessionario` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `cnpj` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `nome_operador` (nome de empresa operadora (pessoa jurídica) ou indicador de operador) |
 | Eras | 2026: layout dos quatro CSV na coleta de 2026-11-15; o metadado da ANP (criado em junho de 2026) descreve as mesmas colunas, e o fetcher só guarda a versão corrente de cada arquivo |
 | Revisado em | 2026-12-14 |
@@ -80,7 +82,7 @@ Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pel
 - **`campos-producao` (444 campos na amostra):** um campo por linha, com contrato (nome e número), rodada de origem, operador, situação e datas. Situações: `Produção` (305), `Em Devolução` (78), `Desenvolvimento` (41) e `Em devolução, licitado` (20).
 - **`campos-producao-concessionarios` (536 linhas):** um concessionário por campo, com razão social, CNPJ, participação percentual e indicador de operador (`S`/`N`). Repete os atributos do campo (nome, bacia, ambiente, estado, rodada e situação).
 - **`campos-producao-devolvidos` (150 linhas):** campos devolvidos (`Devolvido`) ou em devolução (`Em Devolução`), com o mês do último Boletim Mensal de Produção, quando há. 78 dos 150 códigos também estão em `campos-producao`.
-- **`campos-producao-vertices` (9.765 linhas):** coordenadas dos vértices dos polígonos de 460 campos (444 deles são os de `campos-producao`), em graus, minutos e segundos. Inclui áreas com nome técnico, como `AnC_Jubarte_Sudoeste`.
+- **`campos-producao-vertices` (9.765 linhas):** coordenadas dos vértices dos polígonos de 460 campos (444 deles são os de `campos-producao`), em `latitude` e `longitude` (graus decimais, lidos dos graus, minutos e segundos com dois-pontos que a fonte publica, como `-21:20:01,787`). Inclui áreas com nome técnico, como `AnC_Jubarte_Sudoeste`.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
@@ -110,8 +112,8 @@ A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 | `nome_operador` | `OPERADOR` | texto | Operador do campo: nome da empresa operadora (no arquivo de campos); na tabela de concessionários a coluna traz S para o concessionário que é o operador. | — | — |
 | `ultimo_mes_producao` | `ULTIMO_MES_PRODUCAO` | data | Último mês com produção do campo (primeiro dia do mês). | — | — |
 | `numero_vertice` | `NUM_VERTICE` | inteiro | Número do vértice do polígono do campo; cada campo tem uma linha por vértice e por concessionário. | — | — |
-| `latitude_graus_minutos_segundos` | `LATITUDE` | texto | Latitude do vértice, em graus, minutos e segundos (-21:20:01,787), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
-| `longitude_graus_minutos_segundos` | `LONGITUDE` | texto | Longitude do vértice, em graus, minutos e segundos (-39:37:22,012), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
+| `latitude` | `LATITUDE` | número | Latitude do vértice do polígono do campo, em graus decimais (WGS84; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-21:20:01,787). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. | graus | — |
+| `longitude` | `LONGITUDE` | número | Longitude do vértice do polígono do campo, em graus decimais (WGS84; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:37:22,012). Um valor fora desse formato ficaria nulo e contaria em cast_nulls. | graus | — |
 | `sigla_campo` | `SIGLA_CAMPO` | texto | Sigla do campo. | — | — |
 | `nome_contrato` | `NOME_CONTRATO` | texto | Nome do contrato (identificação curta, por exemplo BC-60). | — | — |
 | `numero_contrato` | `NUMERO_CONTRATO` | texto | Número do contrato, como a fonte publica. | — | — |
@@ -153,6 +155,22 @@ duckdb.sql("""
       ON k.codigo_campo = c.codigo_campo AND k.nome_operador = 'S'
     WHERE c.situacao_campo = 'Produção'
     ORDER BY participacao_pct DESC, c.nome_campo
+    LIMIT 10
+""").show()
+```
+
+Caixa envolvente dos vértices dos polígonos de cada campo (`latitude` e `longitude` são `float64`, em graus decimais):
+
+```python
+import duckdb
+
+duckdb.sql("""
+    SELECT codigo_campo, nome_campo, count(*) AS vertices,
+           min(latitude) AS lat_min, max(latitude) AS lat_max,
+           min(longitude) AS lon_min, max(longitude) AS lon_max
+    FROM read_parquet('lake/anp/campos-producao/campos-producao-vertices.parquet')
+    GROUP BY codigo_campo, nome_campo
+    ORDER BY vertices DESC
     LIMIT 10
 """).show()
 ```

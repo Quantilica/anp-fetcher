@@ -20,7 +20,7 @@ dataset:
     estado: convertido
     particoes: []
     chave: []
-    colunas: 129
+    colunas: 115
   unidades_de_medida:
     profundidade_topo: m (metros)
     profundidade_base: m (metros)
@@ -189,8 +189,8 @@ As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nom
 | `data_hora_inicio` | `INICIO` / `Inicio` | data e hora | Início da perfuração do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
 | `data_hora_termino` | `TERMINO` | data e hora | Término da perfuração do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
 | `data_hora_conclusao` | `CONCLUSAO` | data e hora | Conclusão do poço; a fonte grava a data com a hora em parte das linhas. | — | — |
-| `latitude_base_graus_minutos_segundos` | `LATITUDE_BASE_4C` | texto | Latitude da base do poço, em graus, minutos e segundos (-12:29:43,653), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
-| `longitude_base_graus_minutos_segundos` | `LONGITUDE_BASE_4C` | texto | Longitude da base do poço, em graus, minutos e segundos (-38:11:11,569), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' " ou espaços, não com dois-pontos. | — | — |
+| `latitude_base_graus_minutos_segundos` | `LATITUDE_BASE_4C` | texto | Latitude da base do poço, em graus, minutos e segundos com dois-pontos (-12:29:43,653), em texto, como a fonte publica. Fica texto de propósito: `latitude_base` já traz a mesma posição em graus decimais (a diferença entre as duas é de no máximo 5e-9 grau nas 852 linhas, arredondamento da fonte), e uma segunda coluna numérica repetiria a primeira. | — | — |
+| `longitude_base_graus_minutos_segundos` | `LONGITUDE_BASE_4C` | texto | Longitude da base do poço, em graus, minutos e segundos com dois-pontos (-38:11:11,569), em texto, como a fonte publica. Fica texto de propósito: `longitude_base` já traz a mesma posição em graus decimais (a diferença entre as duas é de no máximo 5e-9 grau nas 852 linhas, arredondamento da fonte), e uma segunda coluna numérica repetiria a primeira. | — | — |
 | `latitude_base` | `LATITUDE_BASE_DD` | número | Latitude da base do poço, em graus decimais. | graus | — |
 | `longitude_base` | `LONGITUDE_BASE_DD` | número | Longitude da base do poço, em graus decimais. | graus | — |
 | `datum_horizontal` | `DATUM_HORIZONTAL` | texto | Datum horizontal das coordenadas da base do poço. | — | — |

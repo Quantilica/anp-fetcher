@@ -37,6 +37,9 @@ pytestmark = pytest.mark.contrato_estrito
 
 DATASETS = converter.datasets()
 
+#: Formatos de coordenada em graus, minutos e segundos com dois-pontos.
+COORDENADAS_DP = ("dms_lat_dp", "dms_lon_dp")
+
 #: Um valor de exemplo para cada formato de data, de instante e de hora.
 EXEMPLO_DATA = {
     "dmy": "15/03/2026",
@@ -63,6 +66,8 @@ EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 #: demais seguem em 2.
 VERSAO_DO_CONTRATO = {
     "acervo-dados-tecnicos": 4,
+    "campos-producao": 3,
+    "situacao-pocos": 3,
     "blocos-contrato": 3,
     "distribuidores": 4,
     "incidentes": 3,
@@ -100,6 +105,8 @@ def _exemplo(campo: Any) -> str:
         return "texto"
     if tipo in ("int32", "int64"):
         return "7"
+    if tipo == "float64" and campo.formato in ("dms_lat_dp", "dms_lon_dp"):
+        return "-12:29:43,653"
     if tipo == "float64" or tipo.startswith("decimal"):
         return "1,25" if campo.separador_decimal == "," else "1.25"
     if tipo == "bool":
@@ -180,7 +187,9 @@ def test_contrato_valido_com_descricao_e_nomes_do_lake(dataset_id: str) -> None:
         if campo.tipo in ("float64", "int32", "int64") or campo.tipo.startswith(
             "decimal"
         ):
-            if campo.tipo in ("float64",) or campo.tipo.startswith("decimal"):
+            if campo.formato in COORDENADAS_DP:  # graus:min:seg, sem separador
+                assert campo.separador_decimal is None, campo.name
+            elif campo.tipo in ("float64",) or campo.tipo.startswith("decimal"):
                 assert campo.separador_decimal in (",", ".", "ambos"), campo.name
 
 
@@ -622,6 +631,86 @@ def test_conversor_grava_a_irma_de_texto_do_zip_da_fonte(tmp_path: Path) -> None
     assert df["data_conclusao_poco"].to_list() == [dt.date(2014, 9, 4), None]
 
 
+@pytest.mark.parametrize(
+    ("dataset_id", "lat", "lon"),
+    [
+        ("campos-producao", "latitude", "longitude"),
+        ("situacao-pocos", "latitude_base", "longitude_base"),
+    ],
+)
+def test_coordenada_com_dois_pontos_vira_graus_decimais(
+    dataset_id: str, lat: str, lon: str, tmp_path: Path
+) -> None:
+    quadro = _linhas(
+        dataset_id,
+        **{
+            lat: ["-21:20:01,787", "+00:21:46,990", "-12:29:43.653", "", "12:29:43S"],
+            lon: ["-39:37:22,012", "-35:34:04,931", "-38:11:11,569", "", "38:11:11W"],
+        },
+    )
+    campos = {f.name: f for f in contrato(dataset_id).fields}
+    assert (campos[lat].tipo, campos[lat].formato) == ("float64", "dms_lat_dp")
+    assert (campos[lon].tipo, campos[lon].formato) == ("float64", "dms_lon_dp")
+    assert (campos[lat].unidade, campos[lon].unidade) == ("graus", "graus")
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    tabela = scan_dataset(destino).collect()
+    assert tabela[lat].dtype == pl.Float64
+    esperado_lat = [
+        -(21 + 20 / 60 + 1.787 / 3600),
+        21 / 60 + 46.990 / 3600,
+        -(12 + 29 / 60 + 43.653 / 3600),
+        None,
+        -(12 + 29 / 60 + 43 / 3600),
+    ]
+    esperado_lon = [
+        -(39 + 37 / 60 + 22.012 / 3600),
+        -(35 + 34 / 60 + 4.931 / 3600),
+        -(38 + 11 / 60 + 11.569 / 3600),
+        None,
+        -(38 + 11 / 60 + 11 / 3600),
+    ]
+    for obtido, esperado in (
+        (tabela[lat].to_list(), esperado_lat),
+        (tabela[lon].to_list(), esperado_lon),
+    ):
+        assert [x is None for x in obtido] == [x is None for x in esperado]
+        assert obtido[0] == pytest.approx(esperado[0], abs=1e-9)
+        assert obtido[1] == pytest.approx(esperado[1], abs=1e-9)
+        assert obtido[2] == pytest.approx(esperado[2], abs=1e-9)
+        assert obtido[4] == pytest.approx(esperado[4], abs=1e-9)
+    assert _cast_nulls(destino) == {}
+
+
+def test_coordenada_fora_do_formato_falha_e_nao_vira_zero(tmp_path: Path) -> None:
+    quadro = _linhas(
+        "situacao-pocos", latitude_base=["-18:22:40,186", "-18°22'40\"S", "x"]
+    )
+    with pytest.raises(LakeError, match="latitude_base") as erro:
+        _escrever(tmp_path, "situacao-pocos", quadro)
+    assert "x" in str(erro.value)
+
+
+def test_campos_producao_nao_guarda_mais_graus_decimais_com_nome_de_texto() -> None:
+    nomes = [f.name for f in contrato("campos-producao").fields]
+    assert "latitude" in nomes and "longitude" in nomes
+    assert not any("graus_minutos_segundos" in n for n in nomes)
+    campo = next(f for f in contrato("campos-producao").fields if f.name == "latitude")
+    assert campo.nome_na_fonte == ("LATITUDE",)
+
+
+def test_acervo_mantem_graus_minutos_segundos_em_texto() -> None:
+    """Sem duas colunas numéricas iguais: o texto fica e o número é ``_base``."""
+    campos = {f.name: f for f in contrato("acervo-dados-tecnicos").fields}
+    for eixo in ("latitude", "longitude"):
+        dms = campos[f"{eixo}_base_graus_minutos_segundos"]
+        decimal = campos[f"{eixo}_base"]
+        assert dms.tipo == "string" and dms.formato is None
+        assert (decimal.tipo, decimal.unidade) == ("float64", "graus")
+        assert f"`{eixo}_base`" in dms.description
+        assert "repetiria" in dms.description
+        assert "dois-pontos" in dms.description
+
+
 def test_contagens_das_laminas_e_caixas_da_calha(tmp_path: Path) -> None:
     quadro = _linhas(
         "amostras-rochas-fluidos-laminas",
@@ -678,8 +767,6 @@ SEGUEM_TEXTO = [
     ("amostras-rochas-fluidos-calha", "descricao_profundidade_topo"),  # milhar: espaço
     ("amostras-rochas-fluidos-plugues", "descricao_profundidade_plugue"),  # 2,963.26
     ("acervo-dados-tecnicos", "latitude_base_graus_minutos_segundos"),  # -12:29:43,653
-    ("campos-producao", "latitude_graus_minutos_segundos"),
-    ("situacao-pocos", "latitude_base"),
     ("pmqc", "resultado_ensaio"),  # número e texto na mesma coluna
 ]
 

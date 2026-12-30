@@ -2,7 +2,7 @@
 
 [dataset]
 id = "situacao-pocos"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -110,14 +110,18 @@ descricao = "Ambiente (mar ou terra), como a fonte publica."
 [[coluna]]
 nome = "latitude_base"
 nome_na_fonte = ["Latitude_da_base"]
-tipo = "string"
-descricao = "Latitude da base do poço, em graus, minutos e segundos (-18:22:40,186), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' \" ou espaços, não com dois-pontos."
+tipo = "float64"
+formato = "dms_lat_dp"
+descricao = "Latitude da base do poço, em graus decimais (WGS84; sul negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-18:22:40,186; o norte vem com +). Um valor fora desse formato ficaria nulo e contaria em cast_nulls."
+unidade = "graus"
 
 [[coluna]]
 nome = "longitude_base"
 nome_na_fonte = ["Longitude_da_base"]
-tipo = "string"
-descricao = "Longitude da base do poço, em graus, minutos e segundos (-39:31:29,808), como a fonte publica. Fica texto: o motor lê graus, minutos e segundos com ° ' \" ou espaços, não com dois-pontos."
+tipo = "float64"
+formato = "dms_lon_dp"
+descricao = "Longitude da base do poço, em graus decimais (WGS84; oeste negativo), lida da coordenada em graus, minutos e segundos com dois-pontos que a fonte publica (-39:31:29,808). Um valor fora desse formato ficaria nulo e contaria em cast_nulls."
+unidade = "graus"
 
 [[coluna]]
 nome = "nome_uf"
