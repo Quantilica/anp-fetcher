@@ -127,14 +127,14 @@ A coluna *Arquivos* mostra as séries em que cada coluna aparece (`producao` est
 - **Zero é frequente.** 2.447 das 7.920 linhas de petróleo valem `0` (inclusive os três meses acima, 66 linhas): estados e localizações sem produção em um mês trazem a linha, com zero.
 - **Gás disponível pode ser negativo.** `pel-gn-disponivel` tem 683 linhas com valor negativo (por exemplo `-2,2737` em Bahia, mar, 2000-01), compatível com consumo, queima e reinjeção maiores que a produção, mas o metadado não descreve o cálculo.
 - **Nome da coluna de queima.** O metadado fala em `QUEIMA E PERDA`, mas o arquivo traz `queimado`; o valor soma queima e perda.
-- **Texto com vírgula decimal.** `producao` é texto (`4030`, `137599,3333`); troque a vírgula por ponto antes do cast. Os meses vêm abreviados em maiúsculas (`JAN`...), não como número.
+- **Vírgula decimal na fonte.** `producao` é `float64` (lida de `4030` e `137599,3333`). Os meses vêm abreviados em maiúsculas na fonte (`JAN`...), e o conversor os troca pelo número (`mes` é inteiro).
 - **Unidades diferentes por série.** Petróleo e LGN em m³; gás natural, queima, consumo e disponível em mil m³ (`1000m3` no nome do arquivo). Volumes de gás referem-se a 20 °C e 1 atm, segundo a planilha nacional.
 - **LGN sem localização.** `pel-lgn` não tem a coluna `localizacao` (6 colunas no lake, contra 7 nas demais séries); o LGN é separado nas UPGNs, e a ANP não o divide em terra e mar.
 - **Dados pessoais.** Não há: dados agregados por estado.
 
 ## Exemplos
 
-Produção de petróleo em 2025 por estado e localização, em milhões de m³ (a coluna é texto com vírgula decimal):
+Produção de petróleo em 2025 por estado e localização, em milhões de m³ (`producao` é `float64`, lida da vírgula decimal da fonte):
 
 ```python
 import duckdb

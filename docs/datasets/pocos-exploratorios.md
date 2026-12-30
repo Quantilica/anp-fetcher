@@ -137,7 +137,7 @@ As descrições vêm do metadado "Poços Exploratórios em Blocos" (DOCX da ANP)
 
 ## Exemplos
 
-Poços exploratórios por ano de início da perfuração, com a proporção de poços com notificação de descoberta, no retrato de 2026-07 (as datas vêm em texto, como DD/MM/AAAA):
+Poços exploratórios por ano de início da perfuração, com a proporção de poços com notificação de descoberta, no retrato de 2026-07 (as datas são `date` ou `timestamp`, lidas de `DD/MM/AAAA`):
 
 ```python
 import duckdb

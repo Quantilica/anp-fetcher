@@ -129,7 +129,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/amostras-rochas-fluidos-laterais.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`servico`, `detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. O lake guarda as tabelas de consolidação como texto.
+As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de 2015 e 2016), com os nomes variantes de cada ano mapeados para a mesma descrição. As colunas de `amostras-rochas-fluidos-depositarias` (`servico`, `detalhes`, `unidade`, `valor`, `valor_2`, `valor_3` e as de texto e de moeda) são as do esquema fixo que o conversor cria; os rótulos originais dos formulários (`SERVIÇOS`, `VALOR (R$)`, `z`...) não chegam ao lake. No lake, `data_conclusao_poco` é `date`; `quantidade_caixas` é inteiro; `profundidade` é `float64`; as demais (8) são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -150,7 +150,7 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 - **Este dataset.** `anp/amostras-rochas-fluidos-laterais` é uma variante do grupo `amostras-rochas-fluidos` (página [`amostras-rochas-fluidos`](amostras-rochas-fluidos.md)), que reúne 9 tabelas no lake: `amostras-rochas-fluidos`, `amostras-rochas-fluidos-calha`, `amostras-rochas-fluidos-celulas`, `amostras-rochas-fluidos-depositarias`, `amostras-rochas-fluidos-fluidos`, `amostras-rochas-fluidos-laminas`, `amostras-rochas-fluidos-plugues`, `amostras-rochas-fluidos-testemunhos`. O lake tem 9 arquivo(s) Parquet neste dataset, com 10 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
 - Dataset `anp/amostras-rochas-fluidos` e oito datasets finos irmãos (`-calha`, `-celulas`, `-depositarias`, `-fluidos`, `-laminas`, `-laterais`, `-plugues` e `-testemunhos`); os de consolidação são particionados por `ano`, e as DAAs de 2015 e 2016 não têm partição.
 - Um Parquet por CSV: o nome é `<arquivo do ZIP>__<csv>.parquet` (por exemplo, `arf-consolidacao-2019__consolidacao_calha_2019.parquet`); nas depositárias, um por depositária e ano (274), com a coluna `membro`.
-- As colunas das tabelas de consolidação são texto. Nas depositárias, `valor`, `valor_2` e `valor_3` são números (lidos de `R$ 118,67`, `96,60`, `1.234,56`) e o resto é texto.
+- Os tipos das tabelas de consolidação são os do contrato de cada uma (seção Variáveis). Nas depositárias, `valor`, `valor_2` e `valor_3` são `decimal(20,2)` (lidos de `R$ 118,67`, `96,60`, `1.234,56`) e o resto é texto.
 - Os cabeçalhos das depositárias mudam muito entre anos e entre empresas (cabeçalho em duas linhas, colunas sem nome, `z`). Desde a versão 2.14.0 o conversor leva todos ao mesmo esquema fixo: `servico`, `detalhes`, `unidade`, até três conjuntos `valor`/`valor_texto`/`moeda` e `membro`.
 
 ## Cuidados de uso
@@ -164,7 +164,7 @@ As descrições vêm dos metadados da ANP de cada tipo de amostra (e das DAAs de
 - **O código do poço não tem tamanho fixo.** `codigo_api_poco` tem de 9 a 13 dígitos (a maioria, 11 ou 12; `81160159500` e `081160406100` aparecem nos exemplos de 2019 como códigos de poços da mesma bacia, um sem e outro com zero à esquerda); normalize antes de ligar a outras tabelas.
 - **Colunas sem nome** nas tabelas de lâminas de 2024 (`coluna_11` e `coluna_12`) são artefatos do cabeçalho do CSV da fonte.
 - **Os formulários das depositárias têm leiautes diferentes na fonte.** O conversor os leva a um esquema só, mas as até três colunas de preço (`valor`, `valor_2`, `valor_3`) podem ter significados diferentes por empresa e ano (por exemplo, preço com e sem imposto); `membro` identifica a empresa e `valor_texto` guarda as células que não são número (`25 % valor serviços`, `na`). Para comparar preços é preciso conferir o que cada coluna de preço significa em cada formulário.
-- **Valores monetários em texto** (`R$ 901,00`, `R$ 72,21`), às vezes vazios para o serviço sem preço, e em dólares (`VALOR (USD)`) em uma tabela.
+- **Valores monetários** (`R$ 901,00`, `R$ 72,21`), às vezes vazios para o serviço sem preço, e em dólares (`VALOR (USD)`) em uma tabela: o conversor tira o `R$` e grava o número em `valor`, `valor_2` e `valor_3` (`decimal(20,2)`).
 - **Anos que faltam na tabela acima.** A consolidação de 2020 e a de 2022 existem no catálogo, mas não foram lidas; o lake desta documentação não as tem.
 - **Dados identificáveis.** Depositárias, empresas e poços; não há dados de pessoas físicas.
 

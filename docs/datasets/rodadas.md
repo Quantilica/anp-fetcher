@@ -109,7 +109,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/rodadas.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP para as três tabelas (documentos «Blocos ofertados», «Ofertas vencedoras» e «Processos de cessão de contratos»), com os nomes das colunas ajustados aos do arquivo. As colunas `data_requerimento`, `data_entrega_documentacao_completa`, `descricao_assinatura_termo_aditivo` e `quantidade_dias_prazo` do arquivo de cessões não constam do dicionário e têm descrição deduzida do nome. O lake guarda tudo como texto, inclusive valores com pontos de milhar e vírgula decimal. A coluna *Arquivos* diz em quais tabelas a coluna aparece.
+As descrições vêm dos metadados da ANP para as três tabelas (documentos «Blocos ofertados», «Ofertas vencedoras» e «Processos de cessão de contratos»), com os nomes das colunas ajustados aos do arquivo. As colunas `data_requerimento`, `data_entrega_documentacao_completa`, `descricao_assinatura_termo_aditivo` e `quantidade_dias_prazo` do arquivo de cessões não constam do dicionário e têm descrição deduzida do nome. O lake os tipa pelo contrato: datas como `date`, bônus e PEM em reais como `decimal(20,2)`, contagens como inteiro, `pontos` como `float64` e o resto como texto. A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -152,7 +152,7 @@ As descrições vêm dos metadados da ANP para as três tabelas (documentos «Bl
 
 ## Cuidados de uso
 
-- **Valores numéricos em texto.** Bônus e PEM (R$) vêm como `237.241.063,00` (pontos de milhar, vírgula decimal), PEM (UT) como `4.088`, e os percentuais de conteúdo local como `60%`. Troque os separadores antes de converter. O bônus mínimo dos blocos tem o prefixo `R$ ` nas 92 linhas da 17ª Rodada, e o conteúdo local exploratório traz o texto `Definido no edital` em 76 das 498 ofertas vencedoras.
+- **Valores numéricos com separadores na fonte.** Bônus e PEM (R$) vêm como `237.241.063,00` (pontos de milhar, vírgula decimal), PEM (UT) como `4.088`, e os percentuais de conteúdo local como `60%`. O contrato lê bônus e PEM em reais como `decimal(20,2)` e a PEM em UT como inteiro (os percentuais seguem texto). O bônus mínimo dos blocos tem o prefixo `R$ ` nas 92 linhas da 17ª Rodada, que o conversor tira; e o conteúdo local exploratório traz o texto `Definido no edital` em 76 das 498 ofertas vencedoras.
 - **Linhas vazias em `rlpgn-cessao`.** 147 das 1.294 linhas não têm nenhum campo preenchido; descarte as de `numero_processo_cessao` nulo.
 - **`nome_cedente` e `nome_cessionaria` vazios** nas 12 linhas de tipo 5 (divisão da área de concessão), que não têm cedente nem cessionária (1.135 de 1.147 preenchidos).
 - **Composição do contrato em texto de várias linhas.** `descricao_consorcio_antes_cessao` e `descricao_consorcio_apos_cessao` juntam os participantes com quebra de linha dentro do campo (por exemplo, `(*) Petróleo Brasileiro S/A 40%` e na linha seguinte o outro participante); separe antes de analisar. Os nomes de empresas variam de grafia entre linhas (`Petróleo Brasileiro S/A` nas composições e `Petróleo Brasileiro S.A. - Petrobras` em `nome_cedente`).

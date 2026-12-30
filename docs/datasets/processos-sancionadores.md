@@ -99,7 +99,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/processos-sancionadores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (documento «Processos sancionadores de exploração de petróleo e gás natural», seção Colunas), cujos nomes têm o prefixo da seção do painel («DADOS GERAIS:», «ANDAMENTO DO PROCESSO:», «RESULTADO DO PROCESSO:»); o arquivo CSV não traz esse prefixo. O lake guarda tudo como texto.
+As descrições vêm dos metadados da ANP (documento «Processos sancionadores de exploração de petróleo e gás natural», seção Colunas), cujos nomes têm o prefixo da seção do painel («DADOS GERAIS:», «ANDAMENTO DO PROCESSO:», «RESULTADO DO PROCESSO:»); o arquivo CSV não traz esse prefixo. O lake guarda `data_auto` como `date`, `valor_multa_aplicada` como `decimal(20,2)` e o resto como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -125,7 +125,7 @@ As descrições vêm dos metadados da ANP (documento «Processos sancionadores d
 - **Cada arquivo é uma fotografia, e o conjunto não acumula.** Um processo concluído some do arquivo seguinte. Para a situação atual use só a partição mais recente; para o histórico de um processo, procure o `numero_processo` nos vários meses.
 - **Linhas em branco viram dados.** O conversor mantém as linhas vazias do fim do CSV (91 de 118 em 2023-02). Descarte as linhas com `numero_processo` nulo.
 - **Espaços nos valores.** Os espaços das pontas dos nomes de coluna saem na conversão; o texto das células não é aparado (`nome_empresa` pode vir com espaço no início).
-- **Valor da multa em texto.** `R$ 65.000,00`: tire o prefixo, os pontos e troque a vírgula antes de converter. A coluna é vazia para processos sem multa aplicada.
+- **Valor da multa com `R$` na fonte.** `R$ 65.000,00`: o contrato tira o prefixo e lê `decimal(20,2)`. A coluna é vazia para processos sem multa aplicada.
 - **A situação processual não é definitiva.** A fonte avisa que os autuados têm direito ao contraditório e à ampla defesa; só o julgamento definitivo comprova a infração. Não trate uma linha como infração confirmada.
 - **`numero_df` com dois formatos** (pontos e espaços); normalize antes de ligar a outras tabelas, como a de multas.
 - **Dados identificáveis.** Há razão social e CNPJ da empresa autuada, e os campos de texto livre podem citar contratos e decisões. O campo `cnpj_cpf` admite CPF; na amostra todos têm 14 dígitos (CNPJ).
@@ -133,7 +133,7 @@ As descrições vêm dos metadados da ANP (documento «Processos sancionadores d
 
 ## Exemplos
 
-Número de processos sancionadores em trâmite e soma das multas aplicadas na fotografia de 2026-07, convertendo o texto «R$ 15.000,00» em número:
+Número de processos sancionadores em trâmite e soma das multas aplicadas na fotografia de 2026-07, somando `valor_multa_aplicada` (`decimal(20,2)`, lido de «R$ 15.000,00»):
 
 ```python
 import duckdb

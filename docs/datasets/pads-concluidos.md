@@ -97,7 +97,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/pads-concluidos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (documento «PADs concluídos na fase de exploração», seção Colunas). O lake guarda tudo como texto.
+As descrições vêm dos metadados da ANP (documento «PADs concluídos na fase de exploração», seção Colunas). O lake guarda `data_hora_inicio_efetivo` e `data_hora_termino_efetivo` como `timestamp`, `declarou_comercialidade` como lógico e o resto como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|

@@ -23,27 +23,27 @@ dataset:
     colunas: 27
   unidades_de_medida:
     ano: ano civil (AAAA)
-    valor_investimento_reais: R$ (reais; texto, ponto de milhar e vírgula decimal)
-    valor_investimento_dolares: US$ (dólares; texto, ponto de milhar e vírgula decimal)
-    quantidade_atividade: 'depende de `unidade_atividade`: unidade, km ou km² (texto, vírgula decimal)'
-    percentual_injecao_total: '% (texto, vírgula decimal)'
-    percentual_injecao_sem_co2: '% (texto, vírgula decimal)'
-    volume_petroleo: m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_petroleo: m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_gas: mil m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_gas: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_gas_sem_co2: mil m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_gas_sem_co2: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_petroleo_equivalente: m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_petroleo_equivalente: m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_injecao_agua: m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_injecao_agua: m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_injecao_gas: mil m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_injecao_gas: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_injecao_gas_sem_co2: mil m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_injecao_gas_sem_co2: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
-    volume_queima: mil m³ (texto, ponto de milhar e vírgula decimal)
-    vazao_queima: mil m³ por dia (texto, ponto de milhar e vírgula decimal)
+    valor_investimento_reais: R$ (reais)
+    valor_investimento_dolares: US$ (dólares)
+    quantidade_atividade: 'depende de `unidade_atividade`: unidade, km ou km²'
+    percentual_injecao_total: '%'
+    percentual_injecao_sem_co2: '%'
+    volume_petroleo: m³
+    vazao_petroleo: m³ por dia
+    volume_gas: mil m³
+    vazao_gas: mil m³ por dia
+    volume_gas_sem_co2: mil m³
+    vazao_gas_sem_co2: mil m³ por dia
+    volume_petroleo_equivalente: m³
+    vazao_petroleo_equivalente: m³ por dia
+    volume_injecao_agua: m³
+    vazao_injecao_agua: m³ por dia
+    volume_injecao_gas: mil m³
+    vazao_injecao_gas: mil m³ por dia
+    volume_injecao_gas_sem_co2: mil m³
+    vazao_injecao_gas_sem_co2: mil m³ por dia
+    volume_queima: mil m³
+    vazao_queima: mil m³ por dia
   dados_pessoais: nenhum
   eras:
   - desde: '2024'
@@ -79,7 +79,7 @@ Quatro arquivos da fase de desenvolvimento e produção da ANP com as previsões
 | Partições | — |
 | Chave | — |
 | Colunas | 27 |
-| Unidades de medida | `ano`: ano civil (AAAA); `valor_investimento_reais`: R$ (reais; texto, ponto de milhar e vírgula decimal); `valor_investimento_dolares`: US$ (dólares; texto, ponto de milhar e vírgula decimal); `quantidade_atividade`: depende de `unidade_atividade`: unidade, km ou km² (texto, vírgula decimal); `percentual_injecao_total`: % (texto, vírgula decimal); `percentual_injecao_sem_co2`: % (texto, vírgula decimal); `volume_petroleo`: m³ (texto, ponto de milhar e vírgula decimal); `vazao_petroleo`: m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_gas`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_gas`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_gas_sem_co2`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_gas_sem_co2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_petroleo_equivalente`: m³ (texto, ponto de milhar e vírgula decimal); `vazao_petroleo_equivalente`: m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_injecao_agua`: m³ (texto, ponto de milhar e vírgula decimal); `vazao_injecao_agua`: m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_injecao_gas`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_injecao_gas`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_injecao_gas_sem_co2`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_injecao_gas_sem_co2`: mil m³ por dia (texto, ponto de milhar e vírgula decimal); `volume_queima`: mil m³ (texto, ponto de milhar e vírgula decimal); `vazao_queima`: mil m³ por dia (texto, ponto de milhar e vírgula decimal) |
+| Unidades de medida | `ano`: ano civil (AAAA); `valor_investimento_reais`: R$ (reais); `valor_investimento_dolares`: US$ (dólares); `quantidade_atividade`: depende de `unidade_atividade`: unidade, km ou km²; `percentual_injecao_total`: %; `percentual_injecao_sem_co2`: %; `volume_petroleo`: m³; `vazao_petroleo`: m³ por dia; `volume_gas`: mil m³; `vazao_gas`: mil m³ por dia; `volume_gas_sem_co2`: mil m³; `vazao_gas_sem_co2`: mil m³ por dia; `volume_petroleo_equivalente`: m³; `vazao_petroleo_equivalente`: m³ por dia; `volume_injecao_agua`: m³; `vazao_injecao_agua`: m³ por dia; `volume_injecao_gas`: mil m³; `vazao_injecao_gas`: mil m³ por dia; `volume_injecao_gas_sem_co2`: mil m³; `vazao_injecao_gas_sem_co2`: mil m³ por dia; `volume_queima`: mil m³; `vazao_queima`: mil m³ por dia |
 | Dados pessoais | nenhum |
 | Eras | 2024: a previsão de investimento por bacia e por atividade foi divulgada em um único arquivo, depois desdobrado em três (a página da ANP não informa a data da mudança); esse arquivo antigo não está no catálogo do fetcher; 2026: os quatro arquivos atuais e seus metadados foram criados em junho de 2026, com a previsão 2025-2029 coletada em 2026-11-15 |
 | Revisado em | 2026-12-14 |
@@ -104,7 +104,7 @@ Quatro arquivos da fase de desenvolvimento e produção da ANP com as previsões
 
 O Parquet é tipado pelo contrato de colunas (`contratos/previsao-pat-pap.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados `.docx` da ANP de cada arquivo ("Atividades por Bacia", "Investimentos por Bacia", "Investimentos por Atividades" e "Previsão de Produção"); os valores observados vêm da amostra do lake (2026-11-15), que cobre os quatro arquivos inteiros. O metadado dá os valores como número, mas o lake os guarda como texto.
+As descrições vêm dos metadados `.docx` da ANP de cada arquivo ("Atividades por Bacia", "Investimentos por Bacia", "Investimentos por Atividades" e "Previsão de Produção"); os valores observados vêm da amostra do lake (2026-11-15), que cobre os quatro arquivos inteiros. O metadado dá os valores como número, e o lake os guarda assim (`float64` e `decimal(20,2)`).
 A coluna *Arquivos* diz em quais arquivos a coluna aparece.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
@@ -144,7 +144,7 @@ A coluna *Arquivos* diz em quais arquivos a coluna aparece.
 
 ## Cuidados de uso
 
-- **Números em texto.** Quantidades, volumes, vazões, percentuais e valores vêm como `1.045,68` ou `7.243.187.751,60`; tire o ponto de milhar, troque a vírgula por ponto e converta (`replace(replace(col, '.', ''), ',', '.')::DOUBLE`).
+- **Números com ponto de milhar e vírgula decimal na fonte.** Quantidades, volumes, vazões e percentuais vêm como `1.045,68` e valores como `7.243.187.751,60`; o contrato os lê como `float64` e `decimal(20,2)`, sem `replace` nem cast.
 - **Unidades diferentes.** Petróleo e petróleo equivalente em m³; gás, gás sem CO2, injeção de gás e queima em mil m³; vazões em m³/dia ou mil m³/dia; não some petróleo e gás sem converter. O petróleo equivalente é uma conversão da própria fonte; a regra de conversão não é informada nos metadados.
 - **Nome de coluna com erro.** O CSV traz `vazao_injecao_gas_sem_co2`; o metadado da ANP grafa `VAZÃO INJEÇÃO GÁS SEM CO2`. O lake preserva a grafia do CSV.
 - **Empilhar mistura tabelas.** Ler os quatro Parquet com `union_by_name` deixa nulos nas colunas dos outros arquivos (por exemplo, `nome_bacia` e `ambiente` nulos no investimento por atividade). Leia cada arquivo separadamente ou una por (`nome_bacia`, `ambiente`, `ano`).
@@ -156,7 +156,7 @@ A coluna *Arquivos* diz em quais arquivos a coluna aparece.
 
 ## Exemplos
 
-Produção de petróleo e investimento previstos para 2027, por bacia (liga os dois arquivos pela chave e converte os textos em número):
+Produção de petróleo e investimento previstos para 2027, por bacia (liga os dois arquivos pela chave):
 
 ```python
 import duckdb

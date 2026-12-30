@@ -245,7 +245,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/fiscalizacao-conteudo-local.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (PDFs «Metadados Fiscalização de Conteúdo Local»), com os nomes das colunas ajustados aos do arquivo. Os itens de conteúdo local são descritos genericamente na fonte («percentual de compromisso de conteúdo local ofertado» e «percentual de conteúdo local efetivamente realizado»); o item de cada coluna vem do nome. O lake guarda tudo como texto, inclusive percentuais (`60,00%`), valores em reais (`R$ 858.400,70`) e datas (`dd/mm/aaaa`). A coluna *Arquivos* diz em quais tabelas a coluna aparece (a lista é cortada em três nomes).
+As descrições vêm dos metadados da ANP (PDFs «Metadados Fiscalização de Conteúdo Local»), com os nomes das colunas ajustados aos do arquivo. Os itens de conteúdo local são descritos genericamente na fonte («percentual de compromisso de conteúdo local ofertado» e «percentual de conteúdo local efetivamente realizado»); o item de cada coluna vem do nome. O lake guarda os percentuais (`60,00%`) como texto, os valores de multa em reais (`R$ 858.400,70`) como `decimal(20,2)` e as datas (`dd/mm/aaaa`) como `date`. A coluna *Arquivos* diz em quais tabelas a coluna aparece (a lista é cortada em três nomes).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -423,7 +423,7 @@ As descrições vêm dos metadados da ANP (PDFs «Metadados Fiscalização de Co
 ## Cuidados de uso
 
 - **Colunas de nome variável.** O mesmo campo muda de grafia entre arquivos (`data_declaracao_comercialidade`, `data_declaracao_comercialidade`, `data_declaracao_comercialidade`; `Compromisso CL` e `Realizado CL`/`CL Realizado`); para empilhar tabelas, normalize os nomes (tire os dois-pontos; os espaços das pontas e os repetidos no meio já saem na conversão, e as grafias `Realizado  CL - Total na Etapa de Desenvolvimento` (r7) e `Realizado CL -  Total na Etapa de Desenvolvimento` (r1-r4) viram a mesma coluna, `realizado_cl_total_na_etapa_de_desenvolvimento`).
-- **Texto em vez de número.** Percentuais vêm como `60,00%` e valores como `R$ 858.400,70`; `*` e `N/A` marcam itens e campos que não se aplicam. Trate-os antes de converter.
+- **Percentuais ficam texto.** Os percentuais vêm como `60,00%` e seguem texto, assim como `*` e `N/A`, que marcam itens e campos que não se aplicam; trate-os antes de converter. Os valores de multa (`R$ 858.400,70`) são `decimal(20,2)` e as datas (`dd/mm/aaaa`), `date`.
 - **`*` não é zero.** `*` indica que o item não tem compromisso ou não se aplica; `0,00%` é um valor real (por exemplo, `realizado_cl_brocas` 0,00%).
 - **Compromisso e realizado.** O compromisso é o percentual ofertado após a neutralização dos pesos da Resolução ANP nº 20/2016; compare com o realizado só para o mesmo item.
 - **Cobertura temporal.** Os metadados dizem «atualizado até 12/2022»; processos posteriores não estão neste conjunto.

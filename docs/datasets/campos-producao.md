@@ -22,7 +22,7 @@ dataset:
     chave: []
     colunas: 23
   unidades_de_medida:
-    percentual_participacao: '% (texto, vírgula decimal)'
+    percentual_participacao: '%'
     numero_vertice: adimensional (ordem do vértice)
     latitude: graus decimais (WGS84; lida de graus, minutos e segundos)
     longitude: graus decimais (WGS84; lida de graus, minutos e segundos)
@@ -65,7 +65,7 @@ Quatro tabelas cadastrais da fase de desenvolvimento e produção publicadas pel
 | Partições | — |
 | Chave | — |
 | Colunas | 23 |
-| Unidades de medida | `percentual_participacao`: % (texto, vírgula decimal); `numero_vertice`: adimensional (ordem do vértice); `latitude`: graus decimais (WGS84; lida de graus, minutos e segundos); `longitude`: graus decimais (WGS84; lida de graus, minutos e segundos) |
+| Unidades de medida | `percentual_participacao`: %; `numero_vertice`: adimensional (ordem do vértice); `latitude`: graus decimais (WGS84; lida de graus, minutos e segundos); `longitude`: graus decimais (WGS84; lida de graus, minutos e segundos) |
 | Dados pessoais | `razao_social_concessionario` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `cnpj` (razão social e CNPJ de pessoa jurídica (empresa concessionária)); `nome_operador` (nome de empresa operadora (pessoa jurídica) ou indicador de operador) |
 | Eras | 2026: layout dos quatro CSV na coleta de 2026-11-15; o metadado da ANP (criado em junho de 2026) descreve as mesmas colunas, e o fetcher só guarda a versão corrente de cada arquivo |
 | Revisado em | 2026-12-14 |
@@ -134,15 +134,15 @@ A coluna *Arquivos* diz em quais tabelas a coluna aparece.
 - **`nome_uf` vazio.** Aparece vazio em 3 campos de `campos-producao` e em 3 linhas de concessionários da amostra (campos em terra novos, como `URUBU-REI LESTE`).
 - **`ano_termino_producao` é só o ano.** O metadado fala em "data da previsão de término", mas os valores vão de 2006 a 2072, sem dia e mês; `data_termino_fase` e as demais datas vêm como `DD/MM/AAAA`. Todas são texto: converta com `strptime`.
 - **Grafias diferentes entre tabelas.** `ambiente` é `Mar`/`Terra` em campos e concessionários e `MAR`/`TERRA` em devolvidos e vértices; padronize com `upper()` antes de juntar. Os nomes de campo se repetem (429 nomes para 444 códigos): ligue as tabelas por `codigo_campo`, nunca por `nome_campo`.
-- **Campos devolvidos sem produção informada.** `ultimo_mes_producao` está vazio em 51 dos 150 devolvidos; ao ordenar como texto, `01/1984` vem antes de `09/1960`, então converta antes de calcular mínimos e máximos.
-- **Participação em texto.** `percentual_participacao` vem como `05,00`, com vírgula decimal. A soma por campo não foi conferida contra 100.
+- **Campos devolvidos sem produção informada.** `ultimo_mes_producao` está nulo em 51 dos 150 devolvidos; a coluna é `date` (a fonte escreve `MM/AAAA`, e o lake grava o primeiro dia do mês), então mínimos e máximos já saem na ordem do calendário.
+- **Participação com vírgula decimal na fonte.** `percentual_participacao` vem como `05,00` e é `float64`. A soma por campo não foi conferida contra 100.
 - **Operador em vértices.** `nome_operador` está vazio em parte dos vértices (146 de 9.765), em geral de áreas com nome técnico (`AnC_...`) ou campos sem operador cadastrado.
 - **Unicidade (conferida na amostra).** `codigo_campo` é único em `campos-producao` e em `campos-producao-devolvidos`; `(CODIGO_CAMPO, CNPJ)` é único nos concessionários e `(CODIGO_CAMPO, NUM_VERTICE)` nos vértices. Por serem quatro tabelas, a chave do dataset fica vazia.
 - **Dados pessoais.** Razão social e CNPJ de empresas concessionárias são dados de pessoas jurídicas, públicos; não há pessoa física.
 
 ## Exemplos
 
-Participação do operador em cada campo em produção, ligando o cadastro aos concessionários (a participação vem em texto, com vírgula decimal):
+Participação do operador em cada campo em produção, ligando o cadastro aos concessionários (a participação é `float64`, lida da vírgula decimal da fonte):
 
 ```python
 import duckdb

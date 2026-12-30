@@ -92,7 +92,7 @@ Séries mensais do comércio exterior brasileiro de petróleo, gás natural, der
 
 O Parquet é tipado pelo contrato de colunas (`contratos/ie-abertos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são texto; `mes` vem abreviado (`JAN` a `DEZ`). Os volumes e valores são decimais (a vírgula decimal do CSV é convertida).
+As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são inteiros (o `mes` vem abreviado na fonte, `JAN` a `DEZ`, e o conversor o troca pelo número). Os volumes e valores são `float64` (a vírgula decimal do CSV é convertida).
 `volume_importado` e `valor_dispendio` existem só no arquivo de gás natural; as outras colunas numéricas, só nos outros três arquivos (por isso ficam vazias nas linhas do arquivo que não as usa).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |

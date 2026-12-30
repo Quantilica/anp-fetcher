@@ -106,7 +106,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/blocos-contrato.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm dos metadados da ANP (documento «Blocos sob contrato», seção Colunas); onde o nome da coluna do arquivo difere do nome do dicionário, vale a descrição do dicionário para o campo correspondente. A descrição de `regime_contratual`, ausente deste dicionário, vem dos dicionários dos demais conjuntos da fase de exploração (PADs e declarações de comercialidade).
-O dicionário define o tipo como texto, data, número inteiro e número decimal, mas o lake guarda tudo como texto.
+O dicionário define o tipo como texto, data, número inteiro e número decimal, e o lake o segue: as datas são `date`, os números são `float64` ou inteiros, `possui_pad` é lógico e o resto é texto (tipos na tabela abaixo).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -143,7 +143,7 @@ O dicionário define o tipo como texto, data, número inteiro e número decimal,
 
 - **Empilhar meses duplica linhas.** Cada arquivo repete o estado completo do mês; para a situação atual use só a partição `ano`/`mes` mais recente, e para uma série compare os meses entre si. Não some linhas de meses diferentes.
 - **Linhas de rodapé e linhas vazias viram dados.** Os arquivos do painel trazem, depois dos dados, uma linha em branco e uma linha de texto com os filtros do painel (por exemplo, «Nenhum filtro aplicado» ou «Filtros aplicados: ...»), que o conversor grava como duas linhas quase totalmente nulas, uma delas com o texto na primeira coluna. Na amostra, os rodapés estão nos arquivos de 2023-04, 2023-05, 2024-02 e 2024-12 e não estão nos de 2025-10 e 2026-07. Descarte as linhas em que a coluna de identificação seja nula ou comece por «Filtro»/«Nenhum filtro».
-- **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). Normalize antes de converter para data.
+- **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). O contrato lê as grafias declaradas e grava `date`; o que não casa fica nulo e conta em `cast_nulls`.
 - **Colunas entram e saem com o tempo** (ver as eras); ao empilhar meses use `union_by_name` e espere nulos nas colunas novas.
 - **`regime_contratual` com valores que não são regime.** Nos arquivos de 2024-12 e 2025-10 da amostra, 181 e 184 linhas trazem `OP4_BE` (nome do ciclo de oferta permanente, o mesmo valor de `nome_rodada`) e uma traz `OPartilha`, em vez de Concessão ou Partilha; o defeito está no CSV da fonte (conferido no arquivo bruto de 2024-12). Em 2026-07 só restam `Concessão`, `Partilha` e `OPartilha`.
 - **Nomes de coluna diferentes do dicionário.** O arquivo traz `data_assinatura_contrato` e `quantidade_pocos_perfurados`, e o dicionário escreve `DATA DA ASSINATURA CONTRATO` e `QTD DE POÇOS PERFURADOS`.

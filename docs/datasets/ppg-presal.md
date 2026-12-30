@@ -172,12 +172,12 @@ As descrições das colunas por poço vêm do metadado "Dados de Produção por 
 
 - **Este dataset.** `anp/ppg-presal` é uma variante do grupo `ppg` (página [`ppg`](ppg.md)), que reúne 3 tabelas no lake: `ppg`, `ppg-historico`. O lake tem 62 arquivo(s) Parquet neste dataset, com 91 colunas; as seções Origem e coleta, Conteúdo e Cuidados de uso valem para o grupo todo.
 - Datasets `anp/ppg` (`ano=<ano>/producao-poco_<ano>__<ano>_producao_<ambiente>.parquet` e `ano=<ano>/producao-campo_<ano>.parquet`), `anp/ppg-presal` (`ano=<ano>/producao-poco_<ano>__<ano>_producao_presal.parquet`) e `anp/ppg-historico` (sem partição: `producao-petroleo-m3.parquet`, `producao-petroleo-b.parquet` e `producao-gas-natural-m3.parquet`).
-- Os valores são texto nas tabelas por poço e por campo e `decimal` nas séries nacionais (`ANO <aaaa>` e a variação). A coluna `ambiente` (`mar`, `terra`, `presal`) é acrescentada pelo conversor a partir do nome do XLSX dentro do ZIP.
+- Os valores são `float64` nas tabelas por poço e por campo e nas séries nacionais (`ANO <aaaa>` e a variação). A coluna `ambiente` (`mar`, `terra`, `presal`) é acrescentada pelo conversor a partir do nome do XLSX dentro do ZIP.
 
 ## Cuidados de uso
 
 - **Três famílias, três esquemas.** As séries nacionais são largas (uma coluna por ano) e empilham blocos de tabelas e de unidades diferentes na mesma tabela; sempre filtre por `tabela` e remova `Total do Ano` antes de somar meses. Poços e campos são longos (uma linha por poço ou campo e mês).
-- **Ponto decimal, não vírgula.** Nas planilhas por poço e por campo os números vêm em texto com ponto decimal (`811.3496`, em 101.172 das 132.668 linhas de petróleo de 2017 da amostra), ao contrário dos CSV de `producao-poco-abertos` (vírgula e ponto de milhar).
+- **Ponto decimal, não vírgula.** Nas planilhas por poço e por campo os números vêm com ponto decimal (`811.3496`, em 101.172 das 132.668 linhas de petróleo de 2017 da amostra), ao contrário dos CSV de `producao-poco-abertos` (vírgula e ponto de milhar).
 - **Unidade muda entre as eras de campo.** Em 2009, petróleo em bbl/dia e gás total em Mm³/dia (valores diários); em 2016, `OLEO_M3`, `CONDENSADO_M3`, `GAS_*_M3` e `AGUA_M3` em m³, sem dizer se o período é mês ou dia, e sem dizer a unidade do gás. Não compare as duas eras diretamente.
 - **Mais de uma linha por poço e mês.** Em 2017, terra tem 132.668 linhas e 130.465 pares `(Nome Poço ANP, Período)` distintos; a chave do dataset fica vazia.
 - **Pré-sal é subconjunto de mar.** `ppg-presal` repete poços que também estão no XLSX de mar; não some os dois.

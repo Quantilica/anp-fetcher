@@ -131,7 +131,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/distribuidores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm dos três documentos de metadados da ANP (2021) e, quando o arquivo atual difere do metadado, dos valores observados na amostra. Os nomes das colunas do lake são os do cabeçalho de cada arquivo (`distribuidores-cessao-espaco` em maiúsculas e com grau `N°`; as demais com acento e espaços).
-Todas as colunas são texto. As siglas dos produtos do contrato (EAC, EHC, GAV, QAV) não são expandidas nos metadados; a expansão registrada é a dedução a partir da sigla.
+As colunas de volume são `float64`, `data_termino_contrato` e as outras duas datas são `date` e o resto é texto. As siglas dos produtos do contrato (EAC, EHC, GAV, QAV) não são expandidas nos metadados; a expansão registrada é a dedução a partir da sigla.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -185,7 +185,7 @@ Todas as colunas são texto. As siglas dos produtos do contrato (EAC, EHC, GAV, 
 
 ## No lake
 
-- Dataset `anp/distribuidores`, sem partições: três Parquet, `distribuidores-filiais.parquet`, `distribuidores-cessao-espaco.parquet` e `distribuidores-inutilizadores-glp.parquet`, cada um com as colunas do respectivo CSV, todas como texto.
+- Dataset `anp/distribuidores`, sem partições: três Parquet, `distribuidores-filiais.parquet`, `distribuidores-cessao-espaco.parquet` e `distribuidores-inutilizadores-glp.parquet`, cada um com as colunas do respectivo CSV (volumes `float64`, datas `date`, o resto texto).
 - O conversor pula as quatro linhas de cabeçalho institucional dos arquivos de distribuidores e de inutilizadores e lê os acentos corretamente (os CSV não estão em UTF-8).
 
 ## Cuidados de uso

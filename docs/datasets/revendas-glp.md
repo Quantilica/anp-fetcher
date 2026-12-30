@@ -96,7 +96,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/revendas-glp.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm do documento de metadados da ANP (PDF em imagem, 13 colunas) e dos valores observados; os nomes das colunas do lake são os do cabeçalho do arquivo, em maiúsculas e sem espaços (o metadado "Código SIMP" é `codigo_isimp`). O metadado chama `classe` de "Classe de Armazenamento" e `nome_distribuidora` de "Distribuidora".
-Todas as colunas são texto.
+`data_publicacao` e `data_vinculacao` são `date` e as demais colunas são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Todas as colunas são texto.
 
 ## No lake
 
-- Dataset `anp/revendas-glp`, sem partições: um Parquet, `revendas-glp.parquet`, com as 14 colunas do CSV, todas como texto.
+- Dataset `anp/revendas-glp`, sem partições: um Parquet, `revendas-glp.parquet`, com as 14 colunas do CSV (duas `date`, o resto texto).
 - Um novo download substitui o retrato anterior no bruto; o lake não guarda histórico de revendas que saíram do cadastro.
 
 ## Cuidados de uso

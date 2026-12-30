@@ -100,7 +100,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/fiscalizacao.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-Os metadados da ANP para este conjunto não trazem dicionário de colunas; as descrições abaixo são deduzidas do nome e dos valores observados. As duas planilhas têm as mesmas 11 colunas, com os mesmos nomes. `data_documento_fiscalizacao` vem como data e `numero_documento` como inteiro; as demais colunas são texto.
+Os metadados da ANP para este conjunto não trazem dicionário de colunas; as descrições abaixo são deduzidas do nome e dos valores observados. As duas planilhas têm as mesmas 11 colunas, com os mesmos nomes. `data_documento_fiscalizacao` vem como data e `numero_documento` como texto (é identificador, e a fonte usa valores negativos como marcador); as demais colunas são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -119,7 +119,7 @@ Os metadados da ANP para este conjunto não trazem dicionário de colunas; as de
 ## No lake
 
 - Dataset `anp/fiscalizacao`, sem partições; um Parquet por planilha, `fisc-1998-2018.parquet` e `fisc-2019.parquet`.
-- `data_documento_fiscalizacao` é gravada como data (a planilha tem células de data) e `numero_documento`, como inteiro; as demais colunas são texto. O CNPJ/CPF fica como texto de dígitos, sem formatação.
+- `data_documento_fiscalizacao` é gravada como data (a planilha tem células de data) e `numero_documento`, como texto (é identificador); as demais colunas são texto. O CNPJ/CPF fica como texto de dígitos, sem formatação.
 
 ## Cuidados de uso
 

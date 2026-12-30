@@ -122,7 +122,7 @@ Vinte e três arquivos CSV da ANP sobre as vendas de derivados de petróleo e et
 O Parquet é tipado pelo contrato de colunas (`contratos/vdpb-abertos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm dos metadados da ANP. O mesmo nome de coluna pode ter unidade ou formato diferente entre arquivos (veja a coluna Arquivos): `vendas` sobretudo, e `nome_grande_regiao` (`REGIÃO NORTE` nos mensais e municipais; `Região Norte` nos históricos).
-`ano`, `mes`, `codigo_municipio_ibge` e os nomes são texto; os volumes são decimais. Os metadados do GLP municipal citam uma coluna `TOTAL` que não existe no arquivo.
+`ano` e `mes` são inteiros, `competencia` é `date`, os volumes são `float64`, e `codigo_municipio_ibge` e os nomes são texto. Os metadados do GLP municipal citam uma coluna `TOTAL` que não existe no arquivo.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|

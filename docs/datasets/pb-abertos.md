@@ -87,7 +87,7 @@ Três arquivos CSV da ANP com a produção de biocombustíveis em m³: biodiesel
 
 O Parquet é tipado pelo contrato de colunas (`contratos/pb-abertos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são texto; `producao` é decimal (a vírgula decimal é convertida).
+As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são inteiros; `producao` é `float64` (a vírgula decimal é convertida).
 As colunas `nome_uf`, `nome_produtor` e `nome_produto` não existem no arquivo de biodiesel de 2024 em diante (veja a coluna Arquivos).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |

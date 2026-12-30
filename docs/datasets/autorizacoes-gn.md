@@ -89,7 +89,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/autorizacoes-gn.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm do documento de metadados da ANP (22/04/2025). Os nomes das colunas do lake são os do cabeçalho do CSV. A fonte traz os números como texto com casa decimal (`57.0`, `213.0`) e todas as colunas ficam como texto no lake.
+As descrições vêm do documento de metadados da ANP (22/04/2025). Os nomes das colunas do lake são os do cabeçalho do CSV. A fonte traz os números como texto com casa decimal (`57.0`, `213.0`); o lake os lê: `extensao`, `diametro` e `capacidade` são `float64`, `data_outorga` e `data_publicacao_dou` são `date` e as demais colunas (inclusive `numero_ato`) ficam texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -110,7 +110,7 @@ As descrições vêm do documento de metadados da ANP (22/04/2025). Os nomes das
 
 ## No lake
 
-- Dataset `anp/autorizacoes-gn`, sem partições: um Parquet, `autorizacoes-gn-csv.parquet`, com as 14 colunas do CSV, todas como texto.
+- Dataset `anp/autorizacoes-gn`, sem partições: um Parquet, `autorizacoes-gn-csv.parquet`, com as 14 colunas do CSV (três `float64`, duas `date` e nove texto).
 - O arquivo `.xlsx` da mesma página (mesmo conteúdo) não gera Parquet; o lake guarda só a versão CSV.
 
 ## Cuidados de uso
@@ -120,7 +120,7 @@ As descrições vêm do documento de metadados da ANP (22/04/2025). Os nomes das
 - **`numero_ato` não é único.** A numeração reinicia a cada ano e um mesmo ato aparece em várias linhas (uma por instalação); combine o número com o ano da outorga e a empresa.
 - **Nomes de empresa inconsistentes.** A TAG aparece em nove grafias, algumas com nota (`( Incorporou Transportadora Capixaba de Gás S.A – TCG )`); normalize antes de agrupar.
 - **Texto livre em `nome_instalacao`, `tipo_instalacao` e `nome_trecho`.** Há 130 tipos de instalação distintos, descrições com typos (`Aautorizada a operar ...`) e três linhas sem `nome_instalacao`.
-- **Colunas numéricas são texto.** `extensao`, `diametro`, `capacidade` e `numero_ato` têm formato `213.0`; converta com `try_cast`. As datas são texto `dd/mm/aaaa`, todas válidas na amostra.
+- **Números com casa decimal na fonte.** `extensao`, `diametro` e `capacidade` vêm como `213.0` e são `float64`; `numero_ato` também vem assim e fica texto (é identificador). As datas vêm como `dd/mm/aaaa` e são `date`, todas válidas na amostra.
 - **Dados pessoais.** Só há razões sociais de empresas autorizadas.
 
 ## Exemplos

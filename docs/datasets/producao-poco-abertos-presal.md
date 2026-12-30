@@ -118,7 +118,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/producao-poco-abertos-presal.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm do metadado "Dados de Produção por Poço" (PDF da ANP, atualizado em 11/3/2026, que traz também o nome antigo e o atual de cada coluna). O metadado dá `numero_contrato` como texto, o período como `AAAA/MM` e os percentuais como número; no lake tudo é texto.
+As descrições vêm do metadado "Dados de Produção por Poço" (PDF da ANP, atualizado em 11/3/2026, que traz também o nome antigo e o atual de cada coluna). O metadado dá `numero_contrato` como texto, o período como `AAAA/MM` e os percentuais como número; no lake `competencia` e `competencia_carga` são `date`; `data_hora_atualizacao` é `timestamp`; `quantidade_horas_producao` é inteiro; 32 colunas são `float64`; as demais (16) são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -183,8 +183,8 @@ As descrições vêm do metadado "Dados de Produção por Poço" (PDF da ANP, at
 
 ## Cuidados de uso
 
-- **Ponto de milhar e vírgula decimal.** Valores como `2.373,8445` aparecem em 3.269 das 9.672 linhas de mar de 2008 da amostra e nos arquivos mensais; troque o ponto por vazio e a vírgula por ponto antes do cast (`replace(replace(x, '.', ''), ',', '.')`). Nos ZIP do `ppg` o decimal é ponto, sem milhar.
-- **Percentuais de destilados e cortes em texto.** `Fração de Destilados * Volume` vem como `34.8%` (ponto decimal e `%`) e `Corte` como `< 290ºC`, `290ºC a 380ºC`; o valor `%` sozinho e `< ºC` aparecem quando o dado falta. A composição do gás (`% em Volumes ...`) usa vírgula, sem o `%`.
+- **Ponto de milhar e vírgula decimal.** Valores como `2.373,8445` aparecem em 3.269 das 9.672 linhas de mar de 2008 da amostra e nos arquivos mensais; o contrato lê esses valores como `float64`, sem `replace` nem cast. Nos ZIP do `ppg` o decimal é ponto, sem milhar.
+- **Percentuais de destilados e cortes.** `Fração de Destilados * Volume` vem como `34.8%` (ponto decimal e `%`): o contrato tira o `%` e lê `float64` (o `%` sozinho, que aparece quando o dado falta, fica nulo); `Corte` fica texto (`< 290ºC`, `290ºC a 380ºC`; `< ºC` quando o dado falta). A composição do gás (`% em Volumes ...`) usa vírgula, sem o `%`.
 - **Pré-sal é subconjunto de mar.** Não some o dataset `-presal` com o de mar.
 - **Mais de uma linha por poço e mês.** Em janeiro de 2023, `(Nome Poço ANP, Período)` repete (5.909 pares distintos em 6.310 linhas, e 5.951 com a instalação), então a chave do dataset fica vazia e a soma por poço precisa ser confrontada com os totais da ANP.
 - **Instalação vazia em parte das linhas.** `nome_instalacao_destino` e `tipo_instalacao` têm lacunas (260 linhas de janeiro de 2023 sem `tipo_instalacao`) e não existem no ZIP de 2008 da amostra; `tipo_instalacao` assume `UEP` e `INSTALACAO EMB/DESEMB` em 2023, sem o termo `EMB/DESEMB` explicado no metadado.

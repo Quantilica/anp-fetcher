@@ -22,11 +22,11 @@ dataset:
     chave: []
     colunas: 26
   unidades_de_medida:
-    latitude: graus decimais (texto, ponto decimal)
-    longitude: graus decimais (texto, ponto decimal)
-    volume: unidade não informada pela fonte (texto, vírgula decimal)
-    quantidade_feridos_graves: pessoas (inteiro em texto)
-    quantidade_fatalidades: pessoas (inteiro em texto)
+    latitude: graus decimais
+    longitude: graus decimais
+    volume: unidade não informada pela fonte
+    quantidade_feridos_graves: pessoas (inteiro)
+    quantidade_fatalidades: pessoas (inteiro)
   dados_pessoais:
   - coluna: nome_empresa
     categoria: razão social e CNPJ de empresa (pessoa jurídica) que comunicou o incidente
@@ -68,7 +68,7 @@ A ANP recebe a Comunicação Inicial dos incidentes das atividades de exploraç�
 | Partições | — |
 | Chave | — |
 | Colunas | 26 |
-| Unidades de medida | `latitude`: graus decimais (texto, ponto decimal); `longitude`: graus decimais (texto, ponto decimal); `volume`: unidade não informada pela fonte (texto, vírgula decimal); `quantidade_feridos_graves`: pessoas (inteiro em texto); `quantidade_fatalidades`: pessoas (inteiro em texto) |
+| Unidades de medida | `latitude`: graus decimais; `longitude`: graus decimais; `volume`: unidade não informada pela fonte; `quantidade_feridos_graves`: pessoas (inteiro); `quantidade_fatalidades`: pessoas (inteiro) |
 | Dados pessoais | `nome_empresa` (razão social e CNPJ de empresa (pessoa jurídica) que comunicou o incidente); `cnpj` (razão social e CNPJ de empresa (pessoa jurídica) que comunicou o incidente); `descricao_incidente` (texto livre que às vezes cita o nome de pessoa física (por exemplo, empregado ou comandante, precedido de `Sr.`), apesar de a ANP dizer que divulga os dados sem informações pessoais) |
 | Eras | 2013: série contínua de 2013-07 a 2026-05 na coleta de 2026-11-15, em um único layout de cinco arquivos; 2025: em novembro de 2025 a ANP passou a divulgar a operadora e a instalação logo após a notificação (Decisão de Diretoria nº 319/2025), e não só após a investigação; o fetcher guarda apenas a versão corrente, e a diferença não é visível nas colunas |
 | Revisado em | 2026-12-14 |
@@ -94,7 +94,7 @@ A ANP recebe a Comunicação Inicial dos incidentes das atividades de exploraç�
 
 O Parquet é tipado pelo contrato de colunas (`contratos/incidentes.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm do metadado `metadados-incidentes.pdf` da ANP; os contadores e as irregularidades vêm da amostra do lake (2026-11-15), que cobre os cinco arquivos inteiros. O metadado dá `data_criacao` e datas como "Data", horas como "Hora" e contagens como número inteiro, mas o lake guarda tudo como texto.
+As descrições vêm do metadado `metadados-incidentes.pdf` da ANP; os contadores e as irregularidades vêm da amostra do lake (2026-11-15), que cobre os cinco arquivos inteiros. O metadado dá `data_criacao` e datas como "Data", horas como "Hora" e contagens como número inteiro, e o lake os guarda assim: datas como `date`, horas como `time`, contagens como inteiro e `latitude`, `longitude` e `volume` como `float64`.
 O metadado grafa `Numero_de_fatalidades` e `Hora_ da_primeira_observacao`; o CSV traz `quantidade_fatalidades` e `hora_primeira_observacao`. A coluna *Arquivos* diz em quais tabelas cada coluna aparece (`numero_incidente` está em todas).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
@@ -135,9 +135,9 @@ O metadado grafa `Numero_de_fatalidades` e `Hora_ da_primeira_observacao`; o CSV
 
 - **Cinco tabelas, não uma.** Empilhar os cinco Parquet com `union_by_name` mistura granularidades e deixa muitos nulos; leia cada arquivo e ligue por `numero_incidente`. Ligar a tabela principal a `issm-classificacao` ou `issm-tipo` multiplica as linhas do incidente; agregue antes de juntar.
 - **Linhas vazias nas tabelas secundárias.** `issm-feridos` tem uma linha por incidente mesmo sem ferido (30.242 vazias) e `issm-substancias` também (25.253 vazias); filtre `Tipo_de_Ferimento_barra_Fatalidade IS NOT NULL` e `Substancias IS NOT NULL` para contar eventos.
-- **Datas e horas em texto e valores de preenchimento.** As datas são `DD-MM-AAAA`; `data_estimada_incidente` vale `01-01-1900` em 2.723 incidentes e deve ser tratada como ausente; `hora_incidente` está vazia em 2.724.
+- **Valores de preenchimento em datas e horas.** A fonte escreve as datas como `DD-MM-AAAA` (o lake as lê como `date`) e as horas viram `time`; `data_estimada_incidente` vale `01-01-1900` em 2.723 incidentes e deve ser tratada como ausente; `hora_incidente` está vazia em 2.724.
 - **Coordenadas com defeitos.** `latitude`/`longitude` valem 0 em 1.027 incidentes, 31 longitudes são positivas (o Brasil tem longitude negativa) e 18 latitudes passam de 10 graus; valide a caixa geográfica antes de mapear.
-- **`volume` sem unidade.** O metadado não diz a unidade, e os valores vão de 0,0003 a 858.000; 30 valores têm formato irregular (`,045`, `1428,`, `1e-005`) e não convertem direto com `::DOUBLE` depois de trocar a vírgula. Não some volumes de substâncias diferentes sem saber a unidade.
+- **`volume` sem unidade.** O metadado não diz a unidade, e os valores vão de 0,0003 a 858.000; alguns valores têm formato irregular (`1428,`, com vírgula no fim, não é número) e ficam nulos e contados em `cast_nulls` (limite de falhas da coluna: 1%); `,045` e `1e-005` são lidos como número. Não some volumes de substâncias diferentes sem saber a unidade.
 - **Nomes não padronizados.** `nome_empresa` varia na razão social (`PETRÓLEO BRASILEIRO S.A.` e `... - PETROBRAS`; use `cnpj` para agrupar); `nome_instalacao` tem 5.231 grafias; `tipo_incidente` mistura `SSO - Reclassificação` e `Reclassificação`.
 - **Mudança de divulgação em novembro de 2025.** Operadora e instalação são divulgadas logo após a notificação; incidentes recentes podem ter descrições e classificações ainda sem a investigação concluída e ser revistos nas atualizações semestrais.
 - **Dados pessoais.** `nome_empresa` e `cnpj` são de pessoas jurídicas, públicos; `descricao_incidente` é texto livre e, em ao menos cinco registros da amostra, cita nome de pessoa física (precedido de `Sr.`); trate o texto como potencialmente identificável. Números de inscrição de embarcações aparecem na descrição, mas não foram encontrados CPFs.

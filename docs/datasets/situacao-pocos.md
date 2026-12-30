@@ -123,8 +123,8 @@ As descrições vêm do metadado "Situação Poços" da ANP (DOCX, criado em jun
 
 ## Cuidados de uso
 
-- **Vazio como texto.** Datas e situação ausentes são `''` (por exemplo, 108 linhas sem data de início de perfuração e 152 sem situação); converta com `NULLIF(col, '')` antes de aplicar `strptime`.
-- **Dois formatos de data.** `DD/MM/AAAA` nas datas de perfuração, conclusão, referência e intervenção, e `MM/AAAA` nas de operação, produção e injeção; o ano mais recente nas colunas `(mês/ano)` ordenadas como texto engana (`09/2026` vem antes de `12/2025`), então converta antes de ordenar.
+- **Vazio é nulo.** Datas e situação ausentes são nulas (por exemplo, 109 linhas sem data de início de perfuração e 153 sem situação, no lake atual); não é preciso `NULLIF` nem `strptime`.
+- **Dois formatos de data na fonte.** `DD/MM/AAAA` nas datas de perfuração, conclusão, referência e intervenção, e `MM/AAAA` nas de operação, produção e injeção; o lake lê todas como `date` (as de `MM/AAAA` viram o primeiro dia do mês), então ordenam e comparam direto.
 - **Nome do poço ausente.** 109 linhas não têm `nome_poco_anp` (nulo); entre as demais, o nome é único (27.225 nomes distintos), mas a chave do dataset fica vazia por causa das linhas sem nome.
 - **Coordenadas em graus decimais, nem sempre presentes.** A fonte as escreve como `-18:22:40,186` (graus:minutos:segundos, vírgula decimal nos segundos, `+` nas 15 linhas de latitude positiva); `latitude_base` e `longitude_base` são `float64` (WGS84), lidas desse texto, e não há falha de leitura nas 27.213 linhas que têm coordenada. 141 linhas não têm coordenada e ficam nulas.
 - **`Em_operação` e situação não coincidem sempre.** 738 poços `FECHADO` estão com `Em_operação` igual a `SIM`, e 32 `PRODUZINDO`, com `NÃO`: os dois campos vêm de datas e eventos diferentes.

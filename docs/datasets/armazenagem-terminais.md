@@ -94,7 +94,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/armazenagem-terminais.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm do documento de metadados da ANP (versão de 12/06/2026). Os nomes das colunas do lake são os do cabeçalho do arquivo, com sublinhado (`quantidade_tanques`, `Capacidade_nominal_*`).
-Todas as colunas ficam como texto, inclusive as numéricas, que a fonte escreve com ponto decimal e uma casa (`16.0`, `23377.0`).
+As quatro colunas numéricas (`quantidade_tanques` e as três capacidades) são `float64`, lidas do ponto decimal com uma casa que a fonte escreve (`16.0`, `23377.0`); as demais são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -109,12 +109,12 @@ Todas as colunas ficam como texto, inclusive as numéricas, que a fonte escreve 
 
 ## No lake
 
-- Dataset `anp/armazenagem-terminais`, sem partições: um Parquet, `armazterm.parquet`, com as 8 colunas do CSV, todas como texto.
+- Dataset `anp/armazenagem-terminais`, sem partições: um Parquet, `armazterm.parquet`, com as 8 colunas do CSV: quatro `float64` (quantidade de tanques e capacidades) e quatro texto.
 - Um novo download substitui o retrato anterior no bruto; o lake não guarda histórico de capacidades.
 
 ## Cuidados de uso
 
-- **Colunas numéricas guardadas como texto.** Converta com `try_cast(... AS DOUBLE)` antes de somar; os valores têm formato `16.0`. Capacidades estão em m³ e `quantidade_tanques` em unidades.
+- **Colunas numéricas já em `float64`.** Somam direto; a fonte as escreve como `16.0`. Capacidades estão em m³ e `quantidade_tanques` em unidades.
 - **A capacidade de petróleo inclui tanques de resíduos** e o número de tanques também (metadados da ANP); a capacidade de derivados exclui o GLP, que tem coluna própria.
 - **Zero não é sempre "sem tancagem".** Em 5 terminais o número de tanques e as três capacidades são zero (por exemplo `NAVEMAZÔNIA MANAUS`); a fonte não diz se isso indica terminal sem tancagem autorizada ou dado ainda não informado. Trate como ausência de informação ao calcular médias por terminal.
 - **Retrato sem data na linha.** O arquivo não tem coluna de data; a data do retrato é a da atualização na página (20/10/2026) ou a do sufixo do arquivo bruto.

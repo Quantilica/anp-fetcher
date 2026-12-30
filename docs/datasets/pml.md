@@ -14,7 +14,7 @@ dataset:
   unidade: uma amostra de óleo lubrificante coletada e avaliada em um boletim do PML
   granularidade:
     espacial: município e UF de coleta da amostra, em texto (sem código IBGE); detentor do registro por razão social e CNPJ
-    temporal: ano e número do boletim de publicação (de 2016 a 2026, na coluna `ano`); a data de fabricação do produto é um atributo em texto
+    temporal: ano e número do boletim de publicação (de 2016 a 2026, na coluna `ano`); a data de fabricação do produto é um atributo (`data_fabricacao`, `date`)
   formato_bruto: um CSV em UTF-8 com marca de ordem de bytes (BOM), separado por ponto e vírgula
   lake:
     estado: convertido
@@ -58,7 +58,7 @@ O Programa de Monitoramento dos Lubrificantes (PML) acompanha sistematicamente a
 | Periodicidade | semestral (metadado e página da ANP); dados abertos atualizados em 15/05/2026 e metadados em 15/06/2026 |
 | Cobertura | 2016 a 2026 |
 | Unidade (uma linha) | uma amostra de óleo lubrificante coletada e avaliada em um boletim do PML |
-| Granularidade | espacial: município e UF de coleta da amostra, em texto (sem código IBGE); detentor do registro por razão social e CNPJ; temporal: ano e número do boletim de publicação (de 2016 a 2026, na coluna `ano`); a data de fabricação do produto é um atributo em texto |
+| Granularidade | espacial: município e UF de coleta da amostra, em texto (sem código IBGE); detentor do registro por razão social e CNPJ; temporal: ano e número do boletim de publicação (de 2016 a 2026, na coluna `ano`); a data de fabricação do produto é um atributo (`data_fabricacao`, `date`) |
 | Formato bruto | um CSV em UTF-8 com marca de ordem de bytes (BOM), separado por ponto e vírgula |
 | Estado no lake | convertido |
 | Partições | — |
@@ -88,7 +88,7 @@ O Programa de Monitoramento dos Lubrificantes (PML) acompanha sistematicamente a
 
 O Parquet é tipado pelo contrato de colunas (`contratos/pml.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições das 18 colunas vêm do metadado `metadados-pml.pdf` da ANP ("Informações sobre o conjunto de dados"); os contadores vêm da amostra do lake (2026-11-15), que cobre o arquivo inteiro. O metadado dá `numero_registro` e `ano` como número, mas o lake os guarda como texto.
+As descrições das 18 colunas vêm do metadado `metadados-pml.pdf` da ANP ("Informações sobre o conjunto de dados"); os contadores vêm da amostra do lake (2026-11-15), que cobre o arquivo inteiro. O metadado dá `numero_registro` e `ano` como número; o lake guarda `ano` como inteiro e `numero_registro` como texto (é identificador).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|

@@ -90,7 +90,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/registro-lubrificantes.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm do documento de metadados da ANP (documento Word com 20 colunas). Os nomes das colunas do lake são os do cabeçalho do arquivo; o metadado chama `acondicionamento` de `ACOND.`, enquanto o arquivo traz o nome por extenso.
-Todas as colunas são texto. As colunas `grau_iso` e `grau_nlgi` ficam vazias nas linhas de outro tipo de produto (`grau_iso` só tem valor em 1.399 linhas e `grau_nlgi` em 390).
+`ano` é inteiro e as demais colunas são texto. As colunas `grau_iso` e `grau_nlgi` ficam vazias nas linhas de outro tipo de produto (`grau_iso` só tem valor em 1.399 linhas e `grau_nlgi` em 390).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Todas as colunas são texto. As colunas `grau_iso` e `grau_nlgi` ficam vazias na
 
 ## No lake
 
-- Dataset `anp/registro-lubrificantes`, sem partições: um Parquet, `registro-lubrificantes.parquet`, com as 20 colunas do CSV, todas como texto.
+- Dataset `anp/registro-lubrificantes`, sem partições: um Parquet, `registro-lubrificantes.parquet`, com as 20 colunas do CSV (`ano` inteiro, o resto texto).
 - Um novo download substitui o retrato anterior no bruto; o arquivo só traz registros ativos, então um registro que deixa de ser ativo some do retrato seguinte.
 
 ## Cuidados de uso

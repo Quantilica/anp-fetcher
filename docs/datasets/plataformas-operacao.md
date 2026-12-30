@@ -118,7 +118,7 @@ As descrições vêm do metadado "Plataformas em Operação" (DOCX da ANP, criad
 
 ## Exemplos
 
-Número de plataformas e capacidade de petróleo somada por bacia e tipo de instalação (colunas em texto; capacidade vazia fica fora da soma):
+Número de plataformas e capacidade de petróleo somada por bacia e tipo de instalação (`capacidade_producao_petroleo` é `float64`; capacidade vazia fica fora da soma):
 
 ```python
 import duckdb

@@ -76,13 +76,13 @@ A Resolução ANP nº 726/2018 permitiu que as empresas que atuam em exploraçã
 - **Situação das solicitações:** 333 assinadas e publicadas no Diário Oficial da União (as datas de publicação vão de 26/07/2018 a 27/01/2021, dentro de `situacao`), 161 indeferidas, 17 de contratos aditados fora do escopo da Resolução 726/2018, 5 anexadas a um campo e 2 outras (rodada não alcançada pela resolução; contrato original sem obrigação de conteúdo local).
 - **Ambiente e operadores:** 354 linhas em terra e 164 em mar; 46 operadores, dos quais a Petrobras responde por 232 linhas, a Petra Energia por 38, a Imetame por 25 e a Eneva por 24.
 - **Rodadas:** 19 códigos; as maiores são `BID07` (96 linhas), `BID11` (94), `BID06` (69), `BID09` (59) e `BID12` (50).
-- O arquivo é único, sem partição por ano; todas as colunas vêm do CSV como texto.
+- O arquivo é único, sem partição por ano; as colunas vêm do CSV e o contrato as tipa: `numero_ordem` é inteiro, `data_protocolo` é `date` e as demais são texto.
 
 ## Variáveis
 
 O Parquet é tipado pelo contrato de colunas (`contratos/aditamento-conteudo-local.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições das 11 colunas vêm do metadado da ANP (`metadados-aditamento.pdf`); os números de linhas e valores vêm da amostra do lake (2026-11-15), que cobre o arquivo inteiro. O metadado dá `numero_ordem` como número, mas o lake a guarda como texto.
+As descrições das 11 colunas vêm do metadado da ANP (`metadados-aditamento.pdf`); os números de linhas e valores vêm da amostra do lake (2026-11-15), que cobre o arquivo inteiro. O metadado dá `numero_ordem` como número, e o lake a guarda como inteiro.
 Os valores de `situacao` e `descricao_extrato_dou` são textos livres: as datas e os links ficam dentro do texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
@@ -107,7 +107,7 @@ Os valores de `situacao` e `descricao_extrato_dou` são textos livres: as datas 
 ## Cuidados de uso
 
 - **Planilha estática.** Os pedidos se encerraram em agosto de 2018 e as situações vão até janeiro de 2021; não é série temporal e não reflete contratos assinados depois.
-- **Data do protocolo em dois formatos.** 514 linhas trazem `DD/MM/AAAA`; 4 trazem o número de série de data do Excel (`43313` é 01/08/2018 e `43321` é 09/08/2018). Converta os dois formatos antes de ordenar.
+- **Data do protocolo em dois formatos.** 514 linhas trazem `DD/MM/AAAA`; 4 trazem o número de série de data do Excel (`43313` é 01/08/2018 e `43321` é 09/08/2018). O contrato lê os dois (`data_protocolo` é `date`), então já ordena direto.
 - **`situacao` mistura estado e data.** A data de publicação no D.O.U. está dentro do texto (`Assinado, publicado no D.O.U. em 27/12/2018.`), com variações de caixa e espaços (`Assinado, Publicado ...`, `em  10/05/2019`); extraia com expressão regular e normalize antes de agrupar.
 - **`descricao_extrato_dou` é texto livre**, com quebra de linha dentro do campo e, às vezes, sem link (25 vazias; `Anexado ao Campo Gavião Branco.` e `Bloco NÃO alcançado pelo Termo Aditivo...` não têm URL).
 - **Grafias.** `nome_bacia` aparece como `Potiguar` (60) e `POTIGUAR` (5); `nome_rodada` usa códigos de formato variado (`BID07`, `CO_2010`, `AM1`).

@@ -98,7 +98,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/revendedores.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm do documento de metadados da ANP (PDF em imagem, 13 colunas, "Código SIMP" ... "Data Vinculação"). Os nomes das colunas do lake são os do cabeçalho do arquivo, em maiúsculas e sem espaços (por exemplo, o metadado "Código SIMP" é a coluna `codigo_isimp`).
-Todas as colunas são texto; os códigos e rótulos de `nome_bandeira` não têm tabela na fonte.
+`data_publicacao` e `data_vinculacao` são `date` e as demais colunas são texto; os códigos e rótulos de `nome_bandeira` não têm tabela na fonte.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -118,7 +118,7 @@ Todas as colunas são texto; os códigos e rótulos de `nome_bandeira` não têm
 
 ## No lake
 
-- Dataset `anp/revendedores`, sem partições: um Parquet, `revendedores-varejistas.parquet`, com as 13 colunas do CSV, todas como texto (CNPJ, CEP e datas inclusive).
+- Dataset `anp/revendedores`, sem partições: um Parquet, `revendedores-varejistas.parquet`, com as 13 colunas do CSV (duas `date`; CNPJ, CEP e o resto, texto).
 - Um novo download substitui o retrato anterior no bruto (com outra data no sufixo); o lake não guarda histórico de postos que saíram do cadastro.
 
 ## Cuidados de uso
@@ -128,7 +128,7 @@ Todas as colunas são texto; os códigos e rótulos de `nome_bandeira` não têm
 - **Complemento vazio.** 32.520 linhas têm `complemento` nulo e 70 têm texto vazio; trate os dois como ausência.
 - **Valores estranhos em `nome_bandeira`.** Há valores curtos que parecem abreviações ou erros de cadastro (`SP` em 314 postos, `FAN` em 157, `UNI` em 2 e `GP` em 1); não foram verificados na fonte. `BANDEIRA BRANCA` indica posto sem vínculo com distribuidora.
 - **Dados pessoais.** A razão social e o endereço identificam o posto (pessoa jurídica); em empresas individuais a razão social pode trazer o nome do titular. Os dados são públicos da ANP, mas evite divulgação que exponha pessoa física.
-- **`data_publicacao` e `data_vinculacao` são texto `dd/mm/aaaa`.** Converta com `strptime`; na amostra todas as linhas preenchidas são datas válidas (uma linha tem `numero_autorizacao`, `data_publicacao` e `data_vinculacao` nulas).
+- **`data_publicacao` e `data_vinculacao` vêm como `dd/mm/aaaa` e são `date`.** Na amostra todas as linhas preenchidas são datas válidas (uma linha tem `numero_autorizacao`, `data_publicacao` e `data_vinculacao` nulas).
 
 ## Exemplos
 

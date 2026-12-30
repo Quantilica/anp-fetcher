@@ -97,7 +97,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/comercializacao-gn.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm dos três documentos de metadados da ANP (22/04/2026), que descrevem as mesmas variáveis. Os nomes das colunas do lake são os do cabeçalho de cada arquivo (por exemplo, o metadado "Tipo Mercado" é a coluna `tipo_mercado`).
-Todas as colunas são texto, inclusive o preço (com vírgula decimal) e o volume.
+`ano` e `mes` são inteiros, o preço (`preco_medio`, com vírgula decimal na fonte) e o volume (`volume_medio_diario`) são `float64` e as demais colunas são texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -111,12 +111,12 @@ Todas as colunas são texto, inclusive o preço (com vírgula decimal) e o volum
 
 ## No lake
 
-- Dataset `anp/comercializacao-gn`, sem partições: três Parquet, `cgn-distribuidoras.parquet`, `cgn-comercializadores.parquet` e `cgn-produtores.parquet`, cada um com as colunas do respectivo CSV, todas como texto.
+- Dataset `anp/comercializacao-gn`, sem partições: três Parquet, `cgn-distribuidoras.parquet`, `cgn-comercializadores.parquet` e `cgn-produtores.parquet`, cada um com as colunas do respectivo CSV (`ano` e `mes` inteiros, preço e volume `float64`, o resto texto).
 - O conversor lê o UTF-16 e remove as aspas do cabeçalho; os números não são convertidos (o preço mantém a vírgula decimal).
 
 ## Cuidados de uso
 
-- **Números são texto com vírgula.** Troque a vírgula por ponto e converta (`try_cast(replace("Preço em Reais por MMBtu", ',', '.') AS DOUBLE)`); `mes` não tem zero à esquerda, então ordene por `try_cast("Mês" AS INT)`.
+- **Números com vírgula decimal na fonte.** O preço e o volume são `float64`, e `mes` é inteiro (sem zero à esquerda na fonte): ordene e some direto, sem `replace` nem cast.
 - **O preço é médio ponderado de uma agregação, não um preço de contrato.** Os dados são declaratórios, agregados para preservar o sigilo comercial; o preço inclui impostos e o volume é uma média diária do mês.
 - **Preço vazio.** 94 linhas de `cgn-distribuidoras` e 13 de `cgn-produtores` não têm preço; não use zero no lugar.
 - **Agregações diferentes em cada mercado.** `Sudeste` e `Sul-Centro-Oeste` só existem no mercado Não Térmico, e `Sudeste-Sul-Centro-Oeste` só no Térmico; compare regiões dentro do mesmo tipo de mercado.

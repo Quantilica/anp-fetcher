@@ -258,7 +258,7 @@ As descrições vêm dos metadados da ANP de cada tabela; nos casos em que o nom
 - **`volume_dados` está em megabytes e `tamanho` em gigabytes.** A fonte não declara a unidade de `VOLUME` (o cabeçalho é só esse); `MB` foi confirmada por cruzamento com a listagem PROMAR da própria ANP (`adt-promar`, que declara o tamanho em GB): em 33 de 52 projetos comparáveis a razão entre os dois fica entre 900 e 1.100, com mediana de 1.000 e nenhuma acima de 1.104. Por isso `volume_dados` e `tamanho` não se somam sem converter (1 GB = 1.000 MB).
 - **Campos de presença.** A ausência de dado aparece como campo vazio; só os campos de presença trazem a palavra `Existe`.
 - **`nome_bacia`, `nome_bloco`, `nome_campo` com marcadores** `(múltiplas)`, `(não informado)` e `(não informada)` em programas geofísicos e sísmicos de 2023; filtre antes de ligar a tabelas de bacias.
-- **Datas e números em texto** (`dd/mm/aaaa`, `1.935,00`, `-5,418273000000`); converta antes de calcular. Os valores de profundidade podem ser negativos em relação ao nível do mar.
+- **Datas e números já tipados.** A fonte escreve `dd/mm/aaaa`, `1.935,00` e `-5,418273000000`; o lake os lê como `date`, `timestamp` e `float64`, sem conversão. Os valores de profundidade podem ser negativos em relação ao nível do mar.
 - **Dado geoquímico antigo.** A tabela de dados geoquímicos foi publicada em 26/03/2018, antes do padrão ANP3 (Resolução ANP nº 725/2018, sucedido pela nº 916/2023); atualização em 6/8/2021.
 - **Confidencialidade.** A coluna de titularidade indica se o dado ainda está em sigilo; as listagens públicas por ano só têm dados que já se tornaram públicos.
 - **Nomes de empresas.** Operador, operadora, EAD e empresa de estudos são pessoas jurídicas; o acervo não traz pessoas físicas.

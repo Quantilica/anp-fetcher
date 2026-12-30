@@ -97,7 +97,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/concessionarios.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições de `rc-pais-origem` vêm dos metadados da ANP; as de `rc-relacao` são deduzidas do nome da coluna e dos valores observados, porque o dicionário dessa tabela não está acessível (ver Origem). O lake guarda tudo como texto. A coluna *Arquivos* diz em qual tabela a coluna aparece; `nome_fantasia` está nas duas, com sentidos diferentes.
+As descrições de `rc-pais-origem` vêm dos metadados da ANP; as de `rc-relacao` são deduzidas do nome da coluna e dos valores observados, porque o dicionário dessa tabela não está acessível (ver Origem). O lake guarda `percentual_participacao` como `float64` e o resto como texto. A coluna *Arquivos* diz em qual tabela a coluna aparece; `nome_fantasia` está nas duas, com sentidos diferentes.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ As descrições de `rc-pais-origem` vêm dos metadados da ANP; as de `rc-relacao
 
 ## No lake
 
-- Dataset `anp/concessionarios`, sem partições; um Parquet por tabela, `rc-relacao.parquet` e `rc-pais-origem.parquet`. Todas as colunas são texto.
+- Dataset `anp/concessionarios`, sem partições; um Parquet por tabela, `rc-relacao.parquet` e `rc-pais-origem.parquet`. `percentual_participacao` é `float64` e as demais colunas são texto.
 - Os espaços à direita do identificador `nome_rodada` no CSV de origem (`AM1            `) foram removidos na conversão.
 
 ## Cuidados de uso

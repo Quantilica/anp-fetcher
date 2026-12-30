@@ -157,7 +157,7 @@ As descrições vêm do metadado "Produção por Zona" da ANP (DOCX, criado em j
 
 ## Exemplos
 
-Petróleo e água produzidos por campo em setembro de 2026, por vazão diária (colunas em texto; o ponto de milhar nos valores recentes é tirado antes da troca da vírgula):
+Petróleo e água produzidos por campo em setembro de 2026, por vazão diária (`float64`; o ponto de milhar dos valores recentes já é lido pelo contrato):
 
 ```python
 import duckdb

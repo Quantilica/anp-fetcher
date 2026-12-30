@@ -115,7 +115,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/multas.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a ficha geral: título, descrição, licença, periodicidade). As descrições abaixo são deduzidas do nome das colunas e dos valores observados, e dizem isso quando a dedução é incerta. Os nomes mudam entre os arquivos (ver as eras): o lake mantém uma coluna para cada grafia, e a coluna *Arquivos* diz em quais arquivos ela aparece. O conversor tira os espaços do início e do fim dos nomes, de modo que a grafia com espaço e a sem espaço de uma safra a outra são a mesma coluna (`data_vencimento`, `valor_total_pago`, `valor_multa`, `valor_total_pago`). O lake guarda tudo como texto.
+Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a ficha geral: título, descrição, licença, periodicidade). As descrições abaixo são deduzidas do nome das colunas e dos valores observados, e dizem isso quando a dedução é incerta. Os nomes mudam entre os arquivos (ver as eras): o lake mantém uma coluna para cada grafia, e a coluna *Arquivos* diz em quais arquivos ela aparece. O conversor tira os espaços do início e do fim dos nomes, de modo que a grafia com espaço e a sem espaço de uma safra a outra são a mesma coluna (`data_vencimento`, `valor_total_pago`, `valor_multa`, `valor_total_pago`). O lake guarda as datas como `date`, os valores em reais como `decimal(20,2)` e o resto como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -136,7 +136,7 @@ Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a
 
 ## No lake
 
-- Dataset `anp/multas`, sem partições; um Parquet por arquivo, `multas-2016-2019.parquet`, `multas-2020.parquet` e assim por diante até `multas-2025.parquet`. Todas as colunas são texto.
+- Dataset `anp/multas`, sem partições; um Parquet por arquivo, `multas-2016-2019.parquet`, `multas-2020.parquet` e assim por diante até `multas-2025.parquet`. As três datas são `date`, os três valores em reais são `decimal(20,2)` e as demais colunas são texto.
 - Os espaços no início e no fim dos nomes de coluna saem na conversão: o cabeçalho de 2016-2019 traz `Vencimento ` (com espaço), o de 2020 traz ` Valor  da Multa Aplicada ` (também com dois espaços no meio) e ` Valor Total Pago (*) (**)  `, o de 2021 traz `Valor Total Pago (*) (**) ` e o de 2023 traz ` Valor da Multa ` e ` Valor Total Pago `, e todos viram o mesmo nome sem espaço nas pontas. Os espaços repetidos no meio do nome também viram um só: `Valor  da Multa Aplicada` (dois espaços, em 2020 e 2021) vira `valor_multa_aplicada`, a mesma coluna de 2016-2019.
 - A coluna sem nome do arquivo de 2024 é gravada como `coluna_sem_titulo_10`.
 
@@ -144,7 +144,7 @@ Os metadados da ANP para este conjunto não trazem dicionário de colunas (só a
 
 - **Cada arquivo é uma fotografia do status na data de extração do relatório.** O mesmo processo pode aparecer em arquivos de anos diferentes quando tem multas em anos diferentes, mas o status de cada arquivo vale na data da sua extração, não é uma série.
 - **Colunas diferentes entre anos.** Para empilhar os arquivos, mapeie `numero_auto_infracao`/`numero_duf`, `data_vencimento`/`data_vencimento`/`data_vencimento_grm`, `valor_multa_aplicada`/`valor_multa` e `valor_total_pago`/`valor_total_pago`. A coluna `data_transito_julgado` existe só de 2016 a 2022.
-- **Valores monetários em texto, com três formatos:** `33000,00`, `R$ 5.000,00` e `R$ -` (pagamento zero). Remova `R$` e pontos, troque a vírgula e trate `-` como zero antes de somar.
+- **Valores monetários com três formatos na fonte:** `33000,00`, `R$ 5.000,00` e `R$ -` (pagamento zero). O contrato tira o `R$` e lê `decimal(20,2)`; o `-` de `valor_total_pago` é sentinela e fica nulo, não zero: trate-o como zero antes de somar, se for o caso.
 - **Valor pago pode superar a multa** (juros e correção): não calcule «percentual pago» sem ver a nota (*) (**) do arquivo original, que o CSV não traz.
 - **`cnpj_cpf` mistura pessoa jurídica e pessoa física** (CPF, 11 dígitos, 150 linhas em 2016-2019). Os CPFs e os nomes das pessoas físicas autuadas são dado pessoal; trate-os conforme a LGPD ao publicar.
 - **Status com grafias diferentes** (`Dívida Ativa / Execução Fiscal` e `Encaminhado para Dívida Ativa/Execução Fiscal`; `Parcelamento em andamento` e `em Andamento`); normalize antes de agrupar.

@@ -102,7 +102,7 @@ Seis arquivos CSV da ANP sobre o refino no Brasil: o petróleo processado por re
 
 O Parquet é tipado pelo contrato de colunas (`contratos/pp-abertos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são texto; os volumes são decimais (a vírgula decimal é convertida). `producao` e `volume_processado` são colunas diferentes de arquivos diferentes (`volume_processado` só no de processamento).
+As descrições vêm dos metadados da ANP (um PDF por arquivo). `ano` e `mes` são inteiros; os volumes são `float64` (a vírgula decimal é convertida). `producao` e `volume_processado` são colunas diferentes de arquivos diferentes (`volume_processado` só no de processamento).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|

@@ -98,7 +98,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/declaracoes-comercialidade.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados da ANP (documento «Declarações de comercialidade na fase de exploração», seção Colunas), com os nomes antigos das colunas mapeados para os do dicionário. `nome_operador_declaracao` não consta do dicionário. O lake guarda tudo como texto.
+As descrições vêm dos metadados da ANP (documento «Declarações de comercialidade na fase de exploração», seção Colunas), com os nomes antigos das colunas mapeados para os do dicionário. `nome_operador_declaracao` não consta do dicionário. O lake guarda `data_declaracao_comercialidade` como `date` e o resto como texto.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -124,7 +124,7 @@ As descrições vêm dos metadados da ANP (documento «Declarações de comercia
 
 - **Empilhar meses duplica linhas.** Cada arquivo repete o estado completo do mês; para a situação atual use só a partição `ano`/`mes` mais recente, e para uma série compare os meses entre si. Não some linhas de meses diferentes.
 - **Linhas de rodapé e linhas vazias viram dados.** Os arquivos do painel trazem, depois dos dados, uma linha em branco e uma linha de texto com os filtros do painel (por exemplo, «Nenhum filtro aplicado» ou «Filtros aplicados: ...»), que o conversor grava como duas linhas quase totalmente nulas, uma delas com o texto na primeira coluna. Na amostra, os rodapés estão nos arquivos de 2023-03, 2023-12 e 2024-11 e não estão nos de 2023-02, 2025-09 e 2026-07. Descarte as linhas em que a coluna de identificação seja nula ou comece por «Filtro»/«Nenhum filtro».
-- **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). Normalize antes de converter para data.
+- **Formato de data muda entre meses.** O mesmo campo aparece como `dd/mm/aaaa`, como `aaaa-mm-dd hh:mm:ss` e como `dd/mm/aaaa hh:mm`, conforme o arquivo (ver as eras). O contrato lê as grafias com data e hora zerada (`ymd_zero`, `dmy_zero`) e grava `date`; uma hora diferente de zero ou outro formato fica nulo e conta em `cast_nulls`.
 - **Colunas entram e saem com o tempo** (ver as eras); ao empilhar meses use `union_by_name` e espere nulos nas colunas novas.
 - **Rodapé com texto de filtro.** O texto «Filtros aplicados: CAMPO não é Gavião Mateiro-errado» é uma anotação do painel (um filtro de campo mal nomeado), não um dado.
 - **Dois nomes de coluna para o mesmo campo.** `bloco`/`bloco` e `nome_campo_area_desenvolvimento`/`nome_area_desenvolvimento` são o mesmo campo em eras diferentes; junte-os com `coalesce` ao empilhar meses.

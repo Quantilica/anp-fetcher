@@ -111,7 +111,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 O Parquet é tipado pelo contrato de colunas (`contratos/pmqc.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
 As descrições vêm do documento de metadados revisado da ANP (outubro de 2026), que traz também a tabela de tipo de `resultado_ensaio` por ensaio. Os nomes das colunas do lake são os do cabeçalho do CSV, com maiúsculas e acentos (`endereco`, `nome_municipio`).
-Todas as colunas são texto, inclusive `data_coleta`, `codigo_amostra`, `latitude`, `longitude` e `resultado_ensaio`.
+`data_hora_coleta` é `timestamp`, `latitude` e `longitude` são `float64`, `conforme` é lógico; `codigo_amostra` e `resultado_ensaio` (número e texto na mesma coluna) seguem texto, como as demais.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
@@ -138,7 +138,7 @@ Todas as colunas são texto, inclusive `data_coleta`, `codigo_amostra`, `latitud
 ## No lake
 
 - Dataset `anp/pmqc`, particionado por `ano` e `mes`; um Parquet por CSV mensal do ZIP, no padrão `ano=<AAAA>/mes=<MM>/pmqc-csv_<AAAA>__pmqc_<AAAA>_<MM>.parquet` (ZIP anual) ou `ano=2026/mes=<MM>/pmqc-csv_2026-<MM>.parquet` (ZIP mensal de 2026).
-- As 19 colunas do CSV ficam como texto; só os JSON do ZIP não entram no lake.
+- As 19 colunas do CSV entram no lake tipadas pelo contrato (`timestamp`, `float64`, lógico e texto); só os JSON do ZIP não entram.
 
 ## Cuidados de uso
 

@@ -22,9 +22,9 @@ dataset:
     chave: []
     colunas: 8
   unidades_de_medida:
-    quantidade_realizada: 'depende de `unidade_atividade`: unidade, km ou km² (texto, vírgula decimal)'
-    valor_investimento_reais: R$ (reais; texto com ponto de milhar e vírgula decimal)
-    valor_investimento_dolares: US$ (dólares; texto com ponto de milhar e vírgula decimal)
+    quantidade_realizada: 'depende de `unidade_atividade`: unidade, km ou km²'
+    valor_investimento_reais: R$ (reais)
+    valor_investimento_dolares: US$ (dólares)
     ano: ano civil (AAAA)
   dados_pessoais: nenhum
   eras:
@@ -59,7 +59,7 @@ Dois arquivos da fase de desenvolvimento e produção da ANP, com a mesma chave 
 | Partições | — |
 | Chave | — |
 | Colunas | 8 |
-| Unidades de medida | `quantidade_realizada`: depende de `unidade_atividade`: unidade, km ou km² (texto, vírgula decimal); `valor_investimento_reais`: R$ (reais; texto com ponto de milhar e vírgula decimal); `valor_investimento_dolares`: US$ (dólares; texto com ponto de milhar e vírgula decimal); `ano`: ano civil (AAAA) |
+| Unidades de medida | `quantidade_realizada`: depende de `unidade_atividade`: unidade, km ou km²; `valor_investimento_reais`: R$ (reais); `valor_investimento_dolares`: US$ (dólares); `ano`: ano civil (AAAA) |
 | Dados pessoais | nenhum |
 | Eras | 2022: série de 2022 a 2025 nos dois arquivos; o metadado da ANP (criado em junho de 2026) fala em "quinquênio", mas os arquivos coletados em 2026-11-15 trazem quatro anos |
 | Revisado em | 2026-12-14 |
@@ -84,7 +84,7 @@ Dois arquivos da fase de desenvolvimento e produção da ANP, com a mesma chave 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/atividades-investimentos.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm dos metadados `.docx` da ANP ("Atividades Realizadas" e "Investimentos Realizados"); os valores observados vêm da amostra do lake (2026-11-15), que cobre os dois arquivos inteiros. O metadado dá `ANO` e os valores como número, mas o lake os guarda como texto.
+As descrições vêm dos metadados `.docx` da ANP ("Atividades Realizadas" e "Investimentos Realizados"); os valores observados vêm da amostra do lake (2026-11-15), que cobre os dois arquivos inteiros. O metadado dá `ANO` e os valores como número, e o lake os guarda assim: `ano` é inteiro, `quantidade_realizada` é `float64` e os valores de investimento são `decimal(20,2)`.
 A coluna *Arquivos* diz em qual dos dois arquivos cada coluna aparece.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
@@ -105,7 +105,7 @@ A coluna *Arquivos* diz em qual dos dois arquivos cada coluna aparece.
 
 ## Cuidados de uso
 
-- **Números em texto.** `quantidade_realizada`, `valor_investimento_reais` e `valor_investimento_dolares` vêm como `1,00` ou `33.176,00`; tire o ponto de milhar, troque a vírgula por ponto e converta (`replace(replace(col, '.', ''), ',', '.')::DOUBLE`).
+- **Números com ponto de milhar e vírgula decimal na fonte.** `quantidade_realizada`, `valor_investimento_reais` e `valor_investimento_dolares` vêm como `1,00` ou `33.176,00`; o contrato os lê como número (`float64` e `decimal(20,2)`), sem `replace` nem cast.
 - **Quantidades heterogêneas.** A unidade muda por atividade (poços em unidades, linhas em quilômetros, recuperação ambiental em km²); só some a quantidade dentro de um mesmo tipo de atividade, e nunca entre unidades diferentes. Há quantidades fracionárias (`22,79` poços de perfuração em Campos), que a fonte não explica; a explicação mais plausível (deduzida) é a ponderação pela participação do contratado.
 - **Dados de duas tabelas.** Quantidades e investimentos estão em arquivos separados; empilhar os dois (como o `read_parquet` com `union_by_name` faz) deixa nulos nas colunas do outro arquivo. Una por (`nome_bacia`, `ambiente`, `ano`, `nome_atividade`).
 - **Cobertura.** Há apenas quatro anos (2022 a 2025), embora o metadado fale em quinquênio. Os dados vêm dos PAT dos contratados; este dataset não é a produção nem o gasto contábil de cada campo.

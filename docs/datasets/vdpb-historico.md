@@ -157,7 +157,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/vdpb-historico.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições das colunas municipais vêm dos títulos e do cabeçalho das planilhas (e dos metadados do arquivo CSV equivalente); as das planilhas de totais, do índice e das notas. `Vendas` é texto: converta com `try_cast(Vendas AS DOUBLE)`.
+As descrições das colunas municipais vêm dos títulos e do cabeçalho das planilhas (e dos metadados do arquivo CSV equivalente); as das planilhas de totais, do índice e das notas. As colunas de ano e a variação são `float64`.
 Os nomes `CÓDIGO IBGE`, `Município`, `Vendas`, `produto`, `produto_fonte`, `unidade` e `ano` são das planilhas municipais; `nome_planilha`, `nome_tabela`, `nome_tabela_fonte`, `nome_mes`, `ANO AAAA` e `percentual_variacao_acumulado_ano` são das de totais (veja a coluna Arquivos).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
@@ -206,7 +206,7 @@ Os nomes `CÓDIGO IBGE`, `Município`, `Vendas`, `produto`, `produto_fonte`, `un
 
 - **Linhas de estado e de total no meio dos municípios.** Somar `Vendas` sem filtro conta cada venda duas ou três vezes (município, estado, total). Filtre `regexp_full_match("CÓDIGO IBGE", '[0-9]{7}')`; duas linhas de gasolina de aviação (2001 e 2003) têm Brasília como `53000108`, com 8 dígitos, e ficam de fora do filtro.
 - **Anos repetidos.** As partições `ano=2004` de gasolina C, `ano=2006` de asfalto e `ano=2014` de gasolina de aviação contêm os dados de 2003, 2007 e 2015. Use os arquivos CSV (`vdpb-abertos`) para esses anos: lá os valores de 2004, 2006 e 2014 são outros (por exemplo, gasolina C de 2004: 23,17 bilhões de litros contra 21,79 bilhões de 2003).
-- **`Vendas` em texto.** Está vazia em 354 linhas, quase todas de estado (sem código); as unidades mudam entre produtos (`unidade`).
+- **`vendas`, nas tabelas municipais (`vdpb`), é `float64`.** Está vazia em 354 linhas, quase todas de estado (sem código); as unidades mudam entre produtos (`unidade`).
 - **Município repetido.** A combinação `ano`, `produto` e `CÓDIGO IBGE` repete-se em 45 casos entre as linhas com código válido.
 - **Quebra de série em 2007.** Até 2006 os volumes incluem o consumo próprio das distribuidoras e vêm de outra fonte (DCP).
 - **Planilhas de totais.** Não some tabelas diferentes nem as duas planilhas (m³ e barris); em `Total do Ano`, o ano corrente cobre só os meses publicados; em barris, os valores são os de m³ multiplicados por 6,28981 (conferido nos totais anuais das 10 tabelas).

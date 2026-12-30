@@ -23,8 +23,8 @@ dataset:
     chave: []
     colunas: 5
   unidades_de_medida:
-    competencia: data (número de série do Excel, primeiro dia do mês; texto)
-    preco_referencia: R$/m³ (texto, vírgula decimal)
+    competencia: data (primeiro dia do mês; a fonte escreve o número de série do Excel)
+    preco_referencia: R$/m³
   dados_pessoais: nenhum
   eras:
   - desde: '2009'
@@ -70,7 +70,7 @@ As participações governamentais são compensações financeiras devidas pelas 
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 5 |
-| Unidades de medida | `competencia`: data (número de série do Excel, primeiro dia do mês; texto); `preco_referencia`: R$/m³ (texto, vírgula decimal) |
+| Unidades de medida | `competencia`: data (primeiro dia do mês; a fonte escreve o número de série do Excel); `preco_referencia`: R$/m³ |
 | Dados pessoais | nenhum |
 | Eras | 2009: royalties por ente, por estado e por município de 2009 em diante (competência de 2008-11 em diante); preços de referência do gás natural de 2010 e do petróleo de 2018; participação especial desde a competência de 2006-09; 2012: `royalties_uniao` passa de 12 a 15 linhas por ano (3 em branco no fim) e o repasse ao Fundo Social começa em 2012-01 (`educacao e saude` só em 2013-10); 2016: o arquivo de estados de 2016 inclui a coluna `distrito federal` e ordem diferente de colunas; o arquivo de preços de gás de 2016 traz um mês com data errada (2018-09 no lugar de 2016-09); 2019: o arquivo de municípios de 2019 tem duas colunas a mais (`coluna_8` e `coluna_9`, com uma linha de verificação e `#REF!`) e 742 valores `-`; o de estados tem 24 linhas em branco no fim; 2021: o preço do petróleo troca a coluna `preco_referencia` por `preço` (acentuada) e os nomes de campo passam a vir com iniciais maiúsculas e acento em todas as linhas (em parte das de 2019 e 2020); o cabeçalho do arquivo de 2020 tem espaços no fim do nome de `nome_campo`, que o conversor tira; 2022: os nomes de município passam a vir com o sufixo da UF (`anadia-al`): 10 linhas em 2022, 12 em 2023 e 2024 e todas as de 2025; 2024: os preços de referência (gás e petróleo) trocam `numero_contrato` por `codigo_campo`; o do petróleo ganha `coluna_7` com notas de rodapé |
 | Revisado em | 2026-12-14 |
@@ -125,7 +125,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 O Parquet é tipado pelo contrato de colunas (`contratos/preco_referencia_gn.columns.toml`): os nomes são `snake_case` sem acento, cada coluna tem tipo declarado (texto, inteiro, decimal, data...) e a coluna *Na fonte* mostra o cabeçalho de cada era da fonte, que o conversor casa sem olhar caixa, acento nem espaço. Valor que não converte ao tipo derruba a conversão do arquivo.
 
-As descrições vêm do metadado da ANP (`metadados.docx`, uma ficha por tabela); as unidades dos preços (R$/m³) vêm da página oficial do preço de referência do petróleo e do gás natural, e as dos royalties (R$), da página de royalties da ANP. Os contadores vêm do lake de todos os 79 arquivos convertidos (2026-11-15), mais amplo que a amostra padrão deste lote. O metadado dá datas e valores como `Data em formato 'Geral'` e `Número em formato 'Geral'`, mas o lake os guarda como texto.
+As descrições vêm do metadado da ANP (`metadados.docx`, uma ficha por tabela); as unidades dos preços (R$/m³) vêm da página oficial do preço de referência do petróleo e do gás natural, e as dos royalties (R$), da página de royalties da ANP. Os contadores vêm do lake de todos os 79 arquivos convertidos (2026-11-15), mais amplo que a amostra padrão deste lote. O metadado dá datas e valores como `Data em formato 'Geral'` e `Número em formato 'Geral'`, e o lake os guarda como `date` (`competencia`) e `float64` (`preco_referencia`).
 Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos royalties; com acento em parte dos preços).
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
@@ -145,9 +145,9 @@ Os nomes de coluna seguem os arquivos da fonte (minúsculas, sem acento nos roya
 
 ## Cuidados de uso
 
-- **Datas são números de série do Excel em texto.** `competencia` e `caixa` valem, por exemplo, `39753`; converta com `DATE '1899-12-30' + coluna::INTEGER`. A `competencia` é o mês da produção (nos preços, o mês a que o preço se refere), e o `caixa`, dois meses depois (o do repasse); `ano` é o ano do caixa, não o da competência.
+- **Datas são seriais do Excel na fonte e `date` no lake.** A fonte escreve `39753` em `competencia` e `caixa`; o contrato as lê como data (o primeiro dia do mês), sem conversão. A `competencia` é o mês da produção (nos preços, o mês a que o preço se refere), e o `caixa`, dois meses depois (o do repasse); `ano` é o ano do caixa, não o da competência.
 - **Linhas em branco viram linhas nulas.** `royalties_uniao` tem 3 linhas nulas por arquivo desde 2012, `royalties_estado` tem 24 em 2019 e 13 em 2025; filtre `competencia IS NOT NULL` antes de contar ou somar.
-- **Valores em reais, como texto.** Troque a vírgula decimal por ponto e converta (`replace(col, ',', '.')::DOUBLE`); `royalties_municipio` tem `-` como valor em 742 linhas de 2019 (54 em `royalties minimos` e 688 em `royalties excedentes`), a tratar como 0 ou ausente. Há valores negativos (2 em royalties de municípios, 1 por coluna; 8 em participação especial por campo).
+- **Valores em reais, já numéricos.** A fonte escreve a vírgula decimal; o contrato os lê como número (`decimal`, ou `float64` nos preços de referência), sem `replace` nem cast; `royalties_municipio` tem `-` como valor em 742 linhas de 2019 (54 em `royalties minimos` e 688 em `royalties excedentes`), que o contrato lê como nulo (sentinela); trate-o como 0 ou ausência, conforme a análise. Há valores negativos (2 em royalties de municípios, 1 por coluna; 8 em participação especial por campo).
 - **Colunas que mudam entre os anos.** Preço do petróleo: `preco_referencia` (2018 a 2020) e `preço` (2021 a 2025); `numero_contrato` até 2023 e `codigo_campo` em 2024 e 2025; `coluna_7` em 2024 e 2025 só traz notas. Estado: o arquivo de 2016 tem `distrito federal` e ordem diferente. Empilhe com `union_by_name` e junte as duas colunas de preço com `coalesce`.
 - **Nomes de município e de campo não são padronizados.** Município: o sufixo da UF (`anadia-al`) aparece de 2022 a 2025 (todas as linhas de 2025); remova `-[a-z]{2}$` antes de ligar entre anos. Há 12 pares de linhas duplicadas por mês para `embu`/`sp` em 2018 (possivelmente dois municípios homônimos abreviados). Campo: minúsculas sem acento até 2018, com acento em parte das linhas de 2019, com iniciais maiúsculas em parte das de 2020 e em todas de 2021 em diante; compare nomes com `lower()` e remoção de acentos.
 - **`corrente` com `-1` e `-2`.** Em parte das linhas de petróleo, a coluna traz esses códigos no lugar do nome da corrente, e o preço foi fixado por regra (Resolução ANP nº 874/2022, arts. 5º, 8º e 12); não os trate como nomes.
