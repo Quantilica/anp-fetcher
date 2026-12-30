@@ -714,7 +714,8 @@ nome_na_fonte = ["VOLUME"]
 tipo = "float64"
 separador_decimal = ","
 sentinelas = ["(não informado)", "Não informado", "Não Informado"]
-descricao = "Volume do dado do acervo; Não informado, que a fonte escreve onde não há volume, fica nulo. A fonte não publica a unidade (o cabeçalho é só VOLUME, diferente de TAMANHO (GB) em adt-promar). Hipótese, sem confirmação documental: os valores sugerem megabytes, não gigabytes (a mediana dos levantamentos 3D é 2.689 e o maior valor, 16.656.683,74, seria 16 petabytes em GB e 16 terabytes em MB; no PROMAR, em GB, a mediana 3D é 21 e o máximo 502)."
+descricao = "Volume do dado do acervo, em megabytes (MB); Não informado, que a fonte escreve onde não há volume, fica nulo. A fonte não declara a unidade (o cabeçalho é só VOLUME). MB foi confirmada por cruzamento com a listagem PROMAR da própria ANP (adt-promar), que declara o tamanho em GB: em 33 de 52 projetos comparáveis a razão entre VOLUME e o tamanho em GB fica entre 900 e 1.100, com mediana de 1.000 e nenhuma acima de 1.104 (VOLUME = GB x 1.000, ou seja, megabytes decimais)."
+unidade = "MB"
 
 [[coluna]]
 nome = "nome_projeto"

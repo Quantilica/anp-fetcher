@@ -764,13 +764,17 @@ def test_coluna_so_com_ponto_decimal_declara_ponto(
     assert _cast_nulls(destino) == {}
 
 
-def test_volume_do_acervo_nao_declara_unidade_que_a_fonte_nao_publica() -> None:
+def test_volume_do_acervo_declara_megabytes_confirmados_pelo_promar() -> None:
     campo = next(
         f for f in contrato("acervo-dados-tecnicos").fields if f.name == "volume_dados"
     )
-    assert campo.unidade is None
-    assert "não publica a unidade" in campo.description
-    assert "Hipótese" in campo.description  # megabytes é palpite rotulado, não fato
+    assert campo.unidade == "MB"
+    # a fonte não declara a unidade: a descrição diz de onde ela vem
+    assert "não declara a unidade" in campo.description
+    assert "PROMAR" in campo.description
+    assert "GB" in campo.description
+    assert "mediana de 1.000" in campo.description
+    assert "Hipótese" not in campo.description
 
 
 @pytest.mark.parametrize(
