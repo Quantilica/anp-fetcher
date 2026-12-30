@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Adicionado
+
+- **`texto_data_conclusao_poco`: o texto da data de conclusão do poço como a fonte o publica, ao lado de `data_conclusao_poco`, nas seis tabelas de amostras (`amostras-rochas-fluidos-calha`, `-celulas`, `-laminas`, `-laterais`, `-plugues` e `-testemunhos`).** A fonte mistura `dd/mm/aaaa` e `mm/dd/aaaa` no mesmo campo em poucas linhas, e a coluna de data lê sempre dia/mês (mais de 99,99% das datas decidíveis são dia/mês; 95 linhas são mês/dia sem dúvida): a data ambígua (`04/09/2014`) é lida como 4 de setembro, sem aviso. A coluna de texto guarda a grafia exata (inclusive `Sem data`, `#N/D`, `00/01/1900` e a observação junto da data, que ficam nulos na coluna de data), sem os espaços das pontas; um `-` sozinho chega nulo, porque o leitor do conversor o lê como vazio. A data não muda (mesmo tipo, mesmos valores, mesmas linhas), então só quem lê todas as colunas com `SELECT *` vê uma coluna a mais. `contract_version` sobe a 5 nas seis tabelas, o que reconverte os arquivos delas no próximo build. O conversor copia o texto da coluna da fonte para a irmã `texto_<x>` antes de qualquer outro preparo (a irmã não declara `nome_na_fonte`), sem regra nova no motor.
+
 ## [3.0.0] - 2026-12-28
 
 **Esta versão tem duas quebras.** (1) Para quem lê o lake: `data_referencia` vira `competencia` em `preco_referencia_gn`, `preco_referencia_petroleo` e `producao-zona`, e `data_retrato` em `tancagem`; os quatro datasets são reconvertidos no próximo build (ver *Alterado*). (2) Para quem importa o pacote em Python: saem `anp_fetcher.contracts`, `wrangling.convert_one`, `wrangling.convert_group`, `wrangling.extract_schema`, `reader.normalize_dtypes`, `reader.QualityReport`, `reader.write_parquet` e afins; use `anp_fetcher.lake.converter` (ver *Removido*).

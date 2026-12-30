@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
+import zipfile
 from importlib import resources
 from pathlib import Path
 from typing import Any
@@ -56,8 +58,9 @@ EXEMPLO_HORA = {"hms": "10:00:00", "hm": "10:00", "hms_ou_hm": "10:00"}
 
 #: Contratos acima da versão 2: a 3 pelos parsers do motor novo (percentual com ``%``,
 #: ano de dois dígitos, contagens e volume com marcador), pela correção do separador
-#: decimal e do milhar ou pela troca do nome de uma coluna de data (``competencia``
-#: em vez de ``data_referencia``); os demais seguem em 2.
+#: decimal e do milhar, pela troca do nome de uma coluna de data (``competencia``
+#: em vez de ``data_referencia``) ou pela coluna irmã de texto (``texto_*``); os
+#: demais seguem em 2.
 VERSAO_DO_CONTRATO = {
     "acervo-dados-tecnicos": 4,
     "blocos-contrato": 3,
@@ -69,12 +72,12 @@ VERSAO_DO_CONTRATO = {
     "preco_referencia_gn": 3,
     "preco_referencia_petroleo": 3,
     "producao-zona": 3,
-    "amostras-rochas-fluidos-calha": 4,
-    "amostras-rochas-fluidos-celulas": 4,
-    "amostras-rochas-fluidos-laminas": 4,
-    "amostras-rochas-fluidos-laterais": 4,
-    "amostras-rochas-fluidos-plugues": 4,
-    "amostras-rochas-fluidos-testemunhos": 4,
+    "amostras-rochas-fluidos-calha": 5,
+    "amostras-rochas-fluidos-celulas": 5,
+    "amostras-rochas-fluidos-laminas": 5,
+    "amostras-rochas-fluidos-laterais": 5,
+    "amostras-rochas-fluidos-plugues": 5,
+    "amostras-rochas-fluidos-testemunhos": 5,
     "pml": 3,
     "ppg": 3,
     "movimentacao-derivados-liquidos-vendas-historico": 3,
@@ -111,7 +114,12 @@ def _exemplo(campo: Any) -> str:
 
 
 def _cabecalhos(campo: Any) -> list[str]:
-    """Os cabeçalhos da fonte do campo: um, ou os dois primeiros anos de uma série."""
+    """Os cabeçalhos da fonte do campo: um, ou os dois primeiros anos de uma série.
+
+    A irmã de texto (``texto_*``) não tem cabeçalho: o conversor a copia da principal.
+    """
+    if not campo.nome_na_fonte:
+        return []
     if campo.anos is None:
         return [campo.nome_na_fonte[0]]
     return [
@@ -135,7 +143,7 @@ def _escrever(tmp_path: Path, dataset_id: str, quadro: pl.DataFrame) -> Path:
             partition_types=partition_types_for([]),
             schema_version=SCHEMA_VERSION,
         ),
-    ).write_polars(quadro, bruto, contract=contract)
+    ).write_polars(lake_mod._texto_original(quadro, contract), bruto, contract=contract)
     return destino
 
 
@@ -159,7 +167,14 @@ def test_contrato_valido_com_descricao_e_nomes_do_lake(dataset_id: str) -> None:
     for campo in contract.fields:
         assert campo.description and campo.description.endswith("."), campo.name
         assert len(campo.name) <= 63
-        assert campo.nome_na_fonte, campo.name
+        if campo.name.startswith("texto_"):  # irmã de texto: copiada da principal
+            assert not campo.nome_na_fonte, campo.name
+            assert campo.name.removeprefix("texto_") in {
+                f.name for f in contract.fields
+            }
+            assert campo.tipo == "string", campo.name
+        else:
+            assert campo.nome_na_fonte, campo.name
     # os numéricos declaram o separador decimal: o modo automático falha em 1.234
     for campo in contract.fields:
         if campo.tipo in ("float64", "int32", "int64") or campo.tipo.startswith(
@@ -359,6 +374,8 @@ def _linhas(dataset_id: str, **colunas: list[str]) -> pl.DataFrame:
     n = len(next(iter(colunas.values())))
     dados: dict[str, list[str]] = {}
     for campo in contract.fields:
+        if not campo.nome_na_fonte:  # irmã de texto: sai do conversor
+            continue
         valores = colunas.get(campo.name)
         dados[campo.nome_na_fonte[0]] = (
             valores if valores is not None else [_exemplo(campo)] * n
@@ -503,6 +520,106 @@ def test_data_ambigua_e_lida_como_dia_mes_sem_aviso_e_a_descricao_diz(
     assert "mm/dd/aaaa" in campo.description
     assert "ambígua" in campo.description
     assert "só a data cujo segundo campo passa de 12" in campo.description
+
+
+@pytest.mark.parametrize("dataset_id", DATAS_DE_AMOSTRAS)
+def test_texto_da_data_de_conclusao_guarda_o_que_a_fonte_publicou(
+    dataset_id: str, tmp_path: Path
+) -> None:
+    """A irmã ``texto_data_conclusao_poco`` leva a grafia da fonte, inclusive o que a
+    coluna de data lê como outra data, anula ou recusa."""
+    textos = [
+        "11/05/1982",
+        "04/09/2014",  # ambígua: dia/mês na data, o texto não decide
+        "09/04/2014",
+        "27/12/09",
+        "14-nov-10",
+        "40645",
+        "Sem data",
+        "#N/D",
+        "00/01/1900",
+        "1/21/2020",  # mês e dia trocados: a data fica nula, o texto fica
+    ] + ["15/03/2026"] * 3990  # 1 falha em 4.000: abaixo do limite de falhas
+    quadro = _linhas(dataset_id, data_conclusao_poco=textos)
+    destino = _escrever(tmp_path, dataset_id, quadro)
+    tabela = scan_dataset(destino).collect()
+    assert tabela["texto_data_conclusao_poco"].to_list() == textos
+    assert tabela["texto_data_conclusao_poco"].dtype == pl.String
+    datas = tabela["data_conclusao_poco"]
+    assert datas[:3].to_list() == [
+        dt.date(1982, 5, 11),
+        dt.date(2014, 9, 4),
+        dt.date(2014, 4, 9),
+    ]
+    assert datas[6:10].to_list() == [None, None, None, None]
+    assert _cast_nulls(destino) == {"data_conclusao_poco": 1}
+    nomes = [f.name for f in contrato(dataset_id).fields]
+    assert nomes.index("texto_data_conclusao_poco") == (
+        nomes.index("data_conclusao_poco") + 1
+    )
+
+
+@pytest.mark.parametrize("dataset_id", DATAS_DE_AMOSTRAS)
+def test_texto_da_data_explica_por_que_existe(dataset_id: str) -> None:
+    campo = next(
+        f for f in contrato(dataset_id).fields if f.name == "texto_data_conclusao_poco"
+    )
+    assert campo.tipo == "string"
+    assert "mistura dia/mês e mês/dia" in campo.description
+    assert "lê sempre dia/mês" in campo.description
+    assert campo.nome_na_fonte == ()
+
+
+def test_texto_original_copia_antes_do_resto_e_sem_a_principal_nao_cria() -> None:
+    contract = contrato("amostras-rochas-fluidos-calha")
+    quadro = pl.DataFrame(
+        {
+            "Data de conclusão do poço": ["  04/09/2014 ", "Sem data", None],
+            "x": ["1"] * 3,
+        }
+    )
+    com = lake_mod._texto_original(lake_mod._texto_aparado(quadro), contract)
+    assert com["texto_data_conclusao_poco"].to_list() == [
+        "04/09/2014",
+        "Sem data",
+        None,
+    ]
+    assert com["Data de conclusão do poço"].to_list() == [
+        "04/09/2014",
+        "Sem data",
+        None,
+    ]
+    # era sem a coluna de data: nada a copiar (o motor a lista em missing_columns)
+    sem = lake_mod._texto_original(pl.DataFrame({"x": ["1"]}), contract)
+    assert sem.columns == ["x"]
+    # cabeçalho de outra grafia (sem espaços, como em 2017) também é reconhecido
+    outra = lake_mod._texto_original(
+        pl.DataFrame({"Datadeconclusãodopoço": ["1/2/2003"]}), contract
+    )
+    assert outra["texto_data_conclusao_poco"].to_list() == ["1/2/2003"]
+
+
+def test_conversor_grava_a_irma_de_texto_do_zip_da_fonte(tmp_path: Path) -> None:
+    csv = (
+        "Bacia sedimentar;Código do poço (API);Nome do poço (ANP);Total de caixas;"
+        "Profundidade topo (m);Profundidade base (m);Data de conclusão do poço;"
+        "Depositária;Município/Estado;Identificador da caixa\n"
+        "SANTOS;1;1-ABC-1-SP;3;1.000,00;1.010,00;04/09/2014;Dep;Rio/RJ;C1\n"
+        "SANTOS;2;1-ABC-2-SP;4;2.000,00;2.010,00;  Sem data ;Dep;Rio/RJ;C2\n"
+    )
+    pasta = tmp_path / "raw" / _GROUP_DIRS["amostras-rochas-fluidos"]
+    pasta.mkdir(parents=True)
+    with zipfile.ZipFile(pasta / "arf-consolidacao-2024@20260101.zip", "w") as zf:
+        zf.writestr("consolidacao-2024/consolidacao-daa-2024-calha.csv", csv)
+        # um ZIP com mais de um membro rende um Parquet por tabela
+        zf.writestr("consolidacao-2024/consolidacao-daa-2024-fluido.csv", "a;b\n1;2\n")
+    res = converter.convert(
+        tmp_path / "raw", tmp_path / "lake", datasets=["amostras-rochas-fluidos-calha"]
+    )
+    assert res.errors == [], res.errors
+    df = _ler(tmp_path, "amostras-rochas-fluidos-calha")
+    assert df["texto_data_conclusao_poco"].to_list() == ["04/09/2014", "Sem data"]
+    assert df["data_conclusao_poco"].to_list() == [dt.date(2014, 9, 4), None]
 
 
 def test_contagens_das_laminas_e_caixas_da_calha(tmp_path: Path) -> None:

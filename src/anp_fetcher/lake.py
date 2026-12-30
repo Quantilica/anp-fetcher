@@ -1812,6 +1812,37 @@ def _sem_prefixo_moeda(frame: pl.DataFrame, contract: DataContract) -> pl.DataFr
     )
 
 
+_PREFIXO_TEXTO = "texto_"
+
+
+def _texto_original(frame: pl.DataFrame, contract: DataContract) -> pl.DataFrame:
+    """Grava ao lado de cada coluna tipada o texto que a fonte trouxe nela.
+
+    No contrato, ``texto_<x>`` (``string``, sem ``nome_na_fonte``) é a irmã de ``<x>``
+    (data, número): o conversor copia para ela o texto da coluna da fonte de ``<x>``
+    antes de qualquer outro preparo, para que o texto que a fonte publicou chegue ao
+    lake mesmo quando ``<x>`` o lê como valor, o anula (sentinela) ou o recusa. O
+    contrato vê a cópia como uma coluna da fonte de nome ``texto_<x>``, então o motor
+    não precisa de nenhuma regra nova. Sem a coluna ``<x>`` no arquivo (uma era sem
+    ela), a irmã não é criada e o motor a registra como ausente.
+    """
+    campos = {f.name: f for f in contract.resolve(frame.columns).fields}
+    novas: list[pl.Expr] = []
+    for nome in campos:
+        principal = campos.get(nome.removeprefix(_PREFIXO_TEXTO))
+        if (
+            not nome.startswith(_PREFIXO_TEXTO)
+            or principal is None
+            or nome in frame.columns
+        ):
+            continue
+        alvo = {fold_name(fonte) for fonte in principal.source_names}
+        origem = next((c for c in frame.columns if fold_name(c) in alvo), None)
+        if origem is not None:
+            novas.append(pl.col(origem).cast(pl.Utf8).alias(nome))
+    return frame.with_columns(novas) if novas else frame
+
+
 #: Serial do Excel de 31/12/2099: o teto dos seriais que viram data nas colunas abaixo.
 _TETO_SERIAL_EXCEL = 73050
 #: Colunas de data que aceitam serial do Excel (``formato`` com ``serial_excel``) e
@@ -2169,7 +2200,10 @@ class LakeConverter:
                     corrigir_milhar_vendas_2017(
                         item.dataset_id,
                         _serial_acima_do_teto(
-                            _texto_aparado(_cabecalho_da_era(group, frame)),
+                            _texto_original(
+                                _texto_aparado(_cabecalho_da_era(group, frame)),
+                                contract,
+                            ),
                             contract,
                             item.dataset_id,
                         ),
