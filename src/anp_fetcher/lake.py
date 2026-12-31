@@ -27,8 +27,7 @@ import zipfile
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass, field
-from importlib import resources
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -39,10 +38,12 @@ try:
     from quantilica.analytics import lake as analytics_lake
     from quantilica.analytics.lake import (
         META_FILE_KEY,
+        ConvertResult,
         LakeError,
         LakeWriter,
         origin_matches,
     )
+    from quantilica.analytics.lake_comum import load_packaged_contract, one_line
     from quantilica.analytics.schema import DataContract, fold_name
     from quantilica.core.lake import (
         SCHEMA_VERSION,
@@ -86,8 +87,6 @@ logger = logging.getLogger(__name__)
 
 
 CONTRACTS_PACKAGE = "anp_fetcher"
-CONTRACTS_DIR = "contratos"
-CONTRACT_SUFFIX = ".columns.toml"
 
 
 @functools.cache
@@ -101,27 +100,7 @@ def contrato(dataset_id: str) -> DataContract:
         FileNotFoundError: O dataset não tem contrato empacotado.
         ContratoInvalido: O contrato quebra as regras de um contrato tipado.
     """
-    resource = (
-        resources.files(CONTRACTS_PACKAGE)
-        / CONTRACTS_DIR
-        / f"{dataset_id}{CONTRACT_SUFFIX}"
-    )
-    if not resource.is_file():
-        raise FileNotFoundError(
-            f"sem contrato de colunas empacotado para {dataset_id!r}"
-        )
-    return DataContract.from_toml(resource.read_text(encoding="utf-8"))
-
-
-def _uma_linha(exc: BaseException, limite: int = 1500) -> str:
-    """A mensagem de erro em uma linha, sem perder a coluna e os exemplos do motor.
-
-    A mensagem do escritor lista as colunas nas linhas depois da primeira; ficar só
-    com a primeira esconderia qual coluna quebrou.
-    """
-    partes = [linha.strip() for linha in str(exc).splitlines() if linha.strip()]
-    texto = " ".join(partes) if partes else repr(exc)
-    return texto if len(texto) <= limite else texto[: limite - 1] + "…"
+    return load_packaged_contract(CONTRACTS_PACKAGE, dataset_id)
 
 
 def _novo_writer(
@@ -140,20 +119,6 @@ def _novo_writer(
 _YM = re.compile(r"^(?P<ano>\d{4})-(?P<mes>\d{2})$")
 _YS = re.compile(r"^(?P<ano>\d{4})-S(?P<semestre>[12])$")
 _Y = re.compile(r"^(?P<ano>\d{4})$")
-
-
-@dataclass
-class ConvertResult:
-    """Counts of a conversion run; ``errors`` holds one message per failure.
-
-    ``warnings`` lists what was deliberately left out without failing the run
-    (a ZIP member that no declared table covers).
-    """
-
-    converted: int = 0
-    skipped: int = 0
-    errors: list[str] = field(default_factory=list)
-    warnings: list[str] = field(default_factory=list)
 
 
 # A ANP publica o mesmo conteúdo em vários formatos ("pmqc-csv_2024-01@...",
@@ -2151,7 +2116,7 @@ class LakeConverter:
                                 writer, group, item_spec, item, source_path, result
                             )
                 except Exception as exc:
-                    result.errors.append(f"{label}: {_uma_linha(exc)}")
+                    result.errors.append(f"{label}: {one_line(exc)}")
                     failed[item.path] += 1
 
             scope = {item.dataset_id for item in routed} | {group}

@@ -12,6 +12,7 @@ from typing import Any, cast
 import typer
 from quantilica.cli.sdk import CheckPlan, FetcherApp, make_resolve_groups
 from quantilica.cli.ui import get_console
+from quantilica.core.lazy_convert import lazy_lake_convert
 from quantilica.core.registry import FetcherInfo
 from quantilica.core.sync import FreshnessPolicy
 
@@ -231,23 +232,11 @@ fetcher = AnpFetcherApp(
 )
 
 
-def convert(
-    input_dir: Path,
-    lake_dir: Path,
-    *,
-    dataset: list[str] | None = None,
-    force: bool = False,
-) -> Any:
-    """Converte arquivos brutos da ANP para o lake Hive (Parquet)."""
-    try:
-        from anp_fetcher import lake
-    except ImportError as exc:
-        raise ImportError(
-            "Conversão para o lake requer o extra 'analysis'. "
-            "Instale com: quantilica install anp --extra analysis"
-        ) from exc
-
-    return lake.converter.convert(input_dir, lake_dir, datasets=dataset, force=force)
+convert = lazy_lake_convert(
+    "anp_fetcher",
+    install_name="anp",
+    doc="Converte arquivos brutos da ANP para o lake Hive (Parquet).",
+)
 
 
 def discover_cmd(
