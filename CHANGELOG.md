@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- `anp_fetcher.lake` e `anp_fetcher.reader` foram divididos por assunto nos módulos `lake_*` e `reader_*`, e o catálogo da fase de exploração passa a ler os caminhos de `catalog_fase_exploracao.tsv`; os nomes importáveis, os loggers e o que chega ao lake não mudam.
+
 ## [4.0.2] - 2027-01-01
 
 ### Alterado

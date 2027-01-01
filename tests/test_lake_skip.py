@@ -19,6 +19,8 @@ import anp_fetcher.lake as lake_mod  # noqa: E402
 from anp_fetcher.lake import converter  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 
+from .lake_modulos import remendar  # noqa: E402
+
 GLP = "shpc-glp-mensal"
 POCO = "producao-poco-abertos"
 #: o anual do grupo (que tem meses no catálogo) fica no ``-anual``
@@ -98,7 +100,7 @@ def aberturas(monkeypatch: pytest.MonkeyPatch) -> list[str]:
             abertos.append(f"{_n}:{Path(args[0]).name}")
             return _o(*args, **kwargs)
 
-        monkeypatch.setattr(modulo, nome, espia)
+        remendar(monkeypatch, nome, espia)
     return abertos
 
 
@@ -345,7 +347,7 @@ def test_sha256_com_erro_de_es_no_roteamento_nao_derruba_o_convert(
     def falha(path):  # noqa: ANN001, ANN202
         raise OSError(5, "Input/output error")
 
-    monkeypatch.setattr(lake_mod, "_digest", falha)
+    remendar(monkeypatch, "_digest", falha)
 
     res = converter.convert(raw, lake, datasets=[GLP])  # não levanta
 

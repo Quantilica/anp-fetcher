@@ -431,8 +431,9 @@ def test_titulo_com_unidade_de_expoente_mantem_o_expoente(tmp_path: Path) -> Non
 def test_planilha_municipal_nao_faz_a_leitura_tipada(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # os globais de ``read_file``: outros testes recarregam o módulo
-    modulo = read_file.__globals__
+    # os globais de quem chama ``_typed_sheet``, a partir de ``read_file``: outros
+    # testes recarregam o módulo
+    modulo = read_file.__globals__["read_excel"].__globals__
 
     def nao_deveria(*args: object) -> None:
         raise AssertionError("leitura tipada só vale para painel")

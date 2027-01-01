@@ -18,10 +18,10 @@ pytest.importorskip("quantilica.analytics.lake")
 pytest.importorskip("duckdb")
 import pyarrow.parquet as pq  # noqa: E402
 
-import anp_fetcher.lake as lake_mod  # noqa: E402
-import anp_fetcher.reader as reader_mod  # noqa: E402
 from anp_fetcher.lake import REVISAO_DO_CONVERSOR, converter  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
+
+from .lake_modulos import READER, remendar  # noqa: E402
 
 MULTAS = "multas"
 GLP = "shpc-glp-mensal"
@@ -113,8 +113,8 @@ def _impressoes(lake: Path, dataset: str) -> dict[str, str]:
 def _lake_antigo(bruto: Path, lake: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Grava o lake como o conversor anterior: nomes como vêm, sem revisão."""
     with monkeypatch.context() as antigo:
-        antigo.setattr(lake_mod, "REVISAO_DO_CONVERSOR", {})
-        antigo.setattr(reader_mod, "_clean_columns", lambda df: df)
+        remendar(antigo, "REVISAO_DO_CONVERSOR", {})
+        remendar(antigo, "_clean_columns", lambda df: df, READER)
         resultado = converter.convert(bruto, lake)
     assert resultado.errors == []
     assert resultado.converted == 4
@@ -125,8 +125,8 @@ def _lake_da_revisao_anterior(
 ) -> None:
     """Grava o lake como o conversor da revisão 1: pontas cortadas, meio intacto."""
     with monkeypatch.context() as antigo:
-        antigo.setattr(lake_mod, "REVISAO_DO_CONVERSOR", REVISAO_ANTERIOR)
-        antigo.setattr(reader_mod, "_SPACE_RUN", re.compile(r"(?!)"))
+        remendar(antigo, "REVISAO_DO_CONVERSOR", REVISAO_ANTERIOR)
+        remendar(antigo, "_SPACE_RUN", re.compile(r"(?!)"), READER)
         resultado = converter.convert(bruto, lake)
     assert resultado.errors == []
     assert resultado.converted == 4

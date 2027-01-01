@@ -33,6 +33,8 @@ from anp_fetcher.lake import (  # noqa: E402
 from anp_fetcher.reader import parse_filename  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS, DataRepository  # noqa: E402
 
+from .lake_modulos import remendar  # noqa: E402
+
 CSV = "Regiao;Estado;Municipio;Produto;Valor de Venda\nSE;SP;SAO PAULO;GLP;105,50\n"
 
 
@@ -696,21 +698,19 @@ def test_limpeza_de_orfaos_usa_o_lock_do_dataset(
         travados.append(dataset.name)
         return original(dataset, **kwargs)  # type: ignore[arg-type]
 
-    monkeypatch.setattr(lake_mod, "dataset_lock", registra)
+    remendar(monkeypatch, "dataset_lock", registra)
     converter.convert(raw, lake, datasets=["shpc-glp"])
     assert "shpc-glp" in travados and not antigo.exists()
 
 
 def _duas_abas(monkeypatch: pytest.MonkeyPatch) -> None:
-    import anp_fetcher.lake as lake_mod
-
     def varias(*args: object, **kwargs: object) -> dict[str, pl.DataFrame]:
         return {
             "Aba 1": pl.DataFrame({"x": ["a", "b"]}),
             "Aba 2": pl.DataFrame({"x": ["c"]}),
         }
 
-    monkeypatch.setattr(lake_mod, "read_file", varias)
+    remendar(monkeypatch, "read_file", varias)
 
 
 def test_abas_gravadas_nao_sao_orfas(

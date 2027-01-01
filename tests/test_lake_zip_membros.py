@@ -20,6 +20,8 @@ from anp_fetcher.lake import (  # noqa: E402
 from anp_fetcher.reader import zip_data_members  # noqa: E402
 from anp_fetcher.storage import _GROUP_DIRS  # noqa: E402
 
+from .lake_modulos import remendar  # noqa: E402
+
 POCO_HEADER = "Estado;Bacia;Nome Poço;Período;Óleo (bbl/dia)"
 
 
@@ -676,8 +678,8 @@ def test_skip_nao_extrai_nem_hasheia_cada_membro(
 
     extracted: list[str] = []
     real = lake.extract_zip_member
-    monkeypatch.setattr(
-        lake,
+    remendar(
+        monkeypatch,
         "extract_zip_member",
         lambda *a, **k: extracted.append(a[1]) or real(*a, **k),
     )

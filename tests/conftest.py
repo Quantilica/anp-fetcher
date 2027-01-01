@@ -19,6 +19,8 @@ from pathlib import Path
 
 import pytest
 
+from .lake_modulos import remendar
+
 PREFIXO_EXTRACAO = "quantilica_extract_"
 
 
@@ -90,4 +92,4 @@ def contrato_leniente(
             original(dataset_id), colunas_extras="manter_normalizada"
         )
 
-    monkeypatch.setattr(lake, "contrato", leniente)
+    remendar(monkeypatch, "contrato", leniente)
