@@ -32,9 +32,6 @@ try:
     import fastexcel
     import polars as pl
     from quantilica.analytics.lake_comum import (
-        MAX_COLUMN_NAME as MAX_COLUMN_NAME,
-    )
-    from quantilica.analytics.lake_comum import (
         corrigir_nome_invalido,
         sanear_nomes_de_colunas,
     )
