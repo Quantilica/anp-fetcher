@@ -31,6 +31,13 @@ from typing import Any
 try:
     import fastexcel
     import polars as pl
+    from quantilica.analytics.lake_comum import (
+        MAX_COLUMN_NAME as MAX_COLUMN_NAME,
+    )
+    from quantilica.analytics.lake_comum import (
+        corrigir_nome_invalido,
+        sanear_nomes_de_colunas,
+    )
     from quantilica.analytics.reader import (
         DEFAULT_BR_NA,
         read_brazilian_csv,
@@ -383,12 +390,10 @@ def _transcode_to_utf8(path: Path, codec: str, target: Path) -> Path:
     return target
 
 
-_CONTROL_RUN = re.compile(r"[\x00-\x1f\x7f-\x9f]+")
 # ``[SIGLA DA INSTALAÇÃO]``: colchetes em volta do nome inteiro (e sem outros dentro)
 _BRACKETED = re.compile(r"\[([^\[\]]*[^\[\]\s][^\[\]]*)\]")
 _NUMBER = re.compile(r"[-+]?\d+([.,]\d+)*(e[-+]?\d+)?%?", re.IGNORECASE)
 _BLANK_NAME = re.compile(r"(_duplicated_\d+|__blank_\d+)?")
-MAX_COLUMN_NAME = 128
 
 
 #: Marcadores de ausência que a leitura em curso deixa passar como texto (grupos com
@@ -929,17 +934,17 @@ def _real_header(
     return body.filter(pl.Series(keep)) if not all(keep) else body
 
 
-def _valid_name(name: str) -> bool:
-    """Nome que o lake aceita: não vazio, sem controle e com até 128 caracteres."""
-    return (
-        bool(name.strip())
-        and len(name) <= MAX_COLUMN_NAME
-        and _CONTROL_RUN.search(name) is None
-    )
-
-
 #: Dois ou mais espaços (ou outro branco) seguidos no meio de um nome de coluna.
 _SPACE_RUN = re.compile(r"\s{2,}")
+
+
+def _padronizar_nome(name: str) -> str:
+    """A regra de nome da ANP: válido, sem colchetes em volta e sem espaços a mais."""
+    name = corrigir_nome_invalido(name).strip()
+    wrapped = _BRACKETED.fullmatch(name)
+    if wrapped:
+        name = wrapped.group(1).strip()
+    return _SPACE_RUN.sub(" ", name)
 
 
 def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
@@ -965,39 +970,9 @@ def _clean_columns(df: pl.DataFrame) -> pl.DataFrame:
 
     Nomes como ``__UNNAMED__N`` não mudam.
     """
-    keep: list[str] = []
-    final: list[str] = []
-    seen: set[str] = set()
-    for pos, col in enumerate(df.columns, start=1):
-        name = col
-        if _blank_name(name):
-            series = df[col]
-            if series.dtype == pl.String:
-                released = _RELEASED.get()
-                if released:
-                    series = series.filter(~series.is_in(sorted(released)))
-                series = series.str.strip_chars().replace("", None)
-            if series.null_count() == series.len():
-                continue
-            name = f"coluna_{pos}"
-        elif not _valid_name(name):
-            name = _CONTROL_RUN.sub(" ", name).strip()[:MAX_COLUMN_NAME].rstrip()
-        name = name.strip()
-        wrapped = _BRACKETED.fullmatch(name)
-        if wrapped:
-            name = wrapped.group(1).strip()
-        name = _SPACE_RUN.sub(" ", name)
-        candidate, n = name, 1
-        while candidate in seen:
-            n += 1
-            suffix = f"_{n}"
-            candidate = name[: MAX_COLUMN_NAME - len(suffix)].rstrip() + suffix
-        seen.add(candidate)
-        keep.append(col)
-        final.append(candidate)
-    out = df.select(keep)
-    out.columns = final
-    return out
+    return sanear_nomes_de_colunas(
+        df, _padronizar_nome, sem_nome=_blank_name, ausentes=_RELEASED.get()
+    )
 
 
 #: Normalizadores de esquema do CSV, por nome (``spec["normalizer"]``).
