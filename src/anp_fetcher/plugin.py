@@ -29,26 +29,6 @@ resolve_groups = make_resolve_groups(
 )
 
 
-def _resolve_groups(groups: list[str] | None) -> list[str]:
-    """Resolve nomes de grupo/aliases para ids canônicos; None → todos.
-
-    Delega ao ``make_resolve_groups`` canônico do ``quantilica.cli.sdk``.
-
-    Args:
-        groups (list[str] | None): Nomes ou aliases de grupo informados na CLI.
-
-    Returns:
-        list[str]: Ids canônicos dos grupos.
-
-    Raises:
-        typer.BadParameter: Se um grupo não for reconhecido.
-    """
-    try:
-        return resolve_groups(groups)
-    except ValueError as exc:
-        raise typer.BadParameter(str(exc)) from None
-
-
 def path_builder(
     output_dir: Path, entry: dict[str, Any], last_modified: dt.date | None
 ) -> Path:
